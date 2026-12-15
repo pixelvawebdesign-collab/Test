@@ -6,6 +6,8 @@ import { ProductArchive } from "@/components/product/product-archive";
 import { ContactForm } from "@/components/layout/contact-form";
 import styles from "./page.module.css";
 
+export const dynamicParams = false;
+
 const infoPages = {
   about: {
     title: "درباره NOVA",
