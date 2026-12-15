@@ -2,7 +2,9 @@ name: Frontend quality checks
 on:
   pull_request:
   push:
-    branches: [main]
+    branches:
+      - main
+      - feat/independent-store-foundation
 permissions:
   contents: read
 jobs:
