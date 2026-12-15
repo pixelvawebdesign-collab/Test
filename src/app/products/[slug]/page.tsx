@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProductBySlug, products, categoryLabels } from "@/data/products";
 import { ProductVisual } from "@/components/product/product-visual";
+import { ProductActions } from "@/components/store/product-actions";
 import styles from "./page.module.css";
 
 type ProductRouteProps = {
@@ -54,6 +55,8 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
           <Link href="/products">محصولات</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{product.model}</span>
+          <Link href="/cart">سبد خرید</Link>
+          <Link href="/compare">مقایسه</Link>
         </nav>
       </header>
 
@@ -122,6 +125,7 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
           <a className={styles.source} href={product.source.url} target="_blank" rel="noreferrer">
             مشاهده منبع رسمی سازنده <span aria-hidden="true">↗</span>
           </a>
+          <ProductActions product={product} />
         </div>
       </section>
 
