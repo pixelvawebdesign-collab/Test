@@ -49,13 +49,19 @@ export type Product = {
     currency: null;
   };
   availability: "unknown";
-  image: null;
-  gallery: readonly [];
+  image: string | null;
+  gallery: readonly string[];
   model3d: null;
   source: {
     label: string;
     url: string;
     checkedAt: "2026-12-15";
+  };
+  imageSource?: {
+    label: string;
+    url: string;
+    license: string;
+    dimensions?: string;
   };
   seo: {
     title: string;
