@@ -57,7 +57,37 @@
   font-size: 11px;
 }
 
-.quantityControl {\n  display: inline-flex;\n  align-items: center;\n  gap: 12px;\n  color: var(--color-text-secondary);\n  font-size: 10px;\n}\n\n.quantityControl button {\n  width: 34px;\n  height: 34px;\n  border: 1px solid var(--color-border-strong);\n  border-radius: 50%;\n  background: transparent;\n  color: var(--color-text-primary);\n  font-size: 17px;\n  cursor: pointer;\n}\n\n.quantityControl button:disabled {\n  cursor: not-allowed;\n  opacity: 0.4;\n}\n\n.quantityControl output {\n  min-width: 22px;\n  color: var(--color-text-primary);\n  text-align: center;\n}\n\n.buttons {
+.quantityControl {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-text-secondary);
+  font-size: 10px;
+}
+
+.quantityControl button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.quantityControl button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.quantityControl output {
+  min-width: 22px;
+  color: var(--color-text-primary);
+  text-align: center;
+}
+
+.buttons {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 10px;
