@@ -153,7 +153,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const addToCart = useCallback((entry: Omit<CartEntry, "quantity"> & { quantity?: number }) => {
     const quantity = Math.min(99, Math.max(1, Math.floor(entry.quantity ?? 1)));
-    const { quantity: _requestedQuantity, ...details } = entry;
+    const details = { productId: entry.productId, variantId: entry.variantId, color: entry.color };
 
     const existing = cart.find(
       (item) =>
