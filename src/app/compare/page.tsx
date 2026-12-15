@@ -24,6 +24,7 @@ export default function ComparePage() {
         <Link className={styles.brand} href="/"><span>N</span> NOVA</Link>
         <nav className={styles.nav} aria-label="ناوبری">
           <Link href="/products">کاتالوگ</Link>
+          <Link href="/search">جست‌وجو</Link>
           <Link href="/cart">سبد خرید</Link>
         </nav>
       </header>
