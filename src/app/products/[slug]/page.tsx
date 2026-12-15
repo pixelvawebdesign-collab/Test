@@ -53,6 +53,7 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
           <Link href="/">خانه</Link>
           <span aria-hidden="true">/</span>
           <Link href="/products">محصولات</Link>
+          <Link href="/search">جست‌وجو</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{product.model}</span>
           <Link href="/cart">سبد خرید</Link>
