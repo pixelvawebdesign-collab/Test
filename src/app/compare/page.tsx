@@ -50,7 +50,7 @@ export default function ComparePage() {
             <button type="button" onClick={clearCompare}>پاک‌کردن مقایسه</button>
           </div>
 
-          <div className={styles.tableWrap} tabIndex={0} aria-label="جدول قابل پیمایش مقایسه محصولات">
+          <div className={styles.tableWrap} role="region" aria-label="جدول مقایسه محصولات">
             <table>
               <thead>
                 <tr>
