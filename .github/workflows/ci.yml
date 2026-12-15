@@ -16,4 +16,11 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run tokens:build
       - run: npm run build
+      - run: npm run build-storybook
+      - name: Publish visual tests to Chromatic
+        if: github.event_name == 'push' && secrets.CHROMATIC_PROJECT_TOKEN != ''
+        run: npm run chromatic
+        env:
+          CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
