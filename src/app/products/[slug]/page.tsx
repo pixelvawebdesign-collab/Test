@@ -7,6 +7,8 @@ import { ProductActions } from "@/components/store/product-actions";
 import { ProductRecommendations } from "@/components/product/product-recommendations";
 import styles from "./page.module.css";
 
+export const dynamicParams = false;
+
 type ProductRouteProps = {
   params: Promise<{ slug: string }>;
 };
