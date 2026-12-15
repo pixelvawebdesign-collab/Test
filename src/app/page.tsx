@@ -5,18 +5,25 @@ import { ProductCard } from "@/components/product/product-card";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
 import styles from "./page.module.css";
 
-const brands = ["Apple", "Samsung", "Xiaomi", "Google", "OnePlus", "Nothing"];
+const brands = [
+  { name: "Apple", slug: "apple" },
+  { name: "Samsung", slug: "samsung" },
+  { name: "Xiaomi", slug: "xiaomi" },
+  { name: "Google", slug: "google" },
+  { name: "OnePlus", slug: "oneplus" },
+  { name: "Nothing", slug: "nothing" },
+];
 
 const featuredProducts = ["apple-iphone-18-pro", "samsung-galaxy-s26-ultra", "xiaomi-pad-8", "nothing-phone-4a"]
   .map((id) => products.find((product) => product.id === id))
   .filter((product): product is Product => product !== undefined);
 
 const categories = [
-  { number: "01", name: "گوشی هوشمند", english: "SMARTPHONES", detail: "از پرچم‌دارها تا انتخاب‌های روزمره" },
-  { number: "02", name: "تبلت", english: "TABLETS", detail: "برای کار، خلق و سرگرمی" },
-  { number: "03", name: "ساعت هوشمند", english: "SMARTWATCHES", detail: "فناوری در امتداد زندگی" },
-  { number: "04", name: "صوت و موسیقی", english: "AUDIO", detail: "صدایی دقیق، تجربه‌ای شخصی" },
-  { number: "05", name: "لوازم جانبی", english: "ACCESSORIES", detail: "جزئیاتی که تفاوت می‌سازند" },
+  { number: "01", slug: "smartphones", name: "گوشی هوشمند", english: "SMARTPHONES", detail: "از پرچم‌دارها تا انتخاب‌های روزمره" },
+  { number: "02", slug: "tablets", name: "تبلت", english: "TABLETS", detail: "برای کار، خلق و سرگرمی" },
+  { number: "03", slug: "smartwatches", name: "ساعت هوشمند", english: "SMARTWATCHES", detail: "فناوری در امتداد زندگی" },
+  { number: "04", slug: "audio", name: "صوت و موسیقی", english: "AUDIO", detail: "صدایی دقیق، تجربه‌ای شخصی" },
+  { number: "05", slug: "accessories", name: "لوازم جانبی", english: "ACCESSORIES", detail: "جزئیاتی که تفاوت می‌سازند" },
 ];
 
 export default function Home() {
@@ -114,7 +121,7 @@ export default function Home() {
         <div className={styles.categoryGrid}>
           {categories.map((category) => (
             <article className={styles.categoryCard} key={category.number}>
-              <Link className={styles.categoryLink} href="/products">
+              <Link className={styles.categoryLink} href={`/categories/${category.slug}`}>
               <div className={styles.categoryTop}>
                 <span>{category.number}</span>
                 <span className={styles.categoryArrow} aria-hidden="true">↗</span>
