@@ -49,6 +49,32 @@
   letter-spacing: 0.13em;
 }
 
+.productImage {
+  position: absolute;
+  z-index: 0;
+  inset: 12% 12% 17%;
+  width: 76%;
+  height: 71%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 28px rgb(0 0 0 / 28%));
+}
+
+.hasImage .topline,
+.hasImage .caption,
+.hasImage .cornerMark {
+  z-index: 1;
+}
+
+.hasImage .caption {
+  padding-top: 100px;
+}
+
+.detail.hasImage .productImage {
+  inset: 10% 16% 16%;
+  width: 68%;
+  height: 74%;
+}
+
 .symbol {
   position: absolute;
   top: 48%;
