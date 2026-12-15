@@ -20,7 +20,7 @@ type StoreContextValue = {
   cart: CartEntry[];
   compareIds: string[];
   isReady: boolean;
-  addToCart: (entry: Omit<CartEntry, "quantity">) => void;
+  addToCart: (entry: Omit<CartEntry, "quantity"> & { quantity?: number }) => void;
   setQuantity: (productId: string, quantity: number, variantId?: string, color?: string) => void;
   removeFromCart: (productId: string, variantId?: string, color?: string) => void;
   clearCart: () => void;
