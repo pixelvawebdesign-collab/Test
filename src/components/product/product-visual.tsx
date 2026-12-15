@@ -18,24 +18,28 @@ export function ProductVisual({
 }) {
   return (
     <div
-      className={`${styles.visual} ${size === "detail" ? styles.detail : ""}`}
+      className={`${styles.visual} ${size === "detail" ? styles.detail : ""} ${product.image ? styles.hasImage : ""}`}
       role="img"
-      aria-label={`محل نمایش تصویر تأییدشده ${product.name}`}
+      aria-label={`تصویر ${product.name}`}
     >
       <div className={styles.topline}>
         <span>{product.brand.toUpperCase()}</span>
         <span>{categoryAbbreviations[product.category]}</span>
       </div>
-      <div className={styles.symbol} aria-hidden="true">
-        {product.category === "smartphones" ? "▯" : null}
-        {product.category === "tablets" ? "▭" : null}
-        {product.category === "smartwatches" ? "◉" : null}
-        {product.category === "audio" ? "⌁" : null}
-        {product.category === "accessories" ? "◇" : null}
-      </div>
+      {product.image ? (
+        <img className={styles.productImage} src={product.image} alt="" loading="lazy" decoding="async" />
+      ) : (
+        <div className={styles.symbol} aria-hidden="true">
+          {product.category === "smartphones" ? "▯" : null}
+          {product.category === "tablets" ? "▭" : null}
+          {product.category === "smartwatches" ? "◉" : null}
+          {product.category === "audio" ? "⌁" : null}
+          {product.category === "accessories" ? "◇" : null}
+        </div>
+      )}
       <div className={styles.caption}>
         <strong>{product.model}</strong>
-        <span>تصویر رسمی در انتظار بارگذاری</span>
+        <span>{product.image ? "تصویر محصول • منبع ثبت‌شده در اطلاعات محصول" : "تصویر رسمی در انتظار بارگذاری"}</span>
       </div>
       <span className={styles.cornerMark} aria-hidden="true">N.</span>
     </div>
