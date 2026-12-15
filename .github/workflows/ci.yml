@@ -1,26 +1,64 @@
-name: Frontend quality checks
+name: NOVA frontend validation and GitHub Pages deployment
+
 on:
   pull_request:
-  push:
     branches: [main]
+  push:
+    branches:
+      - main
+      - feat/independent-store-foundation
+  workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: nova-pages-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run tokens:build
-      - run: npm run build
-      - run: npm run build-storybook
-      - name: Publish visual tests to Chromatic
-        if: github.event_name == 'push' && env.CHROMATIC_PROJECT_TOKEN != ''
-        run: npm run chromatic
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npm run typecheck
+      - name: Build design tokens
+        run: npm run tokens:build
+      - name: Build static website
+        run: npm run build
         env:
-          CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          GITHUB_ACTIONS: "true"
+      - name: Run static route smoke tests
+        run: npm test
+      - name: Build Storybook
+        run: npm run build-storybook
+      - name: Upload GitHub Pages artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: quality
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,4 +1,41 @@
 import type { Metadata } from "next";
+import { StoreProvider } from "@/components/store/store-provider";
 import "./globals.css";
-export const metadata: Metadata = { title: "Pixelva Frontend Lab", description: "A component-driven frontend workspace for Pixelva." };
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="fa" dir="rtl"><body>{children}</body></html>; }
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://pixelvawebdesign-collab.github.io/Test/"),
+  icons: { icon: "/icon.svg" },
+  title: {
+    default: "NOVA — فروشگاه دیجیتال",
+    template: "%s | NOVA",
+  },
+  description:
+    "تجربه‌ای دقیق و مینیمال برای کشف محصولات دیجیتال، دستگاه‌های هوشمند و لوازم جانبی.",
+  openGraph: {
+    type: "website",
+    siteName: "NOVA",
+    title: "NOVA — Premium Digital Store",
+    description:
+      "کشف محصولات دیجیتال با تجربه‌ای متمایز، طراحی دقیق و ارائه‌ای شفاف.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "NOVA — Premium Digital Store",
+    description:
+      "کشف محصولات دیجیتال با تجربه‌ای متمایز، طراحی دقیق و ارائه‌ای شفاف.",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="fa" dir="rtl">
+      <body>
+        <StoreProvider>{children}</StoreProvider>
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,229 @@
+.page {
+  width: min(var(--layout-width), calc(100% - var(--layout-gutter) * 2));
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  min-height: 82px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  direction: ltr;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.brand > span {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid rgb(168 232 216 / 45%);
+  border-radius: 10px;
+  color: var(--color-accent-primary);
+}
+
+.nav {
+  display: flex;
+  gap: 22px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.intro {
+  padding: 65px 0 40px;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--color-accent-primary);
+  direction: ltr;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.intro h1 {
+  margin: 15px 0 7px;
+  font-size: clamp(35px, 5vw, 55px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+.intro h1 span {
+  color: var(--color-accent-primary);
+}
+
+.intro > p:last-child,
+.status {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.empty {
+  display: grid;
+  min-height: 360px;
+  place-content: center;
+  justify-items: center;
+  padding: 30px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  text-align: center;
+}
+
+.empty > span {
+  color: var(--color-accent-primary);
+  direction: ltr;
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.empty h2 {
+  margin: 16px 0 5px;
+  font-size: 25px;
+}
+
+.empty p {
+  margin: 0 0 20px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.empty a {
+  color: var(--color-accent-primary);
+  font-size: 11px;
+}
+
+.comparison {
+  padding-bottom: 80px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 13px;
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.toolbar button {
+  border: 0;
+  background: none;
+  color: var(--color-status-error);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-background-raised);
+}
+
+.tableWrap:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 3px;
+}
+
+.tableWrap table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: right;
+}
+
+.tableWrap th,
+.tableWrap td {
+  min-width: 150px;
+  padding: 15px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  border-left: 1px solid var(--color-border-subtle);
+  font-size: 10px;
+  vertical-align: top;
+}
+
+.tableWrap thead th {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.tableWrap th:first-child {
+  width: 140px;
+  min-width: 110px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.tableWrap td {
+  color: var(--color-text-primary);
+  line-height: 1.8;
+}
+
+.productHeading {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.productHeading > span {
+  color: var(--color-accent-primary);
+  direction: ltr;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.productHeading > strong {
+  color: var(--color-text-primary);
+  font-size: 12px;
+}
+
+.productHeading button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--color-status-error);
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.footnote {
+  margin: 13px 0 0;
+  color: var(--color-text-muted);
+  font-size: 9px;
+  line-height: 1.9;
+}
+
+.footer {
+  display: flex;
+  min-height: 90px;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--color-border-subtle);
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.footer > a {
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 700;
+}

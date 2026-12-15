@@ -1,0 +1,28 @@
+import type { MetadataRoute } from "next";
+import { products } from "@/data/products";
+
+export const dynamic = "force-static";
+
+const siteUrl = "https://pixelvawebdesign-collab.github.io/Test";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const staticRoutes = [
+    "", "/products", "/search", "/cart", "/compare", "/about", "/contact",
+    "/faq", "/privacy", "/terms", "/new-arrivals", "/best-sellers", "/accessories",
+    "/brands/apple", "/brands/samsung", "/brands/xiaomi", "/brands/google",
+    "/brands/oneplus", "/brands/nothing", "/brands/cmf",
+    "/categories/smartphones", "/categories/tablets", "/categories/smartwatches",
+    "/categories/audio", "/categories/accessories",
+  ];
+
+  return [
+    ...staticRoutes.map((route) => ({
+      url: `${siteUrl}${route}/`,
+      changeFrequency: "weekly" as const,
+    })),
+    ...products.map((product) => ({
+      url: `${siteUrl}/products/${product.slug}/`,
+      changeFrequency: "monthly" as const,
+    })),
+  ];
+}

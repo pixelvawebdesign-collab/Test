@@ -1,0 +1,124 @@
+.card {
+  min-width: 0;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-background-raised);
+  transition:
+    transform var(--motion-duration-normal) var(--motion-easing-standard),
+    border-color var(--motion-duration-normal) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-normal) var(--motion-easing-standard);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(168 232 216 / 35%);
+  box-shadow: var(--shadow-card);
+}
+
+.productLink {
+  display: block;
+  padding: 10px;
+}
+
+.meta {
+  padding: 17px 9px 10px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--color-text-muted);
+  font-size: 9px;
+}
+
+.eyebrow span:first-child {
+  color: var(--color-accent-primary);
+  direction: ltr;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+
+.meta h2 {
+  margin: 11px 0 8px;
+  color: var(--color-text-primary);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.meta > p {
+  display: -webkit-box;
+  min-height: 45px;
+  overflow: hidden;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  line-height: 1.9;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.highlights {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--color-border-subtle);
+  list-style: none;
+}
+
+.highlights li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--color-text-muted);
+  font-size: 9px;
+}
+
+.highlights strong {
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pending {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--color-text-muted);
+  font-size: 9px;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid var(--color-border-subtle);
+  color: var(--color-text-secondary);
+  font-size: 10px;
+}
+
+.arrow {
+  color: var(--color-accent-primary);
+  font-size: 17px;
+  transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.card:hover .arrow {
+  transform: translate(-3px, -3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .arrow {
+    transition: none;
+  }
+}

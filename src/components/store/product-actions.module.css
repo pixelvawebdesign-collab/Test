@@ -1,0 +1,144 @@
+.actions {
+  display: grid;
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.choiceGroup {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choiceGroup legend,
+.variantField > span {
+  margin-bottom: 8px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choices button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.choices button[aria-pressed="true"] {
+  border-color: var(--color-accent-primary);
+  background: rgb(168 232 216 / 8%);
+  color: var(--color-accent-primary);
+}
+
+.variantField {
+  display: grid;
+  gap: 8px;
+}
+
+.variantField select {
+  min-height: 43px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-background-base);
+  color: var(--color-text-primary);
+  font-size: 11px;
+}
+
+.quantityControl {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-text-secondary);
+  font-size: 10px;
+}
+
+.quantityControl button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.quantityControl button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.quantityControl output {
+  min-width: 22px;
+  color: var(--color-text-primary);
+  text-align: center;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.addButton,
+.compareButton {
+  min-height: 48px;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  cursor: pointer;
+  transition:
+    transform var(--motion-duration-fast) var(--motion-easing-standard),
+    background var(--motion-duration-fast) var(--motion-easing-standard),
+    border-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.addButton {
+  background: var(--color-accent-primary);
+  color: var(--color-text-inverse);
+  font-weight: 700;
+}
+
+.addButton:hover {
+  transform: translateY(-2px);
+  background: #c1f3e8;
+}
+
+.compareButton {
+  border-color: var(--color-border-strong);
+  background: transparent;
+  color: var(--color-text-primary);
+}
+
+.compareButton:hover,
+.compareButton[aria-pressed="true"] {
+  border-color: var(--color-accent-primary);
+  color: var(--color-accent-primary);
+}
+
+.notice {
+  min-height: 18px;
+  margin: 0;
+  color: var(--color-accent-primary);
+  font-size: 10px;
+}
+
+@media (max-width: 460px) {
+  .buttons {
+    grid-template-columns: 1fr;
+  }
+}
