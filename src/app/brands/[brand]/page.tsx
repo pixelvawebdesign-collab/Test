@@ -4,6 +4,8 @@ import { brandLabels, products } from "@/data/products";
 import type { ProductBrand } from "@/types/product";
 import { ProductArchive } from "@/components/product/product-archive";
 
+export const dynamicParams = false;
+
 const brandSlugs: Record<string, ProductBrand> = {
   apple: "Apple",
   samsung: "Samsung",
