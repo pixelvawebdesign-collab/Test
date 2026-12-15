@@ -151,19 +151,22 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [compareSnapshot],
   );
 
-  const addToCart = useCallback((entry: Omit<CartEntry, "quantity">) => {
+  const addToCart = useCallback((entry: Omit<CartEntry, "quantity"> & { quantity?: number }) => {
+    const quantity = Math.min(99, Math.max(1, Math.floor(entry.quantity ?? 1)));
+    const { quantity: _requestedQuantity, ...details } = entry;
+
     const existing = cart.find(
       (item) =>
-        item.productId === entry.productId &&
-        item.variantId === entry.variantId &&
-        item.color === entry.color,
+        item.productId === details.productId &&
+        item.variantId === details.variantId &&
+        item.color === details.color,
     );
 
     const next = existing
       ? cart.map((item) =>
-          item === existing ? { ...item, quantity: item.quantity + 1 } : item,
+          item === existing ? { ...item, quantity: Math.min(99, item.quantity + quantity) } : item,
         )
-      : [...cart, { ...entry, quantity: 1 }];
+      : [...cart, { ...details, quantity }];
 
     writeSnapshot(CART_STORAGE_KEY, next);
   }, [cart]);
