@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getProductBySlug, products, categoryLabels } from "@/data/products";
 import { ProductVisual } from "@/components/product/product-visual";
 import { ProductActions } from "@/components/store/product-actions";
+import { ProductRecommendations } from "@/components/product/product-recommendations";
 import styles from "./page.module.css";
 
 type ProductRouteProps = {
@@ -142,7 +143,7 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
         <Link href="/products">بازگشت به کاتالوگ <span aria-hidden="true">↗</span></Link>
       </section>
 
-      <footer className={styles.footer}>
+      <ProductRecommendations product={product} />\n\n      <footer className={styles.footer}>
         <Link href="/">NOVA®</Link>
         <span>PRODUCT INFORMATION / SOURCE-LINKED</span>
       </footer>
