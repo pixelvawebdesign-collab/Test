@@ -66,8 +66,9 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
         <div className={styles.media}>
           <ProductVisual product={product} size="detail" />
           <p className={styles.mediaNotice}>
-            تصویر محصول هنوز به‌صورت رسمی و با مجوز استفاده در مخزن قرار نگرفته است.
-            هیچ مدل سه‌بعدیِ جایگزین یا غیرمرتبطی نمایش داده نمی‌شود.
+            {product.image
+              ? "تصویر محصول از منبع ثبت‌شده در اطلاعات محصول بارگذاری می‌شود؛ پیش از انتشار نهایی، شرایط میزبانی و بازنشر فایل بررسی شود."
+              : "تصویر محصول هنوز در کاتالوگ ثبت نشده است. هیچ مدل سه‌بعدیِ جایگزین یا غیرمرتبطی نمایش داده نمی‌شود."}
           </p>
         </div>
 
@@ -125,8 +126,13 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
           </section>
 
           <a className={styles.source} href={product.source.url} target="_blank" rel="noreferrer">
-            مشاهده منبع رسمی سازنده <span aria-hidden="true">↗</span>
+            مشاهده منبع مشخصات فنی <span aria-hidden="true">↗</span>
           </a>
+          {product.imageSource ? (
+            <a className={styles.source} href={product.imageSource.url} target="_blank" rel="noreferrer">
+              مشاهده منبع تصویر و مجوز <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
           <ProductActions product={product} />
         </div>
       </section>
