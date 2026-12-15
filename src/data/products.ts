@@ -1,4 +1,5 @@
 import type { Product, ProductBrand, ProductCategory } from "@/types/product";
+import { iphoneProducts } from "@/data/iphone-products";
 
 const notPriced = {
   state: "placeholder" as const,
@@ -7,6 +8,7 @@ const notPriced = {
 };
 
 export const products: readonly Product[] = [
+  ...iphoneProducts,
   {
     id: "apple-iphone-18-pro",
     slug: "iphone-18-pro",
