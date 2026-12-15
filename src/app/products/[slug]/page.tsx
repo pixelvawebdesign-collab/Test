@@ -1,0 +1,146 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getProductBySlug, products, categoryLabels } from "@/data/products";
+import { ProductVisual } from "@/components/product/product-visual";
+import styles from "./page.module.css";
+
+type ProductRouteProps = {
+  params: Promise<{ slug: string }>;
+};
+
+export function generateStaticParams() {
+  return products.map((product) => ({ slug: product.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: ProductRouteProps): Promise<Metadata> {
+  const { slug } = await params;
+  const product = getProductBySlug(slug);
+
+  if (!product) {
+    return { title: "محصول پیدا نشد" };
+  }
+
+  return {
+    title: product.seo.title,
+    description: product.seo.description,
+    openGraph: {
+      title: product.seo.title,
+      description: product.seo.description,
+      type: "website",
+    },
+  };
+}
+
+export default async function ProductDetailsPage({ params }: ProductRouteProps) {
+  const { slug } = await params;
+  const product = getProductBySlug(slug);
+
+  if (!product) {
+    notFound();
+  }
+
+  return (
+    <main className={styles.page}>
+      <header className={styles.header}>
+        <Link className={styles.brand} href="/" aria-label="NOVA، صفحه اصلی">
+          <span>N</span> NOVA
+        </Link>
+        <nav className={styles.nav} aria-label="مسیر صفحه">
+          <Link href="/">خانه</Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/products">محصولات</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{product.model}</span>
+        </nav>
+      </header>
+
+      <section className={styles.product} aria-labelledby="product-title">
+        <div className={styles.media}>
+          <ProductVisual product={product} size="detail" />
+          <p className={styles.mediaNotice}>
+            تصویر محصول هنوز به‌صورت رسمی و با مجوز استفاده در مخزن قرار نگرفته است.
+            هیچ مدل سه‌بعدیِ جایگزین یا غیرمرتبطی نمایش داده نمی‌شود.
+          </p>
+        </div>
+
+        <div className={styles.details}>
+          <p className={styles.kicker}>{product.brand.toUpperCase()} / {categoryLabels[product.category]}</p>
+          <h1 id="product-title">{product.name}</h1>
+          <p className={styles.summary}>{product.summary}</p>
+
+          <div className={styles.notice}>
+            <span>قیمت</span>
+            <strong>در انتظار ثبت قیمت معتبر</strong>
+          </div>
+          <div className={styles.notice}>
+            <span>وضعیت موجودی</span>
+            <strong>هنوز تأیید نشده</strong>
+          </div>
+
+          {product.colors.length > 0 ? (
+            <section className={styles.attribute} aria-labelledby="colors-title">
+              <h2 id="colors-title">رنگ‌های معرفی‌شده</h2>
+              <ul>
+                {product.colors.map((color) => <li key={color}>{color}</li>)}
+              </ul>
+            </section>
+          ) : null}
+
+          {product.variants.length > 0 ? (
+            <section className={styles.attribute} aria-labelledby="variants-title">
+              <h2 id="variants-title">پیکربندی‌های معرفی‌شده</h2>
+              <ul>
+                {product.variants.map((variant) => (
+                  <li key={variant.id}>
+                    <span>{variant.label}</span>
+                    <strong>{variant.value}</strong>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          <section className={styles.specs} aria-labelledby="specs-title">
+            <h2 id="specs-title">مشخصات تأییدشده</h2>
+            {product.specifications.length > 0 ? (
+              <dl>
+                {product.specifications.map((item) => (
+                  <div key={item.label}>
+                    <dt>{item.label}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <p>مشخصات فنی این مدل هنوز از منبع رسمی استخراج نشده است.</p>
+            )}
+          </section>
+
+          <a className={styles.source} href={product.source.url} target="_blank" rel="noreferrer">
+            مشاهده منبع رسمی سازنده <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section className={styles.fallback} aria-label="وضعیت نمایش سه‌بعدی">
+        <div>
+          <p className={styles.kicker}>3D / ASSET STATUS</p>
+          <h2>نمایش سه‌بعدی برای این محصول فعال نیست.</h2>
+          <p>
+            تا زمانی که مدل دقیق و تأییدشده همین دستگاه فراهم نشود،
+            نمایش سه‌بعدی غیرفعال می‌ماند. گالری تصویری معتبر، جایگزین اصلی خواهد بود.
+          </p>
+        </div>
+        <Link href="/products">بازگشت به کاتالوگ <span aria-hidden="true">↗</span></Link>
+      </section>
+
+      <footer className={styles.footer}>
+        <Link href="/">NOVA®</Link>
+        <span>PRODUCT INFORMATION / SOURCE-LINKED</span>
+      </footer>
+    </main>
+  );
+}
