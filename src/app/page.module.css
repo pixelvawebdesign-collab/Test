@@ -417,6 +417,13 @@
   background-color: var(--color-surface-base);
 }
 
+.categoryLink {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
 .categoryTop {
   display: flex;
   align-items: center;
