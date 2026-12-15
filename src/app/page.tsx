@@ -164,7 +164,16 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.newsletterSection} aria-labelledby="newsletter-title">\n        <div>\n          <p className={styles.sectionKicker}>04 / STAY IN THE LOOP</p>\n          <h2 id="newsletter-title">تازه‌های دنیای فناوری، <span>بدون شلوغی.</span></h2>\n          <p>این فرم در این نسخه نمایشی است و اطلاعاتی ارسال یا ذخیره نمی‌کند.</p>\n        </div>\n        <NewsletterForm />\n      </section>\n\n      <footer className={styles.footer}>
+      <section className={styles.newsletterSection} aria-labelledby="newsletter-title">
+        <div>
+          <p className={styles.sectionKicker}>04 / STAY IN THE LOOP</p>
+          <h2 id="newsletter-title">تازه‌های دنیای فناوری، <span>بدون شلوغی.</span></h2>
+          <p>این فرم در این نسخه نمایشی است و اطلاعاتی ارسال یا ذخیره نمی‌کند.</p>
+        </div>
+        <NewsletterForm />
+      </section>
+
+      <footer className={styles.footer}>
         <Link className={styles.footerBrand} href="/" aria-label="NOVA، صفحه اصلی">NOVA<span>®</span></Link>
         <p>تجربه‌ای سنجیده از دنیای فناوری.</p>
         <span className={styles.footerMeta}>INDEPENDENT DIGITAL STORE · 2026</span>
