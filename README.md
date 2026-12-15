@@ -1,15 +1,15 @@
 # NOVA — Premium Digital Store
 
-An independent, frontend-only storefront for discovering premium digital products. This repository is separate from all other projects and is developed in isolation.
+An independent, Persian-first RTL storefront for discovering premium consumer technology. This repository is separate from the Pixelva project and must remain isolated.
 
-## Current stack
+## Stack
 
 - Next.js 16, React 19 and TypeScript
-- CSS Modules and centralized CSS design tokens
-- Style Dictionary for token generation
-- Storybook with the Next.js + Vite framework
-- Storybook a11y, axe-core and eslint-plugin-jsx-a11y foundations
-- Chromatic integration (optional; requires a user-provided project token)
+- CSS Modules and centralized design tokens
+- Style Dictionary token generation
+- Storybook using the Next.js + Vite framework
+- Storybook accessibility addon, axe-core and eslint-plugin-jsx-a11y foundations
+- Optional Chromatic visual regression publishing
 
 ## Requirements
 
@@ -25,15 +25,19 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Design tokens
-
-Edit `src/design-tokens/tokens.json`, then run:
+## Quality checks
 
 ```bash
+npm run lint
+npm run typecheck
 npm run tokens:build
+npm run build
+npm run build-storybook
 ```
 
-Style Dictionary uses `style-dictionary.config.mjs` and writes generated CSS variables to `src/styles/generated/tokens.css`. Do not edit the generated file by hand.
+## Design tokens
+
+Edit `src/design-tokens/tokens.json`, then run `npm run tokens:build`. Style Dictionary writes generated CSS variables to `src/styles/generated/tokens.css`; do not edit generated output manually.
 
 ## Storybook
 
@@ -42,27 +46,39 @@ npm run storybook
 npm run build-storybook
 ```
 
-## Quality checks
+## Optional Chromatic
 
-```bash
-npm run lint
-npm run typecheck
-npm run tokens:build
-npm run build
-```
+Chromatic publishing requires a user-created Chromatic project and the `CHROMATIC_PROJECT_TOKEN` GitHub Actions secret. No token is stored in this repository and Chromatic is not required for normal builds.
 
-## Optional visual regression
+## Current frontend scope
 
-Chromatic is not required for local development or the normal CI build. To enable publishing, create a Chromatic project and add its token as the GitHub Actions secret `CHROMATIC_PROJECT_TOKEN`. No token is stored in this repository.
+Implemented in this branch:
+- NOVA visual identity, Persian RTL homepage and responsive layout foundation.
+- Typed local catalog across Apple, Samsung, Xiaomi, Google, OnePlus, Nothing and CMF.
+- Search, keyboard-accessible suggestions, recent searches, filters, sorting and progressive catalog listing.
+- Brand/category archives, product detail pages and metadata.
+- Local cart with variant/color selection, quantity changes, remove/clear actions and localStorage persistence.
+- Product comparison (up to three items), related products and accessory discovery.
+- Editorial pages: about, contact, FAQ, privacy, terms, new arrivals, accessories and best-sellers notice.
+- Storybook coverage for core Button, ProductCard and ProductVisual components.
+- Reduced-motion and keyboard-focus foundations.
 
-## Frontend-only boundary
+## Known limitations — not production-ready
 
-This phase uses local frontend data and client-side state only. It does not create APIs, databases, authentication, payment processing, or real orders. Future integration points should remain replaceable without coupling the UI to a backend.
-
-## Implementation status
-
-The repository is at the foundation stage. The storefront visual direction and initial landing page are being established; catalog data, listing/detail routes, search, cart, comparison, valid device-specific 3D assets, accessibility automation and performance measurements are not yet claimed as complete.
+- This is a frontend-only prototype. There is no backend, API, database, authentication, payment processing, inventory sync or real order creation.
+- Prices and availability are intentionally unknown; no commercial totals or stock claims are fabricated.
+- Product image URLs and their attribution are recorded, but external hotlinking and redistribution permissions must be verified before production use. Locally hosted, optimized assets are preferred for release.
+- Product-specific 3D models are not bundled. The 3D viewer remains disabled until exact, licensed GLB/GLTF assets are available.
+- Automated axe scans and manual screen-reader/keyboard testing across the complete journey remain outstanding.
+- Chromatic baselines and Lighthouse/Core Web Vitals measurements have not been completed.
+- Storybook does not yet cover every UI component and state.
+- Mobile navigation, filter drawer and cart drawer need further interaction and device-level QA.
+- Dependency versions are not fully pinned and a committed lockfile is still required for reproducible installs.
 
 ## Product media integrity
 
-No device-specific 3D model or product image is bundled at this stage. Product imagery and models will only be presented as exact device assets after their model, generation, color and usage rights have been verified.
+A filename or asset-page title alone is not proof of model, color, generation or usage rights. Verify each asset visually and record its source and license before production use. Never represent a generic 3D model as an exact device.
+
+## Project isolation
+
+Do not reuse or modify Pixelva repository code, assets, backend, database or infrastructure. Keep this repository independent.
