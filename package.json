@@ -1,5 +1,5 @@
 {
-  "name": "pixelva-frontend-lab",
+  "name": "nova-digital-store-frontend",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "tokens:build": "style-dictionary build",
+    "tokens:build": "style-dictionary build --config ./style-dictionary.config.mjs",
     "chromatic": "chromatic --exit-once-uploaded"
   },
   "engines": {

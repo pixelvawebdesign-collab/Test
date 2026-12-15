@@ -1,5 +1,146 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import styles from "./page.module.css";
-const tracks=[{number:"01",title:"Design System",detail:"توکن‌ها، رنگ‌ها، تایپوگرافی و قواعد بصری"},{number:"02",title:"Component Library",detail:"کامپوننت‌های مستقل، قابل استفاده مجدد و مستند"},{number:"03",title:"Quality & Accessibility",detail:"کنترل کیفیت رابط و دسترس‌پذیری"}];
-export default function Home(){return <main className={styles.main}><nav className={styles.nav}><Link className={styles.brand} href="/" aria-label="Pixelva home"><span>p.</span> PIXELVA</Link><span className={styles.navLabel}>FRONTEND WORKSPACE</span></nav><section className={styles.hero}><p className={styles.eyebrow}>DESIGN · BUILD · REFINE</p><h1>رابط کاربری بهتر،<br/><span>با یک سیستم منسجم.</span></h1><p className={styles.description}>فضای توسعه فرانت‌اند پیکسلوا آماده است؛ از طراحی توکن‌ها تا ساخت و بررسی کامپوننت‌های رابط کاربری.</p><div className={styles.actions}><Button>شروع طراحی</Button><a className={styles.secondaryLink} href="https://storybook.js.org/" target="_blank" rel="noreferrer">مستندات Storybook ↗</a></div></section><section className={styles.tracks} aria-label="Development tracks">{tracks.map(track=><article className={styles.track} key={track.number}><span className={styles.trackNumber}>{track.number}</span><div><h2>{track.title}</h2><p>{track.detail}</p></div><span className={styles.arrow} aria-hidden="true">↗</span></article>)}</section><footer className={styles.footer}><span>PIXELVA / FRONTEND LAB</span><span>BUILT FOR BETTER INTERFACES</span></footer></main>}
+
+const brands = ["Apple", "Samsung", "Xiaomi", "Google", "OnePlus", "Nothing"];
+
+const categories = [
+  { number: "01", name: "گوشی هوشمند", english: "SMARTPHONES", detail: "از پرچم‌دارها تا انتخاب‌های روزمره" },
+  { number: "02", name: "تبلت", english: "TABLETS", detail: "برای کار، خلق و سرگرمی" },
+  { number: "03", name: "ساعت هوشمند", english: "SMARTWATCHES", detail: "فناوری در امتداد زندگی" },
+  { number: "04", name: "صوت و موسیقی", english: "AUDIO", detail: "صدایی دقیق، تجربه‌ای شخصی" },
+  { number: "05", name: "لوازم جانبی", english: "ACCESSORIES", detail: "جزئیاتی که تفاوت می‌سازند" },
+];
+
+export default function Home() {
+  return (
+    <main className={styles.main}>
+      <header className={styles.header}>
+        <Link className={styles.brand} href="/" aria-label="NOVA، صفحه اصلی">
+          <span className={styles.brandMark} aria-hidden="true">N</span>
+          <span className={styles.brandName}>NOVA</span>
+        </Link>
+
+        <nav className={styles.navigation} aria-label="ناوبری اصلی">
+          <Link href="#brands">برندها</Link>
+          <Link href="#categories">دسته‌بندی‌ها</Link>
+          <Link href="#philosophy">رویکرد ما</Link>
+        </nav>
+
+        <Link className={styles.headerAction} href="#categories">
+          کشف مجموعه <span aria-hidden="true">↗</span>
+        </Link>
+      </header>
+
+      <section className={styles.hero} aria-labelledby="hero-title">
+        <div className={styles.heroCopy}>
+          <p className={styles.eyebrow}>CURATED TECHNOLOGY · 2026</p>
+          <h1 id="hero-title">
+            فناوری،<br />
+            <span>با نگاه تازه.</span>
+          </h1>
+          <p className={styles.heroDescription}>
+            انتخابی سنجیده از دنیای دستگاه‌های دیجیتال؛ جایی که طراحی،
+            مهندسی و تجربه‌ی روزمره در کنار هم قرار می‌گیرند.
+          </p>
+          <div className={styles.heroActions}>
+            <Link className={styles.primaryAction} href="#categories">
+              کشف دسته‌بندی‌ها <span aria-hidden="true">↗</span>
+            </Link>
+            <Link className={styles.textAction} href="#brands">
+              برندهای منتخب
+            </Link>
+          </div>
+          <div className={styles.heroFootnote}>
+            <span className={styles.statusDot} aria-hidden="true" />
+            <span>تجربه‌ای مستقل برای محصولات دیجیتال</span>
+          </div>
+        </div>
+
+        <div className={styles.visualStage} aria-hidden="true">
+          <div className={styles.stageHalo} />
+          <div className={styles.stageGrid} />
+          <div className={styles.orbit orbitOne} />
+          <div className={styles.orbit orbitTwo} />
+          <div className={styles.sculpture}>
+            <div className={styles.sculptureSide} />
+            <div className={styles.sculptureFace} />
+            <div className={styles.sculptureLens} />
+            <div className={styles.sculptureReflection} />
+          </div>
+          <div className={styles.stageLabel}>
+            <span>FORM / FUNCTION</span>
+            <span>STUDY 001</span>
+          </div>
+          <div className={styles.stageIndex}>N° 01</div>
+        </div>
+      </section>
+
+      <section className={styles.brandSection} id="brands" aria-labelledby="brands-title">
+        <div className={styles.sectionIntro}>
+          <p className={styles.sectionKicker}>01 / BRAND UNIVERSE</p>
+          <h2 id="brands-title">نام‌های شناخته‌شده، <span>انتخاب‌های دقیق.</span></h2>
+        </div>
+        <div className={styles.brandList} aria-label="برندهای تحت پوشش">
+          {brands.map((brand) => (
+            <span className={styles.brandItem} key={brand}>{brand}</span>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.categorySection} id="categories" aria-labelledby="categories-title">
+        <div className={styles.sectionHeading}>
+          <div>
+            <p className={styles.sectionKicker}>02 / EXPLORE BY CATEGORY</p>
+            <h2 id="categories-title">از کجا <span>شروع کنیم؟</span></h2>
+          </div>
+          <p>
+            مسیر کشف را از دسته‌بندی موردنظرتان آغاز کنید. اطلاعات هر محصول
+            بر پایه داده‌های قابل‌تأیید نمایش داده خواهد شد.
+          </p>
+        </div>
+
+        <div className={styles.categoryGrid}>
+          {categories.map((category) => (
+            <article className={styles.categoryCard} key={category.number}>
+              <div className={styles.categoryTop}>
+                <span>{category.number}</span>
+                <span className={styles.categoryArrow} aria-hidden="true">↗</span>
+              </div>
+              <div>
+                <p className={styles.categoryEnglish}>{category.english}</p>
+                <h3>{category.name}</h3>
+                <p className={styles.categoryDetail}>{category.detail}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.philosophySection} id="philosophy" aria-labelledby="philosophy-title">
+        <div className={styles.philosophyVisual} aria-hidden="true">
+          <div className={styles.philosophyRing} />
+          <div className={styles.philosophyCore} />
+          <span className={styles.philosophyStamp}>NOVA / OBJECTS</span>
+        </div>
+        <div className={styles.philosophyCopy}>
+          <p className={styles.sectionKicker}>03 / OUR APPROACH</p>
+          <h2 id="philosophy-title">جزئیات مهم‌اند؛<br /><span>حتی آن‌هایی که دیده نمی‌شوند.</span></h2>
+          <p>
+            تجربه‌ی محصول باید به‌اندازه‌ی خود محصول دقیق باشد. از تصاویر
+            اختصاصی و مشخصات روشن تا نمایش سه‌بعدیِ مدل‌هایی که اصالتشان
+            تأیید شده است؛ بدون جایگزین‌های گمراه‌کننده و ادعاهای ساختگی.
+          </p>
+          <Link className={styles.textAction} href="#categories">
+            ادامه‌ی کشف <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+      </section>
+
+      <footer className={styles.footer}>
+        <Link className={styles.footerBrand} href="/" aria-label="NOVA، صفحه اصلی">NOVA<span>®</span></Link>
+        <p>تجربه‌ای سنجیده از دنیای فناوری.</p>
+        <span className={styles.footerMeta}>INDEPENDENT DIGITAL STORE · 2026</span>
+      </footer>
+    </main>
+  );
+}
