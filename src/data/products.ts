@@ -6,7 +6,7 @@ const notPriced = {
   currency: null,
 };
 
-const products: readonly Product[] = [
+export const products: readonly Product[] = [
   {
     id: "apple-iphone-18-pro",
     slug: "iphone-18-pro",
@@ -770,7 +770,6 @@ const products: readonly Product[] = [
   },
 ];
 
-export const products = products satisfies readonly Product[];
 
 export const categoryLabels: Record<ProductCategory, string> = {
   smartphones: "گوشی هوشمند",
