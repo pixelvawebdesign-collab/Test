@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import type { FormEvent } from "react";
 import styles from "./newsletter-form.module.css";
 
 export function NewsletterForm() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitted(true);
   }
