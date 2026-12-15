@@ -21,12 +21,15 @@ export default function Home() {
         </Link>
 
         <nav className={styles.navigation} aria-label="ناوبری اصلی">
+          <Link href="/products">همه محصولات</Link>
           <Link href="#brands">برندها</Link>
           <Link href="#categories">دسته‌بندی‌ها</Link>
           <Link href="#philosophy">رویکرد ما</Link>
+          <Link href="/cart">سبد خرید</Link>
+          <Link href="/compare">مقایسه</Link>
         </nav>
 
-        <Link className={styles.headerAction} href="#categories">
+        <Link className={styles.headerAction} href="/products">
           کشف مجموعه <span aria-hidden="true">↗</span>
         </Link>
       </header>
@@ -43,10 +46,10 @@ export default function Home() {
             مهندسی و تجربه‌ی روزمره در کنار هم قرار می‌گیرند.
           </p>
           <div className={styles.heroActions}>
-            <Link className={styles.primaryAction} href="#categories">
+            <Link className={styles.primaryAction} href="/products">
               کشف دسته‌بندی‌ها <span aria-hidden="true">↗</span>
             </Link>
-            <Link className={styles.textAction} href="#brands">
+            <Link className={styles.textAction} href="/products">
               برندهای منتخب
             </Link>
           </div>
@@ -102,6 +105,7 @@ export default function Home() {
         <div className={styles.categoryGrid}>
           {categories.map((category) => (
             <article className={styles.categoryCard} key={category.number}>
+              <Link className={styles.categoryLink} href="/products">
               <div className={styles.categoryTop}>
                 <span>{category.number}</span>
                 <span className={styles.categoryArrow} aria-hidden="true">↗</span>
@@ -111,6 +115,7 @@ export default function Home() {
                 <h3>{category.name}</h3>
                 <p className={styles.categoryDetail}>{category.detail}</p>
               </div>
+              </Link>
             </article>
           ))}
         </div>
