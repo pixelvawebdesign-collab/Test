@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { products } from "@/data/products";
+import type { Product } from "@/types/product";
+import type { CartEntry } from "@/components/store/store-provider";
 import { useStore } from "@/components/store/store-provider";
 import { ProductVisual } from "@/components/product/product-visual";
 import styles from "./page.module.css";
@@ -18,7 +20,7 @@ export default function CartPage() {
           entry,
           product: products.find((product) => product.id === entry.productId),
         }))
-        .filter((item) => item.product !== undefined),
+        .filter((item): item is { entry: CartEntry; product: Product } => item.product !== undefined),
     [cart],
   );
 
@@ -30,6 +32,7 @@ export default function CartPage() {
         <Link className={styles.brand} href="/"><span>N</span> NOVA</Link>
         <nav className={styles.nav} aria-label="ناوبری">
           <Link href="/products">ادامه خرید</Link>
+          <Link href="/search">جست‌وجو</Link>
           <Link href="/compare">مقایسه</Link>
         </nav>
       </header>
