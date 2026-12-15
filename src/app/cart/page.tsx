@@ -1,0 +1,137 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { products } from "@/data/products";
+import { useStore } from "@/components/store/store-provider";
+import { ProductVisual } from "@/components/product/product-visual";
+import styles from "./page.module.css";
+
+export default function CartPage() {
+  const { cart, isReady, setQuantity, removeFromCart, clearCart } = useStore();
+  const [showCheckoutNote, setShowCheckoutNote] = useState(false);
+
+  const items = useMemo(
+    () =>
+      cart
+        .map((entry) => ({
+          entry,
+          product: products.find((product) => product.id === entry.productId),
+        }))
+        .filter((item) => item.product !== undefined),
+    [cart],
+  );
+
+  const totalQuantity = items.reduce((total, item) => total + item.entry.quantity, 0);
+
+  return (
+    <main className={styles.page}>
+      <header className={styles.header}>
+        <Link className={styles.brand} href="/"><span>N</span> NOVA</Link>
+        <nav className={styles.nav} aria-label="ناوبری">
+          <Link href="/products">ادامه خرید</Link>
+          <Link href="/compare">مقایسه</Link>
+        </nav>
+      </header>
+
+      <section className={styles.intro}>
+        <p className={styles.kicker}>04 / YOUR SELECTION</p>
+        <h1>سبد خرید، <span>شفاف و ساده.</span></h1>
+        <p>این سبد فقط در مرورگر شما ذخیره می‌شود و سفارش واقعی ایجاد نمی‌کند.</p>
+      </section>
+
+      {!isReady ? (
+        <p className={styles.status} role="status">در حال بازیابی سبد ذخیره‌شده…</p>
+      ) : items.length === 0 ? (
+        <section className={styles.empty}>
+          <span>YOUR CART / 00</span>
+          <h2>سبد شما خالی است.</h2>
+          <p>برای شروع، محصولی را از کاتالوگ انتخاب کنید.</p>
+          <Link href="/products">مشاهده محصولات</Link>
+        </section>
+      ) : (
+        <section className={styles.layout} aria-label="اقلام سبد خرید">
+          <div className={styles.items}>
+            {items.map(({ entry, product }) => (
+              <article className={styles.item} key={`${entry.productId}-${entry.variantId ?? "default"}-${entry.color ?? "default"}`}>
+                <Link className={styles.visual} href={`/products/${product.slug}`}>
+                  <ProductVisual product={product} />
+                </Link>
+                <div className={styles.itemInfo}>
+                  <span>{product.brand}</span>
+                  <h2><Link href={`/products/${product.slug}`}>{product.name}</Link></h2>
+                  {entry.color ? <p>رنگ: {entry.color}</p> : null}
+                  {entry.variantId ? (
+                    <p>
+                      {product.variants.find((variant) => variant.id === entry.variantId)?.value ?? "پیکربندی انتخاب‌شده"}
+                    </p>
+                  ) : null}
+                  <div className={styles.controls}>
+                    <div className={styles.quantity} aria-label={`تعداد ${product.name}`}>
+                      <button
+                        type="button"
+                        aria-label={`کاهش تعداد ${product.name}`}
+                        onClick={() => setQuantity(entry.productId, entry.quantity - 1, entry.variantId, entry.color)}
+                      >−</button>
+                      <output>{entry.quantity}</output>
+                      <button
+                        type="button"
+                        aria-label={`افزایش تعداد ${product.name}`}
+                        onClick={() => setQuantity(entry.productId, entry.quantity + 1, entry.variantId, entry.color)}
+                      >+</button>
+                    </div>
+                    <button
+                      className={styles.remove}
+                      type="button"
+                      onClick={() => removeFromCart(entry.productId, entry.variantId, entry.color)}
+                    >
+                      حذف
+                    </button>
+                  </div>
+                </div>
+                <div className={styles.price}>قیمت ثبت نشده</div>
+              </article>
+            ))}
+          </div>
+
+          <aside className={styles.summary}>
+            <p className={styles.kicker}>ORDER SUMMARY / DEMO</p>
+            <h2>خلاصه سبد</h2>
+            <div className={styles.summaryRow}>
+              <span>تعداد اقلام</span>
+              <strong>{totalQuantity}</strong>
+            </div>
+            <div className={styles.summaryRow}>
+              <span>جمع جزء</span>
+              <strong>قابل محاسبه نیست</strong>
+            </div>
+            <div className={styles.summaryTotal}>
+              <span>مبلغ نهایی</span>
+              <strong>پس از درج قیمت معتبر</strong>
+            </div>
+            <button
+              className={styles.checkout}
+              type="button"
+              onClick={() => setShowCheckoutNote(true)}
+            >
+              مشاهده مرحله پرداخت نمایشی
+            </button>
+            {showCheckoutNote ? (
+              <p className={styles.demoNote} role="status">
+                پرداخت و ثبت سفارش در این نسخه فعال نیست؛ هیچ تراکنش یا سفارشی ایجاد نشد.
+              </p>
+            ) : null}
+            <button className={styles.clear} type="button" onClick={clearCart}>
+              خالی‌کردن سبد
+            </button>
+          </aside>
+        </section>
+      )}
+
+      <footer className={styles.footer}>
+        <Link href="/">NOVA®</Link>
+        <span>LOCAL BROWSER CART / NO CHECKOUT</span>
+      </footer>
+    </main>
+  );
+}
