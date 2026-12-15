@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import type { KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import { brandLabels, categoryLabels, products } from "@/data/products";
 import type { ProductBrand, ProductCategory } from "@/types/product";
@@ -111,7 +112,7 @@ export default function SearchPage() {
     setQuery("");
   }
 
-  function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
+  function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === "ArrowDown" && suggestions.length > 0) {
       event.preventDefault();
       setSuggestionsOpen(true);
@@ -146,6 +147,7 @@ export default function SearchPage() {
         <Link className={styles.brand} href="/"><span>N</span> NOVA</Link>
         <nav className={styles.nav} aria-label="ناوبری">
           <Link href="/products">کاتالوگ</Link>
+          <Link href="/search" aria-current="page">جست‌وجو</Link>
           <Link href="/cart">سبد خرید</Link>
           <Link href="/compare">مقایسه</Link>
         </nav>
@@ -164,7 +166,7 @@ export default function SearchPage() {
             role="combobox"
             aria-autocomplete="list"
             aria-expanded={suggestionsOpen && suggestions.length > 0}
-            aria-controls="search-suggestions"
+            aria-controls={suggestionsOpen && suggestions.length > 0 ? "search-suggestions" : undefined}
             aria-activedescendant={suggestionsOpen && suggestions[activeIndex] ? suggestions[activeIndex].id : undefined}
             autoComplete="off"
             value={query}
