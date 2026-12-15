@@ -4,6 +4,8 @@ import { categoryLabels, products } from "@/data/products";
 import type { ProductCategory } from "@/types/product";
 import { ProductArchive } from "@/components/product/product-archive";
 
+export const dynamicParams = false;
+
 const categorySlugs: Record<string, ProductCategory> = {
   smartphones: "smartphones",
   tablets: "tablets",
