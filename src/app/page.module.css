@@ -366,7 +366,7 @@
   letter-spacing: -0.025em;
 }
 
-.brandItem:last-child {
+.brandItem:hover {\n  color: var(--color-accent-primary);\n}\n\n.brandItem:last-child {
   border-left: 0;
 }
 
@@ -613,7 +613,7 @@
   margin: 0;
 }
 
-.footerMeta {
+.footerLinks {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 14px;\n  color: var(--color-text-secondary);\n  font-size: 9px;\n}\n\n.footerLinks a:hover { color: var(--color-accent-primary); }\n\n.footerMeta {
   direction: ltr;
   font-family: var(--font-display);
   font-size: 8px;
