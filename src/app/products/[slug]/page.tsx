@@ -112,7 +112,7 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
           ) : null}
 
           <section className={styles.specs} aria-labelledby="specs-title">
-            <h2 id="specs-title">مشخصات تأییدشده</h2>
+            <h2 id="specs-title">مشخصات و اطلاعات ثبت‌شده</h2>
             {product.specifications.length > 0 ? (
               <dl>
                 {product.specifications.map((item) => (
