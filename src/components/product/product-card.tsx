@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Product } from "@/types/product";
 import { categoryLabels } from "@/data/products";
 import { ProductVisual } from "./product-visual";
+import { ProductQuickActions } from "@/components/store/product-quick-actions";
 import styles from "./product-card.module.css";
 
 export function ProductCard({ product }: { product: Product }) {
@@ -40,6 +41,7 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
         </div>
       </Link>
+      <ProductQuickActions product={product} />
     </article>
   );
 }
