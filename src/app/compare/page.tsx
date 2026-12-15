@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { brandLabels, categoryLabels, products } from "@/data/products";
+import { categoryLabels, products } from "@/data/products";
 import { useStore } from "@/components/store/store-provider";
 import styles from "./page.module.css";
 
