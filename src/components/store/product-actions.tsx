@@ -8,7 +8,7 @@ import styles from "./product-actions.module.css";
 export function ProductActions({ product }: { product: Product }) {
   const { addToCart, compareIds, toggleCompare } = useStore();
   const [selectedVariantId, setSelectedVariantId] = useState(product.variants[0]?.id ?? "");
-  const [selectedColor, setSelectedColor] = useState(product.colors[0] ?? "");
+  const [selectedColor, setSelectedColor] = useState(product.colors[0] ?? "");\n  const [quantity, setQuantity] = useState(1);
   const [message, setMessage] = useState("");
 
   const isCompared = compareIds.includes(product.id);
@@ -68,7 +68,7 @@ export function ProductActions({ product }: { product: Product }) {
         </label>
       ) : null}
 
-      <div className={styles.buttons}>
+      <div className={styles.quantityControl} aria-label="انتخاب تعداد">\n        <span>تعداد</span>\n        <button type="button" aria-label="کاهش تعداد" disabled={quantity <= 1} onClick={() => setQuantity((value) => Math.max(1, value - 1))}>−</button>\n        <output>{quantity}</output>\n        <button type="button" aria-label="افزایش تعداد" disabled={quantity >= 99} onClick={() => setQuantity((value) => Math.min(99, value + 1))}>+</button>\n      </div>\n\n      <div className={styles.buttons}>
         <button className={styles.addButton} type="button" onClick={handleAdd}>
           افزودن به سبد نمایشی
         </button>
