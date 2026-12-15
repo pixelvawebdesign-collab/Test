@@ -19,9 +19,9 @@
     "npm": ">=10.0.0"
   },
   "dependencies": {
-    "next": "^16.5.1",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4"
+    "next": "16.5.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "4.1.4",
@@ -34,7 +34,7 @@
     "axe-core": "4.11.0",
     "chromatic": "18.17.0",
     "eslint": "9.39.1",
-    "eslint-config-next": "^16.5.1",
+    "eslint-config-next": "16.5.1",
     "eslint-plugin-jsx-a11y": "6.10.2",
     "storybook": "9.1.21",
     "style-dictionary": "4.4.0",
