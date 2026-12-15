@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { products } from "@/data/products";
 
+export const dynamic = "force-static";
+
 const siteUrl = "https://pixelvawebdesign-collab.github.io/Test";
 
 export default function sitemap(): MetadataRoute.Sitemap {
