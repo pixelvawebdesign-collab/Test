@@ -59,8 +59,8 @@ export default function Home() {
         <div className={styles.visualStage} aria-hidden="true">
           <div className={styles.stageHalo} />
           <div className={styles.stageGrid} />
-          <div className={styles.orbit orbitOne} />
-          <div className={styles.orbit orbitTwo} />
+          <div className={`${styles.orbit} ${styles.orbitOne}`} />
+          <div className={`${styles.orbit} ${styles.orbitTwo}`} />
           <div className={styles.sculpture}>
             <div className={styles.sculptureSide} />
             <div className={styles.sculptureFace} />
