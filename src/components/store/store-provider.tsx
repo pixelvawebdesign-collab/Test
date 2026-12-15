@@ -34,38 +34,53 @@ const COMPARE_STORAGE_KEY = "nova-store-compare-v1";
 const MAX_COMPARE_ITEMS = 3;
 const STORAGE_EVENT = "nova-store-storage-change";
 const EMPTY_SNAPSHOT = "[]";
+const memorySnapshots = new Map<string, string>();
 
 const StoreContext = createContext<StoreContextValue | null>(null);
 
 function subscribeToStorage(callback: () => void) {
   if (typeof window === "undefined") return () => undefined;
 
-  window.addEventListener("storage", callback);
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === CART_STORAGE_KEY || event.key === COMPARE_STORAGE_KEY) {
+      memorySnapshots.set(event.key, event.newValue ?? EMPTY_SNAPSHOT);
+    } else if (event.key === null) {
+      memorySnapshots.clear();
+    }
+    callback();
+  };
+
+  window.addEventListener("storage", handleStorage);
   window.addEventListener(STORAGE_EVENT, callback);
 
   return () => {
-    window.removeEventListener("storage", callback);
+    window.removeEventListener("storage", handleStorage);
     window.removeEventListener(STORAGE_EVENT, callback);
   };
 }
 
-function getCartSnapshot() {
+function getSnapshot(key: string) {
+  const cached = memorySnapshots.get(key);
+  if (cached !== undefined) return cached;
+
   try {
-    return window.localStorage.getItem(CART_STORAGE_KEY) ?? EMPTY_SNAPSHOT;
+    const snapshot = window.localStorage.getItem(key) ?? EMPTY_SNAPSHOT;
+    memorySnapshots.set(key, snapshot);
+    return snapshot;
   } catch {
     return EMPTY_SNAPSHOT;
   }
+}
+
+function getCartSnapshot() {
+  return getSnapshot(CART_STORAGE_KEY);
 }
 
 function getCompareSnapshot() {
-  try {
-    return window.localStorage.getItem(COMPARE_STORAGE_KEY) ?? EMPTY_SNAPSHOT;
-  } catch {
-    return EMPTY_SNAPSHOT;
-  }
+  return getSnapshot(COMPARE_STORAGE_KEY);
 }
 
-function getServerSnapshot() {
+function getEmptyServerSnapshot() {
   return EMPTY_SNAPSHOT;
 }
 
@@ -92,24 +107,33 @@ function isCartEntry(value: unknown): value is CartEntry {
 }
 
 function writeSnapshot(key: string, value: unknown) {
+  const snapshot = JSON.stringify(value);
+  memorySnapshots.set(key, snapshot);
+
   try {
-    window.localStorage.setItem(key, JSON.stringify(value));
-    window.dispatchEvent(new Event(STORAGE_EVENT));
+    window.localStorage.setItem(key, snapshot);
   } catch {
-    // The store remains usable for the current session when storage is unavailable.
+    // In-memory snapshots keep the cart usable for this browser session.
   }
+
+  window.dispatchEvent(new Event(STORAGE_EVENT));
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const cartSnapshot = useSyncExternalStore(
     subscribeToStorage,
     getCartSnapshot,
-    getServerSnapshot,
+    getEmptyServerSnapshot,
   );
   const compareSnapshot = useSyncExternalStore(
     subscribeToStorage,
     getCompareSnapshot,
-    getServerSnapshot,
+    getEmptyServerSnapshot,
+  );
+  const isReady = useSyncExternalStore(
+    subscribeToStorage,
+    () => true,
+    () => false,
   );
 
   const cart = useMemo(
@@ -128,8 +152,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   );
 
   const addToCart = useCallback((entry: Omit<CartEntry, "quantity">) => {
-    const current = cart;
-    const existing = current.find(
+    const existing = cart.find(
       (item) =>
         item.productId === entry.productId &&
         item.variantId === entry.variantId &&
@@ -137,10 +160,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     );
 
     const next = existing
-      ? current.map((item) =>
+      ? cart.map((item) =>
           item === existing ? { ...item, quantity: item.quantity + 1 } : item,
         )
-      : [...current, { ...entry, quantity: 1 }];
+      : [...cart, { ...entry, quantity: 1 }];
 
     writeSnapshot(CART_STORAGE_KEY, next);
   }, [cart]);
@@ -227,7 +250,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     () => ({
       cart,
       compareIds,
-      isReady: true,
+      isReady,
       addToCart,
       setQuantity,
       removeFromCart,
@@ -239,6 +262,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [
       cart,
       compareIds,
+      isReady,
       addToCart,
       setQuantity,
       removeFromCart,
