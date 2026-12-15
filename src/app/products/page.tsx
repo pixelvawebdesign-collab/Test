@@ -78,6 +78,7 @@ export default function ProductsPage() {
         <nav className={styles.nav} aria-label="ناوبری اصلی">
           <Link href="/">خانه</Link>
           <Link href="/products" aria-current="page">همه محصولات</Link>
+          <Link href="/search">جست‌وجو</Link>
           <Link href="/cart">سبد خرید</Link>
           <Link href="/compare">مقایسه</Link>
         </nav>
