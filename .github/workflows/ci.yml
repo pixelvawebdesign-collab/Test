@@ -20,7 +20,7 @@ jobs:
       - run: npm run build
       - run: npm run build-storybook
       - name: Publish visual tests to Chromatic
-        if: github.event_name == 'push' && secrets.CHROMATIC_PROJECT_TOKEN != ''
+        if: github.event_name == 'push' && env.CHROMATIC_PROJECT_TOKEN != ''
         run: npm run chromatic
         env:
           CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
