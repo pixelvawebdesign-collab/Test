@@ -7,9 +7,6 @@ export default defineConfig(
   [...nextVitals, ...nextTs],
   {
     files: ["**/*.{js,jsx,ts,tsx}"],
-    plugins: {
-      "jsx-a11y": jsxA11y,
-    },
     rules: {
       ...jsxA11y.configs.recommended.rules,
     },
