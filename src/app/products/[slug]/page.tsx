@@ -143,7 +143,9 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
         <Link href="/products">بازگشت به کاتالوگ <span aria-hidden="true">↗</span></Link>
       </section>
 
-      <ProductRecommendations product={product} />\n\n      <footer className={styles.footer}>
+      <ProductRecommendations product={product} />
+
+      <footer className={styles.footer}>
         <Link href="/">NOVA®</Link>
         <span>PRODUCT INFORMATION / SOURCE-LINKED</span>
       </footer>
