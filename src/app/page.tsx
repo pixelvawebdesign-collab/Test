@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { products } from "@/data/products";
+import type { Product } from "@/types/product";
 import { ProductCard } from "@/components/product/product-card";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
 import styles from "./page.module.css";
@@ -8,7 +9,7 @@ const brands = ["Apple", "Samsung", "Xiaomi", "Google", "OnePlus", "Nothing"];
 
 const featuredProducts = ["apple-iphone-18-pro", "samsung-galaxy-s26-ultra", "xiaomi-pad-8", "nothing-phone-4a"]
   .map((id) => products.find((product) => product.id === id))
-  .filter((product) => product !== undefined);
+  .filter((product): product is Product => product !== undefined);
 
 const categories = [
   { number: "01", name: "گوشی هوشمند", english: "SMARTPHONES", detail: "از پرچم‌دارها تا انتخاب‌های روزمره" },
