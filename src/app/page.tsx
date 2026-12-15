@@ -101,7 +101,7 @@ export default function Home() {
         </div>
         <div className={styles.brandList} aria-label="برندهای تحت پوشش">
           {brands.map((brand) => (
-            <span className={styles.brandItem} key={brand}>{brand}</span>
+            <Link className={styles.brandItem} href={`/brands/${brand.slug}`} key={brand.slug}>{brand.name}</Link>
           ))}
         </div>
       </section>
