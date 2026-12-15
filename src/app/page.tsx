@@ -1,7 +1,14 @@
 import Link from "next/link";
+import { products } from "@/data/products";
+import { ProductCard } from "@/components/product/product-card";
+import { NewsletterForm } from "@/components/layout/newsletter-form";
 import styles from "./page.module.css";
 
 const brands = ["Apple", "Samsung", "Xiaomi", "Google", "OnePlus", "Nothing"];
+
+const featuredProducts = ["apple-iphone-18-pro", "samsung-galaxy-s26-ultra", "xiaomi-pad-8", "nothing-phone-4a"]
+  .map((id) => products.find((product) => product.id === id))
+  .filter((product) => product !== undefined);
 
 const categories = [
   { number: "01", name: "گوشی هوشمند", english: "SMARTPHONES", detail: "از پرچم‌دارها تا انتخاب‌های روزمره" },
@@ -22,6 +29,7 @@ export default function Home() {
 
         <nav className={styles.navigation} aria-label="ناوبری اصلی">
           <Link href="/products">همه محصولات</Link>
+          <Link href="/search">جست‌وجو</Link>
           <Link href="#brands">برندها</Link>
           <Link href="#categories">دسته‌بندی‌ها</Link>
           <Link href="#philosophy">رویکرد ما</Link>
@@ -121,6 +129,21 @@ export default function Home() {
         </div>
       </section>
 
+      <section className={styles.featuredSection} aria-labelledby="featured-title">
+        <div className={styles.featuredHeading}>
+          <div>
+            <p className={styles.sectionKicker}>03 / SELECTED OBJECTS</p>
+            <h2 id="featured-title">انتخاب‌های <span>منتخب.</span></h2>
+          </div>
+          <Link href="/products">مشاهده همه محصولات <span aria-hidden="true">↗</span></Link>
+        </div>
+        <div className={styles.featuredGrid}>
+          {featuredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+
       <section className={styles.philosophySection} id="philosophy" aria-labelledby="philosophy-title">
         <div className={styles.philosophyVisual} aria-hidden="true">
           <div className={styles.philosophyRing} />
@@ -141,7 +164,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className={styles.footer}>
+      <section className={styles.newsletterSection} aria-labelledby="newsletter-title">\n        <div>\n          <p className={styles.sectionKicker}>04 / STAY IN THE LOOP</p>\n          <h2 id="newsletter-title">تازه‌های دنیای فناوری، <span>بدون شلوغی.</span></h2>\n          <p>این فرم در این نسخه نمایشی است و اطلاعاتی ارسال یا ذخیره نمی‌کند.</p>\n        </div>\n        <NewsletterForm />\n      </section>\n\n      <footer className={styles.footer}>
         <Link className={styles.footerBrand} href="/" aria-label="NOVA، صفحه اصلی">NOVA<span>®</span></Link>
         <p>تجربه‌ای سنجیده از دنیای فناوری.</p>
         <span className={styles.footerMeta}>INDEPENDENT DIGITAL STORE · 2026</span>
