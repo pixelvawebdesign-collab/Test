@@ -25,7 +25,7 @@
   width: 36px;
   height: 36px;
   place-items: center;
-  border: 1px solid rgb(168 232 216 / 45%);
+  border: 1px solid rgb(37 99 235 / 45%);
   border-radius: 12px;
   color: var(--color-accent-primary);
   font-family: var(--font-display);
@@ -159,7 +159,7 @@
 
 .primaryAction:hover {
   transform: translateY(-2px);
-  background: #c1f3e8;
+  background: #DBEAFE;
 }
 
 .primaryAction span,
@@ -189,7 +189,7 @@
   height: 6px;
   border-radius: 50%;
   background: var(--color-accent-primary);
-  box-shadow: 0 0 0 5px rgb(168 232 216 / 9%);
+  box-shadow: 0 0 0 5px rgb(37 99 235 / 9%);
 }
 
 .visualStage {
@@ -210,7 +210,7 @@
   position: absolute;
   width: min(72%, 440px);
   aspect-ratio: 1;
-  border: 1px solid rgb(168 232 216 / 11%);
+  border: 1px solid rgb(37 99 235 / 11%);
   border-radius: 50%;
   box-shadow: 0 0 100px rgb(91 143 133 / 11%), inset 0 0 80px rgb(91 143 133 / 6%);
 }
@@ -229,7 +229,7 @@
   position: absolute;
   width: 76%;
   height: 32%;
-  border: 1px solid rgb(168 232 216 / 23%);
+  border: 1px solid rgb(37 99 235 / 23%);
   border-radius: 50%;
   transform: rotate(-31deg);
 }
@@ -318,7 +318,7 @@
   position: absolute;
   top: 13%;
   left: 12%;
-  color: rgb(168 232 216 / 78%);
+  color: rgb(37 99 235 / 78%);
   direction: ltr;
   font-family: var(--font-display);
   font-size: 11px;
@@ -417,7 +417,7 @@
 
 .categoryCard:hover {
   transform: translateY(-4px);
-  border-color: rgb(168 232 216 / 35%);
+  border-color: rgb(37 99 235 / 35%);
   background-color: var(--color-surface-base);
 }
 
@@ -547,9 +547,9 @@
 .philosophyRing {
   width: min(68%, 270px);
   aspect-ratio: 1;
-  border: 1px solid rgb(168 232 216 / 48%);
+  border: 1px solid rgb(37 99 235 / 48%);
   border-radius: 50%;
-  box-shadow: 0 0 55px rgb(168 232 216 / 10%), inset 0 0 40px rgb(168 232 216 / 8%);
+  box-shadow: 0 0 55px rgb(37 99 235 / 10%), inset 0 0 40px rgb(37 99 235 / 8%);
 }
 
 .philosophyCore {
