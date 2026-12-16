@@ -84,7 +84,7 @@ Chromatic publishing is optional and requires a user-created project plus the `C
 - This build is frontend-only. It does not accept or process real orders, payments, contact messages or newsletter subscriptions.
 - Prices and availability are intentionally unknown; no commercial totals or stock claims are fabricated.
 - Manufacturer-specific products still require exact model/colour-matched imagery before they can be represented as photographed product listings. Generic CC0 reference renders must not be assigned to Apple/Samsung/Xiaomi model records.
-- The generic PNGs are loaded from Mint's image host at runtime; they are not yet copied into this repository's local `public/` directory. Mint's collection states CC0 1.0, including commercial use and redistribution.
+- Product media now has a canonical local asset destination at `public/images/products/` and a documented static-file workflow in `docs/product-media.md`. This requires no backend. Existing generic Mint PNGs and the two existing iPhone image URLs remain remote until their binary files are deliberately added and verified; no broken local paths are introduced.
 - Exact product-specific photos for the Apple, Samsung, Xiaomi and other named manufacturer listings still need matching, rights-cleared assets. Do not assign a generic render to one of these models.
 - Privacy and terms pages are explicitly marked as drafts and require legal review before operating a commercial service.
 - Runtime axe scans and manual screen-reader/keyboard testing across the complete journey remain outstanding.
@@ -93,6 +93,10 @@ Chromatic publishing is optional and requires a user-created project plus the `C
 - Dependency versions are not fully pinned and a committed lockfile is still required for fully reproducible installs.
 
 ## Product media integrity
+
+Approved local product images belong in `public/images/products/` and must be referenced with root-relative URLs (for example, `/images/products/model-colour-front.webp`). See [the product media workflow](docs/product-media.md) for naming, licensing, metadata and deployment requirements. Local static assets are included in the GitHub Pages export; no backend is needed.
+
+
 
 Generic Mint images are CC0 1.0 cutouts and are only used for unbranded reference listings. Their source page, direct model page, dimensions and license are recorded in product data. A generic render is never represented as an exact Apple, Samsung, Xiaomi or other manufacturer device. Branded model records still require exact model/colour matching and confirmed usage rights.
 
