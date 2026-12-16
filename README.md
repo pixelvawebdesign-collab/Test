@@ -82,7 +82,8 @@ Chromatic publishing is optional and requires a user-created project plus the `C
 
 - This build is frontend-only. It does not accept or process real orders, payments, contact messages or newsletter subscriptions.
 - Prices and availability are intentionally unknown; no commercial totals or stock claims are fabricated.
-- Most catalog entries still use clearly labelled visual placeholders. Product-specific image galleries and exact licensed 3D models are not bundled.
+- Manufacturer-specific products still require exact model/colour-matched imagery before they can be represented as photographed product listings. Generic CC0 reference renders must not be assigned to Apple/Samsung/Xiaomi model records.
+- The CC0 PNGs are loaded from Mint's image host at runtime; they are not yet copied into this repository's local `public/` directory.
 - External image hosting and redistribution rights must be verified before adding assets to a commercial release. A source link alone is not proof of permission.
 - Privacy and terms pages are explicitly marked as drafts and require legal review before operating a commercial service.
 - Runtime axe scans and manual screen-reader/keyboard testing across the complete journey remain outstanding.
