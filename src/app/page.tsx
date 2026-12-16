@@ -43,6 +43,7 @@ export default function Home() {
           <Link href="#philosophy">رویکرد ما</Link>
           <Link href="/cart">سبد خرید</Link>
           <Link href="/compare">مقایسه</Link>
+          <Link href="/account">حساب کاربری</Link>
         </nav>
 
         <Link className={styles.headerAction} href="/products">
