@@ -16,7 +16,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageChops
+from PIL import Image
 from rembg import new_session, remove
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,8 +44,8 @@ def download_image(url: str, referer: str) -> bytes:
                 payload = response.read(30 * 1024 * 1024 + 1)
             if len(payload) > 30 * 1024 * 1024:
                 raise ValueError("source image exceeds 30 MB")
-            if not content_type.lower().startswith("image/"):
-                raise ValueError(f"source did not return an image (Content-Type: {content_type})")
+            if content_type.lower().startswith(("text/", "application/json")):
+                raise ValueError(f"source did not return image bytes (Content-Type: {content_type})")
             return payload
         except Exception as exc:  # noqa: BLE001 - individual source failures are recorded
             last_error = exc
@@ -119,9 +119,6 @@ def make_cutout(source_bytes: bytes, session: Any) -> Image.Image:
     transparent_pixels = sum(final_alpha.histogram()[:255])
     if final_min != 0 or transparent_pixels < CANVAS * CANVAS * 0.08 or final_max < 200:
         raise ValueError("final PNG failed transparent-alpha validation")
-    if ImageChops.difference(canvas.getchannel("R"), canvas.getchannel("G")).getbbox() is None:
-        # This is not itself a rejection; grayscale products are valid.
-        pass
     return canvas
 
 
