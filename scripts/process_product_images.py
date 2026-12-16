@@ -32,7 +32,7 @@ USER_AGENT = "NOVA-Product-Media-Pipeline/1.0 (+https://github.com/pixelvawebdes
 def download_image(url: str, referer: str) -> bytes:
     headers = {
         "User-Agent": USER_AGENT,
-        "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+        "Accept": "image/png,image/jpeg,image/webp,*/*;q=0.8",
         "Referer": referer,
     }
     last_error: Exception | None = None

@@ -11,20 +11,12 @@
   "permissionBasis": "The project owner explicitly confirmed on 2026-12-16 that NOVA has the required official brand-media permissions. The pipeline records each official source URL and does not infer a licence from the public page itself.",
   "assets": [
     {
-      "id": "apple-iphone-18-pro",
+      "id": "apple-airpods-5",
       "brand": "Apple",
-      "model": "iPhone 18 Pro",
-      "source_page": "https://www.apple.com/iphone-18-pro/",
-      "source_image_url": "https://www.apple.com/v/iphone-18-pro/e/images/overview/aio/hero__elo7tt0mnqy6_large.jpg",
-      "source_description": "Apple product-page hero image; burgundy iPhone 18 Pro rear camera design."
-    },
-    {
-      "id": "apple-ipad-pro-m5",
-      "brand": "Apple",
-      "model": "iPad Pro M5",
-      "source_page": "https://www.apple.com/ipad-pro/",
-      "source_image_url": "https://www.apple.com/v/ipad-pro/aw/images/overview/hero/hero_endframe__du5kcy4qnxkm_large.jpg",
-      "source_description": "Apple product-page hero image; iPad Pro front exterior."
+      "model": "AirPods 5",
+      "source_page": "https://www.apple.com/newsroom/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/",
+      "source_image_url": "https://www.apple.com/newsroom/images/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/article/Apple-AirPods-5_inline.jpg.large.jpg",
+      "source_description": "Apple Newsroom single-product photo; AirPods 5 on white background."
     },
     {
       "id": "apple-watch-series-12",
@@ -35,83 +27,19 @@
       "source_description": "Apple Newsroom single-product photo; Apple Watch Series 12 in dark bronze."
     },
     {
-      "id": "apple-airpods-5",
-      "brand": "Apple",
-      "model": "AirPods 5",
-      "source_page": "https://www.apple.com/newsroom/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/",
-      "source_image_url": "https://www.apple.com/newsroom/images/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/article/Apple-AirPods-5_inline.jpg.large.jpg",
-      "source_description": "Apple Newsroom single-product photo; AirPods 5 on white background."
-    },
-    {
-      "id": "samsung-galaxy-s26-ultra",
-      "brand": "Samsung",
-      "model": "Galaxy S26 Ultra",
-      "source_page": "https://www.samsungmobilepress.com/media-assets/galaxy-s26-ultra?tab=images",
-      "source_image_url": "https://api.samsungmobilepress.com/api/v1/file/9E8CA27DD1D38E527E4F827FA34A17AF3838F3597E244DC94F382D69E40D740AE4CE2C9ADA8976143239B8C85B8827CF8E807B5816053208E06EB80E579B5BA6CE83D2278F564091FB0DA7A4DC526749FA5EB3BA455EB8586E6BB11808FDFCF4F0768CA223EADC49C05ECF719863A86F3A119CB1C980AC0DEB4C75D0976BD15D99EE360733964C93912775E1E176F891",
-      "source_description": "Samsung Mobile Press official Galaxy S26 Ultra media gallery."
-    },
-    {
-      "id": "samsung-galaxy-z-fold8",
-      "brand": "Samsung",
-      "model": "Galaxy Z Fold8",
-      "source_page": "https://www.samsungmobilepress.com/media-assets/galaxy-z-fold8?tab=images",
-      "source_image_url": "https://api.samsungmobilepress.com/api/v1/file/35E3A712B489F7D29B4A2943F6EDF3473C937F07AD0C11875B43F49CB0182670C8E5139281C235259550597CB682ED92BA83D813A72AD7841DFC3A1E42A1B9AEF4E8F080B4318C249520BDF4A243FF9F381CCA6161C4EED9AE7CFB532D54F6272B83A15FBE013CE6E3FE45686DB74F08D94820270F93F3C3975E5D077B93151957A1DCE0E95B8F3CD5AA42A6E5E20504",
-      "source_description": "Samsung Mobile Press official Galaxy Z Fold8 media gallery."
-    },
-    {
-      "id": "samsung-galaxy-tab-s11-ultra",
-      "brand": "Samsung",
-      "model": "Galaxy Tab S11 Ultra",
-      "source_page": "https://www.samsungmobilepress.com/media-assets/galaxy-tab-s11-ultra?tab=images",
-      "source_image_url": "https://api.samsungmobilepress.com/api/v1/file/DBAAAE863DE1AFB9798EE4C76DB5361FD5B49D7FB3276180771CD5E40C89C3C81E6F3175027DA5807C6EF20B4712D3D1C79C51D08F620F3E3D2FBDAC6592EC9EE61126460F46AF73C42FAEFAB235CB2061E509E2C4AD99012093ADECAF226C65B8F9C38583640B0FB206579B546D3DE5D5237B39121BABEF21F0B1587E1516CCD53013A140AC3CA0CC78448620BA88A6",
-      "source_description": "Samsung Mobile Press official Galaxy Tab S11 Ultra media gallery."
-    },
-    {
-      "id": "samsung-galaxy-watch9",
-      "brand": "Samsung",
-      "model": "Galaxy Watch9",
-      "source_page": "https://www.samsungmobilepress.com/media-assets/galaxy-watch9?tab=images",
-      "source_image_url": "https://api.samsungmobilepress.com/api/v1/file/F57A755566D4E61C5A57E93CB69A18EB0A73EE4C1609B9B52F89B14A1837EE51FAF031ED3BB24D0AB74F1BDBCFDAE90124B86216AB8A67496734CE68DA104BF9382F2D3CD5A6EE7ABE8AA4E03979EEB84B52AF7057F83E54871ED13A755DBDA203A5B4E4C8718C3D78ABD9B3F13C7DD28D2657EE21066F54DAD16ED82052F0E9C6BB1D21CE289616ADF2574B30BC6B4F76A5E61663566D3F4D14C0129B2C126255AD2DA38D384C2A58B931D0C8DF3391",
-      "source_description": "Samsung Mobile Press official Galaxy Watch9 media gallery."
-    },
-    {
-      "id": "samsung-galaxy-buds4",
-      "brand": "Samsung",
-      "model": "Galaxy Buds4",
-      "source_page": "https://www.samsungmobilepress.com/media-assets/galaxy-buds4?tab=images",
-      "source_image_url": "https://api.samsungmobilepress.com/api/v1/file/9D40DC8B037F403553A0D1AB184B87B535742F74C7261B8538CF0B35766CAB4CE8D53724A1714221A65736A7D07336D53D09AC9D26B669A34B449EB27AD71806815407F0FB76297441E386DB99B2E02E557D6853B7F761A3D61658FDEBFB8B547F88A164E3D100920A7B6AE298C8639E1AC26555FDCA74AD9377BD3B5F4445DE",
-      "source_description": "Samsung Mobile Press official Galaxy Buds4 media gallery."
-    },
-    {
-      "id": "xiaomi-pad-8",
-      "brand": "Xiaomi",
-      "model": "Xiaomi Pad 8",
-      "source_page": "https://www.mi.com/global/product/xiaomi-pad-8/",
-      "source_image_url": "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-pad-8/pc/75fc9fca03c3ab144790185c728288c8.jpg",
-      "source_description": "Xiaomi Global product-page hero image for Xiaomi Pad 8."
-    },
-    {
-      "id": "xiaomi-watch-5",
-      "brand": "Xiaomi",
-      "model": "Xiaomi Watch 5",
-      "source_page": "https://www.mi.com/global/product/xiaomi-watch-5/",
-      "source_image_url": "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-watch-5/pc/41f7422d635a28113000438c1d8ae863.jpg",
-      "source_description": "Xiaomi Global product-page hero image for Xiaomi Watch 5."
-    },
-    {
-      "id": "xiaomi-buds-6",
-      "brand": "Xiaomi",
-      "model": "Xiaomi Buds 6",
-      "source_page": "https://www.mi.com/global/product/xiaomi-buds-6/",
-      "source_image_url": "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/screen01-kv.jpg",
-      "source_description": "Xiaomi Global product-page key visual for Xiaomi Buds 6."
+      "id": "cmf-watch-3-pro",
+      "brand": "CMF",
+      "model": "Watch 3 Pro",
+      "source_page": "https://in.nothing.tech/products/cmf-watch-3-pro",
+      "source_image_url": "https://cdn.shopify.com/s/files/1/0586/3270/0077/files/0000s_0043_CMF-Watch-3-Pro-Orange.png?v=1753757329",
+      "source_description": "CMF official product image for Watch 3 Pro, orange finish."
     },
     {
       "id": "google-pixel-watch-5",
       "brand": "Google",
       "model": "Pixel Watch 5",
       "source_page": "https://store.google.com/nl/product/pixel_watch_5?hl=nl",
-      "source_image_url": "https://lh3.googleusercontent.com/PZJuT5IoUpkef99Ulga9TNHChOTLcrIKYVR0W1aphoGzaFIqUGfZo0b84lzz6QPHTmm0uPJ_0NeIhSPQRVnN5m5FX_GBL7WtoGI",
+      "source_image_url": "https://lh3.googleusercontent.com/PZJuT5IoUpkef99Ulga9TNHChOTLcrIKYVR0W1aphoGzaFIqUGfZo0b84lzz6QPHTmm0uPJ_0NeIhSPQRVnN5m5FX_GBL7WtoGI=w1200",
       "source_description": "Google Store product-page image for Pixel Watch 5."
     },
     {
@@ -123,12 +51,60 @@
       "source_description": "Nothing official Shopify product image for Phone (4a), white finish."
     },
     {
-      "id": "cmf-watch-3-pro",
-      "brand": "CMF",
-      "model": "Watch 3 Pro",
-      "source_page": "https://in.nothing.tech/products/cmf-watch-3-pro",
-      "source_image_url": "https://cdn.shopify.com/s/files/1/0586/3270/0077/files/0000s_0043_CMF-Watch-3-Pro-Orange.png?v=1753757329",
-      "source_description": "CMF official product image for Watch 3 Pro, orange finish."
+      "id": "oneplus-buds-pro-3",
+      "brand": "OnePlus",
+      "model": "Buds Pro 3",
+      "source_page": "https://www.oneplus.com/global/oneplus-buds-pro-3/specs",
+      "source_image_url": "https://oasis.opstatics.com/content/dam/oasis/page/2024/global/product/oneplus-buds-pro-3/specs-black.png",
+      "source_description": "OnePlus official product specifications image; black OnePlus Buds Pro 3 and charging case."
+    },
+    {
+      "id": "samsung-galaxy-buds4",
+      "brand": "Samsung",
+      "model": "Galaxy Buds4",
+      "source_page": "https://www.samsungmobilepress.com/media-assets/galaxy-buds4?tab=images",
+      "source_image_url": "https://api.samsungmobilepress.com/api/v1/file/9D40DC8B037F403553A0D1AB184B87B535742F74C7261B8538CF0B35766CAB4CE8D53724A1714221A65736A7D07336D53D09AC9D26B669A34B449EB27AD71806815407F0FB76297441E386DB99B2E02E557D6853B7F761A3D61658FDEBFB8B547F88A164E3D100920A7B6AE298C8639E1AC26555FDCA74AD9377BD3B5F4445DE",
+      "source_description": "Samsung Mobile Press official Galaxy Buds4 media gallery."
+    },
+    {
+      "id": "samsung-galaxy-s26-ultra",
+      "brand": "Samsung",
+      "model": "Galaxy S26 Ultra",
+      "source_page": "https://www.samsungmobilepress.com/media-assets/galaxy-s26-ultra?tab=images",
+      "source_image_url": "https://api.samsungmobilepress.com/api/v1/file/9E8CA27DD1D38E527E4F827FA34A17AF3838F3597E244DC94F382D69E40D740AE4CE2C9ADA8976143239B8C85B8827CF8E807B5816053208E06EB80E579B5BA6CE83D2278F564091FB0DA7A4DC526749FA5EB3BA455EB8586E6BB11808FDFCF4F0768CA223EADC49C05ECF719863A86F3A119CB1C980AC0DEB4C75D0976BD15D99EE360733964C93912775E1E176F891",
+      "source_description": "Samsung Mobile Press official Galaxy S26 Ultra media gallery."
+    },
+    {
+      "id": "samsung-galaxy-tab-s11-ultra",
+      "brand": "Samsung",
+      "model": "Galaxy Tab S11 Ultra",
+      "source_page": "https://www.samsungmobilepress.com/media-assets/galaxy-tab-s11-ultra?tab=images",
+      "source_image_url": "https://api.samsungmobilepress.com/api/v1/file/DBAAAE863DE1AFB9798EE4C76DB5361FD5B49D7FB3276180771CD5E40C89C3C81E6F3175027DA5807C6EF20B4712D3D1C79C51D08F620F3E3D2FBDAC6592EC9EE61126460F46AF73C42FAEFAB235CB2061E509E2C4AD99012093ADECAF226C65B8F9C38583640B0FB206579B546D3DE5D5237B39121BABEF21F0B1587E1516CCD53013A140AC3CA0CC78448620BA88A6",
+      "source_description": "Samsung Mobile Press official Galaxy Tab S11 Ultra media gallery."
+    },
+    {
+      "id": "samsung-galaxy-z-fold8",
+      "brand": "Samsung",
+      "model": "Galaxy Z Fold8",
+      "source_page": "https://www.samsungmobilepress.com/media-assets/galaxy-z-fold8?tab=images",
+      "source_image_url": "https://api.samsungmobilepress.com/api/v1/file/35E3A712B489F7D29B4A2943F6EDF3473C937F07AD0C11875B43F49CB0182670C8E5139281C235259550597CB682ED92BA83D813A72AD7841DFC3A1E42A1B9AEF4E8F080B4318C249520BDF4A243FF9F381CCA6161C4EED9AE7CFB532D54F6272B83A15FBE013CE6E3FE45686DB74F08D94820270F93F3C3975E5D077B93151957A1DCE0E95B8F3CD5AA42A6E5E20504",
+      "source_description": "Samsung Mobile Press official Galaxy Z Fold8 media gallery."
+    },
+    {
+      "id": "xiaomi-buds-6",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Buds 6",
+      "source_page": "https://www.mi.com/global/product/xiaomi-buds-6/",
+      "source_image_url": "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/pc_black_active.png",
+      "source_description": "Xiaomi Global product-page standalone black Xiaomi Buds 6 product render."
+    },
+    {
+      "id": "xiaomi-watch-5",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Watch 5",
+      "source_page": "https://www.mi.com/global/product/xiaomi-watch-5/",
+      "source_image_url": "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-watch-5/pc/41f7422d635a28113000438c1d8ae863.jpg",
+      "source_description": "Xiaomi Global product-page hero image for Xiaomi Watch 5."
     }
   ]
 }
