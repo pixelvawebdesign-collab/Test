@@ -12,6 +12,11 @@ const categorySlugs: Record<string, ProductCategory> = {
   smartwatches: "smartwatches",
   audio: "audio",
   accessories: "accessories",
+  computers: "computers",
+  cameras: "cameras",
+  gaming: "gaming",
+  networking: "networking",
+  displays: "displays",
 };
 
 type Props = {
