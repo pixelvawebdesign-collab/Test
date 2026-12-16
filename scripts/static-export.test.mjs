@@ -20,12 +20,12 @@ test("static export exists", () => {
 });
 
 for (const route of routes) {
-  test(\`exports /\${route.replace(/index\.html$/, "")}\`, () => {
+  test("exports /" + route.replace(/index\.html$/, ""), () => {
     const file = join(output, route);
-    assert.ok(existsSync(file), \`Missing static route: \${route}\`);
+    assert.ok(existsSync(file), "Missing static route: " + route);
     const html = readFileSync(file, "utf8");
-    assert.match(html, /<html[^>]*lang="fa"[^>]*dir="rtl"/, \`Route must be Persian RTL: \${route}\`);
-    assert.doesNotMatch(html, /<title>undefined<\/title>/i, \`Invalid page title: \${route}\`);
+    assert.match(html, /<html[^>]*lang="fa"[^>]*dir="rtl"/, "Route must be Persian RTL: " + route);
+    assert.doesNotMatch(html, /<title>undefined<\/title>/i, "Invalid page title: " + route);
   });
 }
 
