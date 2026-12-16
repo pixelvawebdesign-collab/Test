@@ -56,7 +56,7 @@ export type Product = {
   };
   availability: "unknown";
   image: string | null;
-  imageKind?: "generic-cc0";
+  imageKind?: "generic-cc0" | "brand-official-cutout";
   gallery: readonly string[];
   model3d: null;
   source: {
