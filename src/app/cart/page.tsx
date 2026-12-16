@@ -34,6 +34,7 @@ export default function CartPage() {
           <Link href="/products">ادامه خرید</Link>
           <Link href="/search">جست‌وجو</Link>
           <Link href="/compare">مقایسه</Link>
+          <Link href="/account">حساب کاربری</Link>
         </nav>
       </header>
 
