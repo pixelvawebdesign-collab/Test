@@ -4,6 +4,11 @@ export const PRODUCT_CATEGORIES = [
   "smartwatches",
   "audio",
   "accessories",
+  "computers",
+  "cameras",
+  "gaming",
+  "networking",
+  "displays",
 ] as const;
 
 export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
@@ -16,6 +21,7 @@ export const PRODUCT_BRANDS = [
   "OnePlus",
   "Nothing",
   "CMF",
+  "Generic",
 ] as const;
 
 export type ProductBrand = (typeof PRODUCT_BRANDS)[number];
@@ -50,12 +56,13 @@ export type Product = {
   };
   availability: "unknown";
   image: string | null;
+  imageKind?: "generic-cc0";
   gallery: readonly string[];
   model3d: null;
   source: {
     label: string;
     url: string;
-    checkedAt: "2026-12-15";
+    checkedAt: string;
   };
   imageSource?: {
     label: string;
