@@ -14,6 +14,7 @@ const brandSlugs: Record<string, ProductBrand> = {
   oneplus: "OnePlus",
   nothing: "Nothing",
   cmf: "CMF",
+  generic: "Generic",
 };
 
 type Props = {
