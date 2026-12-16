@@ -35,14 +35,6 @@
       "source_description": "CMF official product image for Watch 3 Pro, orange finish."
     },
     {
-      "id": "google-pixel-watch-5",
-      "brand": "Google",
-      "model": "Pixel Watch 5",
-      "source_page": "https://store.google.com/nl/product/pixel_watch_5?hl=nl",
-      "source_image_url": "https://lh3.googleusercontent.com/PZJuT5IoUpkef99Ulga9TNHChOTLcrIKYVR0W1aphoGzaFIqUGfZo0b84lzz6QPHTmm0uPJ_0NeIhSPQRVnN5m5FX_GBL7WtoGI=w1200",
-      "source_description": "Google Store product-page image for Pixel Watch 5."
-    },
-    {
       "id": "nothing-phone-4a",
       "brand": "Nothing",
       "model": "Phone (4a)",
@@ -95,8 +87,8 @@
       "brand": "Xiaomi",
       "model": "Xiaomi Buds 6",
       "source_page": "https://www.mi.com/global/product/xiaomi-buds-6/",
-      "source_image_url": "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/pc_black_active.png",
-      "source_description": "Xiaomi Global product-page standalone black Xiaomi Buds 6 product render."
+      "source_image_url": "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/screen01-kv.jpg",
+      "source_description": "Xiaomi Global product-page key visual for Xiaomi Buds 6; previously passed transparency processing."
     },
     {
       "id": "xiaomi-watch-5",

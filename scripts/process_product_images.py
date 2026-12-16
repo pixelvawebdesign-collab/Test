@@ -122,8 +122,7 @@ def make_cutout(source_bytes: bytes, session: Any) -> Image.Image:
     return canvas
 
 
-def register_product(product_text: str, asset: dict[str, Any], filename: str) -> str:
-    product_id = asset["id"]
+def get_product_segment(product_text: str, product_id: str) -> tuple[int, int, str]:
     marker = f'id: "{product_id}"'
     start = product_text.find(marker)
     if start < 0:
@@ -132,12 +131,48 @@ def register_product(product_text: str, asset: dict[str, Any], filename: str) ->
     object_end = product_text.find("\n  },", start)
     if object_start < 0 or object_end < 0:
         raise ValueError(f"could not isolate product object: {product_id}")
+    return object_start, object_end, product_text[object_start:object_end]
 
-    segment = product_text[object_start:object_end]
-    if re.search(r"\bimage:\s*null,\s*gallery:\s*\[\],", segment) is None:
-        raise ValueError(f"product image fields are not empty as expected: {product_id}")
 
+def product_is_registered(product_text: str, asset: dict[str, Any], filename: str) -> bool:
+    _, _, segment = get_product_segment(product_text, asset["id"])
     local_path = f"/images/products/{filename}"
+    image_match = re.search(r'\bimage:\s*"([^"]+)"', segment)
+    gallery_match = re.search(r'\bgallery:\s*\[([^\]]*)\]', segment)
+    return bool(
+        image_match
+        and image_match.group(1) == local_path
+        and gallery_match
+        and f'"{local_path}"' in gallery_match.group(1)
+        and 'imageKind: "brand-official-cutout"' in segment
+        and f'url: "{asset["source_image_url"]}"' in segment
+    )
+
+
+def validate_saved_png(path: Path) -> None:
+    with Image.open(path) as saved:
+        saved.load()
+        if saved.mode != "RGBA" or saved.size != (CANVAS, CANVAS):
+            raise ValueError(f"existing asset has invalid mode or dimensions: {saved.mode} {saved.size}")
+        alpha = saved.getchannel("A")
+        alpha_min, alpha_max = alpha.getextrema()
+        transparent_pixels = sum(alpha.histogram()[:255])
+        if alpha_min != 0 or transparent_pixels < CANVAS * CANVAS * 0.08 or alpha_max < 200:
+            raise ValueError("existing asset failed transparent-alpha validation")
+
+
+def register_product(product_text: str, asset: dict[str, Any], filename: str) -> str:
+    product_id = asset["id"]
+    object_start, object_end, segment = get_product_segment(product_text, product_id)
+    local_path = f"/images/products/{filename}"
+
+    # Be idempotent: a previous valid registration is preserved when rebuilding a missing binary.
+    if product_is_registered(product_text, asset, filename):
+        return product_text
+
+    if re.search(r"\bimage:\s*null,\s*gallery:\s*\[\],", segment) is None:
+        raise ValueError(f"product has different image fields already assigned: {product_id}")
+
     segment = re.sub(
         r"\bimage:\s*null,\s*gallery:\s*\[\],",
         f'image: "{local_path}",\n    gallery: ["{local_path}"],',
@@ -167,8 +202,8 @@ def register_product(product_text: str, asset: dict[str, Any], filename: str) ->
 
 
 def main() -> int:
-    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    assets = manifest["assets"]
+    manifest_data = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    assets = manifest_data["assets"]
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     session = new_session("u2net")
     product_text = PRODUCTS_PATH.read_text(encoding="utf-8")
@@ -179,37 +214,42 @@ def main() -> int:
         product_id = asset["id"]
         filename = f"{product_id}.png"
         target = OUTPUT_DIR / filename
+        target_existed_before = target.exists()
         try:
+            already_registered = product_is_registered(product_text, asset, filename)
+
+            # Preserve a previously committed valid image rather than deleting it on reruns.
+            if target_existed_before and already_registered:
+                validate_saved_png(target)
+                successes.append(product_id)
+                print(f"KEEP {product_id}: existing verified asset retained")
+                continue
+
             payload = download_image(asset["source_image_url"], asset["source_page"])
             cutout = make_cutout(payload, session)
             cutout.save(target, format="PNG", optimize=True, compress_level=9)
-            # Re-open the saved file and verify that the alpha channel survived serialization.
-            with Image.open(target) as saved:
-                saved.load()
-                if saved.mode != "RGBA" or saved.getchannel("A").getextrema()[0] != 0:
-                    raise ValueError("saved PNG lost its transparent alpha channel")
-                if saved.size != (CANVAS, CANVAS):
-                    raise ValueError(f"unexpected saved dimensions: {saved.size}")
+            validate_saved_png(target)
             product_text = register_product(product_text, asset, filename)
             successes.append(product_id)
             print(f"OK {product_id}: {target.relative_to(ROOT)}")
         except Exception as exc:  # noqa: BLE001 - keep processing independent assets
             failures.append(f"{product_id}: {type(exc).__name__}: {exc}")
-            if target.exists():
+            # Never delete a file that existed before this attempt.
+            if not target_existed_before and target.exists():
                 target.unlink()
             print(f"SKIP {product_id}: {type(exc).__name__}: {exc}")
 
     if not successes:
-        print("ERROR: no valid product image assets were generated.")
+        print("ERROR: no valid product image assets were available or generated.")
         return 1
 
     PRODUCTS_PATH.write_text(product_text, encoding="utf-8")
-    print(f"\nProcessed {len(successes)}/{len(assets)} product images.")
+    print(f"\nProcessed or retained {len(successes)}/{len(assets)} product images.")
     if failures:
         print("Skipped assets:")
         for failure in failures:
             print(f" - {failure}")
-    print("All committed PNG files have a verified RGBA alpha channel and a 1200x1200 canvas.")
+    print("Every committed PNG was checked for RGBA mode, a transparent alpha channel and 1200x1200 dimensions.")
     return 0
 
 
