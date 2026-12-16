@@ -61,6 +61,7 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
           <span aria-current="page">{product.model}</span>
           <Link href="/cart">سبد خرید</Link>
           <Link href="/compare">مقایسه</Link>
+          <Link href="/account">حساب کاربری</Link>
         </nav>
       </header>
 
