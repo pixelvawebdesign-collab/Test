@@ -64,7 +64,8 @@ This checklist tracks the existing implementation against the approved Persian R
 
 ### P1 — product media integrity
 
-- [ ] Obtain and visually verify product-specific images for each catalog entry.
+- [x] Add 32 generic transparent CC0 PNG reference assets across expanded device categories; label them as generic 3D renders, not exact manufacturer product photos.
+- [ ] Obtain and visually verify product-specific images for each branded catalog entry.
 - [ ] Record asset source, model/color match, license, and dimensions for every image.
 - [ ] Build product galleries only from verified matching images.
 - [ ] Add exact 3D assets only when the model identity and usage rights are verified.
