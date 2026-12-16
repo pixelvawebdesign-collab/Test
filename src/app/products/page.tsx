@@ -91,7 +91,7 @@ export default function ProductsPage() {
         <div className={styles.headingRow}>
           <div>
             <h1>محصولات، <span>با جزئیات.</span></h1>
-            <p>کاتالوگ محلی محصولات منتخب از برندهای فناوری.</p>
+            <p>کاتالوگ گسترده‌ی دستگاه‌ها و تجهیزات دیجیتال؛ ورودی‌های بدون برند با تصویر مرجع عمومی مشخص شده‌اند.</p>
           </div>
           <div className={styles.count}>
             <strong>{filteredProducts.length.toString().padStart(2, "0")}</strong>
