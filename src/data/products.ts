@@ -1,5 +1,6 @@
 import type { Product, ProductBrand, ProductCategory } from "@/types/product";
 import { iphoneProducts } from "@/data/iphone-products";
+import { genericProducts } from "@/data/generic-products";
 
 const notPriced = {
   state: "placeholder" as const,
@@ -9,6 +10,7 @@ const notPriced = {
 
 export const products: readonly Product[] = [
   ...iphoneProducts,
+  ...genericProducts,
   {
     id: "apple-iphone-18-pro",
     slug: "iphone-18-pro",
@@ -811,6 +813,11 @@ export const categoryLabels: Record<ProductCategory, string> = {
   smartwatches: "ساعت هوشمند",
   audio: "صوت و هدفون",
   accessories: "لوازم جانبی",
+  computers: "رایانه و لپ‌تاپ",
+  cameras: "دوربین و تصویربرداری",
+  gaming: "گیمینگ",
+  networking: "شبکه و ارتباطات",
+  displays: "نمایشگر و تلویزیون",
 };
 
 export const brandLabels: Record<ProductBrand, string> = {
@@ -821,6 +828,7 @@ export const brandLabels: Record<ProductBrand, string> = {
   OnePlus: "OnePlus",
   Nothing: "Nothing",
   CMF: "CMF",
+  Generic: "عمومی / بدون برند مشخص",
 };
 
 export function getProductBySlug(slug: string) {
@@ -833,4 +841,9 @@ export const productCategoryOrder: readonly ProductCategory[] = [
   "smartwatches",
   "audio",
   "accessories",
+  "computers",
+  "cameras",
+  "gaming",
+  "networking",
+  "displays",
 ];
