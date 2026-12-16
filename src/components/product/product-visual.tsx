@@ -7,6 +7,11 @@ const categoryAbbreviations: Record<ProductCategory, string> = {
   smartwatches: "WEARABLE / 03",
   audio: "AUDIO / 04",
   accessories: "OBJECT / 05",
+  computers: "COMPUTING / 06",
+  cameras: "IMAGING / 07",
+  gaming: "GAMING / 08",
+  networking: "NETWORK / 09",
+  displays: "DISPLAY / 10",
 };
 
 export function ProductVisual({
@@ -35,11 +40,16 @@ export function ProductVisual({
           {product.category === "smartwatches" ? "◉" : null}
           {product.category === "audio" ? "⌁" : null}
           {product.category === "accessories" ? "◇" : null}
+          {product.category === "computers" ? "▱" : null}
+          {product.category === "cameras" ? "◎" : null}
+          {product.category === "gaming" ? "⌘" : null}
+          {product.category === "networking" ? "⌁" : null}
+          {product.category === "displays" ? "▭" : null}
         </div>
       )}
       <div className={styles.caption}>
         <strong>{product.model}</strong>
-        <span>{product.image ? "تصویر محصول • منبع ثبت‌شده در اطلاعات محصول" : "تصویر رسمی در انتظار بارگذاری"}</span>
+        <span>{product.imageKind === "generic-cc0" ? "PNG شفاف • رندر سه‌بعدی عمومی • CC0 1.0" : product.image ? "تصویر محصول • منبع ثبت‌شده در اطلاعات محصول" : "تصویر دقیق این مدل در انتظار تأیید"}</span>
       </div>
       <span className={styles.cornerMark} aria-hidden="true">N.</span>
     </div>
