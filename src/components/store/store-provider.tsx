@@ -19,7 +19,6 @@ export type CartEntry = {
 type StoreContextValue = {
   cart: CartEntry[];
   compareIds: string[];
-  favoriteIds: string[];
   isReady: boolean;
   addToCart: (entry: Omit<CartEntry, "quantity"> & { quantity?: number }) => void;
   setQuantity: (productId: string, quantity: number, variantId?: string, color?: string) => void;
@@ -28,13 +27,10 @@ type StoreContextValue = {
   toggleCompare: (productId: string) => boolean;
   removeFromCompare: (productId: string) => void;
   clearCompare: () => void;
-  toggleFavorite: (productId: string) => boolean;
-  clearFavorites: () => void;
 };
 
 const CART_STORAGE_KEY = "nova-store-cart-v1";
 const COMPARE_STORAGE_KEY = "nova-store-compare-v1";
-const FAVORITES_STORAGE_KEY = "nova-store-favorites-v1";
 const MAX_COMPARE_ITEMS = 3;
 const STORAGE_EVENT = "nova-store-storage-change";
 const EMPTY_SNAPSHOT = "[]";
@@ -46,7 +42,7 @@ function subscribeToStorage(callback: () => void) {
   if (typeof window === "undefined") return () => undefined;
 
   const handleStorage = (event: StorageEvent) => {
-    if (event.key === CART_STORAGE_KEY || event.key === COMPARE_STORAGE_KEY || event.key === FAVORITES_STORAGE_KEY) {
+    if (event.key === CART_STORAGE_KEY || event.key === COMPARE_STORAGE_KEY) {
       memorySnapshots.set(event.key, event.newValue ?? EMPTY_SNAPSHOT);
     } else if (event.key === null) {
       memorySnapshots.clear();
@@ -82,10 +78,6 @@ function getCartSnapshot() {
 
 function getCompareSnapshot() {
   return getSnapshot(COMPARE_STORAGE_KEY);
-}
-
-function getFavoritesSnapshot() {
-  return getSnapshot(FAVORITES_STORAGE_KEY);
 }
 
 function getEmptyServerSnapshot() {
@@ -137,15 +129,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     subscribeToStorage,
     getCompareSnapshot,
     getEmptyServerSnapshot,
-  );
-  const favoritesSnapshot = useSyncExternalStore(
-    subscribeToStorage,
-    getFavoritesSnapshot,
-    getEmptyServerSnapshot,
-  );
-  const favoriteIds = useMemo(
-    () => [...new Set(readArray(favoritesSnapshot).filter((value): value is string => typeof value === "string"))],
-    [favoritesSnapshot],
   );
   const isReady = useSyncExternalStore(
     subscribeToStorage,
@@ -266,21 +249,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [],
   );
 
-  const toggleFavorite = useCallback((productId: string) => {
-    const next = favoriteIds.includes(productId)
-      ? favoriteIds.filter((id) => id !== productId)
-      : [...favoriteIds, productId];
-    writeSnapshot(FAVORITES_STORAGE_KEY, next);
-    return !favoriteIds.includes(productId);
-  }, [favoriteIds]);
-
-  const clearFavorites = useCallback(() => writeSnapshot(FAVORITES_STORAGE_KEY, []), []);
-
   const value = useMemo<StoreContextValue>(
     () => ({
       cart,
       compareIds,
-      favoriteIds,
       isReady,
       addToCart,
       setQuantity,
@@ -289,13 +261,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       toggleCompare,
       removeFromCompare,
       clearCompare,
-      toggleFavorite,
-      clearFavorites,
     }),
     [
       cart,
       compareIds,
-      favoriteIds,
       isReady,
       addToCart,
       setQuantity,
@@ -304,8 +273,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       toggleCompare,
       removeFromCompare,
       clearCompare,
-      toggleFavorite,
-      clearFavorites,
     ],
   );
 

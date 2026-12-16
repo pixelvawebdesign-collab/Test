@@ -1,5 +1,3 @@
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
 "use client";
 
 import Link from "next/link";
@@ -73,7 +71,19 @@ export default function ProductsPage() {
 
   return (
     <main className={styles.page}>
-      <SiteHeader />
+      <header className={styles.header}>
+        <Link className={styles.brand} href="/" aria-label="NOVA، صفحه اصلی">
+          <span>N</span> NOVA
+        </Link>
+        <nav className={styles.nav} aria-label="ناوبری اصلی">
+          <Link href="/">خانه</Link>
+          <Link href="/products" aria-current="page">همه محصولات</Link>
+          <Link href="/search">جست‌وجو</Link>
+          <Link href="/cart">سبد خرید</Link>
+          <Link href="/compare">مقایسه</Link>
+        </nav>
+        <span className={styles.headerNote}>PRODUCT INDEX / 2026</span>
+      </header>
 
       <section className={styles.intro}>
         <p className={styles.kicker}>01 / PRODUCT INDEX</p>
@@ -209,7 +219,10 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <SiteFooter />
+      <footer className={styles.footer}>
+        <Link href="/">NOVA®</Link>
+        <span>INDEPENDENT DIGITAL STORE</span>
+      </footer>
     </main>
   );
 }

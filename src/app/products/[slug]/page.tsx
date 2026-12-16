@@ -1,5 +1,3 @@
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -50,7 +48,21 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
 
   return (
     <main className={styles.page}>
-      <SiteHeader />
+      <header className={styles.header}>
+        <Link className={styles.brand} href="/" aria-label="NOVA، صفحه اصلی">
+          <span>N</span> NOVA
+        </Link>
+        <nav className={styles.nav} aria-label="مسیر صفحه">
+          <Link href="/">خانه</Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/products">محصولات</Link>
+          <Link href="/search">جست‌وجو</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{product.model}</span>
+          <Link href="/cart">سبد خرید</Link>
+          <Link href="/compare">مقایسه</Link>
+        </nav>
+      </header>
 
       <section className={styles.product} aria-labelledby="product-title">
         <div className={styles.media}>
@@ -141,7 +153,10 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
 
       <ProductRecommendations product={product} />
 
-      <SiteFooter />
+      <footer className={styles.footer}>
+        <Link href="/">NOVA®</Link>
+        <span>PRODUCT INFORMATION / SOURCE-LINKED</span>
+      </footer>
     </main>
   );
 }

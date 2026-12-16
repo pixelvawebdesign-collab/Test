@@ -1,5 +1,3 @@
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -110,7 +108,15 @@ export default async function InfoPage({ params }: Props) {
 
   return (
     <main className={styles.page}>
-      <SiteHeader />
+      <header className={styles.header}>
+        <Link className={styles.brand} href="/"><span>N</span> NOVA</Link>
+        <nav className={styles.nav} aria-label="ناوبری">
+          <Link href="/products">کاتالوگ</Link>
+          <Link href="/search">جست‌وجو</Link>
+          <Link href="/cart">سبد خرید</Link>
+          <Link href="/compare">مقایسه</Link>
+        </nav>
+      </header>
 
       <section className={styles.intro}>
         <p className={styles.kicker}>{content.eyebrow}</p>
@@ -218,7 +224,10 @@ export default async function InfoPage({ params }: Props) {
         </section>
       ) : null}
 
-      <SiteFooter />
+      <footer className={styles.footer}>
+        <Link href="/">NOVA®</Link>
+        <span>INDEPENDENT DIGITAL STORE</span>
+      </footer>
     </main>
   );
 }

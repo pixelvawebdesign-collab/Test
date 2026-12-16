@@ -1,5 +1,3 @@
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
 "use client";
 
 import Link from "next/link";
@@ -30,7 +28,14 @@ export default function CartPage() {
 
   return (
     <main className={styles.page}>
-      <SiteHeader />
+      <header className={styles.header}>
+        <Link className={styles.brand} href="/"><span>N</span> NOVA</Link>
+        <nav className={styles.nav} aria-label="ناوبری">
+          <Link href="/products">ادامه خرید</Link>
+          <Link href="/search">جست‌وجو</Link>
+          <Link href="/compare">مقایسه</Link>
+        </nav>
+      </header>
 
       <section className={styles.intro}>
         <p className={styles.kicker}>04 / YOUR SELECTION</p>
@@ -126,7 +131,10 @@ export default function CartPage() {
         </section>
       )}
 
-      <SiteFooter />
+      <footer className={styles.footer}>
+        <Link href="/">NOVA®</Link>
+        <span>LOCAL BROWSER CART / NO CHECKOUT</span>
+      </footer>
     </main>
   );
 }

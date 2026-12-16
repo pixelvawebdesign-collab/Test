@@ -1,5 +1,3 @@
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
 "use client";
 
 import Link from "next/link";
@@ -22,7 +20,14 @@ export default function ComparePage() {
 
   return (
     <main className={styles.page}>
-      <SiteHeader />
+      <header className={styles.header}>
+        <Link className={styles.brand} href="/"><span>N</span> NOVA</Link>
+        <nav className={styles.nav} aria-label="ناوبری">
+          <Link href="/products">کاتالوگ</Link>
+          <Link href="/search">جست‌وجو</Link>
+          <Link href="/cart">سبد خرید</Link>
+        </nav>
+      </header>
 
       <section className={styles.intro}>
         <p className={styles.kicker}>05 / PRODUCT COMPARISON</p>
@@ -105,7 +110,10 @@ export default function ComparePage() {
         </section>
       )}
 
-      <SiteFooter />
+      <footer className={styles.footer}>
+        <Link href="/">NOVA®</Link>
+        <span>LOCAL PRODUCT COMPARISON</span>
+      </footer>
     </main>
   );
 }
