@@ -81,6 +81,7 @@ export default function ProductsPage() {
           <Link href="/search">جست‌وجو</Link>
           <Link href="/cart">سبد خرید</Link>
           <Link href="/compare">مقایسه</Link>
+          <Link href="/account">حساب کاربری</Link>
         </nav>
         <span className={styles.headerNote}>PRODUCT INDEX / 2026</span>
       </header>
