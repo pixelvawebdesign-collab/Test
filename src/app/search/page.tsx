@@ -1,3 +1,5 @@
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
 "use client";
 
 import Link from "next/link";
@@ -143,15 +145,7 @@ export default function SearchPage() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/"><span>N</span> NOVA</Link>
-        <nav className={styles.nav} aria-label="ناوبری">
-          <Link href="/products">کاتالوگ</Link>
-          <Link href="/search" aria-current="page">جست‌وجو</Link>
-          <Link href="/cart">سبد خرید</Link>
-          <Link href="/compare">مقایسه</Link>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <section className={styles.intro}>
         <p className={styles.kicker}>02 / DISCOVER</p>
@@ -238,10 +232,7 @@ export default function SearchPage() {
         )}
       </section>
 
-      <footer className={styles.footer}>
-        <Link href="/">NOVA®</Link>
-        <span>LOCAL SEARCH / NO THIRD-PARTY SERVICE</span>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

@@ -1,3 +1,5 @@
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
 import Link from "next/link";
 import { products } from "@/data/products";
 import type { Product } from "@/types/product";
@@ -29,26 +31,7 @@ const categories = [
 export default function Home() {
   return (
     <main className={styles.main}>
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/" aria-label="NOVA، صفحه اصلی">
-          <span className={styles.brandMark} aria-hidden="true">N</span>
-          <span className={styles.brandName}>NOVA</span>
-        </Link>
-
-        <nav className={styles.navigation} aria-label="ناوبری اصلی">
-          <Link href="/products">همه محصولات</Link>
-          <Link href="/search">جست‌وجو</Link>
-          <Link href="#brands">برندها</Link>
-          <Link href="#categories">دسته‌بندی‌ها</Link>
-          <Link href="#philosophy">رویکرد ما</Link>
-          <Link href="/cart">سبد خرید</Link>
-          <Link href="/compare">مقایسه</Link>
-        </nav>
-
-        <Link className={styles.headerAction} href="/products">
-          کشف مجموعه <span aria-hidden="true">↗</span>
-        </Link>
-      </header>
+      <SiteHeader />
 
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroCopy}>
@@ -181,11 +164,7 @@ export default function Home() {
         <NewsletterForm />
       </section>
 
-      <footer className={styles.footer}>
-        <Link className={styles.footerBrand} href="/" aria-label="NOVA، صفحه اصلی">NOVA<span>®</span></Link>
-        <p>تجربه‌ای سنجیده از دنیای فناوری.</p>
-        <span className={styles.footerMeta}>INDEPENDENT DIGITAL STORE · 2026</span>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
