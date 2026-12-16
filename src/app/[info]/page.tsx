@@ -92,10 +92,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { info } = await params;
   const content = infoPages[info as InfoKey];
 
+  const isPrivateDemoRoute = ["account", "login", "orders", "addresses", "admin"].includes(info);
+
   return content
     ? {
         title: content.title,
         description: content.description,
+        ...(isPrivateDemoRoute ? { robots: { index: false, follow: false } } : {}),
       }
     : { title: "صفحه پیدا نشد" };
 }
