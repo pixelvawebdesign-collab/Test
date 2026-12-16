@@ -1,19 +1,19 @@
 # Frontend Completion Checklist — NOVA / Mobile Accessories Store
 
-This checklist tracks the existing implementation against the approved Persian RTL, light-theme, mobile-first storefront scope. It is intentionally evidence-based: an item is complete only after implementation and verification.
+This checklist tracks the existing implementation against the approved Persian RTL, light-theme, mobile-first storefront scope. It is evidence-based: an item is complete only after implementation and verification.
 
 ## Repository baseline
 
 - [x] Confirm repository: `pixelvawebdesign-collab/Test`.
 - [x] Confirm work branch: `feat/mobile-accessories-frontend-completion`.
-- [x] Confirm default branch is `main`; do not modify it directly.
+- [x] Confirm default branch is `main`; no direct changes were made to it.
 - [x] Confirm stack: Next.js 16 App Router, React 19, TypeScript strict, CSS Modules, Style Dictionary tokens, Storybook 9.
 - [x] Confirm frontend-only scope; no backend, database, authentication service, payments, or real order processing.
 - [x] Confirm no lockfile is committed.
 - [x] Confirm the repository has a static-export GitHub Pages workflow.
-- [x] Add persistent browser-local favorites to the store provider to match the existing product-action components.
+- [x] Implement persistent browser-local favorites to match the existing product-action components.
 - [x] Add the completion branch to the CI push trigger.
-- [ ] Verify the new branch CI run to completion.
+- [x] Verify CI on the completion branch (Run #80).
 
 ## Existing implementation — preserve and verify
 
@@ -29,23 +29,27 @@ This checklist tracks the existing implementation against the approved Persian R
 - [x] Product quick actions for cart, comparison, and favorites.
 - [x] Brand and category archive routes.
 - [x] Editorial routes for about, contact, FAQ, privacy, terms, new arrivals, best-sellers notice, and accessories.
+- [x] Frontend-only account/profile, login demo, orders empty state, browser-local address book, and admin preview routes.
+- [x] Account, login, orders, addresses, and admin demo routes are excluded from search indexing.
 - [x] Contact and newsletter demo forms clearly disclose that they do not submit data.
 - [x] Reduced-motion CSS and visible keyboard focus foundation.
 - [x] Storybook stories for Button, ProductCard, and ProductVisual.
 - [x] Sitemap, robots metadata, icon, and static-export route smoke test.
+- [x] Expose the account route from the primary storefront navigation.
 
 ## Remaining implementation
 
 ### P0 — functional correctness and route coverage
 
-- [ ] Run and fix TypeScript, lint, token generation, static build, route smoke tests, and Storybook build on the completion branch.
-- [ ] Verify favorite add/remove and persistence in the browser after the provider fix.
-- [ ] Add frontend-only account/profile UI.
-- [ ] Add frontend-only sign-in/sign-up UI with clear no-authentication disclaimer.
-- [ ] Add mock orders UI with empty and populated demo states.
-- [ ] Add browser-local address book UI with add/edit/remove validation.
-- [ ] Add mock admin dashboard UI; no privileged access or server operations.
-- [ ] Verify all approved routes and navigation links, including unknown-route behavior.
+- [x] Fix the favorites provider contract mismatch and persist favorite IDs in localStorage.
+- [x] Add the frontend-only account/profile route.
+- [x] Add frontend-only sign-in UI with a clear no-authentication disclaimer.
+- [x] Add mock orders UI with an explicit empty state.
+- [x] Add a browser-local address book with add/edit/remove validation.
+- [x] Add a mock admin dashboard with no privileged access or server operations.
+- [x] Add static route smoke-test coverage for account, login, orders, addresses, and admin.
+- [ ] Verify favorite add/remove and address/profile persistence in a real browser session.
+- [ ] Verify every approved route and navigation link, including unknown-route behavior, in browser QA.
 
 ### P1 — shopping experience completeness
 
@@ -53,7 +57,7 @@ This checklist tracks the existing implementation against the approved Persian R
 - [ ] Add the approved mobile filter drawer or an equivalent accessible mobile interaction.
 - [ ] Review sort modes and ensure labels accurately describe the actual ordering.
 - [ ] Review pagination/progressive listing behavior and reset behavior after filter changes.
-- [ ] Add consistent global navigation and footer links across all routes.
+- [ ] Consolidate repeated page headers/footers into shared layout components where this can be done without regressions.
 - [ ] Verify all button/link targets and remove any dead controls.
 - [ ] Verify cart and comparison behavior at the three-product limit and across browser reloads/tabs.
 - [ ] Add clear loading, empty, validation, and error states where appropriate.
@@ -68,6 +72,7 @@ This checklist tracks the existing implementation against the approved Persian R
 
 ### P2 — quality, accessibility, and performance
 
+- [x] Run branch CI: dependency install, ESLint, TypeScript, token generation, static production build, static route smoke tests, and Storybook build all passed.
 - [ ] Add component/unit tests for store state, product actions, filters, search, forms, and reusable UI.
 - [ ] Add Playwright end-to-end coverage for the core shopping journeys and responsive navigation.
 - [ ] Add automated axe scans and manually inspect keyboard/screen-reader behavior.
@@ -82,13 +87,22 @@ This checklist tracks the existing implementation against the approved Persian R
 
 | Check | Status | Evidence |
 |---|---|---|
-| Repository/branch audit | Complete | GitHub repository tree and branch metadata inspected |
-| Favorites provider mismatch | Fixed in branch | Commit `35bd266ff88d6e1d24b9fdd4590741266fb63405` |
-| CI branch trigger | Fixed in branch | Commit `d33016d431960b703a8727b2bc2f8041f38ac9dc` |
-| CI validation run | Pending at checklist creation | Run ID `49825747520` |
-| Local browser QA | Not run | No local checkout/browser session available in this execution |
+| Repository/branch audit | Complete | GitHub tree and branch metadata inspected |
+| Favorites provider mismatch | Fixed | `35bd266ff88d6e1d24b9fdd4590741266fb63405` |
+| CI branch trigger | Fixed | `d33016d431960b703a8727b2bc2f8041f38ac9dc` |
+| Account and admin demo routes | Implemented | `4d3e366efcecbe7ac4f2712c9484a2a097524e65` |
+| Static route smoke coverage | Updated | `d415a728704f3f5448f4d46659f53be889587099` |
+| Lint | Passed | Run #80, job `quality` |
+| TypeScript | Passed | Run #80, job `quality` |
+| Token generation | Passed | Run #80, job `quality` |
+| Static production build | Passed | Run #80, job `quality` |
+| Static route smoke tests | Passed | Run #80, job `quality` |
+| Storybook build | Passed | Run #80, job `quality` |
+| Browser interaction QA | Not run | No browser automation session used |
 | Accessibility audit | Not run | No axe/runtime report yet |
 | Performance audit | Not run | No Lighthouse/Core Web Vitals report yet |
+
+CI evidence: https://github.com/pixelvawebdesign-collab/Test/actions/runs/49826715203
 
 ## Scope guardrails
 
