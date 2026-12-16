@@ -78,7 +78,7 @@ function toProduct(item: GenericAsset): Product {
     },
     imageSource: {
       label: `Mint — ${titleFa} transparent PNG`,
-      url: "https://mint.gg/free-3d-models/png/collection/tech-and-office-electronics",
+      url: page,
       license: "CC0 1.0 Universal. Mint states that these 1200 × 1200 PNG cutouts may be used, modified and redistributed commercially without attribution. Generic 3D reference render; not a photograph of a specific manufacturer model.",
       dimensions: "1200 × 1200 px, transparent background",
     },
