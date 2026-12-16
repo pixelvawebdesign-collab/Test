@@ -13,18 +13,18 @@
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-text-secondary);
-  font-size: 9px;
+  font-size: 10px;
   cursor: pointer;
 }
 
 .actions button:first-child {
-  border-color: rgb(168 232 216 / 35%);
+  border-color: rgb(37 99 235 / 35%);
   color: var(--color-accent-primary);
 }
 
 .actions button[aria-pressed="true"] {
   border-color: var(--color-accent-primary);
-  background: rgb(168 232 216 / 8%);
+  background: rgb(37 99 235 / 8%);
 }
 
 .actions button:hover {

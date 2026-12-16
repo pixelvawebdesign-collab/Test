@@ -6,13 +6,14 @@ import { useStore } from "./store-provider";
 import styles from "./product-actions.module.css";
 
 export function ProductActions({ product }: { product: Product }) {
-  const { addToCart, compareIds, toggleCompare } = useStore();
+  const { addToCart, compareIds, toggleCompare, favoriteIds, toggleFavorite } = useStore();
   const [selectedVariantId, setSelectedVariantId] = useState(product.variants[0]?.id ?? "");
   const [selectedColor, setSelectedColor] = useState(product.colors[0] ?? "");
   const [quantity, setQuantity] = useState(1);
   const [message, setMessage] = useState("");
 
   const isCompared = compareIds.includes(product.id);
+  const isFavorite = favoriteIds.includes(product.id);
 
   function handleAdd() {
     addToCart({
@@ -22,6 +23,11 @@ export function ProductActions({ product }: { product: Product }) {
       quantity,
     });
     setMessage(`${quantity} عدد از محصول به سبد نمایشی اضافه شد.`);
+  }
+
+  function handleFavorite() {
+    const added = toggleFavorite(product.id);
+    setMessage(added ? "محصول به علاقه‌مندی‌ها اضافه شد." : "محصول از علاقه‌مندی‌ها حذف شد.");
   }
 
   function handleCompare() {
@@ -94,6 +100,14 @@ export function ProductActions({ product }: { product: Product }) {
       <div className={styles.buttons}>
         <button className={styles.addButton} type="button" onClick={handleAdd}>
           افزودن به سبد نمایشی
+        </button>
+        <button
+          className={styles.favoriteButton}
+          type="button"
+          aria-pressed={isFavorite}
+          onClick={handleFavorite}
+        >
+          {isFavorite ? "♥ ذخیره‌شده" : "♡ افزودن به علاقه‌مندی‌ها"}
         </button>
         <button
           className={styles.compareButton}
