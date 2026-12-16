@@ -68,7 +68,8 @@ Chromatic publishing is optional and requires a user-created project plus the `C
 ## Implemented frontend scope
 
 - NOVA visual identity, Persian RTL homepage and responsive layout foundation.
-- Typed local catalog across Apple, Samsung, Xiaomi, Google, OnePlus, Nothing and CMF.
+- Typed catalog across Apple, Samsung, Xiaomi, Google, OnePlus, Nothing and CMF, plus 32 unbranded reference listings across smartphones, tablets, wearables, audio, cameras, computers, gaming, networking and displays.
+- 32 transparent 1200 × 1200 PNG cutouts from Mint's CC0 1.0 library. They are generic 3D renders, not manufacturer-specific product photographs, and are clearly labeled in the catalog.
 - Search, keyboard-accessible suggestions, recent searches, brand/category/color filters, sorting and progressive catalog listing.
 - Brand/category archives, product detail pages and metadata.
 - Local cart with variant/color selection, quantity changes, remove/clear actions and localStorage persistence.
@@ -83,8 +84,8 @@ Chromatic publishing is optional and requires a user-created project plus the `C
 - This build is frontend-only. It does not accept or process real orders, payments, contact messages or newsletter subscriptions.
 - Prices and availability are intentionally unknown; no commercial totals or stock claims are fabricated.
 - Manufacturer-specific products still require exact model/colour-matched imagery before they can be represented as photographed product listings. Generic CC0 reference renders must not be assigned to Apple/Samsung/Xiaomi model records.
-- The CC0 PNGs are loaded from Mint's image host at runtime; they are not yet copied into this repository's local `public/` directory.
-- External image hosting and redistribution rights must be verified before adding assets to a commercial release. A source link alone is not proof of permission.
+- The generic PNGs are loaded from Mint's image host at runtime; they are not yet copied into this repository's local `public/` directory. Mint's collection states CC0 1.0, including commercial use and redistribution.
+- Exact product-specific photos for the Apple, Samsung, Xiaomi and other named manufacturer listings still need matching, rights-cleared assets. Do not assign a generic render to one of these models.
 - Privacy and terms pages are explicitly marked as drafts and require legal review before operating a commercial service.
 - Runtime axe scans and manual screen-reader/keyboard testing across the complete journey remain outstanding.
 - Chromatic baselines and Lighthouse/Core Web Vitals measurements have not been completed.
@@ -93,7 +94,7 @@ Chromatic publishing is optional and requires a user-created project plus the `C
 
 ## Product media integrity
 
-A filename or asset-page title alone is not proof of model, color, generation or usage rights. Verify each asset visually and record its source and license before production use. Never represent a generic 3D model as an exact device.
+Generic Mint images are CC0 1.0 cutouts and are only used for unbranded reference listings. Their source page, direct model page, dimensions and license are recorded in product data. A generic render is never represented as an exact Apple, Samsung, Xiaomi or other manufacturer device. Branded model records still require exact model/colour matching and confirmed usage rights.
 
 ## Project isolation
 
