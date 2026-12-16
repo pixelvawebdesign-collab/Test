@@ -1,66 +1,115 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import type { FormEvent } from "react";
+import Link from "next/link";
 import styles from "./account-panels.module.css";
 
 type PanelKind = "account" | "login" | "orders" | "addresses" | "admin";
 type Address = { id: string; title: string; recipient: string; city: string; details: string; postalCode: string };
+type Profile = { name: string; email: string; phone: string };
+
 const ADDRESS_KEY = "nova-demo-addresses-v1";
 const PROFILE_KEY = "nova-demo-profile-v1";
+const DEMO_STORAGE_EVENT = "nova-demo-storage-change";
+
+function subscribeToDemoStorage(callback: () => void) {
+  if (typeof window === "undefined") return () => undefined;
+  window.addEventListener("storage", callback);
+  window.addEventListener(DEMO_STORAGE_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(DEMO_STORAGE_EVENT, callback);
+  };
+}
+
+function getProfileSnapshot() {
+  try {
+    return window.localStorage.getItem(PROFILE_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function getAddressSnapshot() {
+  try {
+    return window.localStorage.getItem(ADDRESS_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function getServerSnapshot() {
+  return "";
+}
+
+function writeDemoSnapshot(key: string, value: unknown) {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+    window.dispatchEvent(new Event(DEMO_STORAGE_EVENT));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function parseProfile(snapshot: string): Profile {
+  try {
+    const parsed: unknown = JSON.parse(snapshot);
+    if (typeof parsed !== "object" || parsed === null) {
+      return { name: "", email: "", phone: "" };
+    }
+    const value = parsed as Record<string, unknown>;
+    return {
+      name: typeof value.name === "string" ? value.name : "",
+      email: typeof value.email === "string" ? value.email : "",
+      phone: typeof value.phone === "string" ? value.phone : "",
+    };
+  } catch {
+    return { name: "", email: "", phone: "" };
+  }
+}
+
+function parseAddresses(snapshot: string): Address[] {
+  try {
+    const parsed: unknown = JSON.parse(snapshot);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((item): item is Address =>
+      typeof item === "object" && item !== null &&
+      typeof (item as Address).id === "string" &&
+      typeof (item as Address).title === "string" &&
+      typeof (item as Address).recipient === "string" &&
+      typeof (item as Address).city === "string" &&
+      typeof (item as Address).details === "string" &&
+      typeof (item as Address).postalCode === "string"
+    );
+  } catch {
+    return [];
+  }
+}
 
 export function AccountPanels({ kind }: { kind: PanelKind }) {
-  const [ready, setReady] = useState(false);
+  const profileSnapshot = useSyncExternalStore(subscribeToDemoStorage, getProfileSnapshot, getServerSnapshot);
+  const addressesSnapshot = useSyncExternalStore(subscribeToDemoStorage, getAddressSnapshot, getServerSnapshot);
+  const ready = useSyncExternalStore(subscribeToDemoStorage, () => true, () => false);
+  const profile = useMemo(() => parseProfile(profileSnapshot), [profileSnapshot]);
+  const addresses = useMemo(() => parseAddresses(addressesSnapshot), [addressesSnapshot]);
   const [message, setMessage] = useState("");
-  const [profile, setProfile] = useState({ name: "", email: "", phone: "" });
-  const [addresses, setAddresses] = useState<Address[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [address, setAddress] = useState({ title: "", recipient: "", city: "", details: "", postalCode: "" });
   const [loginEmail, setLoginEmail] = useState("");
 
-  useEffect(() => {
-    try {
-      const savedProfile = window.localStorage.getItem(PROFILE_KEY);
-      const savedAddresses = window.localStorage.getItem(ADDRESS_KEY);
-      if (savedProfile) {
-        const parsed: unknown = JSON.parse(savedProfile);
-        if (typeof parsed === "object" && parsed !== null) {
-          const value = parsed as Record<string, unknown>;
-          setProfile({
-            name: typeof value.name === "string" ? value.name : "",
-            email: typeof value.email === "string" ? value.email : "",
-            phone: typeof value.phone === "string" ? value.phone : "",
-          });
-        }
-      }
-      if (savedAddresses) {
-        const parsed: unknown = JSON.parse(savedAddresses);
-        if (Array.isArray(parsed)) {
-          setAddresses(parsed.filter((item): item is Address =>
-            typeof item === "object" && item !== null &&
-            typeof (item as Address).id === "string" &&
-            typeof (item as Address).title === "string" &&
-            typeof (item as Address).recipient === "string" &&
-            typeof (item as Address).city === "string" &&
-            typeof (item as Address).details === "string" &&
-            typeof (item as Address).postalCode === "string"
-          ));
-        }
-      }
-    } catch {
-      setMessage("بازیابی اطلاعات محلی ممکن نشد؛ می‌توانید دوباره آن‌ها را وارد کنید.");
-    }
-    setReady(true);
-  }, []);
+  function changeProfile(field: keyof Profile, value: string) {
+    writeDemoSnapshot(PROFILE_KEY, { ...profile, [field]: value });
+  }
 
   function saveProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    try {
-      window.localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-      setMessage("اطلاعات نمایشی پروفایل در همین مرورگر ذخیره شد.");
-    } catch {
-      setMessage("ذخیره‌سازی در این مرورگر در دسترس نیست.");
-    }
+    setMessage(
+      writeDemoSnapshot(PROFILE_KEY, profile)
+        ? "اطلاعات نمایشی پروفایل در همین مرورگر ذخیره شد."
+        : "ذخیره‌سازی در این مرورگر در دسترس نیست.",
+    );
   }
 
   function saveAddress(event: FormEvent<HTMLFormElement>) {
@@ -68,26 +117,22 @@ export function AccountPanels({ kind }: { kind: PanelKind }) {
     const next = editingId
       ? addresses.map((item) => item.id === editingId ? { ...address, id: editingId } : item)
       : [...addresses, { ...address, id: String(Date.now()) }];
-    try {
-      window.localStorage.setItem(ADDRESS_KEY, JSON.stringify(next));
-      setAddresses(next);
-      setAddress({ title: "", recipient: "", city: "", details: "", postalCode: "" });
-      setEditingId(null);
-      setMessage("نشانی در همین مرورگر ذخیره شد.");
-    } catch {
+    if (!writeDemoSnapshot(ADDRESS_KEY, next)) {
       setMessage("ذخیره‌سازی نشانی در این مرورگر ممکن نشد.");
+      return;
     }
+    setAddress({ title: "", recipient: "", city: "", details: "", postalCode: "" });
+    setEditingId(null);
+    setMessage("نشانی در همین مرورگر ذخیره شد.");
   }
 
   function removeAddress(id: string) {
     const next = addresses.filter((item) => item.id !== id);
-    try {
-      window.localStorage.setItem(ADDRESS_KEY, JSON.stringify(next));
-      setAddresses(next);
-      setMessage("نشانی حذف شد.");
-    } catch {
-      setMessage("حذف نشانی ممکن نشد.");
-    }
+    setMessage(
+      writeDemoSnapshot(ADDRESS_KEY, next)
+        ? "نشانی حذف شد."
+        : "حذف نشانی ممکن نشد.",
+    );
   }
 
   if (kind === "login") {
@@ -177,14 +222,14 @@ export function AccountPanels({ kind }: { kind: PanelKind }) {
       <p>اطلاعات زیر فقط در مرورگر فعلی ذخیره می‌شوند و به حساب کاربری یا سرور متصل نیستند.</p>
       {!ready ? <p role="status">در حال بازیابی پروفایل…</p> : null}
       <form className={styles.form} onSubmit={saveProfile}>
-        <label>نام و نام خانوادگی<input required value={profile.name} onChange={(event) => setProfile({ ...profile, name: event.target.value })} /></label>
-        <label>ایمیل<input type="email" autoComplete="email" required value={profile.email} onChange={(event) => setProfile({ ...profile, email: event.target.value })} /></label>
-        <label>شماره تماس<input type="tel" autoComplete="tel" value={profile.phone} onChange={(event) => setProfile({ ...profile, phone: event.target.value })} /></label>
+        <label>نام و نام خانوادگی<input required value={profile.name} onChange={(event) => changeProfile("name", event.target.value)} /></label>
+        <label>ایمیل<input type="email" autoComplete="email" required value={profile.email} onChange={(event) => changeProfile("email", event.target.value)} /></label>
+        <label>شماره تماس<input type="tel" autoComplete="tel" value={profile.phone} onChange={(event) => changeProfile("phone", event.target.value)} /></label>
         <button type="submit">ذخیره محلی پروفایل</button>
       </form>
       <p className={styles.status} role="status" aria-live="polite">{message}</p>
       <div className={styles.links}>
-        <a href="/login">ورود نمایشی</a><a href="/orders">سفارش‌ها</a><a href="/addresses">نشانی‌ها</a>
+        <Link href="/login">ورود نمایشی</Link><Link href="/orders">سفارش‌ها</Link><Link href="/addresses">نشانی‌ها</Link>
       </div>
     </section>
   );
