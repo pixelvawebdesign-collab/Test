@@ -79,9 +79,6 @@ export function ProductQuickView({ product }: { product: Product }) {
         aria-labelledby={titleId}
         onClose={() => setOpen(false)}
         onCancel={() => setOpen(false)}
-        onClick={(event) => {
-          if (event.target === dialogRef.current) closeDialog();
-        }}
       >
         <div className={styles.content}>
           <div className={styles.dialogHeader}>
@@ -89,7 +86,6 @@ export function ProductQuickView({ product }: { product: Product }) {
             <button
               className={styles.close}
               type="button"
-              autoFocus
               aria-label="بستن نمایش سریع"
               onClick={closeDialog}
             >
