@@ -113,6 +113,94 @@
       "source_page": "https://www.mi.com/global/product/xiaomi-18-pro/",
       "source_image_url": "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-18-pro/pc/bg-screen04-v2.jpg",
       "source_description": "Xiaomi Global official Xiaomi 18 Pro product-family image showing the four actual colour finishes; background will be removed and the multi-device composition retained."
+    },
+    {
+      "id": "apple-iphone-18-pro",
+      "brand": "Apple",
+      "model": "iPhone 18 Pro",
+      "source_page": "https://www.apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/",
+      "source_image_url": "https://www.apple.com/newsroom/images/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/article/Apple-iPhone-18-Pro-2up-260909_inline.jpg.large.jpg",
+      "source_description": "Apple Newsroom official iPhone 18 Pro and Pro Max product pair."
+    },
+    {
+      "id": "apple-ipad-pro-m5",
+      "brand": "Apple",
+      "model": "iPad Pro M5",
+      "source_page": "https://www.apple.com/newsroom/2025/10/apple-introduces-the-powerful-new-ipad-pro-with-the-m5-chip/",
+      "source_image_url": "https://www.apple.com/newsroom/images/2025/10/apple-introduces-the-powerful-new-ipad-pro-with-the-m5-chip/article/Apple-iPad-Pro-hero-251015_big.jpg.large.jpg",
+      "source_description": "Apple Newsroom official iPad Pro M5 product image."
+    },
+    {
+      "id": "xiaomi-pad-8",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Pad 8",
+      "source_page": "https://www.mi.com/global/product/xiaomi-pad-8/",
+      "source_image_url": "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-pad-8/pc/75fc9fca03c3ab144790185c728288c8.jpg",
+      "source_description": "Xiaomi Global official Xiaomi Pad 8 product image."
+    },
+    {
+      "id": "google-pixel-11-pro",
+      "brand": "Google",
+      "model": "Pixel 11 Pro",
+      "source_page": "https://blog.google/products-and-platforms/devices/pixel/google-pixel-11-pro-xl/",
+      "source_image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Pixel-11ProXL_Family-Shot.width-1200.format-webp.webp",
+      "source_description": "Google official Pixel 11 Pro and Pro XL family product image."
+    },
+    {
+      "id": "google-pixel-watch-5",
+      "brand": "Google",
+      "model": "Pixel Watch 5",
+      "source_page": "https://store.google.com/de/product/pixel_watch_5?hl=de",
+      "source_image_url": "https://lh3.googleusercontent.com/xbsNDU8k4Pl2k5mKm09B_SWX4Xbe1-HHPuTxSNTygrDhe-ClA2GltQgaBqs40FRk05zFKFq4iLdL08F0ZRAljoyJe1RmUdzpSp8=w1604-h1224-rw-nu",
+      "source_description": "Google Store official Pixel Watch 5 product image."
+    },
+    {
+      "id": "google-pixel-buds-pro-2",
+      "brand": "Google",
+      "model": "Pixel Buds Pro 2",
+      "source_page": "https://store.google.com/de/product/pixel_buds_pro_2?hl=de",
+      "source_image_url": "https://storage.googleapis.com/mannequin/blobs/e932927efbc731a673c47633cec68e973afa9801e89d327df7175043b0e5b4e7.svg",
+      "source_description": "Google Store official Pixel Buds Pro 2 product image (SVG)."
+    },
+    {
+      "id": "oneplus-pad-3",
+      "brand": "OnePlus",
+      "model": "OnePlus Pad 3",
+      "source_page": "https://www.oneplus.com/us/press/press-release/oneplus-launches-its-flagship-android-tablet-oneplus-pad3-in-the-united-states-and-canada",
+      "source_image_url": "https://www.oneplus.com/content/dam/oneplus/press/press-release/pad3-1.png",
+      "source_description": "OnePlus official Pad 3 press-release product image."
+    },
+    {
+      "id": "oneplus-watch-3",
+      "brand": "OnePlus",
+      "model": "OnePlus Watch 3",
+      "source_page": "https://www.oneplus.com/us/press/press-release/oneplus-unveils-its-latest-flagship-smartwatch-oneplus-watch-3",
+      "source_image_url": "https://www.oneplus.com/content/dam/oneplus/press/press-release/watch3-1.png",
+      "source_description": "OnePlus official Watch 3 press-release product image."
+    },
+    {
+      "id": "oneplus-15",
+      "brand": "OnePlus",
+      "model": "OnePlus 15",
+      "source_page": "https://www.technopolis.bg/en/Smartfoni-i-mobilni-telefoni/Smartfon-GSM--ONEPLUS-15-SAND/p/509337",
+      "source_image_url": "https://api.technopolis.bg/medias/Product-zoom-509337.jpg?context=bWFzdGVyfHJvb3R8MzA4NTQwfGltYWdlL2pwZWd8YURreUwyZzBZUzgxTURZNU5qWXlNVGMxTWpNMU1DOVFjbTlrZFdOMExYcHZiMjFmTlRBNU16TTNMbXB3Wnd8NTYxMjdlZDMzNDJmNzMyMWViN2ExMGU3OGNkZmY0MWI5MTk1MWQ4NGRjNGY4ZWM2ZjFiOTg4",
+      "source_description": "Technopolis product listing photo of the OnePlus 15 front and rear."
+    },
+    {
+      "id": "apple-iphone-18-pro-max",
+      "brand": "Apple",
+      "model": "iPhone 18 Pro Max",
+      "source_page": "https://www.apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/",
+      "source_image_url": "https://www.apple.com/newsroom/images/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/article/Apple-iPhone-18-Pro-2up-260909_inline.jpg.large.jpg",
+      "source_description": "Apple Newsroom official iPhone 18 Pro and Pro Max product pair."
+    },
+    {
+      "id": "apple-iphone-11-pro-max",
+      "brand": "Apple",
+      "model": "iPhone 11 Pro Max",
+      "source_page": "https://www.zoomit.ir/product/apple-iphone-11-pro-max/",
+      "source_image_url": "https://image.similarpng.com/file/similarpng/very-thumbnail/2021/08/IPhone-11-pro-Max-SG-2-on-transparent-background-PNG.png",
+      "source_description": "Transparent product image already referenced by the iPhone catalog."
     }
   ]
 }

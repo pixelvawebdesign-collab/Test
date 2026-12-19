@@ -288,7 +288,7 @@ function toProduct(item: GenericAsset): Product {
   const page = mintPage(item.asset);
   const usesTransparentCutout = item.hasTransparentCutout !== false && !item.imageUrl;
   const image = item.imageUrl ?? mintImage(item.asset, item.updated);
-  const gallery = item.gallery?.length ? item.gallery : [image];
+  const gallery = item.gallery?.length ? item.gallery : mintAngles(item.asset);
   const titleFa = item.title;
   const assetLicense =
     "CC0 1.0 Universal. Mint publishes this generic 3D model and its included textures for commercial use, modification and redistribution without attribution. This is an unbranded reference asset and does not represent a specific manufacturer device.";
