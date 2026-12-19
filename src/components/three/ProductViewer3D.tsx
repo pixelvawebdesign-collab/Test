@@ -49,7 +49,7 @@ export function ProductViewer3D({ product }: { product: Product }) {
   const reducedMotion = usePrefersReducedMotion();
   const model = product.model3d;
   const hasVerifiedModel = Boolean(
-    model?.url.trim() && model.sourceUrl.trim() && model.license.trim(),
+    model && model.url.trim() && model.sourceUrl.trim() && model.license.trim(),
   );
   const variants = model?.materialVariants ?? [];
   const hotspots = model?.hotspots ?? [];
