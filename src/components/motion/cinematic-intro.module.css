@@ -10,7 +10,7 @@
     radial-gradient(circle at 50% 100%, rgb(168 232 216 / 8%), transparent 34rem),
     #070d16;
   color: #f8fafc;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .overlay::before,
