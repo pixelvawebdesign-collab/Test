@@ -7,6 +7,8 @@ import { HeroSceneSlot } from "@/components/three/HeroSceneSlot";
 import { RecentlyViewedProducts } from "@/components/product/product-recommendations";
 import { CategorySceneSlot } from "@/components/three/CategorySceneSlot";
 import type { ProductCategory } from "@/types/product";
+import { MotionReveal, MotionSection } from "@/components/motion/motion-reveal";
+import { MagneticLink } from "@/components/motion/magnetic-link";
 import styles from "./page.module.css";
 
 const brands = [
@@ -63,7 +65,7 @@ export default function Home() {
         </Link>
       </header>
 
-      <section className={styles.hero} aria-labelledby="hero-title">
+      <MotionSection className={styles.hero} aria-labelledby="hero-title" reveal={false}>
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>CURATED TECHNOLOGY · 2026</p>
           <h1 id="hero-title">
@@ -75,9 +77,9 @@ export default function Home() {
             مهندسی و تجربه‌ی روزمره در کنار هم قرار می‌گیرند.
           </p>
           <div className={styles.heroActions}>
-            <Link className={styles.primaryAction} href="/products">
+            <MagneticLink className={styles.primaryAction} href="/products">
               کشف دسته‌بندی‌ها <span aria-hidden="true">↗</span>
-            </Link>
+            </MagneticLink>
             <Link className={styles.textAction} href="/products">
               برندهای منتخب
             </Link>
@@ -106,9 +108,9 @@ export default function Home() {
           </div>
           <div className={styles.stageIndex}>N° 01</div>
         </div>
-      </section>
+      </MotionSection>
 
-      <section className={styles.brandSection} id="brands" aria-labelledby="brands-title">
+      <MotionSection className={styles.brandSection} id="brands" aria-labelledby="brands-title">
         <div className={styles.sectionIntro}>
           <p className={styles.sectionKicker}>01 / BRAND UNIVERSE</p>
           <h2 id="brands-title">نام‌های شناخته‌شده، <span>انتخاب‌های دقیق.</span></h2>
@@ -118,9 +120,9 @@ export default function Home() {
             <Link className={styles.brandItem} href={`/brands/${brand.slug}`} key={brand.slug}>{brand.name}</Link>
           ))}
         </div>
-      </section>
+      </MotionSection>
 
-      <section className={styles.categorySection} id="categories" aria-labelledby="categories-title">
+      <MotionSection className={styles.categorySection} id="categories" aria-labelledby="categories-title">
         <div className={styles.sectionHeading}>
           <div>
             <p className={styles.sectionKicker}>02 / EXPLORE BY CATEGORY</p>
@@ -134,7 +136,8 @@ export default function Home() {
 
         <div className={styles.categoryGrid}>
           {categories.map((category) => (
-            <article className={styles.categoryCard} key={category.number}>
+            <MotionReveal className={styles.categoryReveal} key={category.number} delay={Number(category.number) * 0.025}>
+            <article className={styles.categoryCard}>
               <Link className={styles.categoryLink} href={`/categories/${category.slug}`}>
               <div className={styles.categoryTop}>
                 <span>{category.number}</span>
@@ -148,11 +151,12 @@ export default function Home() {
               </div>
               </Link>
             </article>
+            </MotionReveal>
           ))}
         </div>
-      </section>
+      </MotionSection>
 
-      <section className={styles.featuredSection} aria-labelledby="featured-title">
+      <MotionSection className={styles.featuredSection} aria-labelledby="featured-title">
         <div className={styles.featuredHeading}>
           <div>
             <p className={styles.sectionKicker}>03 / SELECTED OBJECTS</p>
@@ -161,15 +165,17 @@ export default function Home() {
           <Link href="/products">مشاهده همه محصولات <span aria-hidden="true">↗</span></Link>
         </div>
         <div className={styles.featuredGrid}>
-          {featuredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {featuredProducts.map((product, index) => (
+            <MotionReveal className={styles.featuredReveal} key={product.id} delay={index * 0.06}>
+              <ProductCard product={product} />
+            </MotionReveal>
           ))}
         </div>
-      </section>
+      </MotionSection>
 
       <RecentlyViewedProducts />
 
-      <section className={styles.philosophySection} id="philosophy" aria-labelledby="philosophy-title">
+      <MotionSection className={styles.philosophySection} id="philosophy" aria-labelledby="philosophy-title">
         <div className={styles.philosophyVisual} aria-hidden="true">
           <div className={styles.philosophyRing} />
           <div className={styles.philosophyCore} />
@@ -187,16 +193,16 @@ export default function Home() {
             ادامه‌ی کشف <span aria-hidden="true">↗</span>
           </Link>
         </div>
-      </section>
+      </MotionSection>
 
-      <section className={styles.newsletterSection} aria-labelledby="newsletter-title">
+      <MotionSection className={styles.newsletterSection} aria-labelledby="newsletter-title">
         <div>
           <p className={styles.sectionKicker}>04 / STAY IN THE LOOP</p>
           <h2 id="newsletter-title">تازه‌های دنیای فناوری، <span>بدون شلوغی.</span></h2>
           <p>این فرم در این نسخه نمایشی است و اطلاعاتی ارسال یا ذخیره نمی‌کند.</p>
         </div>
         <NewsletterForm />
-      </section>
+      </MotionSection>
 
       <footer className={styles.footer}>
         <Link className={styles.footerBrand} href="/" aria-label="NOVA، صفحه اصلی">NOVA<span>®</span></Link>
