@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedOn": "2026-12-16",
+  "generatedOn": "2026-12-19",
   "output": {
     "directory": "public/images/products",
     "format": "PNG",
@@ -97,6 +97,22 @@
       "source_page": "https://www.mi.com/global/product/xiaomi-watch-5/",
       "source_image_url": "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-watch-5/pc/41f7422d635a28113000438c1d8ae863.jpg",
       "source_description": "Xiaomi Global product-page hero image for Xiaomi Watch 5."
+    },
+    {
+      "id": "samsung-galaxy-watch9",
+      "brand": "Samsung",
+      "model": "Galaxy Watch9",
+      "source_page": "https://www.samsungmobilepress.com/media-assets/galaxy-watch9/",
+      "source_image_url": "https://api.samsungmobilepress.com/file/B6541C71FBAB963EA4357C0D72D159FF8BF07CFDAF928D0DB5AE29B117BA8EF102FBC771C6613441E3614D452350FBA3ED86182E6D47A4577E87331CF4D9969FBB00785EABAD8794D0DA1A476227E1B6E6FFDAFBCFF3148A14079DB17BC3C396CD144912DAA1EFABBCFDC4EADAE4DCD7C23C123A2C324C53C2EFEE971C2F78744BBD9B931D0CFC3A0ED31EC44947E339",
+      "source_description": "Samsung Mobile Press official Galaxy Watch9 product front image; verified manufacturer media asset."
+    },
+    {
+      "id": "xiaomi-18-pro",
+      "brand": "Xiaomi",
+      "model": "Xiaomi 18 Pro",
+      "source_page": "https://www.mi.com/global/product/xiaomi-18-pro/",
+      "source_image_url": "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-18-pro/pc/bg-screen04-v2.jpg",
+      "source_description": "Xiaomi Global official Xiaomi 18 Pro product-family image showing the four actual colour finishes; background will be removed and the multi-device composition retained."
     }
   ]
 }

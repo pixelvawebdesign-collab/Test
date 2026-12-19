@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   process-product-images:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/feat/mobile-accessories-frontend-completion' && contains(github.event.head_commit.message, '[process-product-images]')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[process-product-images]')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
