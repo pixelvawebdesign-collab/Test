@@ -73,9 +73,10 @@ test("mobile navigation is available at a narrow viewport", async ({ page }) => 
 
 test("product detail image supports an accessible zoom dialog", async ({ page }) => {
   await page.goto("./products/apple-watch-series-12/");
+  await page.waitForLoadState("networkidle");
   const zoomButton = page.getByRole("button", { name: /بزرگ‌نمایی تصویر/ }).first();
   await expect(zoomButton).toBeVisible();
-  await zoomButton.click({ force: true, timeout: 15000 });
+  await zoomButton.click({ timeout: 15000 });
   await expect(page.getByRole("dialog", { name: /نمایش بزرگ تصویر/ })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog", { name: /نمایش بزرگ تصویر/ })).not.toBeVisible();
