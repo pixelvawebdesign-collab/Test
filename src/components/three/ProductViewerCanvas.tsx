@@ -264,7 +264,7 @@ function ControlsBridge({
 
 const lightingOptions: Record<
   Product3DLightingPreset,
-  { environment: "studio" | "apartment" | "sunset"; intensity: number }
+  { environment: "studio" | "apartment" | "night"; intensity: number }
 > = {
   studio: { environment: "studio", intensity: 0.72 },
   soft: { environment: "apartment", intensity: 0.55 },
