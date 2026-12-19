@@ -21,6 +21,7 @@ function resolveModelUrl(url: string) {
 export function ProductViewer3D({ product }: { product: Product }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
+  const [autoRotate, setAutoRotate] = useState(false);
   const hasVerifiedModel = Boolean(product.model3d?.url && product.model3d.sourceUrl && product.model3d.license);
 
   useEffect(() => {
@@ -55,11 +56,24 @@ export function ProductViewer3D({ product }: { product: Product }) {
   return (
     <div ref={containerRef} className={styles.viewer}>
       {hasVerifiedModel && inView ? (
-        <ProductViewerCanvas
-          key={product.model3d!.url}
-          modelUrl={resolveModelUrl(product.model3d!.url)}
-          fallback={imageFallback}
-        />
+        <>
+          <ProductViewerCanvas
+            key={product.model3d!.url}
+            modelUrl={resolveModelUrl(product.model3d!.url)}
+            fallback={imageFallback}
+            autoRotate={autoRotate}
+          />
+          <div className={styles.viewerControls}>
+            <button
+              type="button"
+              className={styles.controlButton}
+              aria-pressed={autoRotate}
+              onClick={() => setAutoRotate((value) => !value)}
+            >
+              {autoRotate ? "توقف چرخش خودکار" : "چرخش خودکار"}
+            </button>
+          </div>
+        </>
       ) : (
         imageFallback
       )}
