@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import { brandLabels, categoryLabels, products } from "@/data/products";
 import type { ProductBrand, ProductCategory } from "@/types/product";
 import { ProductCard } from "@/components/product/product-card";
 import styles from "./page.module.css";
+
+const RECENT_SEARCH_KEY = "nova-search-history-v1";
 
 type Suggestion = {
   id: string;
@@ -24,6 +26,18 @@ export default function SearchPage() {
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [recentQueries, setRecentQueries] = useState<string[]>([]);
+
+  useEffect(() => {
+    try {
+      const value: unknown = JSON.parse(window.localStorage.getItem(RECENT_SEARCH_KEY) ?? "[]");
+      if (Array.isArray(value)) {
+        const valid = value.filter((item): item is string => typeof item === "string" && item.trim().length > 0);
+        setRecentQueries([...new Set(valid)].slice(0, 5));
+      }
+    } catch {
+      setRecentQueries([]);
+    }
+  }, []);
 
   const normalizedQuery = query.trim().toLocaleLowerCase();
 
@@ -85,7 +99,13 @@ export default function SearchPage() {
   function rememberSearch(value: string) {
     const clean = value.trim();
     if (!clean) return;
-    setRecentQueries((current) => [clean, ...current.filter((item) => item !== clean)].slice(0, 5));
+    const next = [clean, ...recentQueries.filter((item) => item !== clean)].slice(0, 5);
+    setRecentQueries(next);
+    try {
+      window.localStorage.setItem(RECENT_SEARCH_KEY, JSON.stringify(next));
+    } catch {
+      // Search remains usable when browser storage is unavailable.
+    }
   }
 
   function selectSuggestion(suggestion: Suggestion) {
@@ -131,6 +151,15 @@ export default function SearchPage() {
         rememberSearch(query);
         setSuggestionsOpen(false);
       }
+    }
+  }
+
+  function clearRecentSearches() {
+    setRecentQueries([]);
+    try {
+      window.localStorage.removeItem(RECENT_SEARCH_KEY);
+    } catch {
+      // Search history is optional; the current search remains available.
     }
   }
 
@@ -207,7 +236,10 @@ export default function SearchPage() {
 
         {recentQueries.length > 0 ? (
           <div className={styles.recent}>
-            <span>جست‌وجوهای اخیر</span>
+            <div className={styles.recentHeader}>
+              <span>جست‌وجوهای اخیر</span>
+              <button type="button" onClick={clearRecentSearches}>پاک‌کردن تاریخچه</button>
+            </div>
             {recentQueries.map((recent) => (
               <button type="button" key={recent} onClick={() => setQuery(recent)}>
                 {recent}

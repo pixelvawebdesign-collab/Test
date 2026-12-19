@@ -46,3 +46,28 @@
   .metrics { grid-template-columns: 1fr; }
   .form button { width: 100%; }
 }
+
+.checkboxField {
+  display: flex !important;
+  align-items: center;
+  gap: 10px !important;
+}
+
+.form .checkboxField input {
+  width: 18px;
+  min-height: 18px;
+  margin: 0;
+  accent-color: var(--color-accent-primary);
+}
+
+.defaultLabel {
+  display: inline-flex;
+  margin-inline-start: 8px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgb(37 99 235 / 9%);
+  color: var(--color-accent-primary);
+  font-size: 9px;
+  font-weight: 600;
+  vertical-align: middle;
+}

@@ -42,3 +42,27 @@ test("homepage remains readable at a narrow mobile viewport", async ({ page }) =
 
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
+
+test("product quick view opens and supports the native dialog close action", async ({ page }) => {
+  await page.goto("./products/");
+  await page.getByRole("button", { name: "نمایش سریع" }).first().click();
+
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.getByRole("button", { name: "بستن نمایش سریع" }).click();
+  await expect(page.getByRole("dialog")).not.toBeVisible();
+});
+
+test("product finder returns locally filtered catalog results", async ({ page }) => {
+  await page.goto("./finder/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("انتخاب بعدی شما");
+  await page.getByLabel("دسته‌بندی").selectOption("smartphones");
+  await expect(page.getByRole("heading", { name: "گزینه‌های منطبق" })).toBeVisible();
+  await expect(page.locator("main")).toContainText("محصول");
+});
+
+test("mobile navigation is available at a narrow viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("./");
+  await expect(page.getByRole("navigation", { name: "ناوبری موبایل" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /سبد خرید/ })).toBeVisible();
+});

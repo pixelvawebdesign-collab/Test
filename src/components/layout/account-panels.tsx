@@ -6,7 +6,9 @@ import Link from "next/link";
 import styles from "./account-panels.module.css";
 
 type PanelKind = "account" | "login" | "orders" | "addresses" | "admin";
-type Address = { id: string; title: string; recipient: string; city: string; details: string; postalCode: string };
+type Address = { id: string; title: string; recipient: string; city: string; details: string; postalCode: string; isDefault: boolean };
+type AddressDraft = Omit<Address, "id">;
+const EMPTY_ADDRESS: AddressDraft = { title: "", recipient: "", city: "", details: "", postalCode: "", isDefault: false };
 type Profile = { name: string; email: string; phone: string };
 
 const ADDRESS_KEY = "nova-demo-addresses-v1";
@@ -74,15 +76,32 @@ function parseAddresses(snapshot: string): Address[] {
   try {
     const parsed: unknown = JSON.parse(snapshot);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter((item): item is Address =>
-      typeof item === "object" && item !== null &&
-      typeof (item as Address).id === "string" &&
-      typeof (item as Address).title === "string" &&
-      typeof (item as Address).recipient === "string" &&
-      typeof (item as Address).city === "string" &&
-      typeof (item as Address).details === "string" &&
-      typeof (item as Address).postalCode === "string"
-    );
+
+    const valid: Address[] = parsed.flatMap((item): Address[] => {
+      if (typeof item !== "object" || item === null) return [];
+      const value = item as Record<string, unknown>;
+      if (
+        typeof value.id !== "string" ||
+        typeof value.title !== "string" ||
+        typeof value.recipient !== "string" ||
+        typeof value.city !== "string" ||
+        typeof value.details !== "string" ||
+        typeof value.postalCode !== "string"
+      ) return [];
+
+      return [{
+        id: value.id,
+        title: value.title,
+        recipient: value.recipient,
+        city: value.city,
+        details: value.details,
+        postalCode: value.postalCode,
+        isDefault: value.isDefault === true,
+      }];
+    });
+
+    const defaultId = valid.find((item) => item.isDefault)?.id ?? valid[0]?.id;
+    return valid.map((item) => ({ ...item, isDefault: item.id === defaultId }));
   } catch {
     return [];
   }
@@ -96,7 +115,7 @@ export function AccountPanels({ kind }: { kind: PanelKind }) {
   const addresses = useMemo(() => parseAddresses(addressesSnapshot), [addressesSnapshot]);
   const [message, setMessage] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [address, setAddress] = useState({ title: "", recipient: "", city: "", details: "", postalCode: "" });
+  const [address, setAddress] = useState<AddressDraft>({ ...EMPTY_ADDRESS });
   const [loginEmail, setLoginEmail] = useState("");
 
   function changeProfile(field: keyof Profile, value: string) {
@@ -114,24 +133,40 @@ export function AccountPanels({ kind }: { kind: PanelKind }) {
 
   function saveAddress(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const next = editingId
-      ? addresses.map((item) => item.id === editingId ? { ...address, id: editingId } : item)
-      : [...addresses, { ...address, id: String(Date.now()) }];
+    const id = editingId ?? String(Date.now());
+    const nextAddress: Address = { ...address, id };
+    const merged = [...addresses.filter((item) => item.id !== editingId), nextAddress];
+    const defaultId = nextAddress.isDefault
+      ? id
+      : addresses.find((item) => item.isDefault)?.id ?? id;
+    const next = merged.map((item) => ({ ...item, isDefault: item.id === defaultId }));
+
     if (!writeDemoSnapshot(ADDRESS_KEY, next)) {
       setMessage("ذخیره‌سازی نشانی در این مرورگر ممکن نشد.");
       return;
     }
-    setAddress({ title: "", recipient: "", city: "", details: "", postalCode: "" });
+    setAddress({ ...EMPTY_ADDRESS });
     setEditingId(null);
-    setMessage("نشانی در همین مرورگر ذخیره شد.");
+    setMessage(nextAddress.isDefault ? "نشانی ذخیره شد و به‌عنوان پیش‌فرض انتخاب شد." : "نشانی در همین مرورگر ذخیره شد.");
   }
 
   function removeAddress(id: string) {
-    const next = addresses.filter((item) => item.id !== id);
+    const remaining = addresses.filter((item) => item.id !== id);
+    const defaultId = remaining.find((item) => item.isDefault)?.id ?? remaining[0]?.id;
+    const next = remaining.map((item) => ({ ...item, isDefault: item.id === defaultId }));
     setMessage(
       writeDemoSnapshot(ADDRESS_KEY, next)
         ? "نشانی حذف شد."
         : "حذف نشانی ممکن نشد.",
+    );
+  }
+
+  function chooseDefaultAddress(id: string) {
+    const next = addresses.map((item) => ({ ...item, isDefault: item.id === id }));
+    setMessage(
+      writeDemoSnapshot(ADDRESS_KEY, next)
+        ? "نشانی پیش‌فرض در همین مرورگر تغییر کرد."
+        : "ذخیره نشانی پیش‌فرض ممکن نشد.",
     );
   }
 
@@ -178,17 +213,22 @@ export function AccountPanels({ kind }: { kind: PanelKind }) {
           <label>شهر<input required value={address.city} onChange={(event) => setAddress({ ...address, city: event.target.value })} /></label>
           <label>نشانی کامل<textarea required rows={3} value={address.details} onChange={(event) => setAddress({ ...address, details: event.target.value })} /></label>
           <label>کد پستی<input required inputMode="numeric" pattern="[0-9۰-۹]{5,10}" value={address.postalCode} onChange={(event) => setAddress({ ...address, postalCode: event.target.value })} /></label>
+          <label className={styles.checkboxField}>
+            <input type="checkbox" checked={address.isDefault} onChange={(event) => setAddress({ ...address, isDefault: event.target.checked })} />
+            <span>انتخاب این نشانی به‌عنوان پیش‌فرض</span>
+          </label>
           <div className={styles.actions}>
             <button type="submit">{editingId ? "ذخیره ویرایش" : "افزودن نشانی"}</button>
-            {editingId ? <button type="button" className={styles.secondary} onClick={() => { setEditingId(null); setAddress({ title: "", recipient: "", city: "", details: "", postalCode: "" }); }}>انصراف</button> : null}
+            {editingId ? <button type="button" className={styles.secondary} onClick={() => { setEditingId(null); setAddress({ ...EMPTY_ADDRESS }); }}>انصراف</button> : null}
           </div>
         </form>
         <div className={styles.addressList}>
           {addresses.map((item) => (
             <article key={item.id}>
-              <div><strong>{item.title}</strong><span>{item.recipient} · {item.city}</span><p>{item.details}</p><small>کد پستی: {item.postalCode}</small></div>
+              <div><strong>{item.title} {item.isDefault ? <small className={styles.defaultLabel}>نشانی پیش‌فرض</small> : null}</strong><span>{item.recipient} · {item.city}</span><p>{item.details}</p><small>کد پستی: {item.postalCode}</small></div>
               <div className={styles.actions}>
-                <button type="button" className={styles.secondary} onClick={() => { setEditingId(item.id); setAddress({ title: item.title, recipient: item.recipient, city: item.city, details: item.details, postalCode: item.postalCode }); }}>ویرایش</button>
+                {!item.isDefault ? <button type="button" className={styles.secondary} onClick={() => chooseDefaultAddress(item.id)}>تنظیم پیش‌فرض</button> : null}
+                <button type="button" className={styles.secondary} onClick={() => { setEditingId(item.id); setAddress({ title: item.title, recipient: item.recipient, city: item.city, details: item.details, postalCode: item.postalCode, isDefault: item.isDefault }); }}>ویرایش</button>
                 <button type="button" className={styles.danger} onClick={() => removeAddress(item.id)}>حذف</button>
               </div>
             </article>
