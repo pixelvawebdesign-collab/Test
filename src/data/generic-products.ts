@@ -110,8 +110,7 @@ const assets: readonly GenericAsset[] = [
     category: "accessories",
     asset: "smartphone-desk-stand",
     updated: "2026-12-18",
-    imageUrl: "https://mint.gg/free-3d-models/smartphone-desk-stand.webp",
-    hasTransparentCutout: false,
+    hasTransparentCutout: true,
     gallery: [
       "https://mint.gg/free-3d-models/smartphone-desk-stand-front.webp",
       "https://mint.gg/free-3d-models/smartphone-desk-stand-side.webp",
@@ -125,8 +124,7 @@ const assets: readonly GenericAsset[] = [
     category: "smartphones",
     asset: "foldable-smartphone",
     updated: "2026-12-18",
-    imageUrl: "https://mint.gg/free-3d-models/foldable-smartphone.webp",
-    hasTransparentCutout: false,
+    hasTransparentCutout: true,
     gallery: [
       "https://mint.gg/free-3d-models/foldable-smartphone-front.webp",
       "https://mint.gg/free-3d-models/foldable-smartphone-side.webp",
@@ -179,8 +177,7 @@ const assets: readonly GenericAsset[] = [
     category: "cameras",
     asset: "camera-tripod",
     updated: "2026-12-18",
-    imageUrl: "https://mint.gg/free-3d-models/camera-tripod.webp",
-    hasTransparentCutout: false,
+    hasTransparentCutout: true,
     gallery: [
       "https://mint.gg/free-3d-models/camera-tripod-front.webp",
       "https://mint.gg/free-3d-models/camera-tripod-side.webp",
@@ -259,8 +256,7 @@ const assets: readonly GenericAsset[] = [
     category: "gaming",
     asset: "white-game-controller",
     updated: "2026-12-18",
-    imageUrl: "https://mint.gg/free-3d-models/white-game-controller.webp",
-    hasTransparentCutout: false,
+    hasTransparentCutout: true,
     gallery: [
       "https://mint.gg/free-3d-models/white-game-controller-front.webp",
       "https://mint.gg/free-3d-models/white-game-controller-side.webp",
@@ -274,8 +270,7 @@ const assets: readonly GenericAsset[] = [
     category: "audio",
     asset: "white-wireless-headphones",
     updated: "2026-12-18",
-    imageUrl: "https://mint.gg/free-3d-models/white-wireless-headphones.webp",
-    hasTransparentCutout: false,
+    hasTransparentCutout: true,
     gallery: [
       "https://mint.gg/free-3d-models/white-wireless-headphones-front.webp",
       "https://mint.gg/free-3d-models/white-wireless-headphones-side.webp",
@@ -302,7 +297,7 @@ const assets: readonly GenericAsset[] = [
 
 function toProduct(item: GenericAsset): Product {
   const page = mintPage(item.asset);
-  const usesTransparentCutout = item.hasTransparentCutout !== false && !item.imageUrl;
+  const usesTransparentCutout = item.hasTransparentCutout !== false;
   const image = item.imageUrl ?? mintImage(item.asset, item.updated);
   const gallery = item.gallery?.length ? item.gallery : mintAngles(item.asset);
   const titleFa = item.title;
