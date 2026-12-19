@@ -33,7 +33,7 @@ const lightingLabels: Record<Product3DLightingPreset, string> = {
   dramatic: "دراماتیک",
 };
 
-export function ProductViewer3D({ product }: { product: Product }) {
+function ProductViewer3DContent({ product }: { product: Product }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [hasEntered, setHasEntered] = useState(false);
@@ -63,9 +63,11 @@ export function ProductViewer3D({ product }: { product: Product }) {
     if (!element || !hasVerifiedModel) return;
 
     if (!("IntersectionObserver" in window)) {
-      setInView(true);
-      setHasEntered(true);
-      return;
+      const frame = window.requestAnimationFrame(() => {
+        setInView(true);
+        setHasEntered(true);
+      });
+      return () => window.cancelAnimationFrame(frame);
     }
 
     const observer = new IntersectionObserver(
@@ -80,13 +82,6 @@ export function ProductViewer3D({ product }: { product: Product }) {
     return () => observer.disconnect();
   }, [hasVerifiedModel]);
 
-  useEffect(() => {
-    setAutoRotate(false);
-    setExploded(false);
-    setSelectedHotspotId(null);
-    setSelectedVariantId(model?.materialVariants?.[0]?.id ?? null);
-    setViewerApi(null);
-  }, [product.id, model?.url, model?.materialVariants]);
 
   const imageFallback = (
     <div className={styles.fallback}>
@@ -239,4 +234,8 @@ export function ProductViewer3D({ product }: { product: Product }) {
       )}
     </div>
   );
+}
+
+export function ProductViewer3D({ product }: { product: Product }) {
+  return <ProductViewer3DContent key={product.id} product={product} />;
 }
