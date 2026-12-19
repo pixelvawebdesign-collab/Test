@@ -21,6 +21,7 @@ export const PRODUCT_BRANDS = [
   "OnePlus",
   "Nothing",
   "CMF",
+  "Anker",
   "Generic",
 ] as const;
 

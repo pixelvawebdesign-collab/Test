@@ -1,6 +1,7 @@
 import type { Product, ProductBrand, ProductCategory } from "@/types/product";
 import { iphoneProducts } from "@/data/iphone-products";
 import { genericProducts } from "@/data/generic-products";
+import { mobileAccessoryProducts } from "@/data/mobile-accessories";
 
 const notPriced = {
   state: "placeholder" as const,
@@ -11,6 +12,7 @@ const notPriced = {
 export const products: readonly Product[] = [
   ...iphoneProducts,
   ...genericProducts,
+  ...mobileAccessoryProducts,
   {
     id: "apple-iphone-18-pro",
     slug: "iphone-18-pro",
@@ -905,6 +907,7 @@ export const brandLabels: Record<ProductBrand, string> = {
   OnePlus: "OnePlus",
   Nothing: "Nothing",
   CMF: "CMF",
+  Anker: "Anker",
   Generic: "عمومی / بدون برند مشخص",
 };
 
