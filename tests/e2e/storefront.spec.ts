@@ -217,6 +217,7 @@ test("expanded generic catalog exposes matching 3D media and viewer controls", a
 
 test("catalog cards identify products with an interactive 3D model", async ({ page }) => {
   await page.goto("./products/");
+  await page.getByRole("searchbox", { name: "جست‌وجو" }).fill("Power Bank");
 
   await expect(page.getByText("3D قابل‌چرخش").first()).toBeVisible();
 });
