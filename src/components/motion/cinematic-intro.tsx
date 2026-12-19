@@ -19,9 +19,12 @@ export function CinematicIntro() {
       // The intro remains optional when storage is unavailable.
     }
 
-    setVisible(true);
+    const frame = window.requestAnimationFrame(() => setVisible(true));
     const timeout = window.setTimeout(() => setVisible(false), 1180);
-    return () => window.clearTimeout(timeout);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timeout);
+    };
   }, []);
 
   return (
