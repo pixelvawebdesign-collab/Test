@@ -12,14 +12,14 @@ function ProductModel({ modelUrl }: { modelUrl: string }) {
   return <primitive object={scene} dispose={null} />;
 }
 
-function ViewerCanvas({ modelUrl }: { modelUrl: string }) {
+function ViewerCanvas({ modelUrl, autoRotate }: { modelUrl: string; autoRotate: boolean }) {
   const preset = useScenePreset();
 
   return (
     <Canvas
       camera={{ position: preset.camera.position, fov: preset.camera.fov }}
       dpr={preset.dpr}
-      frameloop="demand"
+      frameloop={autoRotate ? "always" : "demand"}
       shadows
       gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       style={{ position: "absolute", inset: 0, background: "transparent" }}
@@ -43,6 +43,8 @@ function ViewerCanvas({ modelUrl }: { modelUrl: string }) {
         enablePan={false}
         enableDamping
         dampingFactor={0.08}
+        autoRotate={autoRotate}
+        autoRotateSpeed={0.65}
         minPolarAngle={Math.PI / 3.4}
         maxPolarAngle={Math.PI / 1.75}
         minDistance={2.2}
@@ -55,14 +57,16 @@ function ViewerCanvas({ modelUrl }: { modelUrl: string }) {
 export default function ProductViewerCanvas({
   modelUrl,
   fallback,
+  autoRotate = false,
 }: {
   modelUrl: string;
   fallback: ReactNode;
+  autoRotate?: boolean;
 }) {
   return (
     <SceneBoundary fallback={fallback}>
       <SceneProvider name="product">
-        <ViewerCanvas modelUrl={modelUrl} />
+        <ViewerCanvas modelUrl={modelUrl} autoRotate={autoRotate} />
       </SceneProvider>
     </SceneBoundary>
   );
