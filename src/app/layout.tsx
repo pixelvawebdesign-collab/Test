@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { StoreProvider } from "@/components/store/store-provider";
 import { StoreMobileNavigation } from "@/components/layout/store-mobile-navigation";
 import { CartDrawer } from "@/components/store/cart-drawer";
+import { CompareTray } from "@/components/store/compare-tray";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -40,6 +41,7 @@ export default function RootLayout({
           {children}
           <StoreMobileNavigation />
           <CartDrawer />
+          <CompareTray />
         </StoreProvider>
       </body>
     </html>

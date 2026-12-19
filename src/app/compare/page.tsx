@@ -6,6 +6,18 @@ import { categoryLabels, products } from "@/data/products";
 import { useStore } from "@/components/store/store-provider";
 import styles from "./page.module.css";
 
+function valuesDiffer(values: Array<string | number | undefined>) {
+  const known = values
+    .filter((value): value is string | number => value !== undefined && value !== null && String(value).trim() !== "")
+    .map(String);
+
+  return known.length > 1 && new Set(known).size > 1;
+}
+
+function renderDifference(isDifferent: boolean) {
+  return isDifferent ? <span className={styles.differenceIndicator}>متفاوت</span> : null;
+}
+
 export default function ComparePage() {
   const { compareIds, removeFromCompare, clearCompare, isReady } = useStore();
 
@@ -17,6 +29,10 @@ export default function ComparePage() {
   );
 
   const specLabels = [...new Set(selected.flatMap((product) => product.specifications.map((spec) => spec.label)))];
+
+  const categoriesDiffer = valuesDiffer(selected.map((product) => categoryLabels[product.category]));
+  const yearsDiffer = valuesDiffer(selected.map((product) => product.releaseYear));
+  const colorsDiffer = valuesDiffer(selected.map((product) => product.colors.length ? product.colors.join("، ") : undefined));
 
   return (
     <main className={styles.page}>
@@ -33,7 +49,7 @@ export default function ComparePage() {
       <section className={styles.intro}>
         <p className={styles.kicker}>05 / PRODUCT COMPARISON</p>
         <h1>تصمیم بهتر، <span>با مقایسه.</span></h1>
-        <p>تا چهار محصول را در کنار هم بررسی کنید. داده‌های تأییدنشده به‌عنوان مشخصه نمایش داده نمی‌شوند.</p>
+        <p>تا چهار محصول را در کنار هم بررسی کنید. تفاوت‌ها از داده‌های معتبر موجود برجسته می‌شوند؛ اطلاعات ثبت‌نشده حدس زده نمی‌شوند.</p>
       </section>
 
       {!isReady ? (
@@ -73,15 +89,27 @@ export default function ComparePage() {
               <tbody>
                 <tr>
                   <th scope="row">دسته‌بندی</th>
-                  {selected.map((product) => <td key={product.id}>{categoryLabels[product.category]}</td>)}
+                  {selected.map((product) => (
+                    <td key={product.id} className={categoriesDiffer ? styles.different : undefined}>
+                      {categoryLabels[product.category]}{renderDifference(categoriesDiffer)}
+                    </td>
+                  ))}
                 </tr>
                 <tr>
                   <th scope="row">سال معرفی</th>
-                  {selected.map((product) => <td key={product.id}>{product.releaseYear ?? "اعلام نشده"}</td>)}
+                  {selected.map((product) => (
+                    <td key={product.id} className={yearsDiffer && product.releaseYear !== undefined ? styles.different : undefined}>
+                      {product.releaseYear ?? "اعلام نشده"}{renderDifference(yearsDiffer && product.releaseYear !== undefined)}
+                    </td>
+                  ))}
                 </tr>
                 <tr>
                   <th scope="row">رنگ‌ها</th>
-                  {selected.map((product) => <td key={product.id}>{product.colors.join("، ") || "ثبت نشده"}</td>)}
+                  {selected.map((product) => (
+                    <td key={product.id} className={colorsDiffer && product.colors.length > 0 ? styles.different : undefined}>
+                      {product.colors.join("، ") || "ثبت نشده"}{renderDifference(colorsDiffer && product.colors.length > 0)}
+                    </td>
+                  ))}
                 </tr>
                 <tr>
                   <th scope="row">قیمت</th>
@@ -91,22 +119,32 @@ export default function ComparePage() {
                   <th scope="row">موجودی</th>
                   {selected.map((product) => <td key={product.id}>تأیید نشده</td>)}
                 </tr>
-                {specLabels.map((label) => (
-                  <tr key={label}>
-                    <th scope="row">{label}</th>
-                    {selected.map((product) => (
-                      <td key={product.id}>
-                        {product.specifications.find((spec) => spec.label === label)?.value ?? "اطلاعات ثبت نشده"}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
+                {specLabels.map((label) => {
+                  const values = selected.map((product) => product.specifications.find((spec) => spec.label === label)?.value);
+                  const different = valuesDiffer(values);
+
+                  return (
+                    <tr key={label}>
+                      <th scope="row">{label}</th>
+                      {selected.map((product) => {
+                        const value = product.specifications.find((spec) => spec.label === label)?.value;
+                        const showDifference = different && Boolean(value);
+
+                        return (
+                          <td key={product.id} className={showDifference ? styles.different : undefined}>
+                            {value ?? "اطلاعات ثبت نشده"}{renderDifference(showDifference)}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
           <p className={styles.footnote}>
             مقایسه فقط بر اساس داده‌های موجود در کاتالوگ محلی انجام می‌شود؛
-            خالی‌بودن یک خانه به معنی نبود ویژگی در محصول نیست.
+            خالی‌بودن یک خانه به معنی نبود ویژگی در محصول نیست. نشان «متفاوت» فقط برای مقادیر معلوم استفاده می‌شود.
           </p>
         </section>
       )}

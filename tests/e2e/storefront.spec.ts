@@ -145,3 +145,19 @@ test("recent search terms persist in this browser and can be cleared", async ({ 
   await page.getByRole("button", { name: "پاک‌کردن تاریخچه" }).click();
   await expect(page.getByRole("button", { name: "NOVA_TEST_HISTORY" })).not.toBeVisible();
 });
+
+test("comparison tray shows selected products and supports quick removal", async ({ page }) => {
+  await page.goto("./products/");
+  await page.getByRole("button", { name: "نمایش سریع" }).first().click();
+  await page.getByRole("button", { name: "افزودن به مقایسه" }).click();
+  await page.getByRole("button", { name: "بستن نمایش سریع" }).click();
+
+  const trigger = page.getByRole("button", { name: /مشاهده مقایسه/ });
+  await expect(trigger).toBeVisible();
+  await trigger.click();
+  const tray = page.getByRole("dialog", { name: "مقایسه محصولات" });
+  await expect(tray).toBeVisible();
+  await expect(tray.getByRole("link").first()).toBeVisible();
+  await tray.getByRole("button", { name: /^حذف / }).click();
+  await expect(tray.getByText("فهرست مقایسه خالی شد.")).toBeVisible();
+});
