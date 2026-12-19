@@ -68,3 +68,15 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+@media (max-width: 760px) {
+  body {
+    padding-bottom: calc(70px + env(safe-area-inset-bottom));
+  }
+
+  header nav[aria-label="ناوبری اصلی"],
+  header nav[aria-label="ناوبری"] {
+    display: none !important;
+  }
+}

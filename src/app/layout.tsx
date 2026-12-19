@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { StoreProvider } from "@/components/store/store-provider";
+import { StoreMobileNavigation } from "@/components/layout/store-mobile-navigation";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -34,7 +35,10 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl">
       <body>
-        <StoreProvider>{children}</StoreProvider>
+        <StoreProvider>
+          {children}
+          <StoreMobileNavigation />
+        </StoreProvider>
       </body>
     </html>
   );

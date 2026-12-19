@@ -33,7 +33,7 @@ export function ProductActions({ product }: { product: Product }) {
   function handleCompare() {
     const accepted = toggleCompare(product.id);
     if (!accepted) {
-      setMessage("حداکثر سه محصول را می‌توان مقایسه کرد.");
+      setMessage("حداکثر چهار محصول را می‌توان مقایسه کرد.");
       return;
     }
     setMessage(isCompared ? "محصول از مقایسه حذف شد." : "محصول به مقایسه اضافه شد.");

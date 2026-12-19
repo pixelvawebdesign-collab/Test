@@ -33,7 +33,7 @@ export default function ComparePage() {
       <section className={styles.intro}>
         <p className={styles.kicker}>05 / PRODUCT COMPARISON</p>
         <h1>تصمیم بهتر، <span>با مقایسه.</span></h1>
-        <p>تا سه محصول را در کنار هم بررسی کنید. داده‌های تأییدنشده به‌عنوان مشخصه نمایش داده نمی‌شوند.</p>
+        <p>تا چهار محصول را در کنار هم بررسی کنید. داده‌های تأییدنشده به‌عنوان مشخصه نمایش داده نمی‌شوند.</p>
       </section>
 
       {!isReady ? (
@@ -48,7 +48,7 @@ export default function ComparePage() {
       ) : (
         <section className={styles.comparison} aria-label="جدول مقایسه محصولات">
           <div className={styles.toolbar}>
-            <span>{selected.length} از 3 محصول انتخاب شده</span>
+            <span>{selected.length} از 4 محصول انتخاب شده</span>
             <button type="button" onClick={clearCompare}>پاک‌کردن مقایسه</button>
           </div>
 

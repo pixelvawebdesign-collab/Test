@@ -4,6 +4,7 @@ import type { Product } from "@/types/product";
 import { ProductCard } from "@/components/product/product-card";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
 import { HeroSceneSlot } from "@/components/three/HeroSceneSlot";
+import { RecentlyViewedProducts } from "@/components/product/product-recommendations";
 import { CategorySceneSlot } from "@/components/three/CategorySceneSlot";
 import type { ProductCategory } from "@/types/product";
 import styles from "./page.module.css";
@@ -47,6 +48,7 @@ export default function Home() {
         <nav className={styles.navigation} aria-label="ناوبری اصلی">
           <Link href="/products">همه محصولات</Link>
           <Link href="/search">جست‌وجو</Link>
+          <Link href="/finder">راهنمای انتخاب</Link>
           <Link href="#brands">برندها</Link>
           <Link href="#categories">دسته‌بندی‌ها</Link>
           <Link href="#philosophy">رویکرد ما</Link>
@@ -165,6 +167,8 @@ export default function Home() {
         </div>
       </section>
 
+      <RecentlyViewedProducts />
+
       <section className={styles.philosophySection} id="philosophy" aria-labelledby="philosophy-title">
         <div className={styles.philosophyVisual} aria-hidden="true">
           <div className={styles.philosophyRing} />
@@ -197,6 +201,15 @@ export default function Home() {
       <footer className={styles.footer}>
         <Link className={styles.footerBrand} href="/" aria-label="NOVA، صفحه اصلی">NOVA<span>®</span></Link>
         <p>تجربه‌ای سنجیده از دنیای فناوری.</p>
+        <nav className={styles.footerLinks} aria-label="پیوندهای تکمیلی">
+          <Link href="/about">درباره ما</Link>
+          <Link href="/contact">تماس</Link>
+          <Link href="/faq">پرسش‌های متداول</Link>
+          <Link href="/shipping">اطلاعات ارسال</Link>
+          <Link href="/returns">بازگشت کالا</Link>
+          <Link href="/privacy">حریم خصوصی</Link>
+          <Link href="/terms">شرایط استفاده</Link>
+        </nav>
         <span className={styles.footerMeta}>INDEPENDENT DIGITAL STORE · 2026</span>
       </footer>
     </main>
