@@ -3,6 +3,8 @@
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-xl);
   background: var(--color-background-raised);
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
   transition:
     transform var(--motion-duration-normal) var(--motion-easing-standard),
     border-color var(--motion-duration-normal) var(--motion-easing-standard),
@@ -10,7 +12,7 @@
 }
 
 .card:hover {
-  transform: translateY(-4px);
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-4px);
   border-color: rgb(37 99 235 / 35%);
   box-shadow: var(--shadow-card);
 }
@@ -116,9 +118,11 @@
   transform: translate(-3px, -3px);
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (hover: none), (prefers-reduced-motion: reduce) {
   .card,
+  .card:hover,
   .arrow {
+    transform: none;
     transition: none;
   }
 }

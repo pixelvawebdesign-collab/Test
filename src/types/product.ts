@@ -26,6 +26,15 @@ export const PRODUCT_BRANDS = [
 
 export type ProductBrand = (typeof PRODUCT_BRANDS)[number];
 
+export type Product3DModel = {
+  /** Local GLB/GLTF URL or a trusted remote URL. */
+  url: string;
+  /** Original source page or written authorization reference. */
+  sourceUrl: string;
+  /** Explicit license or redistribution permission record. */
+  license: string;
+};
+
 export type ProductSpecification = {
   label: string;
   value: string;
@@ -58,7 +67,7 @@ export type Product = {
   image: string | null;
   imageKind?: "generic-cc0" | "brand-official-cutout";
   gallery: readonly string[];
-  model3d: null;
+  model3d: Product3DModel | null;
   source: {
     label: string;
     url: string;

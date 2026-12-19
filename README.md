@@ -73,7 +73,8 @@ Chromatic publishing is optional and requires a user-created project plus the `C
 - Search, keyboard-accessible suggestions, recent searches, brand/category/color filters, sorting and progressive catalog listing.
 - Brand/category archives, product detail pages and metadata.
 - Local cart with variant/color selection, quantity changes, remove/clear actions and localStorage persistence.
-- Product comparison (up to three items), related products and accessory discovery.
+- Product comparison (up to three items), browser-local favorites, related products and accessory discovery.
+- Lazy-loaded React Three Fiber scenes for the homepage and category visual language, plus an interactive GLB viewer for individually verified and licensed product models.
 - Editorial pages: about, contact, FAQ, privacy, terms, new arrivals, accessories and best-sellers notice.
 - Storybook stories for core Button, ProductCard and ProductVisual components.
 - Reduced-motion and keyboard-focus foundations.
@@ -84,6 +85,7 @@ Chromatic publishing is optional and requires a user-created project plus the `C
 - This build is frontend-only. It does not accept or process real orders, payments, contact messages or newsletter subscriptions.
 - Prices and availability are intentionally unknown; no commercial totals or stock claims are fabricated.
 - Manufacturer-specific products still require exact model/colour-matched imagery before they can be represented as photographed product listings. Generic CC0 reference renders must not be assigned to Apple/Samsung/Xiaomi model records.
+- The 3D scene layer is abstract decoration. Exact product GLB/GLTF files remain opt-in and require a verified source plus explicit redistribution rights before a product viewer is enabled.
 - Product media now has a canonical local asset destination at `public/images/products/` and a documented static-file workflow in `docs/product-media.md`. This requires no backend. Existing generic Mint PNGs and the two existing iPhone image URLs remain remote until their binary files are deliberately added and verified; no broken local paths are introduced.
 - Exact product-specific photos for the Apple, Samsung, Xiaomi and other named manufacturer listings still need matching, rights-cleared assets. Do not assign a generic render to one of these models.
 - Privacy and terms pages are explicitly marked as drafts and require legal review before operating a commercial service.

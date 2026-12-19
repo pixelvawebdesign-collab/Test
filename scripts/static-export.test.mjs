@@ -6,7 +6,7 @@ import { join } from "node:path";
 const output = join(process.cwd(), "out");
 const routes = [
   "index.html", "products/index.html", "search/index.html", "cart/index.html",
-  "compare/index.html", "about/index.html", "contact/index.html", "faq/index.html",
+  "compare/index.html", "favorites/index.html", "about/index.html", "contact/index.html", "faq/index.html",
   "privacy/index.html", "terms/index.html", "new-arrivals/index.html",
   "best-sellers/index.html", "accessories/index.html", "account/index.html",
   "login/index.html", "orders/index.html", "addresses/index.html", "admin/index.html",

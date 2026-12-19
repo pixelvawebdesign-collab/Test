@@ -8,6 +8,12 @@ const nextConfig = {
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
   trailingSlash: true,
   images: { unoptimized: true },
+  transpilePackages: [
+    "three",
+    "@react-three/fiber",
+    "@react-three/drei",
+    "@react-three/postprocessing",
+  ],
   ...(isGitHubPages ? { basePath, assetPrefix: `${basePath}/` } : {}),
 };
 

@@ -3,6 +3,9 @@ import { products } from "@/data/products";
 import type { Product } from "@/types/product";
 import { ProductCard } from "@/components/product/product-card";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
+import { HeroSceneSlot } from "@/components/three/HeroSceneSlot";
+import { CategorySceneSlot } from "@/components/three/CategorySceneSlot";
+import type { ProductCategory } from "@/types/product";
 import styles from "./page.module.css";
 
 const brands = [
@@ -49,6 +52,7 @@ export default function Home() {
           <Link href="#philosophy">رویکرد ما</Link>
           <Link href="/cart">سبد خرید</Link>
           <Link href="/compare">مقایسه</Link>
+          <Link href="/favorites">علاقه‌مندی‌ها</Link>
           <Link href="/account">حساب کاربری</Link>
         </nav>
 
@@ -83,6 +87,7 @@ export default function Home() {
         </div>
 
         <div className={styles.visualStage} aria-hidden="true">
+          <HeroSceneSlot />
           <div className={styles.stageHalo} />
           <div className={styles.stageGrid} />
           <div className={`${styles.orbit} ${styles.orbitOne}`} />
@@ -133,6 +138,7 @@ export default function Home() {
                 <span>{category.number}</span>
                 <span className={styles.categoryArrow} aria-hidden="true">↗</span>
               </div>
+              <CategorySceneSlot category={category.slug as ProductCategory} />
               <div>
                 <p className={styles.categoryEnglish}>{category.english}</p>
                 <h3>{category.name}</h3>

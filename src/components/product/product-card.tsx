@@ -1,19 +1,49 @@
+"use client";
+
+import { useRef } from "react";
+import type { PointerEvent } from "react";
 import Link from "next/link";
 import type { Product } from "@/types/product";
 import { categoryLabels } from "@/data/products";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { ProductVisual } from "./product-visual";
 import { ProductQuickActions } from "@/components/store/product-quick-actions";
 import styles from "./product-card.module.css";
 
 export function ProductCard({ product }: { product: Product }) {
+  const cardRef = useRef<HTMLElement | null>(null);
+  const reducedMotion = usePrefersReducedMotion();
   const highlights = product.specifications.slice(0, 2);
 
+  function handlePointerMove(event: PointerEvent<HTMLElement>) {
+    const element = cardRef.current;
+    if (!element || reducedMotion || event.pointerType !== "mouse") return;
+
+    const bounds = element.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    element.style.setProperty("--tilt-x", String(-y * 5) + "deg");
+    element.style.setProperty("--tilt-y", String(x * 5) + "deg");
+  }
+
+  function resetTilt() {
+    const element = cardRef.current;
+    if (!element) return;
+    element.style.setProperty("--tilt-x", "0deg");
+    element.style.setProperty("--tilt-y", "0deg");
+  }
+
   return (
-    <article className={styles.card}>
+    <article
+      ref={cardRef}
+      className={styles.card}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetTilt}
+    >
       <Link
         className={styles.productLink}
-        href={`/products/${product.slug}`}
-        aria-label={`مشاهده جزئیات ${product.name}`}
+        href={"/products/" + product.slug}
+        aria-label={"مشاهده جزئیات " + product.name}
       >
         <ProductVisual product={product} />
         <div className={styles.meta}>
