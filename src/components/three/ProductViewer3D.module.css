@@ -44,48 +44,68 @@
   font-size: 12px;
 }
 
-
 .viewerControls {
   position: absolute;
-  z-index: 3;
-  top: 14px;
-  right: 14px;
+  z-index: 4;
+  top: 12px;
+  right: 12px;
+  left: 12px;
   display: flex;
-  gap: 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
   pointer-events: none;
 }
 
+.controlRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 100%;
+  pointer-events: auto;
+}
+
 .controlButton {
+  display: inline-flex;
   min-height: 34px;
-  padding: 0 12px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 11px;
   border: 1px solid rgb(15 23 42 / 14%);
   border-radius: 999px;
-  background: rgb(255 255 255 / 88%);
+  background: rgb(255 255 255 / 90%);
   color: #1f2937;
-  font-size: 11px;
+  font-size: 10px;
+  line-height: 1.2;
   cursor: pointer;
   pointer-events: auto;
   backdrop-filter: blur(12px);
-  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
 }
 
-.controlButton:hover {
+.controlButton:hover:not(:disabled) {
   transform: translateY(-1px);
   border-color: rgb(37 99 235 / 45%);
   background: #fff;
 }
 
-.controlButton:focus-visible {
+.controlButton[aria-pressed="true"] {
+  border-color: rgb(37 99 235 / 50%);
+  background: rgb(37 99 235 / 9%);
+  color: #1d4ed8;
+}
+
+.controlButton:focus-visible,
+.variantButton:focus-visible,
+.hotspotClose:focus-visible,
+.hotspotMarker:focus-visible {
   outline: 2px solid var(--color-accent-primary);
   outline-offset: 3px;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .controlButton {
-    transition: none;
-  }
-}
-
 
 .controlButton:disabled {
   transform: none;
@@ -93,4 +113,187 @@
   color: #6b7280;
   cursor: not-allowed;
   opacity: 0.72;
+}
+
+.variantTray {
+  position: absolute;
+  z-index: 4;
+  right: 12px;
+  bottom: 42px;
+  left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid rgb(15 23 42 / 9%);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 86%);
+  backdrop-filter: blur(14px);
+}
+
+.trayLabel {
+  margin-left: 4px;
+  color: #6b7280;
+  font-size: 9px;
+}
+
+.variantButton {
+  display: inline-flex;
+  min-height: 27px;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #374151;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.variantButton[aria-pressed="true"] {
+  border-color: rgb(37 99 235 / 35%);
+  background: rgb(37 99 235 / 7%);
+  color: #1d4ed8;
+}
+
+.variantSwatch {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  border: 1px solid rgb(15 23 42 / 20%);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 30%);
+}
+
+.hotspotMarker {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: 50%;
+  background: rgb(37 99 235 / 92%);
+  box-shadow: 0 3px 16px rgb(15 23 42 / 28%);
+  color: #fff;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.hotspotMarker:hover,
+.hotspotMarker[aria-pressed="true"] {
+  transform: scale(1.12);
+  background: #0f172a;
+}
+
+.hotspotInfo {
+  position: absolute;
+  z-index: 5;
+  right: 12px;
+  bottom: 42px;
+  left: 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgb(15 23 42 / 9%);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 93%);
+  box-shadow: 0 8px 30px rgb(15 23 42 / 10%);
+  backdrop-filter: blur(14px);
+}
+
+.hotspotInfo strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #111827;
+  font-size: 11px;
+}
+
+.hotspotInfo p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.hotspotClose {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  place-items: center;
+  border: 1px solid rgb(15 23 42 / 10%);
+  border-radius: 50%;
+  background: transparent;
+  color: #374151;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.interactionHint {
+  position: absolute;
+  z-index: 3;
+  right: 12px;
+  bottom: 9px;
+  left: 12px;
+  margin: 0;
+  color: #64748b;
+  font-size: 9px;
+  line-height: 1.5;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (max-width: 560px) {
+  .viewerControls {
+    top: 8px;
+    right: 8px;
+    left: 8px;
+    gap: 5px;
+  }
+
+  .controlRow {
+    gap: 4px;
+  }
+
+  .controlButton {
+    min-height: 30px;
+    padding: 0 8px;
+    font-size: 9px;
+  }
+
+  .variantTray {
+    right: 8px;
+    bottom: 38px;
+    left: 8px;
+    gap: 3px;
+    padding: 6px 7px;
+  }
+
+  .hotspotInfo {
+    right: 8px;
+    bottom: 38px;
+    left: 8px;
+    padding: 9px 10px;
+  }
+
+  .interactionHint {
+    right: 7px;
+    left: 7px;
+    bottom: 6px;
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controlButton,
+  .hotspotMarker {
+    transition: none;
+  }
 }
