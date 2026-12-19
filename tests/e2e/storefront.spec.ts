@@ -161,3 +161,23 @@ test("comparison tray shows selected products and supports quick removal", async
   await tray.getByRole("button", { name: /^حذف / }).click();
   await expect(tray.getByText("فهرست مقایسه خالی شد.")).toBeVisible();
 });
+
+
+test("motion system renders page transitions and the global scroll indicator", async ({ page }) => {
+  await page.goto("./");
+
+  await expect(page.getByTestId("nova-page-transition")).toBeVisible();
+  await expect(page.getByTestId("nova-scroll-progress")).toBeAttached();
+
+  await page.getByRole("link", { name: "همه محصولات" }).first().click();
+  await expect(page.getByTestId("nova-page-transition")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("محصولات");
+});
+
+test("reduced-motion preference keeps content available without the scroll animation", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByTestId("nova-scroll-progress")).toHaveCount(0);
+});
