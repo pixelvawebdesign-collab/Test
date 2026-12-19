@@ -5,8 +5,8 @@ This checklist tracks the existing implementation against the approved Persian R
 ## Repository baseline
 
 - [x] Confirm repository: `pixelvawebdesign-collab/Test`.
-- [x] Confirm work branch: `feat/mobile-accessories-frontend-completion`.
-- [x] Confirm default branch is `main`; no direct changes were made to it.
+- [x] Historical implementation work used `feat/mobile-accessories-frontend-completion`; it was integrated before the current delivery.
+- [x] Active delivery branch is `main`; current implementation changes are committed directly to `main`.
 - [x] Confirm stack: Next.js 16 App Router, React 19, TypeScript strict, CSS Modules, Style Dictionary tokens, Storybook 9.
 - [x] Confirm frontend-only scope; no backend, database, authentication service, payments, or real order processing.
 - [x] Confirm no lockfile is committed.
@@ -54,7 +54,8 @@ This checklist tracks the existing implementation against the approved Persian R
 ### P1 — shopping experience completeness
 
 - [ ] Add price-range filtering only if reliable numeric price data is explicitly available; do not fabricate prices.
-- [ ] Add the approved mobile filter drawer or an equivalent accessible mobile interaction.
+- [x] Add an accessible mobile filter disclosure that keeps the desktop filter panel intact.
+- [x] Show active filter/sort chips and allow each active control to be cleared independently.
 - [ ] Review sort modes and ensure labels accurately describe the actual ordering.
 - [ ] Review pagination/progressive listing behavior and reset behavior after filter changes.
 - [ ] Consolidate repeated page headers/footers into shared layout components where this can be done without regressions.
@@ -107,7 +108,7 @@ CI evidence: https://github.com/pixelvawebdesign-collab/Test/actions/runs/498267
 
 ## Scope guardrails
 
-- All changes belong only on `feat/mobile-accessories-frontend-completion`.
-- Keep `main`, the separate Pixelva repository, and unrelated projects untouched.
+- All implementation changes for the current delivery are committed directly to `main`; do not create feature branches or pull requests.
+- Keep the separate Pixelva repository and unrelated projects untouched.
 - Keep this phase frontend-only. Mock UI must never imply real authentication, order submission, payment, stock, or server-side processing.
 - Do not claim completion for any item without observable implementation and test evidence.
