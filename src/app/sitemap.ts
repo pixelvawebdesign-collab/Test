@@ -7,7 +7,7 @@ const siteUrl = "https://pixelvawebdesign-collab.github.io/Test";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
-    "", "/products", "/search", "/cart", "/compare", "/about", "/contact",
+    "", "/products", "/search", "/cart", "/compare", "/finder", "/about", "/contact", "/shipping", "/returns",
     "/faq", "/privacy", "/terms", "/new-arrivals", "/best-sellers", "/accessories",
     "/brands/apple", "/brands/samsung", "/brands/xiaomi", "/brands/google",
     "/brands/oneplus", "/brands/nothing", "/brands/cmf",

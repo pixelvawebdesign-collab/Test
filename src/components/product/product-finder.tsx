@@ -1,0 +1,170 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { brandLabels, categoryLabels, products } from "@/data/products";
+import type { ProductBrand, ProductCategory } from "@/types/product";
+import { ProductCard } from "@/components/product/product-card";
+import styles from "./product-finder.module.css";
+
+type SortMode = "catalog" | "newest" | "name";
+
+export function ProductFinder() {
+  const [query, setQuery] = useState("");
+  const [brand, setBrand] = useState<ProductBrand | "all">("all");
+  const [category, setCategory] = useState<ProductCategory | "all">("all");
+  const [color, setColor] = useState("all");
+  const [sort, setSort] = useState<SortMode>("catalog");
+
+  const colors = useMemo(
+    () => [...new Set(products.flatMap((product) => product.colors))].sort((a, b) => a.localeCompare(b, "fa")),
+    [],
+  );
+
+  const results = useMemo(() => {
+    const normalized = query.trim().toLocaleLowerCase();
+    const matching = products.filter((product) => {
+      const searchable = [
+        product.name,
+        product.model,
+        product.brand,
+        product.summary,
+        ...product.specifications.map((spec) => spec.label + " " + spec.value),
+      ].join(" ").toLocaleLowerCase();
+
+      return (
+        (!normalized || searchable.includes(normalized)) &&
+        (brand === "all" || product.brand === brand) &&
+        (category === "all" || product.category === category) &&
+        (color === "all" || product.colors.includes(color))
+      );
+    });
+
+    if (sort === "newest") {
+      matching.sort((a, b) => (b.releaseYear ?? 0) - (a.releaseYear ?? 0));
+    } else if (sort === "name") {
+      matching.sort((a, b) => a.name.localeCompare(b.name, "fa"));
+    }
+
+    return matching;
+  }, [brand, category, color, query, sort]);
+
+  function reset() {
+    setQuery("");
+    setBrand("all");
+    setCategory("all");
+    setColor("all");
+    setSort("catalog");
+  }
+
+  return (
+    <main className={styles.page}>
+      <header className={styles.header}>
+        <Link className={styles.brand} href="/" aria-label="NOVA، صفحه اصلی"><span>N</span> NOVA</Link>
+        <nav className={styles.nav} aria-label="راهنمای انتخاب">
+          <Link href="/products">کاتالوگ</Link>
+          <Link href="/search">جست‌وجو</Link>
+          <Link href="/compare">مقایسه</Link>
+        </nav>
+        <span className={styles.headerNote}>PRODUCT FINDER / LOCAL</span>
+      </header>
+
+      <section className={styles.intro}>
+        <p className={styles.kicker}>DISCOVERY / PRODUCT FINDER</p>
+        <h1>انتخاب بعدی شما، <span>از اینجا شروع می‌شود.</span></h1>
+        <p>
+          با چند ویژگی ثبت‌شده در کاتالوگ، گزینه‌ها را محدود کنید. نتایج از داده‌های محلی NOVA ساخته می‌شوند؛
+          این ابزار رتبه‌بندی فروش یا پیشنهاد هوش مصنوعی نیست.
+        </p>
+      </section>
+
+      <section className={styles.finder} aria-label="تنظیم ترجیحات انتخاب محصول">
+        <div className={styles.finderHeading}>
+          <div>
+            <p className={styles.kicker}>01 / YOUR PREFERENCES</p>
+            <h2>چه چیزی برایتان مهم است؟</h2>
+          </div>
+          <button type="button" className={styles.reset} onClick={reset}>پاک‌کردن انتخاب‌ها</button>
+        </div>
+
+        <div className={styles.fields}>
+          <label>
+            <span>دسته‌بندی</span>
+            <select value={category} onChange={(event) => setCategory(event.target.value as ProductCategory | "all")}>
+              <option value="all">همه دسته‌بندی‌ها</option>
+              {Object.entries(categoryLabels).map(([value, label]) => (
+                <option key={value} value={value}>{label}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <span>برند</span>
+            <select value={brand} onChange={(event) => setBrand(event.target.value as ProductBrand | "all")}>
+              <option value="all">همه برندها</option>
+              {Object.entries(brandLabels).map(([value, label]) => (
+                <option key={value} value={value}>{label}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <span>رنگ معرفی‌شده</span>
+            <select value={color} onChange={(event) => setColor(event.target.value)}>
+              <option value="all">تمام رنگ‌ها</option>
+              {colors.map((item) => <option key={item} value={item}>{item}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>جست‌وجوی دقیق‌تر</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="نام، مدل یا مشخصه..."
+            />
+          </label>
+          <label>
+            <span>ترتیب نمایش</span>
+            <select value={sort} onChange={(event) => setSort(event.target.value as SortMode)}>
+              <option value="catalog">ترتیب کاتالوگ</option>
+              <option value="newest">سال معرفی جدیدتر</option>
+              <option value="name">نام محصول</option>
+            </select>
+          </label>
+        </div>
+
+        <p className={styles.note}>
+          فیلتر قیمت فعال نیست، چون قیمت معتبر برای محصولات در کاتالوگ ثبت نشده است.
+          وضعیت موجودی نیز تا زمان دریافت داده واقعی نامشخص باقی می‌ماند.
+        </p>
+      </section>
+
+      <section className={styles.results} aria-live="polite" aria-labelledby="finder-results-title">
+        <div className={styles.resultsHeading}>
+          <div>
+            <p className={styles.kicker}>02 / MATCHING CATALOG ITEMS</p>
+            <h2 id="finder-results-title">گزینه‌های منطبق</h2>
+          </div>
+          <strong><span>{results.length.toLocaleString("fa-IR")}</span> محصول</strong>
+        </div>
+
+        {results.length > 0 ? (
+          <div className={styles.grid}>
+            {results.map((product) => <ProductCard key={product.id} product={product} />)}
+          </div>
+        ) : (
+          <div className={styles.empty}>
+            <span>NO MATCHES / 00</span>
+            <h3>با این ترکیب، محصولی پیدا نشد.</h3>
+            <p>یکی از ترجیحات را تغییر دهید یا همه انتخاب‌ها را پاک کنید.</p>
+            <button type="button" onClick={reset}>نمایش همه محصولات</button>
+          </div>
+        )}
+      </section>
+
+      <footer className={styles.footer}>
+        <Link href="/">NOVA®</Link>
+        <span>LOCAL PRODUCT DISCOVERY / NO PERSONAL DATA SENT</span>
+      </footer>
+    </main>
+  );
+}
