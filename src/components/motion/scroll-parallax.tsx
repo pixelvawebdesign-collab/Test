@@ -1,11 +1,14 @@
 "use client";
 
-import type { ComponentPropsWithoutRef } from "react";
+import type { ReactNode } from "react";
 import { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
-type ScrollParallaxProps = Omit<ComponentPropsWithoutRef<"div">, "ref"> & {
+type ScrollParallaxProps = {
+  children: ReactNode;
+  className?: string;
+  "aria-hidden"?: boolean;
   strength?: number;
 };
 
