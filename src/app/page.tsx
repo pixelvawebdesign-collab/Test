@@ -9,6 +9,7 @@ import { CategorySceneSlot } from "@/components/three/CategorySceneSlot";
 import type { ProductCategory } from "@/types/product";
 import { MotionReveal, MotionSection } from "@/components/motion/motion-reveal";
 import { MagneticLink } from "@/components/motion/magnetic-link";
+import { ScrollParallax } from "@/components/motion/scroll-parallax";
 import styles from "./page.module.css";
 
 const brands = [
@@ -176,11 +177,11 @@ export default function Home() {
       <RecentlyViewedProducts />
 
       <MotionSection className={styles.philosophySection} id="philosophy" aria-labelledby="philosophy-title">
-        <div className={styles.philosophyVisual} aria-hidden="true">
+        <ScrollParallax className={styles.philosophyVisual} aria-hidden="true" strength={16}>
           <div className={styles.philosophyRing} />
           <div className={styles.philosophyCore} />
           <span className={styles.philosophyStamp}>NOVA / OBJECTS</span>
-        </div>
+        </ScrollParallax>
         <div className={styles.philosophyCopy}>
           <p className={styles.sectionKicker}>03 / OUR APPROACH</p>
           <h2 id="philosophy-title">جزئیات مهم‌اند؛<br /><span>حتی آن‌هایی که دیده نمی‌شوند.</span></h2>
