@@ -1,17 +1,21 @@
 "use client";
 
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
-type MotionSectionProps = Omit<ComponentPropsWithoutRef<"section">, "ref"> & {
+type MotionSectionProps = {
   children: ReactNode;
+  className?: string;
+  id?: string;
+  "aria-labelledby"?: string;
   delay?: number;
   reveal?: boolean;
 };
 
-type MotionRevealProps = Omit<ComponentPropsWithoutRef<"div">, "ref"> & {
+type MotionRevealProps = {
   children: ReactNode;
+  className?: string;
   delay?: number;
 };
 
