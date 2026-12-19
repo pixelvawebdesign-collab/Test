@@ -158,9 +158,9 @@
       "id": "google-pixel-buds-pro-2",
       "brand": "Google",
       "model": "Pixel Buds Pro 2",
-      "source_page": "https://store.google.com/de/product/pixel_buds_pro_2?hl=de",
-      "source_image_url": "https://storage.googleapis.com/mannequin/blobs/e932927efbc731a673c47633cec68e973afa9801e89d327df7175043b0e5b4e7.svg",
-      "source_description": "Google Store official Pixel Buds Pro 2 product image (SVG)."
+      "source_page": "https://www.bestbuy.ca/en-ca/product/google-pixel-buds-pro-2-in-ear-noise-cancelling-true-wireless-earbuds-porcelain/18167172",
+      "source_image_url": "https://multimedia.bbycastatic.ca/multimedia/products/1500x1500/181/18167/18167172_3.jpg",
+      "source_description": "Best Buy product image of Google Pixel Buds Pro 2 earbuds, high-resolution white-background product photo."
     },
     {
       "id": "oneplus-pad-3",
@@ -182,9 +182,9 @@
       "id": "oneplus-15",
       "brand": "OnePlus",
       "model": "OnePlus 15",
-      "source_page": "https://www.technopolis.bg/en/Smartfoni-i-mobilni-telefoni/Smartfon-GSM--ONEPLUS-15-SAND/p/509337",
-      "source_image_url": "https://api.technopolis.bg/medias/Product-zoom-509337.jpg?context=bWFzdGVyfHJvb3R8MzA4NTQwfGltYWdlL2pwZWd8YURreUwyZzBZUzgxTURZNU5qWXlNVGMxTWpNMU1DOVFjbTlrZFdOMExYcHZiMjFmTlRBNU16TTNMbXB3Wnd8NTYxMjdlZDMzNDJmNzMyMWViN2ExMGU3OGNkZmY0MWI5MTk1MWQ4NGRjNGY4ZWM2ZjFiOTg4",
-      "source_description": "Technopolis product listing photo of the OnePlus 15 front and rear."
+      "source_page": "https://www.verkkokauppa.com/fi/product/1021028/OnePlus-15-5G-puhelin-512-16-Gt-Infinite-Black",
+      "source_image_url": "https://cdn.verk.net/images/23/2_1021028-5524x5524.jpg",
+      "source_description": "Verkkokauppa product photo of OnePlus 15 front and rear views on a clean white background."
     },
     {
       "id": "apple-iphone-18-pro-max",
@@ -201,6 +201,38 @@
       "source_page": "https://www.zoomit.ir/product/apple-iphone-11-pro-max/",
       "source_image_url": "https://image.similarpng.com/file/similarpng/very-thumbnail/2021/08/IPhone-11-pro-Max-SG-2-on-transparent-background-PNG.png",
       "source_description": "Transparent product image already referenced by the iPhone catalog."
+    },
+    {
+      "id": "nothing-phone-3",
+      "brand": "Nothing",
+      "model": "Phone (3)",
+      "source_page": "https://www.radiopopular.pt/produto/smartphone-nothing-phone-3-512-branco",
+      "source_image_url": "https://lojae-s3-prd-files.radiopopular.pt/files/static/images/products/128563_0.jpg",
+      "source_description": "Retail product image of Nothing Phone (3) front and rear in white, clean square product photograph."
+    },
+    {
+      "id": "nothing-ear-3",
+      "brand": "Nothing",
+      "model": "Ear (3)",
+      "source_page": "https://www.treoo.com/product/nothing-ear-3-true-wireless-bluetooth-noise-cancelling-in-ear-earphone-with-mic-black",
+      "source_image_url": "https://d30ek1sgwm2r4c.cloudfront.net/sites/files/treoo/images/products/202510/nothing_ear_3_black_1.jpg",
+      "source_description": "Product image of Nothing Ear (3) black transparent charging case and earbuds."
+    },
+    {
+      "id": "apple-pencil-pro",
+      "brand": "Apple",
+      "model": "Apple Pencil Pro",
+      "source_page": "https://www.apple.com/ca/shop/product/mx2d3am/a/apple-pencil-pro",
+      "source_image_url": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MX2D3?.v=WDY3dTduUFdPR3ZjMDl4NGwxNzAyV2orYzFkTG5HaE9wejd5WUxYZjRML2tyK21QQVlqVGgrcGQ5Uy9BWWRGOUU5TjEzNDVxWGZyenF5K251RnVTZXc&fmt=jpeg&hei=2000&qlt=90&wid=2000",
+      "source_description": "Apple Store official isolated Apple Pencil Pro product image."
+    },
+    {
+      "id": "oneplus-pad-3-keyboard",
+      "brand": "OnePlus",
+      "model": "Pad 3 Smart Keyboard",
+      "source_page": "https://www.oneplus.com/de/product/oneplus-pad-3-smart-keyboard",
+      "source_image_url": "https://image01-eu.oneplus.net/media/202505/23/882a95780459434606b93dd02ed113e1.png",
+      "source_description": "OnePlus official Pad 3 Smart Keyboard product image showing tablet and detachable keyboard."
     }
   ]
 }
