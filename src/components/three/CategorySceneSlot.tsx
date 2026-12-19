@@ -13,7 +13,6 @@ const CategoryScene = dynamic(() => import("./CategoryScene"), {
 export function CategorySceneSlot({ category }: { category: ProductCategory }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  const [hasEntered, setHasEntered] = useState(false);
 
   useEffect(() => {
     const element = containerRef.current;
@@ -22,10 +21,7 @@ export function CategorySceneSlot({ category }: { category: ProductCategory }) {
     if (!("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        setVisible(entry.isIntersecting);
-        if (entry.isIntersecting) setHasEntered(true);
-      },
+      ([entry]) => setVisible(entry.isIntersecting),
       { rootMargin: "160px" },
     );
 
@@ -35,7 +31,7 @@ export function CategorySceneSlot({ category }: { category: ProductCategory }) {
 
   return (
     <div ref={containerRef} className={styles.slot} aria-hidden="true">
-      {hasEntered ? <CategoryScene category={category} active={visible} /> : <div className={styles.placeholder} />}
+      {visible ? <CategoryScene category={category} /> : <div className={styles.placeholder} />}
     </div>
   );
 }
