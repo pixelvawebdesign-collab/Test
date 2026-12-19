@@ -186,7 +186,7 @@ test("reduced-motion preference keeps content available without the scroll anima
 test("cinematic intro can be skipped without blocking storefront navigation", async ({ page }) => {
   await page.goto("./");
 
-  const intro = page.getByRole("status", { name: "معرفی NOVA" });
+  const intro = page.getByRole("region", { name: "معرفی NOVA" });
   await expect(intro).toBeVisible();
   await intro.getByRole("button", { name: /رد شدن/ }).click();
   await expect(intro).toHaveCount(0);
