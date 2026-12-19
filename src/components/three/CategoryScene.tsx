@@ -132,15 +132,20 @@ function CategoryShape({
   );
 }
 
-function CategoryCanvas({ category, active }: { category: ProductCategory; active: boolean }) {
-  const preset = useScenePreset();
-  const tokens = useNovaTokens();
-  const reducedMotion = usePrefersReducedMotion();
+function InvalidateOnActivate({ active }: { active: boolean }) {
   const invalidate = useThree((state) => state.invalidate);
 
   useEffect(() => {
     if (active) invalidate();
   }, [active, invalidate]);
+
+  return null;
+}
+
+function CategoryCanvas({ category, active }: { category: ProductCategory; active: boolean }) {
+  const preset = useScenePreset();
+  const tokens = useNovaTokens();
+  const reducedMotion = usePrefersReducedMotion();
 
   return (
     <Canvas
@@ -150,6 +155,7 @@ function CategoryCanvas({ category, active }: { category: ProductCategory; activ
       gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
       style={{ position: "absolute", inset: 0, background: "transparent" }}
     >
+      <InvalidateOnActivate active={active} />
       <StudioLighting mode="category" />
       <CategoryShape category={category} reducedMotion={reducedMotion} />
       <Sparkles
