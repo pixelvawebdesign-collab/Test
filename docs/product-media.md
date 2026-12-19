@@ -1,0 +1,48 @@
+# Product media asset workflow
+
+NOVA serves product images as static files. No application backend or runtime upload endpoint is required.
+
+## Storage location
+
+Place approved product images in this directory:
+
+`public/images/products/`
+
+Use stable, lowercase, model-specific filenames:
+- `apple-iphone-18-pro-max-front.webp`
+- `samsung-galaxy-s26-ultra-titanium-black-front.webp`
+- `xiaomi-18-pro-black-front.webp`
+
+Prefer WebP for photographic assets. PNG is appropriate when transparency is required. Keep original source files outside the public directory unless they are intended for delivery.
+
+## Referencing files from product data
+
+The public directory is served from the site root. In product records, use root-relative paths:
+
+```ts
+image: "/images/products/apple-iphone-18-pro-max-front.webp",
+gallery: [
+  "/images/products/apple-iphone-18-pro-max-front.webp",
+  "/images/products/apple-iphone-18-pro-max-back.webp",
+],
+```
+
+Do not use filesystem paths such as `public/images/...` in product data. Do not assign a generic reference render to a branded product.
+
+## Asset acceptance checklist
+
+Before adding an image:
+1. Confirm the exact manufacturer, model, and visible colour/finish.
+2. Confirm the asset's license permits the intended commercial use and repository redistribution.
+3. Prefer a direct, optimized image file with no watermark, unrelated background, or misleading crop.
+4. Use consistent product framing and transparent backgrounds where the design expects cutouts.
+5. Record the source page, license/permission, dimensions, and review date in the product's `imageSource` metadata.
+6. Check the image at card and detail-page sizes after the site build.
+
+## Deployment
+
+Files in `public/images/products/` are copied into the static export by Next.js and published with the GitHub Pages artifact. This does not require Supabase, a server, or a separate backend. The deployed URL includes the repository base path automatically through the app's configured asset handling.
+
+## Current limitation
+
+This folder is the canonical destination, but no model-specific branded image should be added until its actual image file and usage rights are supplied and checked. Existing remote image URLs remain unchanged until their corresponding local files have been committed; this avoids introducing broken image paths.

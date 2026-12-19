@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProductBySlug, products, categoryLabels } from "@/data/products";
-import { ProductVisual } from "@/components/product/product-visual";
+import { ProductViewer3D } from "@/components/three/ProductViewer3D";
 import { ProductActions } from "@/components/store/product-actions";
 import { ProductRecommendations } from "@/components/product/product-recommendations";
 import styles from "./page.module.css";
@@ -61,12 +61,13 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
           <span aria-current="page">{product.model}</span>
           <Link href="/cart">سبد خرید</Link>
           <Link href="/compare">مقایسه</Link>
+          <Link href="/account">حساب کاربری</Link>
         </nav>
       </header>
 
       <section className={styles.product} aria-labelledby="product-title">
         <div className={styles.media}>
-          <ProductVisual product={product} size="detail" />
+          <ProductViewer3D product={product} />
           <p className={styles.mediaNotice}>
             {product.image
               ? "تصویر محصول از منبع ثبت‌شده در اطلاعات محصول بارگذاری می‌شود؛ پیش از انتشار نهایی، شرایط میزبانی و بازنشر فایل بررسی شود."
@@ -142,11 +143,25 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
       <section className={styles.fallback} aria-label="وضعیت نمایش سه‌بعدی">
         <div>
           <p className={styles.kicker}>3D / ASSET STATUS</p>
-          <h2>نمایش سه‌بعدی برای این محصول فعال نیست.</h2>
+          <h2>
+            {product.model3d
+              ? "مدل سه‌بعدی ثبت‌شده برای این محصول"
+              : "مدل سه‌بعدی دقیق برای این محصول هنوز در دسترس نیست."}
+          </h2>
           <p>
-            تا زمانی که مدل دقیق و تأییدشده همین دستگاه فراهم نشود،
-            نمایش سه‌بعدی غیرفعال می‌ماند. گالری تصویری معتبر، جایگزین اصلی خواهد بود.
+            {product.model3d
+              ? "این مدل بر اساس منبع و مجوز ثبت‌شده در کاتالوگ بارگذاری می‌شود."
+              : "تا زمان ثبت مدل دقیق و مجوز معتبر، تصویر کاتالوگ نمایش داده می‌شود و هیچ مدل عمومی به‌جای محصول واقعی معرفی نخواهد شد."}
           </p>
+          {product.model3d ? (
+            <p>
+              <a href={product.model3d.sourceUrl} target="_blank" rel="noreferrer">
+                منبع مدل سه‌بعدی
+              </a>
+              {" · "}
+              {product.model3d.license}
+            </p>
+          ) : null}
         </div>
         <Link href="/products">بازگشت به کاتالوگ <span aria-hidden="true">↗</span></Link>
       </section>

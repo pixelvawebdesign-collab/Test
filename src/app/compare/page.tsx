@@ -26,6 +26,7 @@ export default function ComparePage() {
           <Link href="/products">کاتالوگ</Link>
           <Link href="/search">جست‌وجو</Link>
           <Link href="/cart">سبد خرید</Link>
+          <Link href="/account">حساب کاربری</Link>
         </nav>
       </header>
 

@@ -150,6 +150,7 @@ export default function SearchPage() {
           <Link href="/search" aria-current="page">جست‌وجو</Link>
           <Link href="/cart">سبد خرید</Link>
           <Link href="/compare">مقایسه</Link>
+          <Link href="/account">حساب کاربری</Link>
         </nav>
       </header>
 

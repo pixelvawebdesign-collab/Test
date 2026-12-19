@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { products } from "@/data/products";
 import { ProductArchive } from "@/components/product/product-archive";
 import { ContactForm } from "@/components/layout/contact-form";
+import { AccountPanels } from "@/components/layout/account-panels";
 import styles from "./page.module.css";
 
 export const dynamicParams = false;
@@ -49,9 +50,35 @@ const infoPages = {
     description: "لوازم جانبی ثبت‌شده در کاتالوگ؛ سازگاری و مشخصات تنها بر اساس منابع معتبر نمایش داده می‌شود.",
     eyebrow: "COLLECTION / ACCESSORIES",
   },
+  account: {
+    title: "حساب کاربری نمایشی",
+    description: "مدیریت محلی اطلاعات پروفایل؛ در این نسخه حساب واقعی یا احراز هویت فعال نیست.",
+    eyebrow: "ACCOUNT / LOCAL DEMO",
+  },
+  login: {
+    title: "ورود و ثبت‌نام نمایشی",
+    description: "رابط ورود صرفاً برای نمایش فرانت‌اند است و هیچ حسابی ایجاد یا احراز هویت نمی‌شود.",
+    eyebrow: "AUTH / FRONTEND PREVIEW",
+  },
+  orders: {
+    title: "سفارش‌های من",
+    description: "نمایش وضعیت سفارش‌ها در این نسخه نمایشی؛ هیچ سفارش واقعی ثبت یا بازیابی نمی‌شود.",
+    eyebrow: "ORDERS / DEMO HISTORY",
+  },
+  addresses: {
+    title: "نشانی‌های من",
+    description: "دفترچه نشانی محلی برای آزمایش رابط کاربری؛ اطلاعات به سرور ارسال نمی‌شوند.",
+    eyebrow: "ADDRESSES / LOCAL STORAGE",
+  },
+  admin: {
+    title: "پیش‌نمایش پنل مدیریت",
+    description: "داشبورد نمایشی با داده‌های محلی و بدون دسترسی مدیریتی یا عملیات سرور.",
+    eyebrow: "ADMIN / UI PREVIEW",
+  },
 } as const;
 
 type InfoKey = keyof typeof infoPages;
+type AccountPanelKind = "account" | "login" | "orders" | "addresses" | "admin";
 
 type Props = {
   params: Promise<{ info: string }>;
@@ -65,10 +92,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { info } = await params;
   const content = infoPages[info as InfoKey];
 
+  const isPrivateDemoRoute = ["account", "login", "orders", "addresses", "admin"].includes(info);
+
   return content
     ? {
         title: content.title,
         description: content.description,
+        ...(isPrivateDemoRoute ? { robots: { index: false, follow: false } } : {}),
       }
     : { title: "صفحه پیدا نشد" };
 }
@@ -115,6 +145,7 @@ export default async function InfoPage({ params }: Props) {
           <Link href="/search">جست‌وجو</Link>
           <Link href="/cart">سبد خرید</Link>
           <Link href="/compare">مقایسه</Link>
+          <Link href="/account">حساب کاربری</Link>
         </nav>
       </header>
 
@@ -178,13 +209,14 @@ export default async function InfoPage({ params }: Props) {
           <p className={styles.notice}>پیش‌نویس — این متن سیاست حقوقی نهایی نیست.</p>
           <h2>داده‌های واردشده در نسخه فعلی</h2>
           <p>
-            سبد خرید، مقایسه و جست‌وجو در مرورگر اجرا می‌شوند. فرم خبرنامه و
-            تماس فقط تعامل نمایشی دارند و اطلاعاتی را به سرور ارسال نمی‌کنند.
+            سبد خرید، مقایسه، علاقه‌مندی‌ها و نشانی‌های نمایشی در مرورگر اجرا می‌شوند.
+            فرم خبرنامه و تماس فقط تعامل نمایشی دارند و اطلاعاتی را به سرور ارسال نمی‌کنند.
           </p>
           <h2>ذخیره‌سازی محلی</h2>
           <p>
-            انتخاب‌های سبد و مقایسه ممکن است در localStorage مرورگر باقی بمانند.
-            حذف داده‌های سایت از تنظیمات مرورگر، این اطلاعات را نیز پاک می‌کند.
+            انتخاب‌های سبد، مقایسه، علاقه‌مندی‌ها، پروفایل نمایشی و نشانی‌ها ممکن است
+            در localStorage مرورگر باقی بمانند. حذف داده‌های سایت از تنظیمات مرورگر،
+            این اطلاعات را نیز پاک می‌کند.
           </p>
           <h2>نسخه نهایی</h2>
           <p>
@@ -222,6 +254,10 @@ export default async function InfoPage({ params }: Props) {
           </p>
           <Link href="/products">مشاهده کاتالوگ کامل</Link>
         </section>
+      ) : null}
+
+      {info === "account" || info === "login" || info === "orders" || info === "addresses" || info === "admin" ? (
+        <AccountPanels kind={info as AccountPanelKind} />
       ) : null}
 
       <footer className={styles.footer}>

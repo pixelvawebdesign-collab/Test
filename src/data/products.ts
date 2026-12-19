@@ -1,5 +1,6 @@
 import type { Product, ProductBrand, ProductCategory } from "@/types/product";
 import { iphoneProducts } from "@/data/iphone-products";
+import { genericProducts } from "@/data/generic-products";
 
 const notPriced = {
   state: "placeholder" as const,
@@ -9,6 +10,7 @@ const notPriced = {
 
 export const products: readonly Product[] = [
   ...iphoneProducts,
+  ...genericProducts,
   {
     id: "apple-iphone-18-pro",
     slug: "iphone-18-pro",
@@ -94,8 +96,15 @@ export const products: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: null,
-    gallery: [],
+    image: "/images/products/apple-watch-series-12.png",
+    gallery: ["/images/products/apple-watch-series-12.png"],
+    imageKind: "brand-official-cutout",
+    imageSource: {
+      label: "Apple Apple Watch Series 12 — official product image",
+      url: "https://www.apple.com/newsroom/images/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/article/Apple-Watch-Series-12-dark-bronze-aluminum-with-olive-Sport-Band_inline.jpg.large.jpg",
+      license: "Official manufacturer/brand source asset. The project owner confirmed that NOVA has the required brand-media authorization on 2026-12-16; retain and follow the applicable brand-specific permission and redistribution conditions.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
+    },
     model3d: null,
     source: {
       label: "Apple Newsroom — 2026 lineup",
@@ -124,8 +133,15 @@ export const products: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: null,
-    gallery: [],
+    image: "/images/products/apple-airpods-5.png",
+    gallery: ["/images/products/apple-airpods-5.png"],
+    imageKind: "brand-official-cutout",
+    imageSource: {
+      label: "Apple AirPods 5 — official product image",
+      url: "https://www.apple.com/newsroom/images/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/article/Apple-AirPods-5_inline.jpg.large.jpg",
+      license: "Official manufacturer/brand source asset. The project owner confirmed that NOVA has the required brand-media authorization on 2026-12-16; retain and follow the applicable brand-specific permission and redistribution conditions.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
+    },
     model3d: null,
     source: {
       label: "Apple Newsroom — AirPods 5",
@@ -151,8 +167,15 @@ export const products: readonly Product[] = [
     specifications: [],
     price: notPriced,
     availability: "unknown",
-    image: null,
-    gallery: [],
+    image: "/images/products/samsung-galaxy-s26-ultra.png",
+    gallery: ["/images/products/samsung-galaxy-s26-ultra.png"],
+    imageKind: "brand-official-cutout",
+    imageSource: {
+      label: "Samsung Galaxy S26 Ultra — official product image",
+      url: "https://api.samsungmobilepress.com/api/v1/file/9E8CA27DD1D38E527E4F827FA34A17AF3838F3597E244DC94F382D69E40D740AE4CE2C9ADA8976143239B8C85B8827CF8E807B5816053208E06EB80E579B5BA6CE83D2278F564091FB0DA7A4DC526749FA5EB3BA455EB8586E6BB11808FDFCF4F0768CA223EADC49C05ECF719863A86F3A119CB1C980AC0DEB4C75D0976BD15D99EE360733964C93912775E1E176F891",
+      license: "Official manufacturer/brand source asset. The project owner confirmed that NOVA has the required brand-media authorization on 2026-12-16; retain and follow the applicable brand-specific permission and redistribution conditions.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
+    },
     model3d: null,
     source: {
       label: "Samsung Newsroom — Galaxy S26 series",
@@ -178,8 +201,15 @@ export const products: readonly Product[] = [
     specifications: [],
     price: notPriced,
     availability: "unknown",
-    image: null,
-    gallery: [],
+    image: "/images/products/samsung-galaxy-z-fold8.png",
+    gallery: ["/images/products/samsung-galaxy-z-fold8.png"],
+    imageKind: "brand-official-cutout",
+    imageSource: {
+      label: "Samsung Galaxy Z Fold8 — official product image",
+      url: "https://api.samsungmobilepress.com/api/v1/file/35E3A712B489F7D29B4A2943F6EDF3473C937F07AD0C11875B43F49CB0182670C8E5139281C235259550597CB682ED92BA83D813A72AD7841DFC3A1E42A1B9AEF4E8F080B4318C249520BDF4A243FF9F381CCA6161C4EED9AE7CFB532D54F6272B83A15FBE013CE6E3FE45686DB74F08D94820270F93F3C3975E5D077B93151957A1DCE0E95B8F3CD5AA42A6E5E20504",
+      license: "Official manufacturer/brand source asset. The project owner confirmed that NOVA has the required brand-media authorization on 2026-12-16; retain and follow the applicable brand-specific permission and redistribution conditions.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
+    },
     model3d: null,
     source: {
       label: "Samsung Newsroom — Galaxy Z Fold8",
@@ -210,8 +240,15 @@ export const products: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: null,
-    gallery: [],
+    image: "/images/products/samsung-galaxy-tab-s11-ultra.png",
+    gallery: ["/images/products/samsung-galaxy-tab-s11-ultra.png"],
+    imageKind: "brand-official-cutout",
+    imageSource: {
+      label: "Samsung Galaxy Tab S11 Ultra — official product image",
+      url: "https://api.samsungmobilepress.com/api/v1/file/DBAAAE863DE1AFB9798EE4C76DB5361FD5B49D7FB3276180771CD5E40C89C3C81E6F3175027DA5807C6EF20B4712D3D1C79C51D08F620F3E3D2FBDAC6592EC9EE61126460F46AF73C42FAEFAB235CB2061E509E2C4AD99012093ADECAF226C65B8F9C38583640B0FB206579B546D3DE5D5237B39121BABEF21F0B1587E1516CCD53013A140AC3CA0CC78448620BA88A6",
+      license: "Official manufacturer/brand source asset. The project owner confirmed that NOVA has the required brand-media authorization on 2026-12-16; retain and follow the applicable brand-specific permission and redistribution conditions.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
+    },
     model3d: null,
     source: {
       label: "Samsung Newsroom — Galaxy Tab S11",
@@ -270,8 +307,15 @@ export const products: readonly Product[] = [
     specifications: [],
     price: notPriced,
     availability: "unknown",
-    image: null,
-    gallery: [],
+    image: "/images/products/samsung-galaxy-buds4.png",
+    gallery: ["/images/products/samsung-galaxy-buds4.png"],
+    imageKind: "brand-official-cutout",
+    imageSource: {
+      label: "Samsung Galaxy Buds4 — official product image",
+      url: "https://api.samsungmobilepress.com/api/v1/file/9D40DC8B037F403553A0D1AB184B87B535742F74C7261B8538CF0B35766CAB4CE8D53724A1714221A65736A7D07336D53D09AC9D26B669A34B449EB27AD71806815407F0FB76297441E386DB99B2E02E557D6853B7F761A3D61658FDEBFB8B547F88A164E3D100920A7B6AE298C8639E1AC26555FDCA74AD9377BD3B5F4445DE",
+      license: "Official manufacturer/brand source asset. The project owner confirmed that NOVA has the required brand-media authorization on 2026-12-16; retain and follow the applicable brand-specific permission and redistribution conditions.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
+    },
     model3d: null,
     source: {
       label: "Samsung Newsroom — Buds4",
@@ -356,8 +400,15 @@ export const products: readonly Product[] = [
     specifications: [],
     price: notPriced,
     availability: "unknown",
-    image: null,
-    gallery: [],
+    image: "/images/products/xiaomi-watch-5.png",
+    gallery: ["/images/products/xiaomi-watch-5.png"],
+    imageKind: "brand-official-cutout",
+    imageSource: {
+      label: "Xiaomi Xiaomi Watch 5 — official product image",
+      url: "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-watch-5/pc/41f7422d635a28113000438c1d8ae863.jpg",
+      license: "Official manufacturer/brand source asset. The project owner confirmed that NOVA has the required brand-media authorization on 2026-12-16; retain and follow the applicable brand-specific permission and redistribution conditions.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
+    },
     model3d: null,
     source: {
       label: "Xiaomi Global — February 2026 launch",
@@ -382,8 +433,15 @@ export const products: readonly Product[] = [
     specifications: [],
     price: notPriced,
     availability: "unknown",
-    image: null,
-    gallery: [],
+    image: "/images/products/xiaomi-buds-6.png",
+    gallery: ["/images/products/xiaomi-buds-6.png"],
+    imageKind: "brand-official-cutout",
+    imageSource: {
+      label: "Xiaomi Xiaomi Buds 6 — official product image",
+      url: "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/screen01-kv.jpg",
+      license: "Official manufacturer/brand source asset. The project owner confirmed that NOVA has the required brand-media authorization on 2026-12-16; retain and follow the applicable brand-specific permission and redistribution conditions.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
+    },
     model3d: null,
     source: {
       label: "Xiaomi Global — Wearables and audio",
@@ -603,8 +661,15 @@ export const products: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: null,
-    gallery: [],
+    image: "/images/products/oneplus-buds-pro-3.png",
+    gallery: ["/images/products/oneplus-buds-pro-3.png"],
+    imageKind: "brand-official-cutout",
+    imageSource: {
+      label: "OnePlus Buds Pro 3 — official product image",
+      url: "https://oasis.opstatics.com/content/dam/oasis/page/2024/global/product/oneplus-buds-pro-3/specs-black.png",
+      license: "Official manufacturer/brand source asset. The project owner confirmed that NOVA has the required brand-media authorization on 2026-12-16; retain and follow the applicable brand-specific permission and redistribution conditions.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
+    },
     model3d: null,
     source: {
       label: "OnePlus — Buds Pro 3",
@@ -637,8 +702,15 @@ export const products: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: null,
-    gallery: [],
+    image: "/images/products/nothing-phone-4a.png",
+    gallery: ["/images/products/nothing-phone-4a.png"],
+    imageKind: "brand-official-cutout",
+    imageSource: {
+      label: "Nothing Phone (4a) — official product image",
+      url: "https://cdn.shopify.com/s/files/1/0376/5420/0459/files/Phone-4a-White.png?v=1771948069",
+      license: "Official manufacturer/brand source asset. The project owner confirmed that NOVA has the required brand-media authorization on 2026-12-16; retain and follow the applicable brand-specific permission and redistribution conditions.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
+    },
     model3d: null,
     source: {
       label: "Nothing — Phone (4a)",
@@ -731,8 +803,15 @@ export const products: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: null,
-    gallery: [],
+    image: "/images/products/cmf-watch-3-pro.png",
+    gallery: ["/images/products/cmf-watch-3-pro.png"],
+    imageKind: "brand-official-cutout",
+    imageSource: {
+      label: "CMF Watch 3 Pro — official product image",
+      url: "https://cdn.shopify.com/s/files/1/0586/3270/0077/files/0000s_0043_CMF-Watch-3-Pro-Orange.png?v=1753757329",
+      license: "Official manufacturer/brand source asset. The project owner confirmed that NOVA has the required brand-media authorization on 2026-12-16; retain and follow the applicable brand-specific permission and redistribution conditions.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
+    },
     model3d: null,
     source: {
       label: "Nothing NL — CMF Watch 3 Pro",
@@ -811,6 +890,11 @@ export const categoryLabels: Record<ProductCategory, string> = {
   smartwatches: "ساعت هوشمند",
   audio: "صوت و هدفون",
   accessories: "لوازم جانبی",
+  computers: "رایانه و لپ‌تاپ",
+  cameras: "دوربین و تصویربرداری",
+  gaming: "گیمینگ",
+  networking: "شبکه و ارتباطات",
+  displays: "نمایشگر و تلویزیون",
 };
 
 export const brandLabels: Record<ProductBrand, string> = {
@@ -821,6 +905,7 @@ export const brandLabels: Record<ProductBrand, string> = {
   OnePlus: "OnePlus",
   Nothing: "Nothing",
   CMF: "CMF",
+  Generic: "عمومی / بدون برند مشخص",
 };
 
 export function getProductBySlug(slug: string) {
@@ -833,4 +918,9 @@ export const productCategoryOrder: readonly ProductCategory[] = [
   "smartwatches",
   "audio",
   "accessories",
+  "computers",
+  "cameras",
+  "gaming",
+  "networking",
+  "displays",
 ];

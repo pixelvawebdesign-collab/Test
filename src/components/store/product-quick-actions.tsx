@@ -6,9 +6,10 @@ import { useStore } from "./store-provider";
 import styles from "./product-quick-actions.module.css";
 
 export function ProductQuickActions({ product }: { product: Product }) {
-  const { addToCart, compareIds, toggleCompare } = useStore();
+  const { addToCart, compareIds, toggleCompare, favoriteIds, toggleFavorite } = useStore();
   const [message, setMessage] = useState("");
   const isCompared = compareIds.includes(product.id);
+  const isFavorite = favoriteIds.includes(product.id);
 
   function add() {
     addToCart({
@@ -28,11 +29,19 @@ export function ProductQuickActions({ product }: { product: Product }) {
     }
   }
 
+  function favorite() {
+    const added = toggleFavorite(product.id);
+    setMessage(added ? "به علاقه‌مندی‌ها اضافه شد" : "از علاقه‌مندی‌ها حذف شد");
+  }
+
   return (
     <div className={styles.actions}>
       <button type="button" onClick={add}>افزودن به سبد</button>
       <button type="button" onClick={compare} aria-pressed={isCompared}>
         {isCompared ? "در مقایسه ✓" : "مقایسه"}
+      </button>
+      <button type="button" onClick={favorite} aria-pressed={isFavorite}>
+        {isFavorite ? "♥ ذخیره‌شده" : "♡ علاقه‌مندی"}
       </button>
       <span className={styles.message} aria-live="polite">{message}</span>
     </div>

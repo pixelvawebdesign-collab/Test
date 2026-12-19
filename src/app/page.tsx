@@ -3,6 +3,9 @@ import { products } from "@/data/products";
 import type { Product } from "@/types/product";
 import { ProductCard } from "@/components/product/product-card";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
+import { HeroSceneSlot } from "@/components/three/HeroSceneSlot";
+import { CategorySceneSlot } from "@/components/three/CategorySceneSlot";
+import type { ProductCategory } from "@/types/product";
 import styles from "./page.module.css";
 
 const brands = [
@@ -12,9 +15,10 @@ const brands = [
   { name: "Google", slug: "google" },
   { name: "OnePlus", slug: "oneplus" },
   { name: "Nothing", slug: "nothing" },
+  { name: "عمومی", slug: "generic" },
 ];
 
-const featuredProducts = ["apple-iphone-18-pro", "samsung-galaxy-s26-ultra", "xiaomi-pad-8", "nothing-phone-4a"]
+const featuredProducts = ["generic-modern-smartphone", "generic-square-smartwatch", "generic-over-ear-headphones", "generic-action-camera"]
   .map((id) => products.find((product) => product.id === id))
   .filter((product): product is Product => product !== undefined);
 
@@ -24,6 +28,11 @@ const categories = [
   { number: "03", slug: "smartwatches", name: "ساعت هوشمند", english: "SMARTWATCHES", detail: "فناوری در امتداد زندگی" },
   { number: "04", slug: "audio", name: "صوت و موسیقی", english: "AUDIO", detail: "صدایی دقیق، تجربه‌ای شخصی" },
   { number: "05", slug: "accessories", name: "لوازم جانبی", english: "ACCESSORIES", detail: "جزئیاتی که تفاوت می‌سازند" },
+  { number: "06", slug: "computers", name: "رایانه و لپ‌تاپ", english: "COMPUTERS", detail: "ابزارهای کار و خلق دیجیتال" },
+  { number: "07", slug: "cameras", name: "دوربین و تصویربرداری", english: "CAMERAS", detail: "ثبت تصویر و تولید محتوا" },
+  { number: "08", slug: "gaming", name: "گیمینگ", english: "GAMING", detail: "کنسول، کنترلر و واقعیت مجازی" },
+  { number: "09", slug: "networking", name: "شبکه و ارتباطات", english: "NETWORKING", detail: "اتصال و زیرساخت دیجیتال" },
+  { number: "10", slug: "displays", name: "نمایشگر و تلویزیون", english: "DISPLAYS", detail: "نمایشگرهای خانگی و رومیزی" },
 ];
 
 export default function Home() {
@@ -43,6 +52,8 @@ export default function Home() {
           <Link href="#philosophy">رویکرد ما</Link>
           <Link href="/cart">سبد خرید</Link>
           <Link href="/compare">مقایسه</Link>
+          <Link href="/favorites">علاقه‌مندی‌ها</Link>
+          <Link href="/account">حساب کاربری</Link>
         </nav>
 
         <Link className={styles.headerAction} href="/products">
@@ -76,6 +87,7 @@ export default function Home() {
         </div>
 
         <div className={styles.visualStage} aria-hidden="true">
+          <HeroSceneSlot />
           <div className={styles.stageHalo} />
           <div className={styles.stageGrid} />
           <div className={`${styles.orbit} ${styles.orbitOne}`} />
@@ -126,6 +138,7 @@ export default function Home() {
                 <span>{category.number}</span>
                 <span className={styles.categoryArrow} aria-hidden="true">↗</span>
               </div>
+              <CategorySceneSlot category={category.slug as ProductCategory} />
               <div>
                 <p className={styles.categoryEnglish}>{category.english}</p>
                 <h3>{category.name}</h3>
