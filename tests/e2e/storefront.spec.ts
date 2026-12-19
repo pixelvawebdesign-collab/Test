@@ -1,0 +1,44 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+test("homepage renders the Persian RTL storefront", async ({ page }) => {
+  await page.goto("./");
+
+  await expect(page.locator("html")).toHaveAttribute("lang", "fa");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("فناوری");
+  await expect(page.getByRole("navigation", { name: "ناوبری اصلی" })).toBeVisible();
+});
+
+test("visitors can open the catalog from the homepage", async ({ page }) => {
+  await page.goto("./");
+  await page.getByRole("link", { name: "همه محصولات" }).first().click();
+
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("محصولات");
+  await expect(page.getByRole("searchbox", { name: "جست‌وجو" })).toBeVisible();
+});
+
+test("catalog search narrows the visible product list", async ({ page }) => {
+  await page.goto("./products/");
+
+  await page.getByRole("searchbox", { name: "جست‌وجو" }).fill("AirPods");
+  await expect(page.getByRole("heading", { name: /AirPods/i }).first()).toBeVisible();
+});
+
+test("homepage has no critical automated WCAG violations", async ({ page }) => {
+  await page.goto("./");
+
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+
+  const criticalViolations = results.violations.filter((violation) => violation.impact === "critical");
+  expect(criticalViolations).toEqual([]);
+});
+
+test("homepage remains readable at a narrow mobile viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("./");
+
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});

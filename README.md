@@ -105,3 +105,10 @@ Generic Mint images are CC0 1.0 cutouts and are only used for unbranded referenc
 ## Project isolation
 
 Do not reuse or modify Pixelva repository code, assets, backend, database or infrastructure. Keep this repository independent.
+
+
+## Automated testing
+
+The repository includes fast component tests with Vitest and React Testing Library, plus browser-level storefront and axe accessibility smoke tests with Playwright. See [Development and quality tooling](docs/DEVELOPMENT-TOOLING.md) for installation, commands, and CI details.
+
+Run unit/component tests with `npm run test:unit`. After building the static export, run browser tests with `npm run test:e2e`. Install the Chromium browser once with `npx playwright install chromium`.

@@ -6,8 +6,6 @@ on:
   push:
     branches:
       - main
-      - feat/independent-store-foundation
-      - feat/mobile-accessories-frontend-completion
   workflow_dispatch:
 
 permissions:
@@ -74,6 +72,12 @@ jobs:
           GITHUB_ACTIONS: "true"
       - name: Run static route smoke tests
         run: npm test
+      - name: Run unit and component tests
+        run: npm run test:unit
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Run browser end-to-end and axe smoke tests
+        run: npm run test:e2e
       - name: Build Storybook
         run: npm run build-storybook
       - name: Upload GitHub Pages artifact
