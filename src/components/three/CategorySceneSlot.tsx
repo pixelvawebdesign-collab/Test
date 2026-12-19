@@ -18,10 +18,7 @@ export function CategorySceneSlot({ category }: { category: ProductCategory }) {
     const element = containerRef.current;
     if (!element) return;
 
-    if (!("IntersectionObserver" in window)) {
-      setVisible(true);
-      return;
-    }
+    if (!("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => setVisible(entry.isIntersecting),

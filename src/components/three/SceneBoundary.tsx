@@ -1,7 +1,7 @@
 "use client";
 
-import { Component, Suspense, useEffect, useState } from "react";
-import type { ErrorInfo, ReactNode } from "react";
+import { Component, Suspense, useSyncExternalStore } from "react";
+import type { ReactNode } from "react";
 
 type ErrorBoundaryProps = {
   children: ReactNode;
@@ -19,26 +19,24 @@ class SceneErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryStat
     return { failed: true };
   }
 
-  componentDidCatch(_error: Error, _info: ErrorInfo) {
-    // The accessible visual fallback is rendered instead of a broken canvas.
-  }
-
   render() {
     return this.state.failed ? this.props.fallback : this.props.children;
   }
 }
 
-function detectWebGL() {
-  try {
-    const canvas = document.createElement("canvas");
-    return Boolean(
-      window.WebGL2RenderingContext && canvas.getContext("webgl2")
-        ? true
-        : canvas.getContext("webgl"),
-    );
-  } catch {
-    return false;
-  }
+function subscribeToWebGL() {
+  return () => undefined;
+}
+
+function getWebGLSnapshot() {
+  return typeof window !== "undefined" && (
+    typeof WebGLRenderingContext !== "undefined" ||
+    typeof WebGL2RenderingContext !== "undefined"
+  );
+}
+
+function getWebGLServerSnapshot() {
+  return false;
 }
 
 export function SceneBoundary({
@@ -50,13 +48,13 @@ export function SceneBoundary({
   fallback: ReactNode;
   loadingFallback?: ReactNode;
 }) {
-  const [webglAvailable, setWebglAvailable] = useState<boolean | null>(null);
+  const webglAvailable = useSyncExternalStore(
+    subscribeToWebGL,
+    getWebGLSnapshot,
+    getWebGLServerSnapshot,
+  );
 
-  useEffect(() => {
-    setWebglAvailable(detectWebGL());
-  }, []);
-
-  if (webglAvailable !== true) return fallback;
+  if (!webglAvailable) return fallback;
 
   return (
     <SceneErrorBoundary fallback={fallback}>
