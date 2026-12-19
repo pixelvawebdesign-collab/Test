@@ -119,6 +119,10 @@
   padding-bottom: 90px;
 }
 
+.mobileFilterBar {
+  display: none;
+}
+
 .filters {
   position: sticky;
   top: 20px;
@@ -218,6 +222,53 @@
 
 .resultsBar span:first-child {
   color: var(--color-text-secondary);
+}
+
+.activeFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.filterChip {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 6px 3px 11px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-background-raised);
+  color: var(--color-text-secondary);
+  font-size: 10px;
+}
+
+.filterChip button {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.filterChip button:hover {
+  background: var(--color-surface-base);
+  color: var(--color-accent-primary);
+}
+
+.filterChip button:focus-visible,
+.mobileFilterToggle:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 3px;
 }
 
 .grid {
@@ -329,11 +380,43 @@
     gap: 18px;
   }
 
+  .mobileFilterBar {
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .mobileFilterToggle {
+    display: flex;
+    width: 100%;
+    min-height: 46px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 15px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-background-raised);
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .mobileFilterToggle span:last-child {
+    color: var(--color-accent-primary);
+    font-size: 10px;
+  }
+
   .filters {
+    display: none;
     position: static;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 13px;
     padding: 15px;
+  }
+
+  .filters.filtersOpen {
+    display: grid;
   }
 
   .filterHeading {
@@ -347,7 +430,7 @@
 }
 
 @media (max-width: 500px) {
-  .main {
+  .page {
     width: calc(100% - 32px);
   }
 
