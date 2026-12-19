@@ -19,6 +19,7 @@ function ViewerCanvas({ modelUrl }: { modelUrl: string }) {
     <Canvas
       camera={{ position: preset.camera.position, fov: preset.camera.fov }}
       dpr={preset.dpr}
+      frameloop="demand"
       shadows
       gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       style={{ position: "absolute", inset: 0, background: "transparent" }}
@@ -40,6 +41,8 @@ function ViewerCanvas({ modelUrl }: { modelUrl: string }) {
       <OrbitControls
         makeDefault
         enablePan={false}
+        enableDamping
+        dampingFactor={0.08}
         minPolarAngle={Math.PI / 3.4}
         maxPolarAngle={Math.PI / 1.75}
         minDistance={2.2}
