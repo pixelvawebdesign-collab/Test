@@ -181,3 +181,14 @@ test("reduced-motion preference keeps content available without the scroll anima
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByTestId("nova-scroll-progress")).toHaveCount(0);
 });
+
+
+test("cinematic intro can be skipped without blocking storefront navigation", async ({ page }) => {
+  await page.goto("./");
+
+  const intro = page.getByRole("status", { name: "معرفی NOVA" });
+  await expect(intro).toBeVisible();
+  await intro.getByRole("button", { name: /رد شدن/ }).click();
+  await expect(intro).toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
