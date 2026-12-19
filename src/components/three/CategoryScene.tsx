@@ -1,7 +1,6 @@
 "use client";
 
-import { Canvas, useThree } from "@react-three/fiber";
-import { useEffect } from "react";
+import { Canvas } from "@react-three/fiber";
 import { Float, Sparkles } from "@react-three/drei";
 import type { ProductCategory } from "@/types/product";
 import { useNovaTokens } from "@/hooks/use-nova-tokens";
@@ -132,17 +131,7 @@ function CategoryShape({
   );
 }
 
-function InvalidateOnActivate({ active }: { active: boolean }) {
-  const invalidate = useThree((state) => state.invalidate);
-
-  useEffect(() => {
-    if (active) invalidate();
-  }, [active, invalidate]);
-
-  return null;
-}
-
-function CategoryCanvas({ category, active }: { category: ProductCategory; active: boolean }) {
+function CategoryCanvas({ category }: { category: ProductCategory }) {
   const preset = useScenePreset();
   const tokens = useNovaTokens();
   const reducedMotion = usePrefersReducedMotion();
@@ -151,11 +140,10 @@ function CategoryCanvas({ category, active }: { category: ProductCategory; activ
     <Canvas
       camera={{ position: preset.camera.position, fov: preset.camera.fov }}
       dpr={preset.dpr}
-      frameloop={reducedMotion || !active ? "demand" : "always"}
+      frameloop={reducedMotion ? "demand" : "always"}
       gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
       style={{ position: "absolute", inset: 0, background: "transparent" }}
     >
-      <InvalidateOnActivate active={active} />
       <StudioLighting mode="category" />
       <CategoryShape category={category} reducedMotion={reducedMotion} />
       <Sparkles
@@ -170,13 +158,13 @@ function CategoryCanvas({ category, active }: { category: ProductCategory; activ
   );
 }
 
-export default function CategoryScene({ category, active = true }: { category: ProductCategory; active?: boolean }) {
+export default function CategoryScene({ category }: { category: ProductCategory }) {
   return (
     <SceneBoundary
       fallback={<div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "radial-gradient(circle, rgba(37,99,235,.12), transparent 72%)" }} />}
     >
       <SceneProvider name="category">
-        <CategoryCanvas category={category} active={active} />
+        <CategoryCanvas category={category} />
       </SceneProvider>
     </SceneBoundary>
   );
