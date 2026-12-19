@@ -152,7 +152,7 @@ function ProductModel({
 
   useEffect(() => {
     const parts = new Map(
-      (model.explodedParts ?? []).map((part) => [part.meshName, part]),
+      (model.explodedParts ?? []).map((part) => [part.meshName, part] as const),
     );
 
     instance.scene.traverse((object) => {
@@ -186,7 +186,7 @@ function HotspotMarkers({
           key={hotspot.id}
           center
           distanceFactor={12}
-          position={hotspot.position}
+          position={[...hotspot.position] as [number, number, number]}
           pointerEvents="auto"
           zIndexRange={[30, 0]}
         >
