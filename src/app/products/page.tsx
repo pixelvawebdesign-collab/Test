@@ -8,6 +8,7 @@ import { ProductCard } from "@/components/product/product-card";
 import styles from "./page.module.css";
 
 type SortMode = "featured" | "name-asc" | "newest";
+type ActiveFilter = { id: "query" | "brand" | "category" | "color" | "sort"; label: string };
 
 export default function ProductsPage() {
   const [query, setQuery] = useState("");
@@ -16,6 +17,7 @@ export default function ProductsPage() {
   const [color, setColor] = useState("all");
   const [sort, setSort] = useState<SortMode>("featured");
   const [visibleCount, setVisibleCount] = useState(12);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const availableColors = useMemo(
     () => [...new Set(products.flatMap((product) => product.colors))].sort(),
@@ -53,12 +55,25 @@ export default function ProductsPage() {
     return filtered;
   }, [brand, category, color, query, sort]);
 
-  const hasFilters =
-    query.trim() !== "" ||
-    brand !== "all" ||
-    category !== "all" ||
-    color !== "all" ||
-    sort !== "featured";
+  const activeFilters: ActiveFilter[] = [
+    ...(query.trim() ? [{ id: "query" as const, label: `جست‌وجو: ${query.trim()}` }] : []),
+    ...(brand !== "all" ? [{ id: "brand" as const, label: `برند: ${brandLabels[brand]}` }] : []),
+    ...(category !== "all" ? [{ id: "category" as const, label: `دسته‌بندی: ${categoryLabels[category]}` }] : []),
+    ...(color !== "all" ? [{ id: "color" as const, label: `رنگ: ${color}` }] : []),
+    ...(sort !== "featured"
+      ? [{ id: "sort" as const, label: `مرتب‌سازی: ${sort === "newest" ? "جدیدترین سال معرفی" : "نام محصول"}` }]
+      : []),
+  ];
+  const hasFilters = activeFilters.length > 0;
+
+  function clearActiveFilter(id: ActiveFilter["id"]) {
+    if (id === "query") setQuery("");
+    if (id === "brand") setBrand("all");
+    if (id === "category") setCategory("all");
+    if (id === "color") setColor("all");
+    if (id === "sort") setSort("featured");
+    setVisibleCount(12);
+  }
 
   function clearFilters() {
     setQuery("");
@@ -100,8 +115,25 @@ export default function ProductsPage() {
         </div>
       </section>
 
+      <div className={styles.mobileFilterBar}>
+        <button
+          className={styles.mobileFilterToggle}
+          type="button"
+          aria-expanded={mobileFiltersOpen}
+          aria-controls="product-filters"
+          onClick={() => setMobileFiltersOpen((open) => !open)}
+        >
+          <span>{mobileFiltersOpen ? "بستن فیلترها" : "نمایش فیلترها"}</span>
+          <span>{activeFilters.length} فیلتر فعال</span>
+        </button>
+      </div>
+
       <section className={styles.catalog} aria-label="فهرست محصولات">
-        <aside className={styles.filters} aria-label="فیلترهای محصولات">
+        <aside
+          id="product-filters"
+          className={mobileFiltersOpen ? `${styles.filters} ${styles.filtersOpen}` : styles.filters}
+          aria-label="فیلترهای محصولات"
+        >
           <div className={styles.filterHeading}>
             <h2>فیلترها</h2>
             <button type="button" onClick={clearFilters} disabled={!hasFilters}>
@@ -191,6 +223,23 @@ export default function ProductsPage() {
             <span>{filteredProducts.length} نتیجه</span>
             <span>اطلاعات تأییدشده؛ بدون قیمت یا موجودی ساختگی</span>
           </div>
+
+          {activeFilters.length > 0 ? (
+            <ul className={styles.activeFilters} aria-label="فیلترهای فعال">
+              {activeFilters.map((filter) => (
+                <li className={styles.filterChip} key={filter.id}>
+                  <span>{filter.label}</span>
+                  <button
+                    type="button"
+                    aria-label={`حذف فیلتر ${filter.label}`}
+                    onClick={() => clearActiveFilter(filter.id)}
+                  >
+                    <span aria-hidden="true">×</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
 
           {filteredProducts.length > 0 ? (
             <>
