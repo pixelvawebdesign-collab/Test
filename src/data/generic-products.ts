@@ -27,6 +27,21 @@ const mintAngles = (asset: string) => [
   `https://mint.gg/free-3d-models/${asset}-front.webp`,
   `https://mint.gg/free-3d-models/${asset}-side.webp`,
   `https://mint.gg/free-3d-models/${asset}-back.webp`,
+  {
+    slug: "mechanical-pencil",
+    title: "Mechanical Pencil",
+    category: "accessories",
+    asset: "mechanical-pencil",
+    updated: "2026-12-19",
+    imageUrl: "https://mint.gg/free-3d-models/png/mechanical-pencil.png?v=2026-12-18",
+    hasTransparentCutout: true,
+    gallery: [
+      "https://mint.gg/free-3d-models/png/mechanical-pencil.png?v=2026-12-18",
+      "https://mint.gg/free-3d-models/png/mechanical-pencil-side.png?v=2026-12-18",
+    ],
+    modelUrl: "https://cdn.mint.gg/owned-artifacts/9520795e02f0c80c50dc28a67dfe00c997918a870311d604413ee0fda24cbee4",
+  },
+
 ];
 
 const assets: readonly GenericAsset[] = [

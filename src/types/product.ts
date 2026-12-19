@@ -62,6 +62,8 @@ export type Product3DModel = {
   sourceUrl: string;
   /** Explicit license or redistribution permission record. */
   license: string;
+  /** Generic category-level model; never imply exact manufacturer geometry. */
+  accuracy?: "exact" | "illustrative";
   /** Material controls are available only when this per-model mapping is supplied. */
   materialVariants?: readonly Product3DMaterialVariant[];
   /** Interactive markers are available only when their positions are authored for this GLB. */

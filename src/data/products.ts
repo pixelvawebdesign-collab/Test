@@ -8,7 +8,7 @@ const notPriced = {
   currency: null,
 };
 
-export const products: readonly Product[] = [
+const productRecords: readonly Product[] = [
   ...iphoneProducts,
   ...genericProducts,
   {
@@ -945,6 +945,42 @@ export const products: readonly Product[] = [
     },
   },
 ];
+
+
+function getIllustrativeModelId(product: Product): string | null {
+  switch (product.category) {
+    case "smartphones":
+      return /fold/i.test(product.model) ? "generic-foldable-smartphone" : "generic-mobile-phone";
+    case "tablets":
+      return "generic-tablet-computer";
+    case "smartwatches":
+      return "generic-round-smartwatch";
+    case "audio":
+      return "generic-wireless-earbuds-case";
+    case "accessories":
+      return /pencil|stylus/i.test(product.model)
+        ? "generic-mechanical-pencil"
+        : "generic-mechanical-keyboard";
+    default:
+      return null;
+  }
+}
+
+export const products: readonly Product[] = productRecords.map((product) => {
+  if (product.brand === "Generic" || product.model3d) return product;
+
+  const referenceId = getIllustrativeModelId(product);
+  const reference = genericProducts.find((item) => item.id === referenceId);
+  if (!reference?.model3d) return product;
+
+  return {
+    ...product,
+    model3d: {
+      ...reference.model3d,
+      accuracy: "illustrative",
+    },
+  };
+});
 
 
 export const categoryLabels: Record<ProductCategory, string> = {
