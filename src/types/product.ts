@@ -102,7 +102,7 @@ export type Product = {
   };
   availability: "unknown";
   image: string | null;
-  imageKind?: "generic-cc0" | "brand-official-cutout";
+  imageKind?: "generic-cc0" | "brand-official-cutout" | "brand-product-cutout";
   gallery: readonly string[];
   model3d: Product3DModel | null;
   source: {
