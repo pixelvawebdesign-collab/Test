@@ -876,13 +876,6 @@
   height: 100%;
 }
 
-.nova-magnetic-link {
-  display: inline-flex;
-  width: fit-content;
-  max-width: 100%;
-  will-change: transform;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .categoryCard {
     transform-style: preserve-3d;
@@ -899,12 +892,5 @@
 
   .brandItem:hover {
     transform: translateY(-2px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nova-magnetic-link {
-    transform: none !important;
-    will-change: auto;
   }
 }
