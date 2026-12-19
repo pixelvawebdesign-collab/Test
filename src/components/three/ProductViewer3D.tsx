@@ -31,11 +31,7 @@ export function ProductViewer3D({ product }: { product: Product }) {
     const element = containerRef.current;
     if (!element || !hasVerifiedModel) return;
 
-    if (!("IntersectionObserver" in window)) {
-      setHasEntered(true);
-      setInView(true);
-      return;
-    }
+    if (!("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
