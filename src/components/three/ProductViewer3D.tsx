@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/types/product";
-import { ProductVisual } from "@/components/product/product-visual";
+import { ProductMediaGallery } from "@/components/product/product-media-gallery";
 import styles from "./ProductViewer3D.module.css";
 
 const ProductViewerCanvas = dynamic(() => import("./ProductViewerCanvas"), {
@@ -45,7 +45,7 @@ export function ProductViewer3D({ product }: { product: Product }) {
 
   const imageFallback = (
     <div className={styles.fallback}>
-      <ProductVisual product={product} size="detail" />
+      <ProductMediaGallery product={product} />
       <span className={styles.note}>
         مدل سه‌بعدی دقیق و دارای مجوز برای این محصول ثبت نشده است؛ تصویر کاتالوگ نمایش داده می‌شود.
       </span>

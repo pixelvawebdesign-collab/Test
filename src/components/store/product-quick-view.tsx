@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import type { Product } from "@/types/product";
 import { useStore } from "./store-provider";
-import { ProductVisual } from "@/components/product/product-visual";
+import { ProductMediaGallery } from "@/components/product/product-media-gallery";
 import styles from "./product-quick-view.module.css";
 
 export function ProductQuickView({ product }: { product: Product }) {
@@ -95,7 +95,7 @@ export function ProductQuickView({ product }: { product: Product }) {
 
           <div className={styles.layout}>
             <div className={styles.media}>
-              <ProductVisual product={product} size="detail" />
+              <ProductMediaGallery product={product} />
             </div>
 
             <div className={styles.details}>
