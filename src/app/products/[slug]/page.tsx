@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProductBySlug, products, categoryLabels } from "@/data/products";
 import { ProductViewer3D } from "@/components/three/ProductViewer3D";
+import { ProductMediaGallery } from "@/components/product/product-media-gallery";
 import { ProductActions } from "@/components/store/product-actions";
 import { ProductRecommendations } from "@/components/product/product-recommendations";
 import styles from "./page.module.css";
@@ -67,14 +68,25 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
 
       <section className={styles.product} aria-labelledby="product-title">
         <div className={styles.media}>
-          <ProductViewer3D product={product} />
-          <p className={styles.mediaNotice}>
-            {product.model3d?.accuracy === "illustrative"
-              ? "پیش‌نمایش سه‌بعدی از یک مدل مرجع عمومیِ هم‌دسته استفاده می‌کند و هندسه دقیق این مدل برنددار نیست."
-              : product.image
-                ? "تصویر محصول از منبع ثبت‌شده در اطلاعات محصول بارگذاری می‌شود."
-                : "تصویر محصول هنوز در کاتالوگ ثبت نشده است."}
-          </p>
+          <ProductMediaGallery product={product} />
+          {product.model3d ? (
+            <section className={styles.viewerPanel} aria-label="پیش‌نمایش سه‌بعدی محصول">
+              <div className={styles.viewerHeading}>
+                <p className={styles.kicker}>3D / INTERACTIVE PREVIEW</p>
+                <h2>نمایش سه‌بعدی تعاملی</h2>
+              </div>
+              <ProductViewer3D product={product} />
+              <p className={styles.mediaNotice}>
+                {product.model3d.accuracy === "illustrative"
+                  ? "پیش‌نمایش سه‌بعدی از یک مدل مرجع عمومیِ هم‌دسته استفاده می‌کند و هندسه دقیق این مدل برنددار نیست."
+                  : "مدل سه‌بعدی از منبع و مجوز ثبت‌شده در اطلاعات محصول بارگذاری می‌شود."}
+              </p>
+            </section>
+          ) : (
+            <p className={styles.mediaNotice}>
+              تصویر واقعی محصول در گالری نمایش داده می‌شود؛ مدل سه‌بعدی دقیق هنوز ثبت نشده است.
+            </p>
+          )}
         </div>
 
         <div className={styles.details}>

@@ -58,6 +58,25 @@
   min-width: 0;
 }
 
+.viewerPanel {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-background-raised);
+}
+
+.viewerHeading {
+  margin: 0 0 12px;
+}
+
+.viewerHeading h2 {
+  margin: 7px 0 0;
+  color: var(--color-text-primary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
 .mediaNotice {
   margin: 13px 5px 0;
   color: var(--color-text-muted);
