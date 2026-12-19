@@ -73,7 +73,7 @@ test("mobile navigation is available at a narrow viewport", async ({ page }) => 
 
 test("product detail image supports an accessible zoom dialog", async ({ page }) => {
   await page.goto("./products/apple-watch-series-12/");
-  const zoomButton = page.getByRole("button", { name: /بزرگ‌نمایی تصویر/ });
+  const zoomButton = page.getByRole("button", { name: /بزرگ‌نمایی تصویر/ }).first();
   await expect(zoomButton).toBeVisible();
   await zoomButton.click({ force: true, timeout: 15000 });
   await expect(page.getByRole("dialog", { name: /نمایش بزرگ تصویر/ })).toBeVisible();
@@ -215,6 +215,7 @@ test("expanded generic catalog exposes matching 3D media and viewer controls", a
   await page.goto("./products/reference-power-bank/");
 
   await expect(page.getByRole("heading", { name: /Power Bank/ })).toBeVisible();
+  await page.getByRole("heading", { name: "نمایش سه‌بعدی تعاملی" }).scrollIntoViewIfNeeded();
   await expect(page.getByRole("button", { name: "بازنشانی زاویه نمایش" })).toBeVisible({ timeout: 20000 });
   await expect(page.getByRole("button", { name: /چرخش خودکار/ })).toBeVisible();
   await expect(page.locator("canvas").first()).toBeVisible();
