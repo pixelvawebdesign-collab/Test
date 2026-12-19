@@ -46,6 +46,10 @@
   gap: 13px;
 }
 
+.recentSection {
+  padding-top: 8px;
+}
+
 @media (max-width: 1050px) {
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

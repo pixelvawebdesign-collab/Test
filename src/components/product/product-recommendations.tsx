@@ -1,9 +1,48 @@
+"use client";
+
+import { useEffect, useMemo } from "react";
 import type { Product } from "@/types/product";
 import { products } from "@/data/products";
+import { useStore } from "@/components/store/store-provider";
 import { ProductCard } from "./product-card";
 import styles from "./product-recommendations.module.css";
 
+export function RecentlyViewedProducts({ excludeId }: { excludeId?: string } = {}) {
+  const { recentlyViewedIds, isReady } = useStore();
+
+  const recent = useMemo(
+    () => recentlyViewedIds
+      .filter((id) => id !== excludeId)
+      .map((id) => products.find((item) => item.id === id))
+      .filter((item): item is Product => item !== undefined),
+    [excludeId, recentlyViewedIds],
+  );
+
+  if (!isReady || recent.length === 0) return null;
+
+  return (
+    <section className={styles.recentSection} aria-labelledby="recently-viewed-title">
+      <div className={styles.heading}>
+        <div>
+          <p className={styles.kicker}>YOUR JOURNEY / RECENTLY VIEWED</p>
+          <h2 id="recently-viewed-title">بازدیدهای اخیر شما</h2>
+        </div>
+        <span>ذخیره‌شده فقط در همین مرورگر</span>
+      </div>
+      <div className={styles.grid}>
+        {recent.map((item) => <ProductCard key={item.id} product={item} />)}
+      </div>
+    </section>
+  );
+}
+
 export function ProductRecommendations({ product }: { product: Product }) {
+  const { recordViewedProduct } = useStore();
+
+  useEffect(() => {
+    recordViewedProduct(product.id);
+  }, [product.id, recordViewedProduct]);
+
   const related = products
     .filter((item) => item.category === product.category && item.id !== product.id)
     .slice(0, 4);
@@ -46,6 +85,8 @@ export function ProductRecommendations({ product }: { product: Product }) {
           </div>
         </section>
       ) : null}
+
+      <RecentlyViewedProducts excludeId={product.id} />
     </div>
   );
 }

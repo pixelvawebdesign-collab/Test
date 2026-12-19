@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Product } from "@/types/product";
 import { useStore } from "./store-provider";
+import { ProductQuickView } from "./product-quick-view";
 import styles from "./product-quick-actions.module.css";
 
 export function ProductQuickActions({ product }: { product: Product }) {
@@ -17,13 +18,13 @@ export function ProductQuickActions({ product }: { product: Product }) {
       variantId: product.variants[0]?.id,
       color: product.colors[0],
     });
-    setMessage("به سبد اضافه شد");
+    setMessage("به سبد نمایشی اضافه شد");
   }
 
   function compare() {
     const accepted = toggleCompare(product.id);
     if (!accepted) {
-      setMessage("حداکثر ۳ محصول");
+      setMessage("حداکثر ۴ محصول");
     } else {
       setMessage(isCompared ? "از مقایسه حذف شد" : "به مقایسه اضافه شد");
     }
@@ -36,6 +37,7 @@ export function ProductQuickActions({ product }: { product: Product }) {
 
   return (
     <div className={styles.actions}>
+      <ProductQuickView product={product} />
       <button type="button" onClick={add}>افزودن به سبد</button>
       <button type="button" onClick={compare} aria-pressed={isCompared}>
         {isCompared ? "در مقایسه ✓" : "مقایسه"}

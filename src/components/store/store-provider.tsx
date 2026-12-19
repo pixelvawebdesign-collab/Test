@@ -20,6 +20,7 @@ type StoreContextValue = {
   cart: CartEntry[];
   compareIds: string[];
   favoriteIds: string[];
+  recentlyViewedIds: string[];
   isReady: boolean;
   addToCart: (entry: Omit<CartEntry, "quantity"> & { quantity?: number }) => void;
   setQuantity: (productId: string, quantity: number, variantId?: string, color?: string) => void;
@@ -29,12 +30,15 @@ type StoreContextValue = {
   removeFromCompare: (productId: string) => void;
   clearCompare: () => void;
   toggleFavorite: (productId: string) => boolean;
+  recordViewedProduct: (productId: string) => void;
 };
 
 const CART_STORAGE_KEY = "nova-store-cart-v1";
 const COMPARE_STORAGE_KEY = "nova-store-compare-v1";
 const FAVORITES_STORAGE_KEY = "nova-store-favorites-v1";
-const MAX_COMPARE_ITEMS = 3;
+const RECENTLY_VIEWED_STORAGE_KEY = "nova-store-recently-viewed-v1";
+const MAX_COMPARE_ITEMS = 4;
+const MAX_RECENTLY_VIEWED_ITEMS = 8;
 const STORAGE_EVENT = "nova-store-storage-change";
 const EMPTY_SNAPSHOT = "[]";
 const memorySnapshots = new Map<string, string>();
@@ -48,7 +52,8 @@ function subscribeToStorage(callback: () => void) {
     if (
       event.key === CART_STORAGE_KEY ||
       event.key === COMPARE_STORAGE_KEY ||
-      event.key === FAVORITES_STORAGE_KEY
+      event.key === FAVORITES_STORAGE_KEY ||
+      event.key === RECENTLY_VIEWED_STORAGE_KEY
     ) {
       memorySnapshots.set(event.key, event.newValue ?? EMPTY_SNAPSHOT);
     } else if (event.key === null) {
@@ -89,6 +94,10 @@ function getCompareSnapshot() {
 
 function getFavoritesSnapshot() {
   return getSnapshot(FAVORITES_STORAGE_KEY);
+}
+
+function getRecentlyViewedSnapshot() {
+  return getSnapshot(RECENTLY_VIEWED_STORAGE_KEY);
 }
 
 function getEmptyServerSnapshot() {
@@ -156,6 +165,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     getFavoritesSnapshot,
     getEmptyServerSnapshot,
   );
+  const recentlyViewedSnapshot = useSyncExternalStore(
+    subscribeToStorage,
+    getRecentlyViewedSnapshot,
+    getEmptyServerSnapshot,
+  );
   const isReady = useSyncExternalStore(
     subscribeToStorage,
     () => true,
@@ -173,6 +187,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const favoriteIds = useMemo(
     () => readStringIds(favoritesSnapshot),
     [favoritesSnapshot],
+  );
+  const recentlyViewedIds = useMemo(
+    () => readStringIds(recentlyViewedSnapshot).slice(0, MAX_RECENTLY_VIEWED_ITEMS),
+    [recentlyViewedSnapshot],
   );
 
   const addToCart = useCallback((entry: Omit<CartEntry, "quantity"> & { quantity?: number }) => {
@@ -286,11 +304,23 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return true;
   }, [favoriteIds]);
 
+  const recordViewedProduct = useCallback((productId: string) => {
+    const next = [
+      productId,
+      ...recentlyViewedIds.filter((id) => id !== productId),
+    ].slice(0, MAX_RECENTLY_VIEWED_ITEMS);
+
+    if (next.length !== recentlyViewedIds.length || next.some((id, index) => id !== recentlyViewedIds[index])) {
+      writeSnapshot(RECENTLY_VIEWED_STORAGE_KEY, next);
+    }
+  }, [recentlyViewedIds]);
+
   const value = useMemo<StoreContextValue>(
     () => ({
       cart,
       compareIds,
       favoriteIds,
+      recentlyViewedIds,
       isReady,
       addToCart,
       setQuantity,
@@ -300,11 +330,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       removeFromCompare,
       clearCompare,
       toggleFavorite,
+      recordViewedProduct,
     }),
     [
       cart,
       compareIds,
       favoriteIds,
+      recentlyViewedIds,
       isReady,
       addToCart,
       setQuantity,
@@ -314,6 +346,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       removeFromCompare,
       clearCompare,
       toggleFavorite,
+      recordViewedProduct,
     ],
   );
 

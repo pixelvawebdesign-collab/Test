@@ -1,0 +1,200 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
+import type { Product } from "@/types/product";
+import { useStore } from "./store-provider";
+import { ProductVisual } from "@/components/product/product-visual";
+import styles from "./product-quick-view.module.css";
+
+export function ProductQuickView({ product }: { product: Product }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  const [open, setOpen] = useState(false);
+  const [selectedVariantId, setSelectedVariantId] = useState(product.variants[0]?.id ?? "");
+  const [selectedColor, setSelectedColor] = useState(product.colors[0] ?? "");
+  const [quantity, setQuantity] = useState(1);
+  const [message, setMessage] = useState("");
+  const { addToCart, favoriteIds, toggleFavorite, compareIds, toggleCompare } = useStore();
+
+  const isFavorite = favoriteIds.includes(product.id);
+  const isCompared = compareIds.includes(product.id);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (open && !dialog.open) {
+      dialog.showModal();
+    } else if (!open && dialog.open) {
+      dialog.close();
+    }
+  }, [open]);
+
+  function closeDialog() {
+    setOpen(false);
+  }
+
+  function addProductToCart() {
+    addToCart({
+      productId: product.id,
+      variantId: selectedVariantId || undefined,
+      color: selectedColor || undefined,
+      quantity,
+    });
+    setMessage("محصول به سبد نمایشی اضافه شد؛ سفارش یا پرداختی انجام نشد.");
+  }
+
+  function toggleProductFavorite() {
+    const added = toggleFavorite(product.id);
+    setMessage(added ? "به علاقه‌مندی‌ها اضافه شد." : "از علاقه‌مندی‌ها حذف شد.");
+  }
+
+  function toggleProductComparison() {
+    const accepted = toggleCompare(product.id);
+    if (!accepted) {
+      setMessage("حداکثر چهار محصول را می‌توان هم‌زمان مقایسه کرد.");
+      return;
+    }
+    setMessage(isCompared ? "از فهرست مقایسه حذف شد." : "به فهرست مقایسه اضافه شد.");
+  }
+
+  return (
+    <>
+      <button
+        className={styles.trigger}
+        type="button"
+        aria-haspopup="dialog"
+        onClick={() => {
+          setMessage("");
+          setOpen(true);
+        }}
+      >
+        نمایش سریع
+      </button>
+
+      <dialog
+        ref={dialogRef}
+        className={styles.dialog}
+        aria-labelledby={titleId}
+        onClose={() => setOpen(false)}
+        onCancel={() => setOpen(false)}
+        onClick={(event) => {
+          if (event.target === dialogRef.current) closeDialog();
+        }}
+      >
+        <div className={styles.content}>
+          <div className={styles.dialogHeader}>
+            <span className={styles.eyebrow}>NOVA / QUICK VIEW</span>
+            <button
+              className={styles.close}
+              type="button"
+              autoFocus
+              aria-label="بستن نمایش سریع"
+              onClick={closeDialog}
+            >
+              ×
+            </button>
+          </div>
+
+          <div className={styles.layout}>
+            <div className={styles.media}>
+              <ProductVisual product={product} size="detail" />
+            </div>
+
+            <div className={styles.details}>
+              <p className={styles.brand}>{product.brand} / {product.model}</p>
+              <h2 id={titleId}>{product.name}</h2>
+              <p className={styles.summary}>{product.summary}</p>
+
+              <div className={styles.notice}>
+                <span>قیمت</span>
+                <strong>در انتظار ثبت قیمت معتبر</strong>
+              </div>
+              <div className={styles.notice}>
+                <span>موجودی</span>
+                <strong>هنوز تأیید نشده</strong>
+              </div>
+
+              {product.colors.length > 0 ? (
+                <fieldset className={styles.choiceGroup}>
+                  <legend>رنگ معرفی‌شده</legend>
+                  <div className={styles.choices}>
+                    {product.colors.map((color) => (
+                      <button
+                        type="button"
+                        key={color}
+                        aria-pressed={selectedColor === color}
+                        className={selectedColor === color ? styles.selected : ""}
+                        onClick={() => setSelectedColor(color)}
+                      >
+                        {color}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+              ) : null}
+
+              {product.variants.length > 0 ? (
+                <label className={styles.variantField}>
+                  <span>پیکربندی</span>
+                  <select
+                    value={selectedVariantId}
+                    onChange={(event) => setSelectedVariantId(event.target.value)}
+                  >
+                    {product.variants.map((variant) => (
+                      <option key={variant.id} value={variant.id}>
+                        {variant.label}: {variant.value}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ) : null}
+
+              <div className={styles.quantity}>
+                <span>تعداد</span>
+                <button
+                  type="button"
+                  aria-label="کاهش تعداد"
+                  disabled={quantity <= 1}
+                  onClick={() => setQuantity((value) => Math.max(1, value - 1))}
+                >
+                  −
+                </button>
+                <output aria-live="polite">{quantity}</output>
+                <button
+                  type="button"
+                  aria-label="افزایش تعداد"
+                  disabled={quantity >= 99}
+                  onClick={() => setQuantity((value) => Math.min(99, value + 1))}
+                >
+                  +
+                </button>
+              </div>
+
+              <div className={styles.actions}>
+                <button className={styles.addButton} type="button" onClick={addProductToCart}>
+                  افزودن به سبد نمایشی
+                </button>
+                <button type="button" aria-pressed={isFavorite} onClick={toggleProductFavorite}>
+                  {isFavorite ? "♥ ذخیره‌شده" : "♡ علاقه‌مندی"}
+                </button>
+                <button type="button" aria-pressed={isCompared} onClick={toggleProductComparison}>
+                  {isCompared ? "در مقایسه" : "افزودن به مقایسه"}
+                </button>
+              </div>
+
+              <p className={styles.message} role="status" aria-live="polite">{message}</p>
+              <Link className={styles.detailsLink} href={"/products/" + product.slug} onClick={closeDialog}>
+                مشاهده جزئیات کامل محصول <span aria-hidden="true">↗</span>
+              </Link>
+              <p className={styles.disclaimer}>
+                این تعامل فقط در مرورگر انجام می‌شود؛ قیمت، موجودی، پرداخت و سفارش واقعی در دسترس نیستند.
+              </p>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </>
+  );
+}
