@@ -3,6 +3,7 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
+import { categoryLabels, products } from "@/data/products";
 import styles from "./account-panels.module.css";
 
 type PanelKind = "account" | "login" | "orders" | "addresses" | "admin";
@@ -10,6 +11,7 @@ type Address = { id: string; title: string; recipient: string; city: string; det
 type AddressDraft = Omit<Address, "id">;
 const EMPTY_ADDRESS: AddressDraft = { title: "", recipient: "", city: "", details: "", postalCode: "", isDefault: false };
 type Profile = { name: string; email: string; phone: string };
+type AdminSection = "overview" | "products" | "categories" | "inventory" | "orders";
 
 const ADDRESS_KEY = "nova-demo-addresses-v1";
 const PROFILE_KEY = "nova-demo-profile-v1";
@@ -117,6 +119,22 @@ export function AccountPanels({ kind }: { kind: PanelKind }) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [address, setAddress] = useState<AddressDraft>({ ...EMPTY_ADDRESS });
   const [loginEmail, setLoginEmail] = useState("");
+  const [adminSection, setAdminSection] = useState<AdminSection>("overview");
+  const [adminQuery, setAdminQuery] = useState("");
+  const adminProducts = useMemo(() => {
+    const normalized = adminQuery.trim().toLocaleLowerCase();
+    return products.filter((product) =>
+      !normalized || `${product.name} ${product.model} ${product.brand}`.toLocaleLowerCase().includes(normalized),
+    );
+  }, [adminQuery]);
+  const adminCategories = useMemo(
+    () => Object.entries(categoryLabels).map(([id, label]) => ({
+      id,
+      label,
+      count: products.filter((product) => product.category === id).length,
+    })),
+    [],
+  );
 
   function changeProfile(field: keyof Profile, value: string) {
     writeDemoSnapshot(PROFILE_KEY, { ...profile, [field]: value });
@@ -241,17 +259,142 @@ export function AccountPanels({ kind }: { kind: PanelKind }) {
   }
 
   if (kind === "admin") {
+    const tabs: { id: AdminSection; label: string }[] = [
+      { id: "overview", label: "نمای کلی" },
+      { id: "products", label: "محصولات" },
+      { id: "categories", label: "دسته‌بندی‌ها" },
+      { id: "inventory", label: "موجودی" },
+      { id: "orders", label: "سفارش‌ها" },
+    ];
+
+    const registeredPrices = products.filter((product) => product.price.amount !== null).length;
+    const knownInventory = products.filter((product) => product.availability !== "unknown").length;
+
     return (
       <section className={styles.panel}>
-        <h2>پیش‌نمایش مدیریت</h2>
-        <p>این داشبورد صرفاً نمایشی است؛ هیچ دسترسی مدیریتی، عملیات سرور یا داده تجاری واقعی ندارد.</p>
-        <div className={styles.metrics}>
-          <article><span>وضعیت کاتالوگ</span><strong>داده محلی</strong></article>
-          <article><span>قیمت‌ها</span><strong>ثبت نشده</strong></article>
-          <article><span>موجودی</span><strong>تأیید نشده</strong></article>
-          <article><span>سفارش‌های واقعی</span><strong>در دسترس نیست</strong></article>
+        <div className={styles.adminTitle}>
+          <div>
+            <h2>پیش‌نمایش مدیریت NOVA</h2>
+            <p>تمام داده‌ها از کاتالوگ محلی خوانده می‌شوند؛ هیچ عملیات مدیریتی روی سرور انجام نمی‌شود.</p>
+          </div>
+          <span className={styles.demoBadge}>DEMO / READ ONLY</span>
         </div>
-        <p className={styles.status} role="note">برای فعال‌سازی پنل واقعی، احراز هویت و API امن لازم است؛ در این فاز پیاده‌سازی نمی‌شوند.</p>
+
+        <div className={styles.adminTabs} role="tablist" aria-label="بخش‌های پنل مدیریت">
+          {tabs.map((tab) => (
+            <button
+              type="button"
+              role="tab"
+              key={tab.id}
+              id={`admin-tab-${tab.id}`}
+              aria-selected={adminSection === tab.id}
+              aria-controls="admin-tab-panel"
+              className={adminSection === tab.id ? styles.adminTabActive : styles.adminTab}
+              onClick={() => setAdminSection(tab.id)}
+              onKeyDown={(event) => {
+                const currentIndex = tabs.findIndex((item) => item.id === adminSection);
+                let nextIndex = currentIndex;
+                if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (currentIndex + 1) % tabs.length;
+                if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+                if (event.key === "Home") nextIndex = 0;
+                if (event.key === "End") nextIndex = tabs.length - 1;
+                if (nextIndex !== currentIndex) {
+                  event.preventDefault();
+                  const nextTab = tabs[nextIndex];
+                  setAdminSection(nextTab.id);
+                  document.getElementById(`admin-tab-${nextTab.id}`)?.focus();
+                }
+              }}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div id="admin-tab-panel" role="tabpanel" aria-labelledby={`admin-tab-${adminSection}`} className={styles.adminPanel}>
+          {adminSection === "overview" ? (
+            <>
+              <div className={styles.metrics}>
+                <article><span>محصولات کاتالوگ</span><strong>{products.length.toLocaleString("fa-IR")}</strong></article>
+                <article><span>دسته‌بندی‌ها</span><strong>{adminCategories.length.toLocaleString("fa-IR")}</strong></article>
+                <article><span>قیمت‌های ثبت‌شده</span><strong>{registeredPrices.toLocaleString("fa-IR")}</strong></article>
+                <article><span>وضعیت موجودی معلوم</span><strong>{knownInventory.toLocaleString("fa-IR")}</strong></article>
+              </div>
+              <div className={styles.adminNotice}>
+                <strong>وضعیت پروژه</strong>
+                <p>کاتالوگ و metadata در این نسخه محلی‌اند. قیمت، موجودی، فروش و سفارش واقعی به هیچ منبع تجاری متصل نیستند.</p>
+              </div>
+            </>
+          ) : null}
+
+          {adminSection === "products" ? (
+            <>
+              <label className={styles.adminSearch}>
+                <span>جست‌وجوی کاتالوگ</span>
+                <input type="search" value={adminQuery} onChange={(event) => setAdminQuery(event.target.value)} placeholder="نام محصول، مدل یا برند..." />
+              </label>
+              <div className={styles.adminTableWrap} role="region" aria-label="جدول محصولات کاتالوگ" tabIndex={0}>
+                <table className={styles.adminTable}>
+                  <thead><tr><th>محصول</th><th>برند</th><th>قیمت</th><th>موجودی</th><th>منبع</th></tr></thead>
+                  <tbody>
+                    {adminProducts.map((product) => (
+                      <tr key={product.id}>
+                        <td><Link href={`/products/${product.slug}`}>{product.name}</Link></td>
+                        <td>{product.brand}</td>
+                        <td>ثبت نشده</td>
+                        <td>نامشخص</td>
+                        <td><a href={product.source.url} target="_blank" rel="noreferrer">منبع فنی ↗</a></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {adminProducts.length === 0 ? <p className={styles.empty}>محصولی با این عبارت پیدا نشد.</p> : null}
+              <p className={styles.adminFootnote}>این فهرست فقط‌خواندنی است؛ ویرایش یا حذف محصول تا زمان وجود API و مجوز مدیریتی فعال نیست.</p>
+            </>
+          ) : null}
+
+          {adminSection === "categories" ? (
+            <div className={styles.adminCategoryGrid}>
+              {adminCategories.map((category) => (
+                <article key={category.id}>
+                  <span>{category.id.toUpperCase()}</span>
+                  <strong>{category.label}</strong>
+                  <small>{category.count.toLocaleString("fa-IR")} محصول در کاتالوگ محلی</small>
+                </article>
+              ))}
+            </div>
+          ) : null}
+
+          {adminSection === "inventory" ? (
+            <>
+              <p className={styles.adminFootnote}>هیچ feed موجودی متصل نیست. وضعیت همه محصولات در داده فعلی «نامشخص» است؛ تعداد فیزیکی یا رزرو‌شده نمایش داده نمی‌شود.</p>
+              <div className={styles.adminTableWrap} role="region" aria-label="نمایش وضعیت موجودی" tabIndex={0}>
+                <table className={styles.adminTable}>
+                  <thead><tr><th>محصول</th><th>شناسه</th><th>وضعیت داده</th></tr></thead>
+                  <tbody>
+                    {products.map((product) => (
+                      <tr key={product.id}>
+                        <td><Link href={`/products/${product.slug}`}>{product.name}</Link></td>
+                        <td dir="ltr">{product.id}</td>
+                        <td>نامشخص / بدون منبع موجودی</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          ) : null}
+
+          {adminSection === "orders" ? (
+            <div className={styles.empty}>
+              <strong>هیچ سفارش نمایشی یا واقعی برای نمایش وجود ندارد.</strong>
+              <span>در این فاز سفارش‌سازی، پرداخت، fulfillment و تاریخچه سفارش پیاده‌سازی نشده‌اند.</span>
+            </div>
+          ) : null}
+        </div>
+
+        <p className={styles.status} role="note">این داشبورد پیش‌نمایش فرانت‌اند است؛ احراز هویت، کنترل دسترسی، API و عملیات مدیریتی در این فاز پیاده‌سازی نشده‌اند.</p>
       </section>
     );
   }

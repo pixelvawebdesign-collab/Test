@@ -12,6 +12,7 @@ import styles from "./page.module.css";
 export default function CartPage() {
   const { cart, isReady, setQuantity, removeFromCart, clearCart } = useStore();
   const [showCheckoutNote, setShowCheckoutNote] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
 
   const items = useMemo(
     () =>
@@ -125,9 +126,19 @@ export default function CartPage() {
                 پرداخت و ثبت سفارش در این نسخه فعال نیست؛ هیچ تراکنش یا سفارشی ایجاد نشد.
               </p>
             ) : null}
-            <button className={styles.clear} type="button" onClick={clearCart}>
+            <button className={styles.clear} type="button" onClick={() => setConfirmClear(true)}>
               خالی‌کردن سبد
             </button>
+            {confirmClear ? (
+              <div className={styles.clearConfirmation} role="alertdialog" aria-labelledby="clear-cart-title" aria-describedby="clear-cart-description">
+                <strong id="clear-cart-title">سبد خرید خالی شود؟</strong>
+                <p id="clear-cart-description">این کار همه اقلام ذخیره‌شده در سبد محلی را حذف می‌کند.</p>
+                <div>
+                  <button type="button" onClick={() => { clearCart(); setConfirmClear(false); }}>بله، سبد را خالی کن</button>
+                  <button type="button" onClick={() => setConfirmClear(false)}>انصراف</button>
+                </div>
+              </div>
+            ) : null}
           </aside>
         </section>
       )}

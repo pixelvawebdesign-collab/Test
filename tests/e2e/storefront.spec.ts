@@ -48,6 +48,10 @@ test("product quick view opens and supports the native dialog close action", asy
   await page.getByRole("button", { name: "نمایش سریع" }).first().click();
 
   await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).not.toBeVisible();
+
+  await page.getByRole("button", { name: "نمایش سریع" }).first().click();
   await page.getByRole("button", { name: "بستن نمایش سریع" }).click();
   await expect(page.getByRole("dialog")).not.toBeVisible();
 });
@@ -65,4 +69,12 @@ test("mobile navigation is available at a narrow viewport", async ({ page }) => 
   await page.goto("./");
   await expect(page.getByRole("navigation", { name: "ناوبری موبایل" })).toBeVisible();
   await expect(page.getByRole("link", { name: /سبد خرید/ })).toBeVisible();
+});
+
+test("product detail image supports an accessible zoom dialog", async ({ page }) => {
+  await page.goto("./products/apple-watch-series-12/");
+  await page.getByRole("button", { name: /بزرگ‌نمایی تصویر/ }).click();
+  await expect(page.getByRole("dialog", { name: /نمایش بزرگ تصویر/ })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: /نمایش بزرگ تصویر/ })).not.toBeVisible();
 });
