@@ -150,7 +150,7 @@ def product_is_registered(product_text: str, asset: dict[str, Any], filename: st
         and image_match.group(1) == local_path
         and gallery_match
         and f'"{local_path}"' in gallery_match.group(1)
-        and 'imageKind: "brand-official-cutout"' in segment
+        and 'imageKind: "brand-product-cutout"' in segment
         and f'url: "{asset["source_image_url"]}"' in segment
     )
 
@@ -190,14 +190,14 @@ def register_product(product_text: str, asset: dict[str, Any], filename: str) ->
         raise ValueError(f"model3d anchor not found: {product_id}")
 
     license_note = (
-        "Official manufacturer/brand source asset. The project owner confirmed that NOVA "
-        "has the required brand-media authorization on 2026-12-16; retain and follow the "
-        "applicable brand-specific permission and redistribution conditions."
+        "The linked manufacturer or retailer page is the source of this product image. "
+        "The project owner confirms NOVA has the required reuse authorization for this project; "
+        "any source-specific conditions still apply."
     )
     image_source = (
-        '\n    imageKind: "brand-official-cutout",'
+        '\n    imageKind: "brand-product-cutout",'
         '\n    imageSource: {'
-        f'\n      label: "{asset["brand"]} {asset["model"]} — official product image",'
+        f'\n      label: "{asset["brand"]} {asset["model"]} — product image",'
         f'\n      url: "{asset["source_image_url"]}",'
         f'\n      license: "{license_note}",'
         '\n      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",'
