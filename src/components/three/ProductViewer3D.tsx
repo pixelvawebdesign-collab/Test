@@ -63,11 +63,11 @@ function ProductViewer3DContent({ product }: { product: Product }) {
     if (!element || !hasVerifiedModel) return;
 
     if (!("IntersectionObserver" in window)) {
-      const frame = window.requestAnimationFrame(() => {
+      const frame = globalThis.requestAnimationFrame(() => {
         setInView(true);
         setHasEntered(true);
       });
-      return () => window.cancelAnimationFrame(frame);
+      return () => globalThis.cancelAnimationFrame(frame);
     }
 
     const observer = new IntersectionObserver(
