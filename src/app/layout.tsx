@@ -3,6 +3,7 @@ import { StoreProvider } from "@/components/store/store-provider";
 import { StoreMobileNavigation } from "@/components/layout/store-mobile-navigation";
 import { CartDrawer } from "@/components/store/cart-drawer";
 import { CompareTray } from "@/components/store/compare-tray";
+import { ScrollProgress } from "@/components/motion/scroll-progress";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -37,6 +38,7 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl">
       <body>
+        <ScrollProgress />
         <StoreProvider>
           {children}
           <StoreMobileNavigation />
