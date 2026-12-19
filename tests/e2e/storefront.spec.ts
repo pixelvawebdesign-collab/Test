@@ -78,3 +78,70 @@ test("product detail image supports an accessible zoom dialog", async ({ page })
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog", { name: /نمایش بزرگ تصویر/ })).not.toBeVisible();
 });
+
+test("cart drawer reflects shared cart state and closes with Escape", async ({ page }) => {
+  await page.goto("./products/");
+  await page.getByRole("button", { name: "نمایش سریع" }).first().click();
+  await page.getByRole("button", { name: "افزودن به سبد نمایشی" }).click();
+  await page.getByRole("button", { name: "بستن نمایش سریع" }).click();
+
+  await page.getByRole("button", { name: "بازکردن سبد خرید" }).click();
+  const drawer = page.getByRole("dialog", { name: "سبد خرید سریع" });
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByText("قیمت ثبت نشده")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(drawer).not.toBeVisible();
+});
+
+test("cart clear action asks for confirmation before removing saved items", async ({ page }) => {
+  await page.goto("./products/");
+  await page.getByRole("button", { name: "نمایش سریع" }).first().click();
+  await page.getByRole("button", { name: "افزودن به سبد نمایشی" }).click();
+  await page.getByRole("button", { name: "بستن نمایش سریع" }).click();
+  await page.goto("./cart/");
+
+  await expect(page.getByRole("heading", { name: /سبد خرید/ })).toBeVisible();
+  await page.getByRole("button", { name: "خالی‌کردن سبد" }).click();
+  const confirmation = page.getByRole("group", { name: "سبد خرید خالی شود؟" });
+  await expect(confirmation).toBeVisible();
+  await page.getByRole("button", { name: "انصراف" }).click();
+  await expect(page.getByText("قیمت ثبت نشده").first()).toBeVisible();
+
+  await page.getByRole("button", { name: "خالی‌کردن سبد" }).click();
+  await page.getByRole("button", { name: "بله، سبد را خالی کن" }).click();
+  await expect(page.getByText("سبد شما خالی است.")).toBeVisible();
+});
+
+test("admin preview exposes read-only catalog sections", async ({ page }) => {
+  await page.goto("./admin/");
+  await expect(page.getByRole("heading", { name: "پیش‌نمایش مدیریت NOVA" })).toBeVisible();
+  await page.getByRole("tab", { name: "محصولات" }).click();
+  await expect(page.getByRole("table")).toBeVisible();
+  await page.getByRole("tab", { name: "دسته‌بندی‌ها" }).click();
+  await expect(page.getByText("محصول در کاتالوگ محلی").first()).toBeVisible();
+});
+
+test("address book allows a local default address and persists it", async ({ page }) => {
+  await page.goto("./addresses/");
+  await page.getByLabel("عنوان نشانی").fill("خانه نمایشی");
+  await page.getByLabel("نام گیرنده").fill("کاربر آزمایشی");
+  await page.getByLabel("شهر").fill("پاریس");
+  await page.getByLabel("نشانی کامل").fill("نشانی نمایشی برای تست رابط کاربری");
+  await page.getByLabel("کد پستی").fill("75001");
+  await page.getByRole("checkbox", { name: "انتخاب این نشانی به‌عنوان پیش‌فرض" }).check();
+  await page.getByRole("button", { name: "افزودن نشانی" }).click();
+  await expect(page.getByText("نشانی پیش‌فرض")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("نشانی پیش‌فرض")).toBeVisible();
+});
+
+test("recent search terms persist in this browser and can be cleared", async ({ page }) => {
+  await page.goto("./search/");
+  await page.getByLabel("جست‌وجوی محصولات").fill("NOVA_TEST_HISTORY");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "NOVA_TEST_HISTORY" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "NOVA_TEST_HISTORY" })).toBeVisible();
+  await page.getByRole("button", { name: "پاک‌کردن تاریخچه" }).click();
+  await expect(page.getByRole("button", { name: "NOVA_TEST_HISTORY" })).not.toBeVisible();
+});
