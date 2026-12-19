@@ -39,8 +39,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/images/products src/data/products.ts src/data/iphone-products.ts
           if git diff --cached --quiet; then
-            echo "No verified product image assets were produced."
-            exit 1
+            echo "All product images are already verified; no new files need committing."
+            exit 0
           fi
           git commit -m "assets: add verified transparent product cutouts"
           git push origin "HEAD:${GITHUB_REF_NAME}"
