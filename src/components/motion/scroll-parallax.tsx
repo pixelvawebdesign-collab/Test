@@ -8,7 +8,7 @@ import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 type ScrollParallaxProps = {
   children: ReactNode;
   className?: string;
-  "aria-hidden"?: boolean;
+  "aria-hidden"?: boolean | "true" | "false";
   strength?: number;
 };
 
