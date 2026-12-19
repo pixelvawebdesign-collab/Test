@@ -5,11 +5,19 @@ import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/types/product";
 import { ProductMediaGallery } from "@/components/product/product-media-gallery";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import type {
+  Product3DLightingPreset,
+  ProductViewerApi,
+} from "./product-viewer-types";
 import styles from "./ProductViewer3D.module.css";
 
 const ProductViewerCanvas = dynamic(() => import("./ProductViewerCanvas"), {
   ssr: false,
-  loading: () => <div className={styles.loading} role="status">در حال آماده‌سازی نمایشگر سه‌بعدی…</div>,
+  loading: () => (
+    <div className={styles.loading} role="status">
+      در حال آماده‌سازی نمایشگر سه‌بعدی…
+    </div>
+  ),
 });
 
 function resolveModelUrl(url: string) {
@@ -19,19 +27,46 @@ function resolveModelUrl(url: string) {
   return basePath + normalized;
 }
 
+const lightingLabels: Record<Product3DLightingPreset, string> = {
+  studio: "استودیویی",
+  soft: "نرم",
+  dramatic: "دراماتیک",
+};
+
 export function ProductViewer3D({ product }: { product: Product }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [hasEntered, setHasEntered] = useState(false);
   const [autoRotate, setAutoRotate] = useState(false);
+  const [exploded, setExploded] = useState(false);
+  const [lightingPreset, setLightingPreset] =
+    useState<Product3DLightingPreset>("studio");
+  const [selectedVariantId, setSelectedVariantId] = useState<string | null>(
+    product.model3d?.materialVariants?.[0]?.id ?? null,
+  );
+  const [selectedHotspotId, setSelectedHotspotId] = useState<string | null>(null);
+  const [viewerApi, setViewerApi] = useState<ProductViewerApi | null>(null);
   const reducedMotion = usePrefersReducedMotion();
-  const hasVerifiedModel = Boolean(product.model3d?.url && product.model3d.sourceUrl && product.model3d.license);
+  const model = product.model3d;
+  const hasVerifiedModel = Boolean(
+    model?.url.trim() && model.sourceUrl.trim() && model.license.trim(),
+  );
+  const variants = model?.materialVariants ?? [];
+  const hotspots = model?.hotspots ?? [];
+  const canExplode = (model?.explodedParts?.length ?? 0) > 0;
+  const activeHotspot = hotspots.find(
+    (hotspot) => hotspot.id === selectedHotspotId,
+  );
 
   useEffect(() => {
     const element = containerRef.current;
     if (!element || !hasVerifiedModel) return;
 
-    if (!("IntersectionObserver" in window)) return;
+    if (!("IntersectionObserver" in window)) {
+      setInView(true);
+      setHasEntered(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -45,6 +80,14 @@ export function ProductViewer3D({ product }: { product: Product }) {
     return () => observer.disconnect();
   }, [hasVerifiedModel]);
 
+  useEffect(() => {
+    setAutoRotate(false);
+    setExploded(false);
+    setSelectedHotspotId(null);
+    setSelectedVariantId(model?.materialVariants?.[0]?.id ?? null);
+    setViewerApi(null);
+  }, [product.id, model?.url, model?.materialVariants]);
+
   const imageFallback = (
     <div className={styles.fallback}>
       <ProductMediaGallery product={product} />
@@ -56,27 +99,140 @@ export function ProductViewer3D({ product }: { product: Product }) {
 
   return (
     <div ref={containerRef} className={styles.viewer}>
-      {hasVerifiedModel && hasEntered ? (
+      {hasVerifiedModel && model && hasEntered ? (
         <>
           <ProductViewerCanvas
-            key={product.model3d!.url}
-            modelUrl={resolveModelUrl(product.model3d!.url)}
+            key={model.url}
+            modelUrl={resolveModelUrl(model.url)}
+            model={model}
             fallback={imageFallback}
             autoRotate={autoRotate && !reducedMotion}
             active={inView}
+            selectedVariantId={selectedVariantId}
+            exploded={exploded}
+            lightingPreset={lightingPreset}
+            selectedHotspotId={selectedHotspotId}
+            onHotspotSelect={setSelectedHotspotId}
+            onApiReady={setViewerApi}
           />
-          <div className={styles.viewerControls}>
-            <button
-              type="button"
-              className={styles.controlButton}
-              aria-pressed={autoRotate && !reducedMotion}
-              disabled={reducedMotion}
-              title={reducedMotion ? "با تنظیم کاهش حرکت غیرفعال است" : undefined}
-              onClick={() => setAutoRotate((value) => !value)}
-            >
-              {reducedMotion ? "چرخش خودکار غیرفعال" : autoRotate ? "توقف چرخش خودکار" : "چرخش خودکار"}
-            </button>
+
+          <div className={styles.viewerControls} aria-label="کنترل‌های نمایش سه‌بعدی">
+            <div className={styles.controlRow} role="group" aria-label="کنترل زاویه و بزرگ‌نمایی">
+              <button
+                type="button"
+                className={styles.controlButton}
+                aria-label="بازنشانی زاویه نمایش"
+                title="بازنشانی زاویه و بزرگ‌نمایی"
+                disabled={!viewerApi}
+                onClick={() => viewerApi?.resetView()}
+              >
+                بازنشانی
+              </button>
+              <button
+                type="button"
+                className={styles.controlButton}
+                aria-label="بزرگ‌نمایی مدل"
+                title="بزرگ‌نمایی"
+                disabled={!viewerApi}
+                onClick={() => viewerApi?.zoomIn()}
+              >
+                +
+              </button>
+              <button
+                type="button"
+                className={styles.controlButton}
+                aria-label="کوچک‌نمایی مدل"
+                title="کوچک‌نمایی"
+                disabled={!viewerApi}
+                onClick={() => viewerApi?.zoomOut()}
+              >
+                −
+              </button>
+              <button
+                type="button"
+                className={styles.controlButton}
+                aria-pressed={autoRotate && !reducedMotion}
+                disabled={reducedMotion}
+                title={reducedMotion ? "با تنظیم کاهش حرکت غیرفعال است" : undefined}
+                onClick={() => setAutoRotate((value) => !value)}
+              >
+                {reducedMotion
+                  ? "چرخش خودکار خاموش"
+                  : autoRotate
+                    ? "توقف چرخش"
+                    : "چرخش خودکار"}
+              </button>
+            </div>
+
+            <div className={styles.controlRow} role="group" aria-label="نورپردازی مدل">
+              {(Object.keys(lightingLabels) as Product3DLightingPreset[]).map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  className={styles.controlButton}
+                  aria-pressed={lightingPreset === preset}
+                  onClick={() => setLightingPreset(preset)}
+                >
+                  {lightingLabels[preset]}
+                </button>
+              ))}
+              {canExplode ? (
+                <button
+                  type="button"
+                  className={styles.controlButton}
+                  aria-pressed={exploded}
+                  onClick={() => setExploded((value) => !value)}
+                >
+                  {exploded ? "بازگشت قطعات" : "نمای انفجاری"}
+                </button>
+              ) : null}
+            </div>
           </div>
+
+          {variants.length > 1 ? (
+            <div className={styles.variantTray} role="group" aria-label="تنظیم متریال مدل سه‌بعدی">
+              <span className={styles.trayLabel}>نمایش متریال</span>
+              {variants.map((variant) => (
+                <button
+                  key={variant.id}
+                  type="button"
+                  className={styles.variantButton}
+                  aria-label={"انتخاب " + variant.label}
+                  aria-pressed={selectedVariantId === variant.id}
+                  title={variant.label}
+                  onClick={() => setSelectedVariantId(variant.id)}
+                >
+                  <span
+                    className={styles.variantSwatch}
+                    style={{ backgroundColor: variant.color }}
+                    aria-hidden="true"
+                  />
+                  <span>{variant.label}</span>
+                </button>
+              ))}
+            </div>
+          ) : null}
+
+          {hotspots.length > 0 && activeHotspot ? (
+            <aside className={styles.hotspotInfo} aria-live="polite">
+              <div>
+                <strong>{activeHotspot.title}</strong>
+                <p>{activeHotspot.description}</p>
+              </div>
+              <button
+                type="button"
+                className={styles.hotspotClose}
+                aria-label="بستن توضیحات نقطه تعاملی"
+                onClick={() => setSelectedHotspotId(null)}
+              >
+                ×
+              </button>
+            </aside>
+          ) : null}
+
+          <p className={styles.interactionHint}>
+            برای چرخاندن مدل، آن را بکشید؛ برای بزرگ‌نمایی از اسکرول یا دکمه‌ها استفاده کنید.
+          </p>
         </>
       ) : (
         imageFallback
