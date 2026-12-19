@@ -27,6 +27,7 @@ export function StoreMobileNavigation() {
   return (
     <nav className={styles.navigation} aria-label="ناوبری موبایل">
       {items.map((item) => {
+        const count = item.count ?? 0;
         const active = item.href === "/"
           ? currentPath === "/"
           : currentPath === item.href || currentPath.startsWith(item.href + "/");
@@ -40,8 +41,8 @@ export function StoreMobileNavigation() {
           >
             <span className={styles.iconWrap}>
               <span className={styles.icon} aria-hidden="true">{item.icon}</span>
-              {"count" in item && item.count > 0 ? (
-                <span className={styles.count}>{item.count > 99 ? "99+" : item.count}</span>
+              {count > 0 ? (
+                <span className={styles.count}>{count > 99 ? "99+" : count}</span>
               ) : null}
             </span>
             <span className={styles.label}>{item.label}</span>
