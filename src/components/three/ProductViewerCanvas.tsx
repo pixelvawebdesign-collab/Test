@@ -225,6 +225,7 @@ function ControlsBridge({
   onApiReady?: (api: ProductViewerApi | null) => void;
 }) {
   const invalidate = useThree((state) => state.invalidate);
+  const camera = useThree((state) => state.camera);
 
   useEffect(() => {
     if (!onApiReady) return;
@@ -236,19 +237,27 @@ function ControlsBridge({
         invalidate();
       },
       zoomIn: () => {
-        controlsRef.current?.dollyIn(1.2);
-        controlsRef.current?.update();
+        const controls = controlsRef.current;
+        if (!controls) return;
+        const direction = camera.position.clone().sub(controls.target).normalize();
+        const distance = Math.max(controls.minDistance, camera.position.distanceTo(controls.target) / 1.2);
+        camera.position.copy(controls.target).addScaledVector(direction, distance);
+        controls.update();
         invalidate();
       },
       zoomOut: () => {
-        controlsRef.current?.dollyOut(1.2);
-        controlsRef.current?.update();
+        const controls = controlsRef.current;
+        if (!controls) return;
+        const direction = camera.position.clone().sub(controls.target).normalize();
+        const distance = Math.min(controls.maxDistance, camera.position.distanceTo(controls.target) * 1.2);
+        camera.position.copy(controls.target).addScaledVector(direction, distance);
+        controls.update();
         invalidate();
       },
     });
 
     return () => onApiReady(null);
-  }, [controlsRef, invalidate, onApiReady]);
+  }, [camera, controlsRef, invalidate, onApiReady]);
 
   return null;
 }
@@ -259,7 +268,7 @@ const lightingOptions: Record<
 > = {
   studio: { environment: "studio", intensity: 0.72 },
   soft: { environment: "apartment", intensity: 0.55 },
-  dramatic: { environment: "sunset", intensity: 0.82 },
+  dramatic: { environment: "night", intensity: 0.82 },
 };
 
 function ViewerCanvas({
@@ -338,12 +347,12 @@ function ViewerCanvas({
             selectedVariantId={selectedVariantId}
             exploded={exploded}
           />
+          <HotspotMarkers
+            hotspots={model.hotspots ?? []}
+            selectedHotspotId={selectedHotspotId}
+            onHotspotSelect={onHotspotSelect}
+          />
         </Stage>
-        <HotspotMarkers
-          hotspots={model.hotspots ?? []}
-          selectedHotspotId={selectedHotspotId}
-          onHotspotSelect={onHotspotSelect}
-        />
       </Suspense>
       <OrbitControls
         ref={controlsRef}
