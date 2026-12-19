@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import type { Product } from "@/types/product";
 import { ProductVisual } from "./product-visual";
 import styles from "./product-media-gallery.module.css";
@@ -35,13 +36,17 @@ export function ProductMediaGallery({ product }: { product: Product }) {
   }, [zoomOpen]);
 
   return (
-    <div className={styles.gallery} aria-label={`گالری تصاویر ${product.name}`}>
+    <div className={styles.gallery} role="group" aria-label={`گالری تصاویر ${product.name}`}>
       <div className={styles.stage}>
         {resolvedImage ? (
-          <img
+          <Image
             className={styles.image}
             src={resolvedImage}
             alt={`تصویر ${product.name} — نمای ${activeIndex + 1}`}
+            width={1200}
+            height={1200}
+            sizes="(max-width: 650px) 100vw, 50vw"
+            unoptimized
             loading={activeIndex === 0 ? "eager" : "lazy"}
             decoding="async"
           />
@@ -77,7 +82,7 @@ export function ProductMediaGallery({ product }: { product: Product }) {
               aria-label={`نمایش تصویر شماره ${index + 1}`}
               onClick={() => setActiveIndex(index)}
             >
-              <img src={resolveImageUrl(image)} alt="" loading="lazy" decoding="async" />
+              <Image src={resolveImageUrl(image)} alt="" width={150} height={150} sizes="68px" unoptimized loading="lazy" decoding="async" />
             </button>
           ))}
         </div>
@@ -95,7 +100,7 @@ export function ProductMediaGallery({ product }: { product: Product }) {
             <span>{product.name}</span>
             <button type="button" onClick={() => setZoomOpen(false)} aria-label="بستن بزرگ‌نمایی">×</button>
           </div>
-          {resolvedImage ? <img className={styles.zoomImage} src={resolvedImage} alt={product.name} /> : null}
+          {resolvedImage ? <Image className={styles.zoomImage} src={resolvedImage} alt={product.name} width={1600} height={1600} sizes="94vw" unoptimized /> : null}
         </div>
       </dialog>
     </div>

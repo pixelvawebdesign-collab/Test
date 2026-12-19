@@ -130,7 +130,7 @@ export default function CartPage() {
               خالی‌کردن سبد
             </button>
             {confirmClear ? (
-              <div className={styles.clearConfirmation} role="alertdialog" aria-labelledby="clear-cart-title" aria-describedby="clear-cart-description">
+              <div className={styles.clearConfirmation} role="group" aria-labelledby="clear-cart-title" aria-describedby="clear-cart-description">
                 <strong id="clear-cart-title">سبد خرید خالی شود؟</strong>
                 <p id="clear-cart-description">این کار همه اقلام ذخیره‌شده در سبد محلی را حذف می‌کند.</p>
                 <div>

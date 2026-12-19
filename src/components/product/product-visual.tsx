@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Product, ProductCategory } from "@/types/product";
 import styles from "./product-visual.module.css";
 
@@ -38,7 +39,7 @@ export function ProductVisual({
         <span>{categoryAbbreviations[product.category]}</span>
       </div>
       {imageSrc ? (
-        <img className={styles.productImage} src={imageSrc} alt="" loading="lazy" decoding="async" />
+        <Image className={styles.productImage} src={imageSrc} alt="" width={1200} height={1200} sizes={size === "detail" ? "(max-width: 700px) 100vw, 50vw" : "(max-width: 700px) 50vw, 25vw"} unoptimized loading="lazy" decoding="async" />
       ) : (
         <div className={styles.symbol} aria-hidden="true">
           {product.category === "smartphones" ? "▯" : null}

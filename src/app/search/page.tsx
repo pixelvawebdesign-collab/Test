@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import type { KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import { brandLabels, categoryLabels, products } from "@/data/products";
@@ -10,6 +10,65 @@ import { ProductCard } from "@/components/product/product-card";
 import styles from "./page.module.css";
 
 const RECENT_SEARCH_KEY = "nova-search-history-v1";
+const RECENT_SEARCH_EVENT = "nova-search-history-change";
+let recentSearchMemorySnapshot = "[]";
+
+function subscribeToRecentSearches(callback: () => void) {
+  if (typeof window === "undefined") return () => undefined;
+
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === RECENT_SEARCH_KEY || event.key === null) {
+      recentSearchMemorySnapshot = event.newValue ?? "[]";
+      callback();
+    }
+  };
+
+  window.addEventListener("storage", handleStorage);
+  window.addEventListener(RECENT_SEARCH_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", handleStorage);
+    window.removeEventListener(RECENT_SEARCH_EVENT, callback);
+  };
+}
+
+function getRecentSearchSnapshot() {
+  try {
+    const value = window.localStorage.getItem(RECENT_SEARCH_KEY);
+    if (value !== null) {
+      recentSearchMemorySnapshot = value;
+      return value;
+    }
+  } catch {
+    // Use the in-memory snapshot when browser storage is restricted.
+  }
+
+  return recentSearchMemorySnapshot;
+}
+
+function getServerRecentSearchSnapshot() {
+  return "[]";
+}
+
+function parseRecentSearches(snapshot: string) {
+  try {
+    const value: unknown = JSON.parse(snapshot);
+    if (!Array.isArray(value)) return [];
+    const valid = value.filter((item): item is string => typeof item === "string" && item.trim().length > 0);
+    return [...new Set(valid)].slice(0, 5);
+  } catch {
+    return [];
+  }
+}
+
+function persistRecentSearches(values: string[]) {
+  recentSearchMemorySnapshot = JSON.stringify(values);
+  try {
+    window.localStorage.setItem(RECENT_SEARCH_KEY, recentSearchMemorySnapshot);
+  } catch {
+    // In-memory history remains available for this browser session.
+  }
+  window.dispatchEvent(new Event(RECENT_SEARCH_EVENT));
+}
 
 type Suggestion = {
   id: string;
@@ -25,19 +84,12 @@ export default function SearchPage() {
   const [category, setCategory] = useState<ProductCategory | "all">("all");
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [recentQueries, setRecentQueries] = useState<string[]>([]);
-
-  useEffect(() => {
-    try {
-      const value: unknown = JSON.parse(window.localStorage.getItem(RECENT_SEARCH_KEY) ?? "[]");
-      if (Array.isArray(value)) {
-        const valid = value.filter((item): item is string => typeof item === "string" && item.trim().length > 0);
-        setRecentQueries([...new Set(valid)].slice(0, 5));
-      }
-    } catch {
-      setRecentQueries([]);
-    }
-  }, []);
+  const recentSearchSnapshot = useSyncExternalStore(
+    subscribeToRecentSearches,
+    getRecentSearchSnapshot,
+    getServerRecentSearchSnapshot,
+  );
+  const recentQueries = useMemo(() => parseRecentSearches(recentSearchSnapshot), [recentSearchSnapshot]);
 
   const normalizedQuery = query.trim().toLocaleLowerCase();
 
@@ -100,12 +152,7 @@ export default function SearchPage() {
     const clean = value.trim();
     if (!clean) return;
     const next = [clean, ...recentQueries.filter((item) => item !== clean)].slice(0, 5);
-    setRecentQueries(next);
-    try {
-      window.localStorage.setItem(RECENT_SEARCH_KEY, JSON.stringify(next));
-    } catch {
-      // Search remains usable when browser storage is unavailable.
-    }
+    persistRecentSearches(next);
   }
 
   function selectSuggestion(suggestion: Suggestion) {
@@ -155,12 +202,7 @@ export default function SearchPage() {
   }
 
   function clearRecentSearches() {
-    setRecentQueries([]);
-    try {
-      window.localStorage.removeItem(RECENT_SEARCH_KEY);
-    } catch {
-      // Search history is optional; the current search remains available.
-    }
+    persistRecentSearches([]);
   }
 
   function clearSearch() {
