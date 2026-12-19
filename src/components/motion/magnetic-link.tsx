@@ -4,6 +4,7 @@ import type { PointerEvent, ReactNode } from "react";
 import Link from "next/link";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import styles from "./magnetic-link.module.css";
 
 export function MagneticLink({
   href,
@@ -41,7 +42,7 @@ export function MagneticLink({
       onPointerMove={handlePointerMove}
       onPointerLeave={resetPosition}
       style={reducedMotion ? undefined : { x: springX, y: springY }}
-      className="nova-magnetic-link"
+      className={styles.wrapper}
     >
       <Link href={href} className={className} aria-label={ariaLabel}>
         {children}
