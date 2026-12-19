@@ -1,6 +1,7 @@
 "use client";
 
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useThree } from "@react-three/fiber";
+import { useEffect } from "react";
 import { Float, Sparkles } from "@react-three/drei";
 import type { ProductCategory } from "@/types/product";
 import { useNovaTokens } from "@/hooks/use-nova-tokens";
@@ -131,16 +132,21 @@ function CategoryShape({
   );
 }
 
-function CategoryCanvas({ category }: { category: ProductCategory }) {
+function CategoryCanvas({ category, active }: { category: ProductCategory; active: boolean }) {
   const preset = useScenePreset();
   const tokens = useNovaTokens();
   const reducedMotion = usePrefersReducedMotion();
+  const invalidate = useThree((state) => state.invalidate);
+
+  useEffect(() => {
+    if (active) invalidate();
+  }, [active, invalidate]);
 
   return (
     <Canvas
       camera={{ position: preset.camera.position, fov: preset.camera.fov }}
       dpr={preset.dpr}
-      frameloop={reducedMotion ? "demand" : "always"}
+      frameloop={reducedMotion || !active ? "demand" : "always"}
       gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
       style={{ position: "absolute", inset: 0, background: "transparent" }}
     >
@@ -158,13 +164,13 @@ function CategoryCanvas({ category }: { category: ProductCategory }) {
   );
 }
 
-export default function CategoryScene({ category }: { category: ProductCategory }) {
+export default function CategoryScene({ category, active = true }: { category: ProductCategory; active?: boolean }) {
   return (
     <SceneBoundary
       fallback={<div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "radial-gradient(circle, rgba(37,99,235,.12), transparent 72%)" }} />}
     >
       <SceneProvider name="category">
-        <CategoryCanvas category={category} />
+        <CategoryCanvas category={category} active={active} />
       </SceneProvider>
     </SceneBoundary>
   );
