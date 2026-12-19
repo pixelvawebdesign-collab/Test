@@ -92,6 +92,22 @@ function ProductModel({
     (variant) => variant.id === selectedVariantId,
   );
 
+
+  useEffect(() => {
+    const scene = instance.scene;
+    return () => {
+      scene.traverse((object) => {
+        const mesh = object as Mesh;
+        if (!mesh.isMesh) return;
+
+        const materials = Array.isArray(mesh.material)
+          ? mesh.material
+          : [mesh.material];
+        materials.forEach((material) => material.dispose());
+      });
+    };
+  }, [instance]);
+
   useEffect(() => {
     instance.scene.traverse((object) => {
       const mesh = object as Mesh;
@@ -145,7 +161,6 @@ function ProductModel({
           }
         }
 
-        candidate.needsUpdate = true;
       });
     });
   }, [instance, selectedVariant]);
