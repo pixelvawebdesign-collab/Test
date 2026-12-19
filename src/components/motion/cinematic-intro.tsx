@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import styles from "./cinematic-intro.module.css";
 
@@ -8,6 +8,7 @@ const INTRO_KEY = "nova-cinematic-intro-seen-v1";
 
 export function CinematicIntro() {
   const [visible, setVisible] = useState(false);
+  const skipIsActive = useRef(false);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -20,7 +21,9 @@ export function CinematicIntro() {
     }
 
     const frame = window.requestAnimationFrame(() => setVisible(true));
-    const timeout = window.setTimeout(() => setVisible(false), 2600);
+    const timeout = window.setTimeout(() => {
+      if (!skipIsActive.current) setVisible(false);
+    }, 5200);
     return () => {
       window.cancelAnimationFrame(frame);
       window.clearTimeout(timeout);
@@ -55,6 +58,10 @@ export function CinematicIntro() {
           <button
             className={styles.skip}
             type="button"
+            onPointerEnter={() => { skipIsActive.current = true; }}
+            onPointerLeave={() => { skipIsActive.current = false; }}
+            onFocus={() => { skipIsActive.current = true; }}
+            onBlur={() => { skipIsActive.current = false; }}
             onClick={() => setVisible(false)}
           >
             رد شدن <span aria-hidden="true">↗</span>
