@@ -20,7 +20,7 @@ export function CinematicIntro() {
     }
 
     const frame = window.requestAnimationFrame(() => setVisible(true));
-    const timeout = window.setTimeout(() => setVisible(false), 1180);
+    const timeout = window.setTimeout(() => setVisible(false), 2600);
     return () => {
       window.cancelAnimationFrame(frame);
       window.clearTimeout(timeout);
