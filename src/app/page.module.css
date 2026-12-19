@@ -863,3 +863,34 @@
     font-size: 7px;
   }
 }
+
+
+/* Motion experience: layout-safe wrappers for viewport reveals. */
+.categoryReveal,
+.featuredReveal {
+  min-width: 0;
+  height: 100%;
+}
+
+.featuredReveal > article {
+  height: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .categoryCard {
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+  }
+
+  .categoryCard:hover {
+    box-shadow: 0 18px 48px rgb(0 0 0 / 18%), 0 0 0 1px rgb(37 99 235 / 8%);
+  }
+
+  .brandItem {
+    transition: color 220ms ease, transform 220ms ease;
+  }
+
+  .brandItem:hover {
+    transform: translateY(-2px);
+  }
+}

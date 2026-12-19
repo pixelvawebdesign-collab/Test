@@ -1,0 +1,13 @@
+.wrapper {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper {
+    transform: none !important;
+    will-change: auto;
+  }
+}
