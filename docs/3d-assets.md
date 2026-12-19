@@ -18,6 +18,16 @@ All three fields are required by the viewer. Keep `model3d: null` until the mode
 
 Place GLB files beneath `public/models/products/<brand>/`. Use descriptive product-specific filenames. Do not copy model files from product image hosting pages unless their license explicitly permits redistribution.
 
+## Generic CC0 reference catalogue
+
+NOVA's generic catalogue contains 48 unbranded reference products. Each record points to a matching Mint 3D-model page, the corresponding CC0 GLB, and its matching product render. The catalogue now covers smartphones, foldables, tablets, smartwatches, headphones, earbuds charging cases, speakers, phone cases, power banks, phone stands, cameras, camera accessories, gaming controllers and selected consumer electronics.
+
+- Generic model files are streamed from the model publisher's CDN or direct GLB download route; they are not copied into the Git repository.
+- Matching 1200 × 1200 transparent PNG cut-outs are used where the source publishes them. Products without a transparent cut-out use the source's neutral-background render and front/side/back views.
+- All entries retain the exact Mint product page as both their source record and image provenance, and identify the item as `Generic` rather than assigning it to Apple, Samsung or another OEM.
+- The generic GLBs provide orbit/touch rotation, zoom, reset, optional auto-rotation and the viewer's lighting presets. Do not expose material variants, hotspots or exploded-part controls until exact mesh names and positions have been inspected for that specific file.
+- The viewer's image fallback remains in place if a remote asset is unavailable or the source host changes its delivery policy. Before moving a remote file to local hosting, retain the publisher's CC0 licence record and update the asset URL to the verified local path.
+
 ## Per-model interaction metadata
 
 The viewer supports optional, model-specific capabilities. These are configuration records, not guessed from a product's marketing colour list.
@@ -104,4 +114,4 @@ Prefer Draco/Meshopt-compressed geometry and KTX2 textures for future assets. Ke
 
 ## Current asset status
 
-At the time of this implementation, `public/models/products/` contains no product GLB/GLTF files, and the current product records do not opt into a 3D model. The interaction framework is implemented, but no branded product currently has a live product-specific 3D configurator. Add and verify a model plus its matching metadata before enabling these controls on a product page.
+`public/models/products/` still contains no locally bundled GLB/GLTF files. The 48 generic reference products now opt into matching remote CC0 GLB assets and have the interactive viewer enabled. Branded Apple, Samsung, Xiaomi, Google, OnePlus, Nothing and CMF products remain separate: they must not be assigned a generic reference model. Their branded 3D configurators stay disabled until the exact authorized model files (or official downloadable 3D assets) have been verified and connected to their product records.

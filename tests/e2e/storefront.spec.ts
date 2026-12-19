@@ -204,3 +204,20 @@ test("product viewer hides model-only controls until a licensed product model is
   await expect(page.getByRole("button", { name: /چرخش خودکار/ })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "نمای انفجاری" })).toHaveCount(0);
 });
+
+
+test("expanded generic catalog exposes matching 3D media and viewer controls", async ({ page }) => {
+  await page.goto("./products/reference-power-bank/");
+
+  await expect(page.getByRole("heading", { name: /Power Bank/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: "بازنشانی زاویه نمایش" })).toBeVisible({ timeout: 20000 });
+  await expect(page.getByRole("button", { name: /چرخش خودکار/ })).toBeVisible();
+  await expect(page.locator("canvas").first()).toBeVisible();
+});
+
+test("catalog cards identify products with an interactive 3D model", async ({ page }) => {
+  await page.goto("./products/");
+  await page.getByRole("searchbox", { name: "جست‌وجو" }).fill("Power Bank");
+
+  await expect(page.getByText("3D قابل‌چرخش").first()).toBeVisible();
+});
