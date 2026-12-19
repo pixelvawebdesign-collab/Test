@@ -26,6 +26,35 @@ export const PRODUCT_BRANDS = [
 
 export type ProductBrand = (typeof PRODUCT_BRANDS)[number];
 
+export type Product3DMaterialVariant = {
+  /** Stable ID used by the local configurator. */
+  id: string;
+  /** Human-readable variant label, verified against the model source. */
+  label: string;
+  /** Explicit material colour (CSS/Three.js colour representation). */
+  color: string;
+  /** Exact, unique GLTF node names whose materials may receive this finish. */
+  meshNames: readonly string[];
+  roughness?: number;
+  metalness?: number;
+};
+
+export type Product3DHotspot = {
+  id: string;
+  title: string;
+  description: string;
+  /** Coordinates are authored against the product GLB's local origin. */
+  position: readonly [number, number, number];
+};
+
+export type Product3DExplodedPart = {
+  /** Exact, unique GLTF node name to offset from its original position. */
+  meshName: string;
+  label: string;
+  /** Local-space offset in scene units; verify visually for each GLB. */
+  offset: readonly [number, number, number];
+};
+
 export type Product3DModel = {
   /** Local GLB/GLTF URL or a trusted remote URL. */
   url: string;
@@ -33,6 +62,12 @@ export type Product3DModel = {
   sourceUrl: string;
   /** Explicit license or redistribution permission record. */
   license: string;
+  /** Material controls are available only when this per-model mapping is supplied. */
+  materialVariants?: readonly Product3DMaterialVariant[];
+  /** Interactive markers are available only when their positions are authored for this GLB. */
+  hotspots?: readonly Product3DHotspot[];
+  /** Exploded view is available only for explicitly named and positioned model parts. */
+  explodedParts?: readonly Product3DExplodedPart[];
 };
 
 export type ProductSpecification = {

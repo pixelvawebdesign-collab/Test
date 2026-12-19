@@ -192,3 +192,15 @@ test("cinematic intro can be skipped without blocking storefront navigation", as
   await expect(intro).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
+
+
+test("product viewer hides model-only controls until a licensed product model is configured", async ({ page }) => {
+  await page.goto("./products/apple-watch-series-12/");
+
+  await expect(page.locator("main")).toContainText(
+    "مدل سه‌بعدی دقیق و دارای مجوز برای این محصول ثبت نشده است",
+  );
+  await expect(page.getByRole("button", { name: "بازنشانی زاویه نمایش" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /چرخش خودکار/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "نمای انفجاری" })).toHaveCount(0);
+});
