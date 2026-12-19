@@ -16,12 +16,15 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+import cairosvg
 from PIL import Image
 from rembg import new_session, remove
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / "docs" / "product-image-sources.json"
 PRODUCTS_PATH = ROOT / "src" / "data" / "products.ts"
+IPHONE_PRODUCTS_PATH = ROOT / "src" / "data" / "iphone-products.ts"
+PRODUCT_PATHS = (PRODUCTS_PATH, IPHONE_PRODUCTS_PATH)
 OUTPUT_DIR = ROOT / "public" / "images" / "products"
 CANVAS = 1200
 MAX_OBJECT_EDGE = 1040
@@ -55,6 +58,9 @@ def download_image(url: str, referer: str) -> bytes:
 
 
 def make_cutout(source_bytes: bytes, session: Any) -> Image.Image:
+    if b"<svg" in source_bytes[:2048].lower():
+        source_bytes = cairosvg.svg2png(bytestring=source_bytes)
+
     with Image.open(io.BytesIO(source_bytes)) as source:
         source.load()
         if source.width < 320 or source.height < 320:
@@ -170,11 +176,11 @@ def register_product(product_text: str, asset: dict[str, Any], filename: str) ->
     if product_is_registered(product_text, asset, filename):
         return product_text
 
-    if re.search(r"\bimage:\s*null,\s*gallery:\s*\[\],", segment) is None:
-        raise ValueError(f"product has different image fields already assigned: {product_id}")
+    image_fields = re.compile(r'\bimage:\s*(?:null|"[^"]+"),\s*gallery:\s*\[[^\]]*\],')
+    if image_fields.search(segment) is None:
+        raise ValueError(f"product image/gallery fields could not be safely updated: {product_id}")
 
-    segment = re.sub(
-        r"\bimage:\s*null,\s*gallery:\s*\[\],",
+    segment = image_fields.sub(
         f'image: "{local_path}",\n    gallery: ["{local_path}"],',
         segment,
         count=1,
@@ -197,7 +203,10 @@ def register_product(product_text: str, asset: dict[str, Any], filename: str) ->
         '\n      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",'
         '\n    },'
     )
-    segment = model3d_pattern.sub(lambda match: image_source + match.group(0), segment, count=1)
+    if re.search(r'\bimageSource:\s*\{', segment):
+        segment = re.sub(r'\bimageSource:\s*\{[\s\S]*?\n\s*\},', image_source.strip(), segment, count=1)
+    else:
+        segment = model3d_pattern.sub(lambda match: image_source + match.group(0), segment, count=1)
     return product_text[:object_start] + segment + product_text[object_end:]
 
 
@@ -206,7 +215,7 @@ def main() -> int:
     assets = manifest_data["assets"]
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     session = new_session("u2net")
-    product_text = PRODUCTS_PATH.read_text(encoding="utf-8")
+    product_texts = {path: path.read_text(encoding="utf-8") for path in PRODUCT_PATHS}
     successes: list[str] = []
     failures: list[str] = []
 
@@ -216,7 +225,10 @@ def main() -> int:
         target = OUTPUT_DIR / filename
         target_existed_before = target.exists()
         try:
-            already_registered = product_is_registered(product_text, asset, filename)
+            product_path = next((path for path, content in product_texts.items() if f'id: "{product_id}"' in content), None)
+            if product_path is None:
+                raise ValueError(f"product id not found in catalog files: {product_id}")
+            already_registered = product_is_registered(product_texts[product_path], asset, filename)
 
             # Preserve a previously committed valid image rather than deleting it on reruns.
             if target_existed_before and already_registered:
@@ -229,7 +241,7 @@ def main() -> int:
             cutout = make_cutout(payload, session)
             cutout.save(target, format="PNG", optimize=True, compress_level=9)
             validate_saved_png(target)
-            product_text = register_product(product_text, asset, filename)
+            product_texts[product_path] = register_product(product_texts[product_path], asset, filename)
             successes.append(product_id)
             print(f"OK {product_id}: {target.relative_to(ROOT)}")
         except Exception as exc:  # noqa: BLE001 - keep processing independent assets
@@ -243,7 +255,8 @@ def main() -> int:
         print("ERROR: no valid product image assets were available or generated.")
         return 1
 
-    PRODUCTS_PATH.write_text(product_text, encoding="utf-8")
+    for path, content in product_texts.items():
+        path.write_text(content, encoding="utf-8")
     print(f"\nProcessed or retained {len(successes)}/{len(assets)} product images.")
     if failures:
         print("Skipped assets:")
