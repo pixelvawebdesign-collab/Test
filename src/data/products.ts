@@ -907,6 +907,7 @@ export const brandLabels: Record<ProductBrand, string> = {
   OnePlus: "OnePlus",
   Nothing: "Nothing",
   CMF: "CMF",
+  Anker: "Anker",
   Generic: "عمومی / بدون برند مشخص",
 };
 
