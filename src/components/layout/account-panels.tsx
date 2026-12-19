@@ -333,7 +333,7 @@ export function AccountPanels({ kind }: { kind: PanelKind }) {
                 <span>جست‌وجوی کاتالوگ</span>
                 <input type="search" value={adminQuery} onChange={(event) => setAdminQuery(event.target.value)} placeholder="نام محصول، مدل یا برند..." />
               </label>
-              <div className={styles.adminTableWrap} role="region" aria-label="جدول محصولات کاتالوگ" tabIndex={0}>
+              <div className={styles.adminTableWrap} role="region" aria-label="جدول محصولات کاتالوگ">
                 <table className={styles.adminTable}>
                   <thead><tr><th>محصول</th><th>برند</th><th>قیمت</th><th>موجودی</th><th>منبع</th></tr></thead>
                   <tbody>
@@ -369,7 +369,7 @@ export function AccountPanels({ kind }: { kind: PanelKind }) {
           {adminSection === "inventory" ? (
             <>
               <p className={styles.adminFootnote}>هیچ feed موجودی متصل نیست. وضعیت همه محصولات در داده فعلی «نامشخص» است؛ تعداد فیزیکی یا رزرو‌شده نمایش داده نمی‌شود.</p>
-              <div className={styles.adminTableWrap} role="region" aria-label="نمایش وضعیت موجودی" tabIndex={0}>
+              <div className={styles.adminTableWrap} role="region" aria-label="نمایش وضعیت موجودی">
                 <table className={styles.adminTable}>
                   <thead><tr><th>محصول</th><th>شناسه</th><th>وضعیت داده</th></tr></thead>
                   <tbody>
