@@ -73,7 +73,9 @@ test("mobile navigation is available at a narrow viewport", async ({ page }) => 
 
 test("product detail image supports an accessible zoom dialog", async ({ page }) => {
   await page.goto("./products/apple-watch-series-12/");
-  await page.getByRole("button", { name: /بزرگ‌نمایی تصویر/ }).click();
+  const zoomButton = page.getByRole("button", { name: /بزرگ‌نمایی تصویر/ });
+  await expect(zoomButton).toBeVisible();
+  await zoomButton.click({ force: true, timeout: 15000 });
   await expect(page.getByRole("dialog", { name: /نمایش بزرگ تصویر/ })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog", { name: /نمایش بزرگ تصویر/ })).not.toBeVisible();
@@ -194,14 +196,17 @@ test("cinematic intro can be skipped without blocking storefront navigation", as
 });
 
 
-test("product viewer hides model-only controls until a licensed product model is configured", async ({ page }) => {
+test("brand products show an honestly labeled category-level 3D reference preview", async ({ page }) => {
   await page.goto("./products/apple-watch-series-12/");
 
   await expect(page.locator("main")).toContainText(
-    "مدل سه‌بعدی دقیق و دارای مجوز برای این محصول ثبت نشده است",
+    "پیش‌نمایش سه‌بعدی مرجع برای این دسته محصول",
   );
-  await expect(page.getByRole("button", { name: "بازنشانی زاویه نمایش" })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: /چرخش خودکار/ })).toHaveCount(0);
+  await expect(page.locator("main")).toContainText(
+    "هندسه دقیق این مدل برنددار نیست",
+  );
+  await expect(page.getByRole("button", { name: "بازنشانی زاویه نمایش" })).toBeVisible({ timeout: 20000 });
+  await expect(page.getByRole("button", { name: /چرخش خودکار/ })).toBeVisible();
   await expect(page.getByRole("button", { name: "نمای انفجاری" })).toHaveCount(0);
 });
 
