@@ -4,7 +4,8 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  opacity: 0.88;
+  contain: layout paint;
+  opacity: 1;
 }
 
 .slot canvas {
@@ -15,7 +16,7 @@
 
 .loading {
   position: absolute;
-  inset: 12%;
+  inset: 8%;
   border-radius: 50%;
   background: radial-gradient(circle, rgb(37 99 235 / 9%), transparent 68%);
 }
