@@ -41,3 +41,18 @@ A coding agent must run in a developer environment or supported GitHub workflow 
 ## Validation
 
 These are Markdown instruction files only. No application source, package manifest, lockfile, deployment workflow, or production asset was changed. Review the PR, then merge it to make the profiles available to collaborators.
+
+
+## Frontman local setup for NOVA
+
+The repository includes `scripts/setup-frontman.sh` as a guarded local installer. From a local clone, run:
+
+```bash
+bash scripts/setup-frontman.sh
+```
+
+The script checks that it is in the NOVA Next.js 16 repository and that Node.js is at least 22.19, asks for confirmation, then invokes Frontman's official installer. Review the resulting diff before committing. Start the development server with `npm run dev` and open `http://localhost:3000/frontman`.
+
+Frontman requires a Frontman account (GitHub or Google sign-in) and a connected AI provider. The hosted free allowance is limited; provider/API usage may have separate charges. Do not paste API keys into source files or commit them. The integration is development-only; never expose a dev server publicly.
+
+Official quickstart: https://frontman.sh/blog/getting-started/
