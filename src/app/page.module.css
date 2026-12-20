@@ -199,11 +199,12 @@
   place-items: center;
   isolation: isolate;
   overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 5%);
-  border-radius: 48% 48% 44% 44% / 43% 43% 50% 50%;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 42px;
   background:
-    radial-gradient(ellipse at 48% 42%, rgb(91 143 133 / 18%), transparent 48%),
-    radial-gradient(ellipse at 50% 80%, rgb(0 0 0 / 55%), transparent 55%);
+    radial-gradient(ellipse at 50% 48%, rgb(37 99 235 / 13%), transparent 56%),
+    radial-gradient(ellipse at 50% 82%, rgb(91 143 133 / 12%), transparent 64%),
+    linear-gradient(145deg, rgb(255 255 255 / 2%), transparent 58%);
 }
 
 .stageHalo {
