@@ -23,8 +23,8 @@ INSTALL_DIR="$HOME/.opencode/bin"
 mkdir -p "$INSTALL_DIR"
 export PATH="$INSTALL_DIR:$PATH"
 
-if command -v opencode >/dev/null 2>&1; then
-  printf 'OpenCode is already installed: %s\n' "$(command -v opencode)"
+if [ -x "$INSTALL_DIR/opencode" ]; then
+  printf 'OpenCode is already installed in the managed install directory.\n'
 else
   printf 'Installing OpenCode using the official v2 installer...\n'
   curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
