@@ -1,7 +1,7 @@
 {
-  "name": "NOVA — Codespaces + Oh My Pi",
+  "name": "NOVA — Codespaces + OpenCode + Oh My Pi",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
-  "postCreateCommand": "bash .devcontainer/setup-omp.sh",
+  "postCreateCommand": "bash .devcontainer/setup-omp.sh && bash .devcontainer/setup-opencode.sh",
   "forwardPorts": [3000, 6006],
   "portsAttributes": {
     "3000": {
