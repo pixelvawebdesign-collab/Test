@@ -1,17 +1,19 @@
 .visual {
   position: relative; display: flex; min-width: 0; aspect-ratio: 1 / 1; flex-direction: column; justify-content: space-between;
   overflow: hidden; padding: clamp(.85rem, 2vw, 1.25rem); border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-lg); background: radial-gradient(circle at 50% 48%, rgb(37 99 235 / 10%), transparent 52%), linear-gradient(145deg, #FFFFFF 0%, #F2F6FF 100%);
+  border-radius: var(--radius-lg); background: radial-gradient(circle at 50% 46%, rgb(37 99 235 / 14%), transparent 58%), linear-gradient(145deg, #FFFFFF 0%, #F2F6FF 100%);
   color: var(--color-text-primary); isolation: isolate;
 }
-.visual::before { position: absolute; z-index: -1; inset: 14%; border: 1px solid rgb(37 99 235 / 12%); border-radius: 50%; content: ""; }
+.visual::before { position: absolute; z-index: -1; inset: 14%; border: 1px solid rgb(37 99 235 / 12%); border-radius: 50%; content: ""; box-shadow: 0 24px 60px rgb(37 99 235 / 10%); }
 .visual::after { position: absolute; z-index: -1; inset: 0; background-image: linear-gradient(rgb(37 99 235 / 4%) 1px, transparent 1px), linear-gradient(90deg, rgb(37 99 235 / 4%) 1px, transparent 1px); background-size: 26px 26px; content: ""; mask-image: linear-gradient(to bottom, transparent, black 35%, transparent); }
 .detail { aspect-ratio: 1 / .92; min-height: 390px; padding: clamp(1.1rem, 3vw, 1.8rem); }
 .topline, .caption { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: .75rem; }
 .topline { color: var(--color-text-muted); font-size: .67rem; font-weight: 800; letter-spacing: .08em; }
 .symbol { display: grid; flex: 1; place-items: center; color: var(--color-accent-primary); font-family: Arial, sans-serif; font-size: clamp(6rem, 16vw, 10rem); line-height: 1; text-shadow: 0 20px 50px rgb(37 99 235 / 15%); transform: rotate(-7deg); }
 .detail .symbol { font-size: clamp(9rem, 22vw, 15rem); }
-.productImage { width: 100%; height: 100%; min-height: 0; flex: 1; object-fit: contain; filter: drop-shadow(0 22px 24px rgb(15 23 42 / 14%)); }
+.productImage { width: 100%; height: 100%; min-height: 0; flex: 1; object-fit: contain; filter: drop-shadow(0 26px 28px rgb(15 23 42 / 16%)) drop-shadow(0 4px 6px rgb(15 23 42 / 8%)); transition: transform var(--motion-duration-normal) var(--motion-easing-standard); }
+
+.visual:hover .productImage { transform: scale(1.03); }
 .caption { flex-direction: column; color: var(--color-text-primary); }
 .caption strong { font-size: .93rem; }
 .caption span { color: var(--color-text-secondary); font-size: .72rem; }

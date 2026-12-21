@@ -5,6 +5,7 @@ import type { Product } from "@/types/product";
 import { products } from "@/data/products";
 import { useStore } from "@/components/store/store-provider";
 import { ProductCard } from "./product-card";
+import { MotionSection } from "@/components/motion/motion-reveal";
 import styles from "./product-recommendations.module.css";
 
 export function RecentlyViewedProducts({ excludeId }: { excludeId?: string } = {}) {
@@ -21,7 +22,7 @@ export function RecentlyViewedProducts({ excludeId }: { excludeId?: string } = {
   if (!isReady || recent.length === 0) return null;
 
   return (
-    <section className={styles.recentSection} aria-labelledby="recently-viewed-title">
+    <MotionSection className={styles.recentSection} aria-labelledby="recently-viewed-title">
       <div className={styles.heading}>
         <div>
           <p className={styles.kicker}>YOUR JOURNEY / RECENTLY VIEWED</p>
@@ -32,7 +33,7 @@ export function RecentlyViewedProducts({ excludeId }: { excludeId?: string } = {
       <div className={styles.grid}>
         {recent.map((item) => <ProductCard key={item.id} product={item} />)}
       </div>
-    </section>
+    </MotionSection>
   );
 }
 
