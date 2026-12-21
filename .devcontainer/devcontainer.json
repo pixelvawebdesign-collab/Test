@@ -1,0 +1,16 @@
+{
+  "name": "NOVA — Codespaces + Oh My Pi",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "postCreateCommand": "bash .devcontainer/setup-omp.sh",
+  "forwardPorts": [3000, 6006],
+  "portsAttributes": {
+    "3000": {
+      "label": "NOVA development server",
+      "onAutoForward": "notify"
+    },
+    "6006": {
+      "label": "NOVA Storybook",
+      "onAutoForward": "silent"
+    }
+  }
+}
