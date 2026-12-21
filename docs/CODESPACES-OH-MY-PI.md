@@ -4,7 +4,7 @@ This setup is development-only. It does not add agent code or dependencies to th
 
 ## What this config does
 
-- Uses the official GitHub-maintained JavaScript/Node devcontainer image (Node 22 line).
+- Uses the Microsoft-maintained JavaScript/Node Dev Containers image (Node 22 line).
 - Installs the official prebuilt Oh My Pi CLI with its upstream installer.
 - The upstream installer verifies the downloaded binary's SHA-256.
 - Forwards the NOVA dev server (3000) and Storybook (6006) as private Codespaces ports by default.
