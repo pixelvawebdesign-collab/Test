@@ -31,6 +31,16 @@
   border-color: var(--color-accent-primary);
 }
 
+.actions button:active {
+  transform: scale(0.96);
+  transition-duration: var(--motion-duration-pressed);
+}
+
+.actions button:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
 .message {
   color: var(--color-text-muted);
   font-size: 8px;

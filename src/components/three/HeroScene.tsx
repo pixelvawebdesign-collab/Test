@@ -149,13 +149,15 @@ function HeroObjects({ reducedMotion }: { reducedMotion: boolean }) {
 
   useFrame(({ pointer, clock }) => {
     if (!group.current || reducedMotion) return;
-    group.current.rotation.y += (pointer.x * 0.12 - group.current.rotation.y) * 0.025;
-    group.current.rotation.x += (-pointer.y * 0.07 - group.current.rotation.x) * 0.025;
-    group.current.position.y = Math.sin(clock.elapsedTime * 0.38) * 0.035;
+    group.current.rotation.y += (pointer.x * 0.18 - group.current.rotation.y) * 0.02;
+    group.current.rotation.x += (-pointer.y * 0.1 - group.current.rotation.x) * 0.02;
+    group.current.rotation.z += Math.sin(clock.elapsedTime * 0.14) * 0.006;
+    group.current.position.y = Math.sin(clock.elapsedTime * 0.3) * 0.05;
   });
 
   return (
     <group ref={group}>
+      <AmbientGlow />
       <OrbitalStructure reducedMotion={reducedMotion} />
       <Smartphone />
       <Smartwatch />
@@ -164,6 +166,16 @@ function HeroObjects({ reducedMotion }: { reducedMotion: boolean }) {
     </group>
   );
 }
+
+function AmbientGlow() {
+  return (
+    <mesh position={[0, -0.7, -2.4]} scale={[2.4, 2.4, 2.4]}>
+      <sphereGeometry args={[1, 64, 64]} />
+      <meshBasicMaterial color="#2563EB" transparent opacity={0.05} depthWrite={false} />
+    </mesh>
+  );
+}
+
 
 function HeroCanvas() {
   const preset = useScenePreset();

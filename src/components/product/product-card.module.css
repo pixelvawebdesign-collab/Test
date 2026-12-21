@@ -1,20 +1,38 @@
 .card {
   min-width: 0;
   border: 1px solid var(--color-border-subtle);
+  border-top: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-xl);
   background: var(--color-background-raised);
+  box-shadow: var(--shadow-card);
   transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transform-style: preserve-3d;
   transition:
     transform var(--motion-duration-normal) var(--motion-easing-standard),
     border-color var(--motion-duration-normal) var(--motion-easing-standard),
+    border-top-color var(--motion-duration-normal) var(--motion-easing-standard),
     box-shadow var(--motion-duration-normal) var(--motion-easing-standard);
 }
 
 .card:hover {
   transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-4px);
-  border-color: rgb(37 99 235 / 35%);
-  box-shadow: var(--shadow-card);
+  border-color: rgb(37 99 235 / 45%);
+  border-top-color: var(--color-accent-primary);
+  box-shadow: var(--shadow-elevated);
+}
+
+.card:active {
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(0.97);
+  border-color: var(--color-border-subtle);
+  border-top-color: var(--color-border-subtle);
+  box-shadow: var(--shadow-pressed);
+  transition-duration: var(--motion-duration-pressed);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+  box-shadow: var(--shadow-elevated), 0 0 0 2px var(--color-accent-primary);
 }
 
 .productLink {

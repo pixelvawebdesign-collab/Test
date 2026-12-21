@@ -27,9 +27,53 @@
   padding: clamp(14px, 3vw, 32px);
 }
 
+.imageLoading {
+  opacity: 0.55;
+  transition: opacity 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imageLoading {
+    transition: none;
+  }
+}
+
 .stage > div {
   width: 100%;
   height: 100%;
+}
+
+.loadingOverlay,
+.errorOverlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--color-background-raised);
+  z-index: 2;
+}
+
+.loadingOverlay {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loadingOverlay {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+.errorOverlay {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  text-align: center;
+  padding: 16px;
 }
 
 .zoomButton {
@@ -47,10 +91,53 @@
   color: var(--color-text-primary);
   font-size: 10px;
   cursor: pointer;
+  z-index: 3;
 }
 
 .zoomButton span {
   font-size: 17px;
+}
+
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translatey(-50%);
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: rgb(255 255 255 / 92%);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  z-index: 4;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.navButton:hover {
+  background: rgb(255 255 255 / 100%);
+  border-color: var(--color-accent-primary);
+}
+
+.navButton:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
+.navButton[aria-label="تصویر قبلی"] {
+  inset-inline-start: 14px;
+}
+
+.navButton[aria-label="تصویر بعدی"] {
+  inset-inline-end: 14px;
+}
+
+.navButton span {
+  font-size: 18px;
+  line-height: 1;
 }
 
 .counter {
@@ -67,6 +154,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 9px;
+  padding-block-end: env(safe-area-inset-bottom, 0);
 }
 
 .thumbnail,
@@ -83,12 +171,19 @@
   cursor: pointer;
 }
 
+.thumbnail:focus-visible,
+.thumbnailActive:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
 .thumbnailActive {
   border-color: var(--color-accent-primary);
   box-shadow: 0 0 0 1px var(--color-accent-primary);
 }
 
-.thumbnail img {
+.thumbnail img,
+.thumbnailActive img {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -142,6 +237,11 @@
   cursor: pointer;
 }
 
+.zoomHeader button:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+
 .zoomImage {
   width: 100%;
   max-height: calc(94dvh - 60px);
@@ -159,10 +259,25 @@
     width: 56px;
     height: 56px;
   }
+
+  .navButton {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .zoomDialog::backdrop {
     backdrop-filter: none;
+  }
+
+  .navButton {
+    transition: none;
+  }
+
+  .imageLoading {
+    transition: none;
   }
 }
