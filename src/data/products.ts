@@ -9,6 +9,17 @@ const notPriced = {
   currency: null,
 };
 
+const unverifiedPricing: NonNullable<Product["pricing"]> = {
+  amountToman: null,
+  currency: "IRR_TOMAN",
+  pricingType: "market-estimate",
+  researchedAt: null,
+  sourceUrls: [],
+  condition: "unknown",
+  configuration: null,
+  confidence: "unverified",
+};
+
 const productRecords: readonly Product[] = [
   ...iphoneProducts,
   ...genericProducts,
@@ -394,7 +405,9 @@ const productRecords: readonly Product[] = [
     releaseYear: 2026,
     summary: "تبلت Xiaomi با نمایشگر 3.2K و بدنه تمام‌فلزی.",
     colors: ["خاکستری", "آبی", "سبز کاجی"],
-    variants: [],
+    variants: [
+      { id: "xiaomi-pad-8-8-256", label: "حافظه / رم", value: "8 GB RAM / 256 GB storage" },
+    ],
     specifications: [
       { label: "نمایشگر", value: "11.2 inch، وضوح 3200 × 2136" },
       { label: "نرخ نوسازی", value: "تا 144 Hz" },
@@ -402,6 +415,16 @@ const productRecords: readonly Product[] = [
       { label: "باتری", value: "9200 mAh (typical)" },
     ],
     price: notPriced,
+    pricing: {
+      amountToman: 146429000,
+      currency: "IRR_TOMAN",
+      pricingType: "market-estimate",
+      researchedAt: "2026-12-22",
+      sourceUrls: ["https://www.mobile.ir/tablets/shops-40967-xiaomi-pad-8.aspx"],
+      condition: "new",
+      configuration: "8 GB RAM / 256 GB storage",
+      confidence: "medium",
+    },
     availability: "unknown",
     image: "/images/products/xiaomi-pad-8.png",
     gallery: ["/images/products/xiaomi-pad-8.png"],
@@ -1010,15 +1033,58 @@ function getIllustrativeModelId(product: Product): string | null {
   }
 }
 
-export const products: readonly Product[] = productRecords.map((product) => {
-  if (product.brand === "Generic" || product.model3d) return product;
+/**
+ * Only model-identified, source-linked products with a concrete image asset are
+ * published in the customer-facing catalog. Generic Mint renders remain imported
+ * above for internal category-level 3D references; generic placeholders and
+ * products without product photography are deliberately excluded.
+ */
+const publishableProductRecords = productRecords.filter(
+  (product) =>
+    product.brand !== "Generic" &&
+    Boolean(product.image) &&
+    Boolean(product.imageSource?.url) &&
+    Boolean(product.source.url),
+);
 
-  const referenceId = getIllustrativeModelId(product);
+export const products: readonly Product[] = publishableProductRecords.map((product) => {
+  const enrichedProduct: Product = {
+    ...product,
+    pricing: product.pricing ?? unverifiedPricing,
+    imageMetadata:
+      product.image && product.imageSource
+        ? [
+            {
+              url: product.image,
+              alt: `${product.name} — تصویر محصول`,
+              sourceUrl: product.imageSource.url,
+              sourceName: product.imageSource.label,
+              license: product.imageSource.license || null,
+              verified: false,
+            },
+          ]
+        : [],
+    research: {
+      manufacturerUrl: null,
+      specificationSources: product.source.url ? [product.source.url] : [],
+      imageSources: product.imageSource?.url ? [product.imageSource.url] : [],
+      pricingSources: product.pricing?.sourceUrls ?? [],
+      researchedAt: product.pricing?.researchedAt ?? product.source.checkedAt,
+      verificationStatus:
+        product.source.url && product.imageSource?.url
+          ? "partially-verified"
+          : "unverified",
+    },
+  };
+
+  if (enrichedProduct.model3d) return enrichedProduct;
+
+  const referenceId = getIllustrativeModelId(enrichedProduct);
   const reference = genericProducts.find((item) => item.id === referenceId);
-  if (!reference?.model3d) return product;
+  if (!reference?.model3d) return enrichedProduct;
 
   return {
-    ...product,
+    ...enrichedProduct,
     model3d: {
       ...reference.model3d,
       accuracy: "illustrative",
