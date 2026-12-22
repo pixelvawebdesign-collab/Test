@@ -1167,6 +1167,31 @@ function getIllustrativeModelId(product: Product): string | null {
  * above for internal category-level 3D references; generic placeholders and
  * products without product photography are deliberately excluded.
  */
+const manufacturerDomains = [
+  "apple.com",
+  "samsung.com",
+  "mi.com",
+  "xiaomi.com",
+  "google.com",
+  "oneplus.com",
+  "nothing.tech",
+];
+
+function getManufacturerUrl(sourceUrl: string | null | undefined): string | null {
+  if (!sourceUrl) return null;
+
+  try {
+    const hostname = new URL(sourceUrl).hostname.toLowerCase();
+    return manufacturerDomains.some(
+      (domain) => hostname === domain || hostname.endsWith(`.${domain}`),
+    )
+      ? sourceUrl
+      : null;
+  } catch {
+    return null;
+  }
+}
+
 const publishableProductRecords = productRecords.filter(
   (product) =>
     product.brand !== "Generic" &&
@@ -1194,10 +1219,13 @@ export const products: readonly Product[] = publishableProductRecords.map((produ
           ]
         : []),
     research: {
-      manufacturerUrl: null,
-      specificationSources: product.source.url ? [product.source.url] : [],
+      manufacturerUrl: getManufacturerUrl(product.source.url),
+      specificationSources:
+        product.specifications.length > 0 && product.source.url
+          ? [product.source.url]
+          : [],
       imageSources: product.imageMetadata?.length
-        ? product.imageMetadata.map((image) => image.url)
+        ? [...new Set(product.imageMetadata.map((image) => image.sourceUrl))]
         : product.imageSource?.url
           ? [product.imageSource.url]
           : [],
