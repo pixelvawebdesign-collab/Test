@@ -198,7 +198,6 @@ export function AccountPanels({ kind }: { kind: PanelKind }) {
           setMessage(`درخواست ورود برای ${loginEmail} فقط به‌صورت نمایشی بررسی شد؛ هیچ حسابی ایجاد یا احراز هویت نشد.`);
         }}>
           <label>ایمیل<input type="email" autoComplete="email" required value={loginEmail} onChange={(event) => setLoginEmail(event.target.value)} /></label>
-          <label>رمز عبور<input type="password" autoComplete="current-password" minLength={8} required /></label>
           <button type="submit">ادامه نمایشی</button>
         </form>
         <p className={styles.status} role="status" aria-live="polite">{message}</p>
