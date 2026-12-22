@@ -436,7 +436,9 @@ const productRecords: readonly Product[] = [
     summary: "تبلت Xiaomi با نمایشگر 3.2K و بدنه تمام‌فلزی.",
     colors: ["خاکستری", "آبی", "سبز کاجی"],
     variants: [
+      { id: "xiaomi-pad-8-8-128", label: "حافظه / رم", value: "8 GB RAM / 128 GB storage" },
       { id: "xiaomi-pad-8-8-256", label: "حافظه / رم", value: "8 GB RAM / 256 GB storage" },
+      { id: "xiaomi-pad-8-12-512", label: "حافظه / رم", value: "12 GB RAM / 512 GB storage" },
     ],
     specifications: [
       { label: "نمایشگر", value: "11.2-inch IPS LCD، 3200 × 2136، 345 ppi" },
@@ -489,7 +491,7 @@ const productRecords: readonly Product[] = [
     category: "smartwatches",
     releaseYear: 2026,
     summary: "ساعت هوشمند Xiaomi از مجموعه محصولات معرفی‌شده در سال 2026.",
-    colors: [],
+    colors: ["مشکی", "سبز سرو"],
     variants: [],
     specifications: [
       { label: "نمایشگر", value: "1.54-inch AMOLED, 480 × 480, 312 ppi" },
@@ -533,7 +535,7 @@ const productRecords: readonly Product[] = [
     name: "Xiaomi Buds 6",
     category: "audio",
     summary: "هدفون بی‌سیم از مجموعه فعلی محصولات صوتی Xiaomi.",
-    colors: [],
+    colors: ["بنفش نِبولا", "مشکی گرافیتی", "سفید مرواریدی", "خاکستری تیتانیومی"],
     variants: [],
     specifications: [
       { label: "نوع طراحی", value: "Semi-in-ear true wireless Bluetooth earbuds" },
