@@ -60,6 +60,16 @@ test("all verified manufacturer product gallery images load", async ({ page }) =
     { slug: "oneplus-buds-pro-3", count: 3 },
     { slug: "phone-4a", count: 3 },
     { slug: "ear-3", count: 3 },
+    { slug: "canon-eos-90d", count: 3 },
+    { slug: "canon-eos-r50", count: 3 },
+    { slug: "gopro-hero13-black", count: 3 },
+    { slug: "dji-mini-4-pro", count: 3 },
+    { slug: "sony-wh-1000xm6", count: 3 },
+    { slug: "jbl-charge-6", count: 3 },
+    { slug: "apple-macbook-air-15-m4", count: 3 },
+    { slug: "asus-rog-zephyrus-g14-2025", count: 3 },
+    { slug: "playstation-5-slim-disc-1tb", count: 3 },
+    { slug: "tp-link-archer-be550", count: 3 },
   ];
 
   for (const { slug, count } of galleries) {
