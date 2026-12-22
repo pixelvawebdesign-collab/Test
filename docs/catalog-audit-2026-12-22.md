@@ -46,7 +46,7 @@ No new retail product records were added in this phase.
   - display/Dynamic Island detail.
 - The updated source manifest points the iPhone 18 Pro asset record to Apple's official product page and primary product-view image.
 - The duplicate local `apple-iphone-18-pro.png` binary was deleted after the iPhone 18 Pro record moved to three distinct official Apple CDN images. The iPhone 18 Pro Max local asset remains assigned to its own record.
-- **Gallery coverage:** **7 of 28** public products have at least three source-linked official images: iPhone 18 Pro (3), Apple Watch Series 12 (5), Xiaomi 18 Pro (5), Samsung Galaxy Z Fold8 (3), Samsung Galaxy Buds4 (5), Samsung Galaxy S26 Ultra (3), and OnePlus 15 (5). This is **29 official images** across those seven models. The other **21 of 28** public records still have only one provisional source-linked image and are not displayed as product photography until individually verified.
+- **Gallery coverage:** **8 of 28** public products have at least three source-linked official images: iPhone 18 Pro (3), Apple Watch Series 12 (5), Xiaomi 18 Pro (5), Samsung Galaxy Z Fold8 (3), Samsung Galaxy Buds4 (5), Samsung Galaxy S26 Ultra (3), and OnePlus 15 (5), and Samsung Galaxy Watch9 (3). This is **32 official images** across those seven models. The other **20 of 28** public records still have only one provisional source-linked image and are not displayed as product photography until individually verified.
 - Image metadata now records URL, alt text, source URL/name, permission note and a per-image `verified` flag. The seven official galleries above have their image URLs and alt descriptions matched to the manufacturer's own product page or Newsroom; permission is supported by the project owner's explicit confirmation. They remain remotely hosted by the manufacturers (not yet mirrored/optimized locally). The other existing image files remain `verified: false` pending per-file identity, integrity and rights review.
 
 The project source manifest records the owner's explicit confirmation of official brand-media reuse permissions on 2026-12-16. This is a project-level permission statement; source-specific conditions must still be observed.
@@ -252,7 +252,7 @@ anker-prime-power-bank-96k
 anker-maggo-power-bank-10k
 ```
 
-No product source record was destructively removed. The duplicate binary `public/images/products/apple-iphone-18-pro.png` was deleted after replacing that model's shared image with distinct official Apple images. The Pro Max's remaining image asset is separate. Seven product records now have 3–5 images sourced from official manufacturer pages; the remaining 21 records are gated to a neutral visual until their own assets are manually verified.
+No product source record was destructively removed. The duplicate binary `public/images/products/apple-iphone-18-pro.png` was deleted after replacing that model's shared image with distinct official Apple images. The Pro Max's remaining image asset is separate. Eight product records now have 3–5 images sourced from official manufacturer pages; the remaining 20 records are gated to a neutral visual until their own assets are manually verified.
 
 ### Exact public product IDs
 
@@ -319,8 +319,10 @@ These are source-backed specification improvements, not image or market-price ve
 
 ## 14. Official product gallery expansion and public image gate (2026-12-22)
 
-Seven customer-facing products now have **3–5 official manufacturer-hosted images each** (29 images total): iPhone 18 Pro, Apple Watch Series 12, Xiaomi 18 Pro, Samsung Galaxy Z Fold8, Samsung Galaxy Buds4, Samsung Galaxy S26 Ultra, and OnePlus 15. Exact source page URLs, primary image URLs, full gallery URLs, and per-gallery image counts are stored in `docs/product-image-sources.json` and in each product's `imageMetadata`.
+Seven customer-facing products now have **3–5 official manufacturer-hosted images each** (29 images total): iPhone 18 Pro, Apple Watch Series 12, Xiaomi 18 Pro, Samsung Galaxy Z Fold8, Samsung Galaxy Buds4, Samsung Galaxy S26 Ultra, and OnePlus 15, and Samsung Galaxy Watch9. Exact source page URLs, primary image URLs, full gallery URLs, and per-gallery image counts are stored in `docs/product-image-sources.json` and in each product's `imageMetadata`.
 
-The storefront's `ProductVisual` and `ProductMediaGallery` now display only images whose `imageMetadata[].verified` flag is true. The remaining 21 products currently have source-linked candidate assets but no image-level approval, so their cards and product pages display a neutral “image not yet verified” state instead of presenting those files as authentic product photography. This keeps incomplete research out of the public visual catalog.
+The storefront's `ProductVisual` and `ProductMediaGallery` now display only images whose `imageMetadata[].verified` flag is true. The remaining 20 products currently have source-linked candidate assets but no image-level approval, so their cards and product pages display a neutral “image not yet verified” state instead of presenting those files as authentic product photography. This keeps incomplete research out of the public visual catalog.
 
 Image hosts are still the official Apple, Xiaomi, Samsung and OnePlus CDNs. Local mirroring, image-byte/hash checks, responsive conversion and offline fallback for these 29 external gallery files remain outstanding. The existing CI image tests should be expanded to cover every verified gallery URL, not only a single page.
+
+The Samsung Galaxy Watch9 gallery was added from [Samsung Netherlands' official 44 mm product page](https://www.samsung.com/nl/watches/galaxy-watch/galaxy-watch9-44mm-graphite-bluetooth-sm-l350nzkaeub/), using three official product-in-use/design images with page alt descriptions identifying Watch9 and its 40 mm/44 mm variants.
