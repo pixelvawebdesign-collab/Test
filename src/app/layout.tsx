@@ -9,7 +9,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pixelvawebdesign-collab.github.io/Test/"),
-  icons: { icon: "/icon.svg" },
+  icons: { icon: "icon.svg" },
   title: {
     default: "NOVA — فروشگاه دیجیتال",
     template: "%s | NOVA",
