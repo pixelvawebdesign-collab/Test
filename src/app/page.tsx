@@ -31,7 +31,7 @@ const brands = [
 ];
 
 const featuredProducts = [
-  "apple-iphone-18-pro-max",
+  "canon-eos-90d",
   "samsung-galaxy-s26-ultra",
   "xiaomi-pad-8",
   "nothing-phone-4a",
