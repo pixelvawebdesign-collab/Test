@@ -20,7 +20,6 @@ const brands = [
   { name: "OnePlus", slug: "oneplus" },
   { name: "Nothing", slug: "nothing" },
   { name: "CMF", slug: "cmf" },
-  { name: "Anker", slug: "anker" },
 ];
 
 const featuredProducts = [
