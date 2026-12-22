@@ -67,13 +67,13 @@ describe("published NOVA catalog integrity", () => {
       "apple-iphone-18-pro",
       "apple-watch-series-12",
       "oneplus-15",
-      "xiaomi-buds-6",
-      "xiaomi-watch-5",
       "samsung-galaxy-buds4",
       "samsung-galaxy-s26-ultra",
       "samsung-galaxy-watch9",
       "samsung-galaxy-z-fold8",
       "xiaomi-18-pro",
+      "xiaomi-buds-6",
+      "xiaomi-watch-5",
     ]);
   });
 
