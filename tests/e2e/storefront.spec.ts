@@ -25,16 +25,25 @@ test("catalog search narrows the visible product list", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /AirPods/i }).first()).toBeVisible();
 });
 
-test("unpriced product shows the same unavailable-price state on card and detail page", async ({ page }) => {
+test("unpriced product keeps the same price and image-verification state across card and detail page", async ({ page }) => {
   await page.goto("./products/");
   const productCard = page.locator("article").filter({ hasText: "Xiaomi Pad 8" }).first();
   await expect(productCard).toContainText("قیمت معتبر ثبت نشده");
+  await expect(productCard).toContainText("عکس دقیق این مدل هنوز تأیید نشده است");
 
   await page.goto("./products/xiaomi-pad-8/");
   await expect(page.locator("main")).toContainText("قیمت معتبر ثبت نشده");
-  const productImage = page.locator("main img").first();
-  await expect(productImage).toBeVisible();
-  await expect.poll(async () => productImage.evaluate((image) => {
+  await expect(page.locator("main")).toContainText("عکس دقیق این مدل هنوز تأیید نشده است");
+});
+
+test("official multi-image gallery loads verified manufacturer photography", async ({ page }) => {
+  await page.goto("./products/apple-watch-series-12/");
+  await page.waitForLoadState("networkidle");
+  const thumbnails = page.getByRole("group", { name: "انتخاب تصویر محصول" }).getByRole("button");
+  await expect(thumbnails).toHaveCount(5);
+  const primaryImage = page.locator("main img").first();
+  await expect(primaryImage).toBeVisible();
+  await expect.poll(async () => primaryImage.evaluate((image) => {
     const element = image as HTMLImageElement;
     return element.complete && element.naturalWidth > 0;
   })).toBe(true);
