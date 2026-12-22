@@ -25,6 +25,24 @@ test("catalog search narrows the visible product list", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /AirPods/i }).first()).toBeVisible();
 });
 
+test("Toman price is consistent on a product card and detail page, and the product image loads", async ({ page }) => {
+  await page.goto("./products/");
+  const productCard = page.locator("article").filter({ hasText: "Xiaomi Pad 8" }).first();
+  await expect(productCard).toContainText("۱۴۶");
+  await expect(productCard).toContainText("۴۲۹");
+  await expect(productCard).toContainText("تومان");
+
+  await page.goto("./products/xiaomi-pad-8/");
+  await expect(page.locator("main")).toContainText("۱۴۶");
+  await expect(page.locator("main")).toContainText("۴۲۹");
+  await expect(page.locator("main")).toContainText("تومان");
+  const productImage = page.locator("main img").first();
+  await expect(productImage).toBeVisible();
+  await expect.poll(async () => productImage.evaluate((image) => {
+    const element = image as HTMLImageElement;
+    return element.complete && element.naturalWidth > 0;
+  })).toBe(true);
+});
 test("homepage has no critical automated WCAG violations", async ({ page }) => {
   await page.goto("./");
 
@@ -91,7 +109,7 @@ test("cart drawer reflects shared cart state and closes with Escape", async ({ p
   await page.getByRole("button", { name: "بازکردن سبد خرید" }).click();
   const drawer = page.getByRole("dialog", { name: "سبد خرید سریع" });
   await expect(drawer).toBeVisible();
-  await expect(drawer.getByText("قیمت ثبت نشده")).toBeVisible();
+  await expect(drawer.getByText("قیمت معتبر ثبت نشده")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(drawer).not.toBeVisible();
 });
@@ -108,7 +126,7 @@ test("cart clear action asks for confirmation before removing saved items", asyn
   const confirmation = page.getByRole("group", { name: "سبد خرید خالی شود؟" });
   await expect(confirmation).toBeVisible();
   await page.getByRole("button", { name: "انصراف" }).click();
-  await expect(page.getByText("قیمت ثبت نشده").first()).toBeVisible();
+  await expect(page.getByText("قیمت معتبر ثبت نشده").first()).toBeVisible();
 
   await page.getByRole("button", { name: "خالی‌کردن سبد" }).click();
   await page.getByRole("button", { name: "بله، سبد را خالی کن" }).click();
@@ -212,19 +230,15 @@ test("brand products show an honestly labeled category-level 3D reference previe
 });
 
 
-test("expanded generic catalog exposes matching 3D media and viewer controls", async ({ page }) => {
-  await page.goto("./products/reference-power-bank/");
-
-  await expect(page.getByRole("heading", { name: /Power Bank/ })).toBeVisible();
-  await page.getByRole("heading", { name: "نمایش سه‌بعدی تعاملی" }).scrollIntoViewIfNeeded();
-  await expect(page.getByRole("button", { name: "بازنشانی زاویه نمایش" })).toBeVisible({ timeout: 20000 });
-  await expect(page.getByRole("button", { name: /چرخش خودکار/ })).toBeVisible();
-  await expect(page.locator("canvas").first()).toBeVisible();
+test("generic reference models are not published as retail product listings", async ({ page }) => {
+  await page.goto("./products/");
+  await page.getByRole("searchbox", { name: "جست‌وجو" }).fill("reference-power-bank");
+  await expect(page.getByRole("heading", { name: "محصولی پیدا نشد." })).toBeVisible();
 });
 
 test("catalog cards identify products with an interactive 3D model", async ({ page }) => {
   await page.goto("./products/");
-  await page.getByRole("searchbox", { name: "جست‌وجو" }).fill("Power Bank");
+  await page.getByRole("searchbox", { name: "جست‌وجو" }).fill("Apple Watch Series 12");
 
   await expect(page.getByText("3D قابل‌چرخش").first()).toBeVisible();
 });
