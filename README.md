@@ -68,8 +68,8 @@ Chromatic publishing is optional and requires a user-created project plus the `C
 ## Implemented frontend scope
 
 - NOVA visual identity, Persian RTL homepage and responsive layout foundation.
-- Typed catalog across Apple, Samsung, Xiaomi, Google, OnePlus, Nothing and CMF, plus 32 unbranded reference listings across smartphones, tablets, wearables, audio, cameras, computers, gaming, networking and displays.
-- 32 transparent 1200 × 1200 PNG cutouts from Mint's CC0 1.0 library. They are generic 3D renders, not manufacturer-specific product photographs, and are clearly labeled in the catalog.
+- The customer-facing catalog currently contains 28 named, source-linked products across Apple, Samsung, Xiaomi, Google, OnePlus, Nothing and CMF. The internal data modules retain 49 generic 3D reference records, 16 generic accessory placeholders and 3 identified Anker accessories without product photography; these are not published as purchasable product listings.
+- The 32 existing transparent 1200 × 1200 PNG cutouts from Mint's CC0 1.0 library remain internal reference art. They are generic renders, not manufacturer-specific product photographs, and are excluded from the customer-facing catalog.
 - Search, keyboard-accessible suggestions, recent searches, brand/category/color filters, sorting and progressive catalog listing.
 - Brand/category archives, product detail pages and metadata.
 - Local cart with variant/color selection, quantity changes, remove/clear actions and localStorage persistence.
@@ -83,11 +83,11 @@ Chromatic publishing is optional and requires a user-created project plus the `C
 ## Publication limitations that must remain visible
 
 - This build is frontend-only. It does not accept or process real orders, payments, contact messages or newsletter subscriptions.
-- Prices and availability are intentionally unknown; no commercial totals or stock claims are fabricated.
-- Manufacturer-specific products still require exact model/colour-matched imagery before they can be represented as photographed product listings. Generic CC0 reference renders must not be assigned to Apple/Samsung/Xiaomi model records.
+- Iranian Toman prices are shown only when the exact configuration has a dated, traceable Iranian-market source. One configuration (Xiaomi Pad 8 8/256 GB) currently has a sourced market estimate; other public products remain unpriced. Availability remains unknown and no stock claims are fabricated.
+- Most published product records still need a manual, per-file audit of exact model, finish, image integrity and reuse terms. Their research status is deliberately `partially-verified`; the three-image iPhone 18 Pro gallery is sourced from the official Apple product page and separately recorded.
 - The 3D scene layer is abstract decoration. Exact product GLB/GLTF files remain opt-in and require a verified source plus explicit redistribution rights before a product viewer is enabled.
-- Product media now has a canonical local asset destination at `public/images/products/` and a documented static-file workflow in `docs/product-media.md`. This requires no backend. Existing generic Mint PNGs and the two existing iPhone image URLs remain remote until their binary files are deliberately added and verified; no broken local paths are introduced.
-- Exact product-specific photos for the Apple, Samsung, Xiaomi and other named manufacturer listings still need matching, rights-cleared assets. Do not assign a generic render to one of these models.
+- Product media uses `public/images/products/` for the existing local assets and direct official Apple CDN URLs for the three-image iPhone 18 Pro gallery. The old duplicated local iPhone 18 Pro PNG remains unused pending asset cleanup; the Pro Max record no longer shares that primary image assignment.
+- The current image set is not yet a complete 3–6 image gallery for every product: 27 of the 28 published products still have a single assigned primary image. Three Anker products remain unpublished until genuine model-specific imagery and provenance are added.
 - Privacy and terms pages are explicitly marked as drafts and require legal review before operating a commercial service.
 - Runtime axe scans and manual screen-reader/keyboard testing across the complete journey remain outstanding.
 - Chromatic baselines and Lighthouse/Core Web Vitals measurements have not been completed.
@@ -100,7 +100,7 @@ Approved local product images belong in `public/images/products/` and must be re
 
 
 
-Generic Mint images are CC0 1.0 cutouts and are only used for unbranded reference listings. Their source page, direct model page, dimensions and license are recorded in product data. A generic render is never represented as an exact Apple, Samsung, Xiaomi or other manufacturer device. Branded model records still require exact model/colour matching and confirmed usage rights.
+Generic Mint images are CC0 1.0 internal 3D reference assets only; generic model records and generic accessory placeholders are filtered out of the public product export. A generic render is never represented as an exact Apple, Samsung, Xiaomi or other manufacturer device. See [the dated catalog audit](docs/catalog-audit-2026-12-22.md) for counts, pricing coverage and remaining image/specification verification.
 
 ## Project isolation
 
