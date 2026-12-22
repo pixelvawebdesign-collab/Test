@@ -32,7 +32,7 @@ Current exact public count: **38 products** (28 baseline + 10 newly added real m
 
 The 68 excluded baseline records were not destructively deleted. Generic 3D records remain available to the existing illustrative model lookup; generic accessory placeholders and Anker records remain in their source modules for later research. Ten new model-specific products were added to the public export, with no generic category art shown as product photography.
 
-No new retail product records were added in this phase.
+Ten new real retail product records were added in the follow-up phase, increasing the customer-facing catalog from 28 to 38 products.
 
 ## 3. Product photography and provenance
 
@@ -47,7 +47,7 @@ No new retail product records were added in this phase.
 - The updated source manifest points the iPhone 18 Pro asset record to Apple's official product page and primary product-view image.
 - The duplicate local `apple-iphone-18-pro.png` binary was deleted after the iPhone 18 Pro record moved to three distinct official Apple CDN images. The iPhone 18 Pro Max local asset remains assigned to its own record.
 - **Gallery coverage:** **30 of 38** public products have at least three source-linked official images: iPhone 18 Pro (3), Apple Watch Series 12 (5), Xiaomi 18 Pro (5), Samsung Galaxy Z Fold8 (3), Samsung Galaxy Buds4 (5), Samsung Galaxy S26 Ultra (3), OnePlus 15 (5), Samsung Galaxy Watch9 (3), Xiaomi Watch 5 (5), Xiaomi Buds 6 (5), iPad Pro M5 (3), Galaxy Tab S11 Ultra (3), Pixel 11 Pro (3), Pixel Watch 5 (3), Pixel Buds Pro 2 (3), OnePlus Pad 3 (3), OnePlus Watch 3 (3), OnePlus Buds Pro 3 (3), Nothing Phone (4a) (3), Nothing Ear (3) (3), Canon EOS 90D (3), Canon EOS R50 (3), GoPro HERO13 Black (3), DJI Mini 4 Pro (3), Sony WH-1000XM6 (3), JBL Charge 6 (3), MacBook Air 15-inch M4 (3), ROG Zephyrus G14 (2025) (3), PlayStation 5 Slim Disc Edition 1TB (3), and TP-Link Archer BE550 (3). This is **102 official images** across those thirty models. The other **8 of 38** public records still have only one provisional source-linked image and are not displayed as product photography until individually verified.
-- Image metadata now records URL, alt text, source URL/name, permission note and a per-image `verified` flag. The seven official galleries above have their image URLs and alt descriptions matched to the manufacturer's own product page or Newsroom; permission is supported by the project owner's explicit confirmation. They remain remotely hosted by the manufacturers (not yet mirrored/optimized locally). The eight public products with only one provisional image remain gated until per-file identity, integrity and rights review. All thirty gallery-complete products now have three or more source-linked images.
+- Image metadata now records URL, alt text, source URL/name, permission note and a per-image `verified` flag. The thirty official product galleries have their image URLs and alt descriptions matched to the manufacturer's own product page or Newsroom; permission is supported by the project owner's explicit confirmation. They remain remotely hosted by the manufacturers (not yet mirrored/optimized locally). The eight public products with only one provisional image remain gated until per-file identity, integrity and rights review. All thirty gallery-complete products now have three or more source-linked images.
 
 The project source manifest records the owner's explicit confirmation of official brand-media reuse permissions on 2026-12-16. This is a project-level permission statement; source-specific conditions must still be observed.
 
@@ -119,12 +119,12 @@ No Three.js, React Three Fiber, WebGL, HeroScene, scene, model, lighting, camera
 
 ## 9. Remaining work before final acceptance
 
-1. Complete manual model/finish/variant verification for the 27 remaining public image assignments and their usage permissions.
-2. Build 3–6 image galleries for the 27 products that still have one image each.
+1. Complete visual spot-checks and image-byte/hash checks for all 102 official image assets; the eight remaining public records still need expanded, exact-model galleries.
+2. Build 3–6 image galleries for the eight public products that still have only one provisional image each.
 3. Add exact model-specific photos and source records for the three Anker accessories before publishing them.
 4. Research and record defensible Iranian new/used/refurbished prices for all 38 public entries, configuration by configuration.
 5. Expand product specifications using official manufacturer material; preserve unknown fields as unknown.
-6. Decide whether to mirror the 29 verified official gallery assets into optimized local files; all are currently delivered from manufacturer CDNs.
+6. Decide whether to mirror the 102 official gallery assets into optimized local files; all are currently delivered from manufacturer CDNs.
 7. Run and review branch CI (lint, TypeScript, unit, static build, Playwright, Storybook); fix any regressions.
 8. Merge only after successful CI, then verify the resulting GitHub Pages deployment and live product cards/pages.
 
@@ -333,18 +333,18 @@ These are source-backed specification improvements, not image or market-price ve
 
 ## 14. Official product gallery expansion and public image gate (2026-12-22)
 
-Thirty customer-facing products now have **3–5 official manufacturer-hosted images each** (102 images total): iPhone 18 Pro, Apple Watch Series 12, Xiaomi 18 Pro, Samsung Galaxy Z Fold8, Samsung Galaxy Buds4, Samsung Galaxy S26 Ultra, and OnePlus 15, Samsung Galaxy Watch9, Xiaomi Watch 5 and Xiaomi Buds 6. Exact source page URLs, primary image URLs, full gallery URLs, and per-gallery image counts are stored in `docs/product-image-sources.json` and in each product's `imageMetadata`.
+Thirty customer-facing products now have **3–5 official manufacturer-hosted images each** (102 images total). The full product-by-product list and gallery counts are in Section 3; exact source-page URLs, primary image URLs, full gallery URLs and per-image provenance are stored in `docs/product-image-sources.json` and each product's `imageMetadata`.
 
 The storefront's `ProductVisual` and `ProductMediaGallery` now display only images whose `imageMetadata[].verified` flag is true. The remaining 8 products currently have source-linked candidate assets but no image-level approval, so their cards and product pages display a neutral “image not yet verified” state instead of presenting those files as authentic product photography. This keeps incomplete research out of the public visual catalog.
 
-Image hosts are the official manufacturer CDNs for Apple, Canon, Google, Samsung, Xiaomi, OnePlus, Nothing, GoPro, DJI, Sony, JBL, ASUS, PlayStation and TP-Link. Local mirroring, image-byte/hash checks, responsive conversion and offline fallback for these 102 external gallery files remain outstanding. The existing CI image tests should be expanded to cover every verified gallery URL, not only a single page.
+Image hosts are the official manufacturer CDNs for Apple, Canon, Google, Samsung, Xiaomi, OnePlus, Nothing, GoPro, DJI, Sony, JBL, ASUS, PlayStation and TP-Link. Local mirroring, image-byte/hash checks, responsive conversion and offline fallback for these 102 external gallery files remain outstanding. The Playwright gallery test has been expanded to visit all thirty gallery-complete product pages and check all 102 image URLs.
 
 The Samsung Galaxy Watch9 gallery was added from [Samsung Netherlands' official 44 mm product page](https://www.samsung.com/nl/watches/galaxy-watch/galaxy-watch9-44mm-graphite-bluetooth-sm-l350nzkaeub/), using three official product-in-use/design images with page alt descriptions identifying Watch9 and its 40 mm/44 mm variants.
 
 The Xiaomi Watch 5 and Xiaomi Buds 6 galleries were added from their exact official Xiaomi product pages. The Watch 5 set includes five manufacturer-hosted images within the `xiaomi-watch-5/pc/` asset path (including model-specific black/green view filenames). The Buds 6 set includes five manufacturer-hosted images within `xiaomi-buds-6/pc/`, including the product hero, semi-in-ear comfort design and three colour slides. Exact image URLs, source pages and captions are recorded in `docs/product-image-sources.json` and the product records.
 
 
-## 13. Follow-up official gallery rollout — 2026-12-22
+## 15. Follow-up official gallery rollout — 2026-12-22
 
 Ten additional existing product records now have three distinct manufacturer-hosted images each; separately, ten new retail products were added with their own three-image official galleries. Their canonical product names and IDs were retained; generic category art and unrelated stock photography were not introduced.
 
@@ -366,7 +366,7 @@ The gallery URLs, descriptive alt text, manufacturer page, image source name and
 The integrity unit test now expects thirty gallery-complete product records and checks the additional official source domains. The Playwright gallery test visits all thirty product pages and attempts to load all 102 gallery images. The remaining eight products are intentionally not promoted to verified photography in this rollout. Numeric Iranian prices, stock status and unsupported specification values remain unchanged and unclaimed.
 
 
-## 15. Ten real product replacements — 2026-12-22
+## 16. Ten real product replacements — 2026-12-22
 
 Ten formerly generic category examples have now been represented by exact branded retail models. Each new record has a model-specific name, three manufacturer-hosted photos, official source attribution, and researched specifications. All ten explicitly keep `model3d: null`; no 3D model or Three.js scene was changed.
 
