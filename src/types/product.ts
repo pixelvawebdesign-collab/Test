@@ -84,6 +84,39 @@ export type ProductVariant = {
   value: string;
 };
 
+export type ProductPriceCondition = "new" | "used" | "refurbished" | "unknown";
+export type ProductPriceConfidence = "high" | "medium" | "low" | "unverified";
+
+export interface ProductPricing {
+  amountToman: number | null;
+  currency: "IRR_TOMAN";
+  pricingType: "market-estimate";
+  researchedAt: string | null;
+  sourceUrls: readonly string[];
+  condition: ProductPriceCondition;
+  configuration: string | null;
+  confidence: ProductPriceConfidence;
+}
+
+export interface ProductImage {
+  url: string;
+  alt: string;
+  sourceUrl: string;
+  sourceName: string;
+  license: string | null;
+  /** True only after a human has checked exact-model identity, file integrity and reuse rights. */
+  verified: boolean;
+}
+
+export interface ProductResearch {
+  manufacturerUrl: string | null;
+  specificationSources: readonly string[];
+  imageSources: readonly string[];
+  pricingSources: readonly string[];
+  researchedAt: string;
+  verificationStatus: "verified" | "partially-verified" | "unverified";
+}
+
 export type Product = {
   id: string;
   slug: string;
@@ -96,11 +129,18 @@ export type Product = {
   colors: readonly string[];
   variants: readonly ProductVariant[];
   specifications: readonly ProductSpecification[];
+  /** Legacy placeholder retained while existing UI integrations migrate. */
   price: {
     state: "placeholder";
     amount: null;
     currency: null;
   };
+  /** Canonical Iranian-market pricing metadata. Unverified prices must remain null. */
+  pricing?: ProductPricing;
+  /** Per-file provenance. verified remains false until the asset passes human review. */
+  imageMetadata?: readonly ProductImage[];
+  /** Durable research and verification provenance. */
+  research?: ProductResearch;
   availability: "unknown";
   image: string | null;
   imageKind?: "generic-cc0" | "brand-official-cutout" | "brand-product-cutout";
