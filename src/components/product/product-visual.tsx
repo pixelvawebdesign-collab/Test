@@ -56,7 +56,7 @@ export function ProductVisual({
       )}
       <div className={styles.caption}>
         <strong>{product.model}</strong>
-        <span>{product.imageKind === "generic-cc0" ? "PNG شفاف • رندر سه‌بعدی عمومی • CC0 1.0" : product.imageKind === "brand-official-cutout" ? "تصویر رسمی برند • PNG شفاف و برش‌خورده" : product.image ? "تصویر محصول • منبع ثبت‌شده در اطلاعات محصول" : "تصویر دقیق این مدل در انتظار تأیید"}</span>
+        <span>{product.imageKind === "generic-cc0" ? "PNG شفاف • رندر سه‌بعدی عمومی • CC0 1.0" : product.imageKind === "brand-official-cutout" ? "تصویر رسمی برند • PNG شفاف و برش‌خورده" : product.imageKind === "brand-official-product-photo" ? "عکس رسمی محصول • منبع سازنده" : product.image ? "تصویر محصول • منبع ثبت‌شده در اطلاعات محصول" : "تصویر دقیق این مدل در انتظار تأیید"}</span>
       </div>
       <span className={styles.cornerMark} aria-hidden="true">N.</span>
     </div>
