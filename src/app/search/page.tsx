@@ -6,21 +6,13 @@ import type { KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import { brandLabels, categoryLabels, products } from "@/data/products";
 import type { ProductBrand, ProductCategory } from "@/types/product";
+import { normalizeSearchText } from "@/lib/search-normalization";
 import { ProductCard } from "@/components/product/product-card";
 import styles from "./page.module.css";
 
 const RECENT_SEARCH_KEY = "nova-search-history-v1";
 const RECENT_SEARCH_EVENT = "nova-search-history-change";
 
-function normalizeSearchText(value: string) {
-  return value
-    .normalize("NFKC")
-    .replace(/[يى]/g, "ی")
-    .replace(/ك/g, "ک")
-    .replace(/\\s+/g, " ")
-    .trim()
-    .toLocaleLowerCase("fa-IR");
-}
 let recentSearchMemorySnapshot = "[]";
 
 function subscribeToRecentSearches(callback: () => void) {
