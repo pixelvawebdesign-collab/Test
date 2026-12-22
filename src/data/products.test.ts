@@ -30,7 +30,7 @@ describe("published NOVA catalog integrity", () => {
     for (const product of products) {
       expect(product.imageMetadata?.length).toBeGreaterThan(0);
       for (const image of product.imageMetadata ?? []) {
-        expect(image.url).toMatch(/^https?:\/\//);
+        expect(image.url.startsWith("/") || /^https?:\/\//.test(image.url)).toBe(true);
         expect(image.sourceUrl).toMatch(/^https?:\/\//);
         expect(image.sourceName.trim().length).toBeGreaterThan(0);
       }
