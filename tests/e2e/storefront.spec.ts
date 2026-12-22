@@ -77,7 +77,7 @@ test("all verified manufacturer product gallery images load", async ({ page }) =
     await page.waitForLoadState("networkidle");
 
     const gallery = page.getByRole("group", { name: "انتخاب تصویر محصول", exact: true });
-    const thumbnails = gallery.getByRole("button");
+    const thumbnails = gallery.locator("button:has(img)");
     await expect(thumbnails).toHaveCount(count);
 
     for (let index = 0; index < count; index += 1) {
