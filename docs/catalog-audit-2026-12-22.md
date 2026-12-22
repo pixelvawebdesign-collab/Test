@@ -1,0 +1,152 @@
+# NOVA catalog audit — 2026-12-22
+
+## Executive result
+
+The repository was audited at baseline commit `068318c6f61efb864433878d295a714784e350f7`. The current customer-facing catalog is intentionally restricted to **28 branded product records** that have a concrete image path, an image-source record and a product/specification source URL. The full legacy data store contained **96 records**, but most were category illustrations or incomplete accessory placeholders rather than independently identifiable retail products.
+
+This is a partial authenticity and pricing rollout, not final acceptance. The 28 public entries still have incomplete photography/specification review, and only one product configuration has a current sourced Iranian-market price.
+
+## 1. Baseline inventory (exact counts)
+
+| Baseline record group | Count | Treatment |
+|---|---:|---|
+| Generic 3D reference products in `src/data/generic-products.ts` | 49 | Retained for internal illustrative 3D/category references; excluded from public product listings |
+| Generic accessory placeholders in `src/data/mobile-accessories.ts` | 16 | Retained as internal backlog; excluded from public listings until exact SKU/product identity and media are sourced |
+| Identified Anker accessories in `src/data/mobile-accessories.ts` | 3 | Retained in source data; excluded from public listings because no product images/source image records were present |
+| Other named branded records in `src/data/products.ts` | 26 | Kept, subject to partial verification |
+| iPhone records in `src/data/iphone-products.ts` | 2 | Kept, subject to partial verification |
+| **Total baseline product records** | **96** | **28 currently publishable; 68 excluded from public catalog** |
+
+Of the 96 baseline records, 31 had a named manufacturer/product identity (26 direct named records + 2 iPhone records + 3 Anker accessories). The other 65 were generic reference/placeholder records.
+
+## 2. Public-catalog changes
+
+The canonical `products` export now applies these publication gates:
+
+- Brand must not be `Generic`.
+- A non-empty product image path/URL must exist.
+- An image-source URL must exist.
+- A product/specification source URL must exist.
+
+Current exact public count: **28 products**.
+
+The 68 excluded records were not destructively deleted. Generic 3D records remain available to the existing illustrative model lookup; generic accessory placeholders and Anker records remain in their source modules for later research. Homepage brand/category sections, listing filters and static category/brand routes are filtered to avoid links to empty catalog sections.
+
+No new retail product records were added in this phase.
+
+## 3. Product photography and provenance
+
+- Baseline local product image files: **28**.
+- Baseline image-source manifest entries: **28**.
+- Baseline public products with an image and source URL: **28**.
+- Three Anker products have no product-specific photo and are not published.
+- The previous `apple-iphone-18-pro.png` and `apple-iphone-18-pro-max.png` files had identical file hashes. The iPhone 18 Pro product record no longer uses the shared local image. It now references three distinct images from Apple's official iPhone 18 Pro page:
+  - front/rear product view;
+  - burgundy rear-camera/body detail;
+  - display/Dynamic Island detail.
+- The updated source manifest points the iPhone 18 Pro asset record to Apple's official product page and primary product-view image.
+- The old local `apple-iphone-18-pro.png` binary remains in the repository as an unused asset pending safe cleanup/replacement; it is no longer assigned as the product's primary image.
+- **Gallery coverage:** iPhone 18 Pro has 3 source-linked images. The remaining **27 of 28** public products currently have only one assigned primary image each, below the requested 3-image target.
+- Image metadata now records URL, alt text, source URL/name, permission note and a per-image `verified` flag. The three newly sourced iPhone 18 Pro official-page images are marked verified after visual/source review and under the project's recorded owner-confirmed media permission. The other existing image files remain `verified: false` pending a per-file identity, integrity and rights audit.
+
+The project source manifest records the owner's explicit confirmation of official brand-media reuse permissions on 2026-12-16. This is a project-level permission statement; source-specific conditions must still be observed.
+
+## 4. Product research and specifications
+
+Existing named-product records contain official or retailer source links, but many records have sparse specifications and only one source reference. The new `ProductResearch` metadata is populated on all 28 public entries with:
+- specification-source URLs;
+- image-source URLs;
+- pricing-source URLs;
+- research date;
+- verification status.
+
+Current status is deliberately **partially verified**, not fully verified, for the overall product record. The iPhone 18 Pro image files have their own image-level verification; that does not make every specification field or its price fully verified.
+
+No specification was added merely to fill a missing field during this phase. Missing category-specific details remain backlog items.
+
+## 5. Iranian Toman price report
+
+A shared `ProductPricing` type and central formatter/validator were introduced. A displayed price must have:
+- `IRR_TOMAN` currency;
+- positive safe-integer amount;
+- research date;
+- at least one HTTP(S) Iranian-market source URL;
+- explicit condition;
+- matching configuration;
+- confidence other than `unverified`.
+
+### One published, sourced market estimate
+
+| Product | Exact configuration | Condition | Toman estimate | Research date | Confidence |
+|---|---|---|---:|---|---|
+| Xiaomi Pad 8 | 8 GB RAM / 256 GB storage | New | **146,429,000 تومان** | 2026-12-22 | Medium |
+
+Source: [mobile.ir — Xiaomi Pad 8 seller listings](https://www.mobile.ir/tablets/shops-40967-xiaomi-pad-8.aspx). The current listing results showed three new-product seller offers for the 8/256 GB configuration: 145,980,000, 146,429,000 and 151,000,000 Toman. The stored market estimate uses the median offer, 146,429,000 Toman, not a foreign-currency conversion.
+
+### Remaining prices
+
+- Public products: **28**.
+- Public products with a source-backed numeric Toman price: **1**.
+- Public products still unpriced: **27**.
+- No missing price was fabricated.
+- No Rial amount or foreign-currency conversion is presented as an Iranian retail price.
+- The price range filter remains disabled until there is broader comparable pricing coverage.
+- Cart totals are calculated only when every line item has a validated price; otherwise the subtotal is explicitly unavailable.
+
+## 6. Canonical display consistency
+
+The same `formatProductPrice` helper is used by:
+- product cards;
+- product detail pages;
+- quick view;
+- comparison table;
+- cart page;
+- cart drawer.
+
+Cart totals use the same validated product price metadata and quantity, and are not presented when one or more items lack a validated price.
+
+## 7. Automated validation added
+
+New Vitest files:
+- `src/lib/product-pricing.test.ts`: Persian-digit/Toman formatting, invalid amounts, source/date/condition/configuration checks and unavailable-price fallback.
+- `src/data/products.test.ts`: exact public product count, non-generic identity, source/image presence, unique IDs/slugs/primary images, image provenance metadata and the single valid Xiaomi Pad 8 price.
+
+The GitHub Actions baseline run `51011169768` succeeded on the pre-change `main` commit. It is not evidence that the current feature branch passes. The feature-branch lint, TypeScript, unit, build, Playwright and deployment checks are pending the pull-request workflow.
+
+## 8. 3D scope protection
+
+No Three.js, React Three Fiber, WebGL, HeroScene, scene, model, lighting, camera or animation source files were changed. The generic reference dataset remains in place for the existing illustrative 3D model assignment logic. The only related data change is that those generic records are no longer exposed as retail products.
+
+## 9. Remaining work before final acceptance
+
+1. Complete manual model/finish/variant verification for the 27 remaining public image assignments and their usage permissions.
+2. Build 3–6 image galleries for the 27 products that still have one image each.
+3. Add exact model-specific photos and source records for the three Anker accessories before publishing them.
+4. Research and record defensible Iranian new/used/refurbished prices for the remaining 27 public entries, configuration by configuration.
+5. Expand product specifications using official manufacturer material; preserve unknown fields as unknown.
+6. Remove or replace the unused duplicate local iPhone 18 Pro PNG once the asset manifest and build no longer reference it.
+7. Run and review branch CI (lint, TypeScript, unit, static build, Playwright, Storybook); fix any regressions.
+8. Merge only after successful CI, then verify the resulting GitHub Pages deployment and live product cards/pages.
+
+## 10. Files changed in this phase
+
+- `src/types/product.ts`
+- `src/data/products.ts`
+- `src/app/page.tsx`
+- `src/app/products/page.tsx`
+- `src/app/products/[slug]/page.tsx`
+- `src/app/categories/[category]/page.tsx`
+- `src/app/brands/[brand]/page.tsx`
+- `src/components/product/product-card.tsx`
+- `src/components/product/product-visual.tsx`
+- `src/components/store/product-quick-view.tsx`
+- `src/components/store/cart-drawer.tsx`
+- `src/app/cart/page.tsx`
+- `src/app/compare/page.tsx`
+- `src/lib/product-pricing.ts`
+- `src/lib/product-pricing.test.ts`
+- `src/data/products.test.ts`
+- `docs/product-image-sources.json`
+- `README.md`
+
+This report is a dated snapshot. Prices, seller availability and source terms may change and should be rechecked before a later publication.
