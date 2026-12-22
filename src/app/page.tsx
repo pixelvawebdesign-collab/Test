@@ -19,10 +19,16 @@ const brands = [
   { name: "Google", slug: "google" },
   { name: "OnePlus", slug: "oneplus" },
   { name: "Nothing", slug: "nothing" },
-  { name: "عمومی", slug: "generic" },
+  { name: "CMF", slug: "cmf" },
+  { name: "Anker", slug: "anker" },
 ];
 
-const featuredProducts = ["generic-modern-smartphone", "generic-square-smartwatch", "generic-over-ear-headphones", "generic-action-camera"]
+const featuredProducts = [
+  "apple-iphone-18-pro-max",
+  "samsung-galaxy-s26-ultra",
+  "xiaomi-pad-8",
+  "nothing-phone-4a",
+]
   .map((id) => products.find((product) => product.id === id))
   .filter((product): product is Product => product !== undefined);
 
@@ -126,7 +132,7 @@ export default function Home() {
         </div>
 
         <div className={styles.categoryGrid}>
-          {categories.map((category) => (
+          {categories.filter((category) => products.some((product) => product.category === category.slug)).map((category) => (
             <MotionReveal className={styles.categoryReveal} key={category.number} delay={Number(category.number) * 0.025}>
             <article className={styles.categoryCard}>
               <Link className={styles.categoryLink} href={`/categories/${category.slug}`}>
