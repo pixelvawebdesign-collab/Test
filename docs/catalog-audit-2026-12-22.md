@@ -150,3 +150,17 @@ No Three.js, React Three Fiber, WebGL, HeroScene, scene, model, lighting, camera
 - `README.md`
 
 This report is a dated snapshot. Prices, seller availability and source terms may change and should be rechecked before a later publication.
+
+## 11. Additional official specification verification (2026-12-22)
+
+The following public product records were expanded or corrected against the manufacturer's own current technical pages during the follow-up audit:
+
+| Product | Official specification source | Data action |
+|---|---|---|
+| Xiaomi Pad 8 | [Xiaomi Global — Pad 8 specs](https://www.mi.com/global/product/xiaomi-pad-8/specs/) | Added official 8/128, 8/256 and 12/512 GB variants; added screen, refresh, chipset, RAM/storage, battery, charging, speaker and stylus notes. The market price remains only for 8/256 GB. |
+| Xiaomi Watch 5 | [Xiaomi Global — Watch 5 specs](https://www.mi.com/global/product/xiaomi-watch-5/specs/) | Added display, brightness, chipset, RAM/storage, battery, radio, water resistance, GNSS, sensors and dimensions/weight. |
+| Xiaomi Buds 6 | [Xiaomi Global — Buds 6 specs](https://www.mi.com/global/product/xiaomi-buds-6/specs/) | Added model identifiers, driver/frequency range, ANC/battery runtimes, Bluetooth/codecs, IP rating, weight and USB-C. |
+| Google Pixel 11 Pro | [Google Store NL — Pixel 11 Pro](https://store.google.com/nl/config/pixel_11_pro?hl=nl) | Corrected the RAM/storage pairing per official retail configurations: 12/256 GB, 16/512 GB and 16 GB/1 TB; confirmed 6.3-inch display and official colour names. |
+| Google Pixel Watch 5 | [Google Pixel Watch Help — device specifications](https://support.google.com/googlepixelwatch/answer/12651869?hl=en) | Corrected the battery figures by size: 41 mm: 332 mAh and up to 30 hours AOD; 45 mm: 465 mAh and up to 40 hours AOD. Added display, chipset, Wear OS, 64 GB storage, connectivity, GNSS and IP/ATM ratings. |
+
+These additions improve identity/specification confidence for the five named records but do **not** make their images, Iranian retail prices, stock status or every remaining specification field fully verified. Their image-level provenance state remains separate from the specification-source verification.
