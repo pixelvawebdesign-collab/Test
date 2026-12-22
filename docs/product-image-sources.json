@@ -134,9 +134,16 @@
       "id": "samsung-galaxy-watch9",
       "brand": "Samsung",
       "model": "Galaxy Watch9",
-      "source_page": "https://www.samsungmobilepress.com/media-assets/galaxy-watch9/",
-      "source_image_url": "https://api.samsungmobilepress.com/file/B6541C71FBAB963EA4357C0D72D159FF8BF07CFDAF928D0DB5AE29B117BA8EF102FBC771C6613441E3614D452350FBA3ED86182E6D47A4577E87331CF4D9969FBB00785EABAD8794D0DA1A476227E1B6E6FFDAFBCFF3148A14079DB17BC3C396CD144912DAA1EFABBCFDC4EADAE4DCD7C23C123A2C324C53C2EFEE971C2F78744BBD9B931D0CFC3A0ED31EC44947E339",
-      "source_description": "Samsung Mobile Press official Galaxy Watch9 product front image; verified manufacturer media asset."
+      "source_page": "https://www.samsung.com/nl/watches/galaxy-watch/galaxy-watch9-44mm-graphite-bluetooth-sm-l350nzkaeub/",
+      "source_image_url": "https://images.samsung.com/is/image/samsung/assets/nl/galaxy-watch9/feature/Galaxy-Watch9_KV_PC.jpg?imbypass=true",
+      "source_description": "Three official Samsung NL product-page images for Galaxy Watch9, with descriptive alt text confirming 44 mm and 40 mm product variants and in-use views.",
+      "gallery_image_urls": [
+        "https://images.samsung.com/is/image/samsung/assets/nl/galaxy-watch9/feature/Galaxy-Watch9_KV_PC.jpg?imbypass=true",
+        "https://images.samsung.com/is/image/samsung/assets/nl/galaxy-watch9/feature/Galaxy-Watch9_Highlights-vitals_PC.jpg?imbypass=true",
+        "https://images.samsung.com/is/image/samsung/assets/nl/galaxy-watch9/feature/Galaxy-Watch9_Health-running-fitness_PC.jpg?imbypass=true"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "xiaomi-18-pro",
