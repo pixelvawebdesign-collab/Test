@@ -36,7 +36,7 @@ No new retail product records were added in this phase.
 
 ## 3. Product photography and provenance
 
-- Baseline local product image files: **28**.
+- Baseline local product image files: **28**; after removing the duplicate iPhone 18 Pro file, **27 local image files** remain.
 - Baseline image-source manifest entries: **28**.
 - Baseline public products with an image and source URL: **28**.
 - Three Anker products have no product-specific photo and are not published.
@@ -45,7 +45,7 @@ No new retail product records were added in this phase.
   - burgundy rear-camera/body detail;
   - display/Dynamic Island detail.
 - The updated source manifest points the iPhone 18 Pro asset record to Apple's official product page and primary product-view image.
-- The old local `apple-iphone-18-pro.png` binary remains in the repository as an unused asset pending safe cleanup/replacement; it is no longer assigned as the product's primary image.
+- The duplicate local `apple-iphone-18-pro.png` binary was deleted after the iPhone 18 Pro record moved to three distinct official Apple CDN images. The iPhone 18 Pro Max local asset remains assigned to its own record.
 - **Gallery coverage:** iPhone 18 Pro has 3 source-linked images. The remaining **27 of 28** public products currently have only one assigned primary image each, below the requested 3-image target.
 - Image metadata now records URL, alt text, source URL/name, permission note and a per-image `verified` flag. The three newly sourced iPhone 18 Pro official-page images are marked verified after visual/source review and under the project's recorded owner-confirmed media permission. The other existing image files remain `verified: false` pending a per-file identity, integrity and rights audit.
 
@@ -124,7 +124,7 @@ No Three.js, React Three Fiber, WebGL, HeroScene, scene, model, lighting, camera
 3. Add exact model-specific photos and source records for the three Anker accessories before publishing them.
 4. Research and record defensible Iranian new/used/refurbished prices for the remaining 27 public entries, configuration by configuration.
 5. Expand product specifications using official manufacturer material; preserve unknown fields as unknown.
-6. Remove or replace the unused duplicate local iPhone 18 Pro PNG once the asset manifest and build no longer reference it.
+6. Decide whether to mirror the three official Apple iPhone 18 Pro CDN images into optimized local files; the old duplicate local file has already been deleted.
 7. Run and review branch CI (lint, TypeScript, unit, static build, Playwright, Storybook); fix any regressions.
 8. Merge only after successful CI, then verify the resulting GitHub Pages deployment and live product cards/pages.
 
