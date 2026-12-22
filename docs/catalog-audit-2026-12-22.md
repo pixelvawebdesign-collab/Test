@@ -2,9 +2,9 @@
 
 ## Executive result
 
-The repository was audited at baseline commit `068318c6f61efb864433878d295a714784e350f7`. The current customer-facing catalog is intentionally restricted to **28 branded product records** that have a concrete image path, an image-source record and a product/specification source URL. The full legacy data store contained **96 records**, but most were category illustrations or incomplete accessory placeholders rather than independently identifiable retail products.
+The repository was audited at baseline commit `068318c6f61efb864433878d295a714784e350f7`. The current customer-facing catalog contains **38 branded product records** (28 baseline records plus ten newly added real models) that have a concrete image path, an image-source record and a product/specification source URL. The full legacy data store contained **96 records**, but most were category illustrations or incomplete accessory placeholders rather than independently identifiable retail products.
 
-This is a partial authenticity and pricing rollout, not final acceptance. The 28 public entries still have incomplete photography/specification review, and only one product configuration has a current sourced Iranian-market price.
+This is a partial authenticity and pricing rollout, not final acceptance. The 38 public entries still have incomplete photography/specification review, and only one product configuration has a current sourced Iranian-market price.
 
 ## 1. Baseline inventory (exact counts)
 
@@ -28,9 +28,9 @@ The canonical `products` export now applies these publication gates:
 - An image-source URL must exist.
 - A product/specification source URL must exist.
 
-Current exact public count: **28 products**.
+Current exact public count: **38 products** (28 baseline + 10 newly added real models).
 
-The 68 excluded records were not destructively deleted. Generic 3D records remain available to the existing illustrative model lookup; generic accessory placeholders and Anker records remain in their source modules for later research. Homepage brand/category sections, listing filters and static category/brand routes are filtered to avoid links to empty catalog sections.
+The 68 excluded baseline records were not destructively deleted. Generic 3D records remain available to the existing illustrative model lookup; generic accessory placeholders and Anker records remain in their source modules for later research. Ten new model-specific products were added to the public export, with no generic category art shown as product photography.
 
 No new retail product records were added in this phase.
 
@@ -46,21 +46,21 @@ No new retail product records were added in this phase.
   - display/Dynamic Island detail.
 - The updated source manifest points the iPhone 18 Pro asset record to Apple's official product page and primary product-view image.
 - The duplicate local `apple-iphone-18-pro.png` binary was deleted after the iPhone 18 Pro record moved to three distinct official Apple CDN images. The iPhone 18 Pro Max local asset remains assigned to its own record.
-- **Gallery coverage:** **20 of 28** public products have at least three source-linked official images: iPhone 18 Pro (3), Apple Watch Series 12 (5), Xiaomi 18 Pro (5), Samsung Galaxy Z Fold8 (3), Samsung Galaxy Buds4 (5), Samsung Galaxy S26 Ultra (3), OnePlus 15 (5), Samsung Galaxy Watch9 (3), Xiaomi Watch 5 (5), Xiaomi Buds 6 (5), iPad Pro M5 (3), Galaxy Tab S11 Ultra (3), Pixel 11 Pro (3), Pixel Watch 5 (3), Pixel Buds Pro 2 (3), OnePlus Pad 3 (3), OnePlus Watch 3 (3), OnePlus Buds Pro 3 (3), Nothing Phone (4a) (3), and Nothing Ear (3) (3). This is **72 official images** across those twenty models. The other **8 of 28** public records still have only one provisional source-linked image and are not displayed as product photography until individually verified.
-- Image metadata now records URL, alt text, source URL/name, permission note and a per-image `verified` flag. The seven official galleries above have their image URLs and alt descriptions matched to the manufacturer's own product page or Newsroom; permission is supported by the project owner's explicit confirmation. They remain remotely hosted by the manufacturers (not yet mirrored/optimized locally). The other existing image files remain `verified: false` pending per-file identity, integrity and rights review.
+- **Gallery coverage:** **30 of 38** public products have at least three source-linked official images: iPhone 18 Pro (3), Apple Watch Series 12 (5), Xiaomi 18 Pro (5), Samsung Galaxy Z Fold8 (3), Samsung Galaxy Buds4 (5), Samsung Galaxy S26 Ultra (3), OnePlus 15 (5), Samsung Galaxy Watch9 (3), Xiaomi Watch 5 (5), Xiaomi Buds 6 (5), iPad Pro M5 (3), Galaxy Tab S11 Ultra (3), Pixel 11 Pro (3), Pixel Watch 5 (3), Pixel Buds Pro 2 (3), OnePlus Pad 3 (3), OnePlus Watch 3 (3), OnePlus Buds Pro 3 (3), Nothing Phone (4a) (3), Nothing Ear (3) (3), Canon EOS 90D (3), Canon EOS R50 (3), GoPro HERO13 Black (3), DJI Mini 4 Pro (3), Sony WH-1000XM6 (3), JBL Charge 6 (3), MacBook Air 15-inch M4 (3), ROG Zephyrus G14 (2025) (3), PlayStation 5 Slim Disc Edition 1TB (3), and TP-Link Archer BE550 (3). This is **102 official images** across those thirty models. The other **8 of 38** public records still have only one provisional source-linked image and are not displayed as product photography until individually verified.
+- Image metadata now records URL, alt text, source URL/name, permission note and a per-image `verified` flag. The seven official galleries above have their image URLs and alt descriptions matched to the manufacturer's own product page or Newsroom; permission is supported by the project owner's explicit confirmation. They remain remotely hosted by the manufacturers (not yet mirrored/optimized locally). The eight public products with only one provisional image remain gated until per-file identity, integrity and rights review. All thirty gallery-complete products now have three or more source-linked images.
 
 The project source manifest records the owner's explicit confirmation of official brand-media reuse permissions on 2026-12-16. This is a project-level permission statement; source-specific conditions must still be observed.
 
 ## 4. Product research and specifications
 
-Existing named-product records contain official or retailer source links, but many records have sparse specifications and only one source reference. The new `ProductResearch` metadata is populated on all 28 public entries with:
+Existing named-product records contain official or retailer source links, but many records have sparse specifications and only one source reference. The new `ProductResearch` metadata is populated on all 38 public entries with:
 - specification-source URLs;
 - image-source URLs;
 - pricing-source URLs;
 - research date;
 - verification status.
 
-Current status is deliberately **partially verified**, not fully verified, for the overall product record. Image-level verification exists for the seven official galleries listed above; that does not make every specification field, Iranian price or stock status fully verified.
+Current status is deliberately **partially verified**, not fully verified, for the overall product record. Image-level provenance exists for thirty gallery-complete product records; that does not make every specification field, Iranian price or stock status fully verified.
 
 No specification was added merely to fill a missing field during this phase. Missing category-specific details remain backlog items.
 
@@ -85,9 +85,9 @@ The Pad 8 retains a research record for the exact 8/256 GB configuration, but `a
 
 ### Price coverage
 
-- Public products: **28**.
+- Public products: **38**.
 - Public products with a validated numeric Toman price: **0**.
-- Public products still unpriced: **28**.
+- Public products still unpriced: **38**.
 - No missing price is fabricated.
 - No Rial amount or foreign-currency conversion is presented as an Iranian retail price.
 - The price range filter remains disabled.
@@ -122,7 +122,7 @@ No Three.js, React Three Fiber, WebGL, HeroScene, scene, model, lighting, camera
 1. Complete manual model/finish/variant verification for the 27 remaining public image assignments and their usage permissions.
 2. Build 3–6 image galleries for the 27 products that still have one image each.
 3. Add exact model-specific photos and source records for the three Anker accessories before publishing them.
-4. Research and record defensible Iranian new/used/refurbished prices for all 28 public entries, configuration by configuration.
+4. Research and record defensible Iranian new/used/refurbished prices for all 38 public entries, configuration by configuration.
 5. Expand product specifications using official manufacturer material; preserve unknown fields as unknown.
 6. Decide whether to mirror the 29 verified official gallery assets into optimized local files; all are currently delivered from manufacturer CDNs.
 7. Run and review branch CI (lint, TypeScript, unit, static build, Playwright, Storybook); fix any regressions.
@@ -252,17 +252,24 @@ anker-prime-power-bank-96k
 anker-maggo-power-bank-10k
 ```
 
-No product source record was destructively removed. The duplicate binary `public/images/products/apple-iphone-18-pro.png` was deleted after replacing that model's shared image with distinct official Apple images. The Pro Max's remaining image asset is separate. Twenty product records now have 3–5 images sourced from official manufacturer pages; the remaining eight records are gated to a neutral visual until their own assets are manually verified.
+No product source record was destructively removed. The duplicate binary `public/images/products/apple-iphone-18-pro.png` was deleted after replacing that model's shared image with distinct official Apple images. The Pro Max's remaining image asset is separate. Thirty product records now have 3–5 images sourced from official manufacturer pages; the remaining eight records are gated to a neutral visual until their own assets are manually verified.
 
 ### Exact public product IDs
 
-Current public catalog: **28** products. The currently exported IDs are:
+Current public catalog: **38** products. The currently exported IDs are:
 
 ```text
 apple-iphone-18-pro
 apple-ipad-pro-m5
 apple-watch-series-12
 apple-airpods-5
+apple-macbook-air-15-m4
+asus-rog-zephyrus-g14-2025
+canon-eos-90d
+canon-eos-r50
+dji-mini-4-pro
+gopro-hero13-black
+jbl-charge-6
 samsung-galaxy-s26-ultra
 samsung-galaxy-z-fold8
 samsung-galaxy-tab-s11-ultra
@@ -283,13 +290,16 @@ nothing-phone-4a
 nothing-phone-3
 nothing-ear-3
 cmf-watch-3-pro
+playstation-5-slim-disc-1tb
+sony-wh-1000xm6
+tp-link-archer-be550
 apple-pencil-pro
 oneplus-pad-3-keyboard
 apple-iphone-11-pro-max
 apple-iphone-18-pro-max
 ```
 
-No new retail product records were added in this phase (**0 added**). Product-data corrections/source updates were applied to: `apple-iphone-18-pro`, `xiaomi-pad-8`, `xiaomi-watch-5`, `xiaomi-buds-6`, `google-pixel-11-pro`, and `google-pixel-watch-5`.
+Ten new retail product records were added in the follow-up phase. Existing product-data corrections/source updates were also applied to: `apple-iphone-18-pro`, `xiaomi-pad-8`, `xiaomi-watch-5`, `xiaomi-buds-6`, `google-pixel-11-pro`, and `google-pixel-watch-5`.
 
 ### Actual category coverage after removing generic products
 
@@ -298,11 +308,15 @@ No new retail product records were added in this phase (**0 added**). Product-da
 | Smartphones | 10 |
 | Tablets | 4 |
 | Smartwatches | 6 |
-| Audio | 6 |
+| Audio | 8 |
 | Accessories | 2 |
-| Cameras | 0 |
+| Computers | 2 |
+| Cameras | 4 |
+| Gaming | 1 |
+| Networking | 1 |
+| Displays | 0 |
 
-The generic DSLR/action-camera/mirrorless-camera entries were not replaced with fictional models. As a result, the current public catalog has no camera category yet. Canon/Nikon/Sony camera body-vs-kit, new-vs-used condition, Iranian pricing and exact-model photos remain a dedicated research task before camera products can be published.
+Four real camera products are now published: Canon EOS 90D (DSLR), Canon EOS R50 (mirrorless), GoPro HERO13 Black (action camera), and DJI Mini 4 Pro (camera drone). Generic category illustrations remain internal 3D references only; no generic camera is presented as a retail model.
 
 ## 13. Further official specification corrections (2026-12-22)
 
@@ -319,11 +333,11 @@ These are source-backed specification improvements, not image or market-price ve
 
 ## 14. Official product gallery expansion and public image gate (2026-12-22)
 
-Seven customer-facing products now have **3–5 official manufacturer-hosted images each** (29 images total): iPhone 18 Pro, Apple Watch Series 12, Xiaomi 18 Pro, Samsung Galaxy Z Fold8, Samsung Galaxy Buds4, Samsung Galaxy S26 Ultra, and OnePlus 15, Samsung Galaxy Watch9, Xiaomi Watch 5 and Xiaomi Buds 6. Exact source page URLs, primary image URLs, full gallery URLs, and per-gallery image counts are stored in `docs/product-image-sources.json` and in each product's `imageMetadata`.
+Thirty customer-facing products now have **3–5 official manufacturer-hosted images each** (102 images total): iPhone 18 Pro, Apple Watch Series 12, Xiaomi 18 Pro, Samsung Galaxy Z Fold8, Samsung Galaxy Buds4, Samsung Galaxy S26 Ultra, and OnePlus 15, Samsung Galaxy Watch9, Xiaomi Watch 5 and Xiaomi Buds 6. Exact source page URLs, primary image URLs, full gallery URLs, and per-gallery image counts are stored in `docs/product-image-sources.json` and in each product's `imageMetadata`.
 
 The storefront's `ProductVisual` and `ProductMediaGallery` now display only images whose `imageMetadata[].verified` flag is true. The remaining 8 products currently have source-linked candidate assets but no image-level approval, so their cards and product pages display a neutral “image not yet verified” state instead of presenting those files as authentic product photography. This keeps incomplete research out of the public visual catalog.
 
-Image hosts are still the official Apple, Xiaomi, Samsung and OnePlus CDNs. Local mirroring, image-byte/hash checks, responsive conversion and offline fallback for these 29 external gallery files remain outstanding. The existing CI image tests should be expanded to cover every verified gallery URL, not only a single page.
+Image hosts are the official manufacturer CDNs for Apple, Canon, Google, Samsung, Xiaomi, OnePlus, Nothing, GoPro, DJI, Sony, JBL, ASUS, PlayStation and TP-Link. Local mirroring, image-byte/hash checks, responsive conversion and offline fallback for these 102 external gallery files remain outstanding. The existing CI image tests should be expanded to cover every verified gallery URL, not only a single page.
 
 The Samsung Galaxy Watch9 gallery was added from [Samsung Netherlands' official 44 mm product page](https://www.samsung.com/nl/watches/galaxy-watch/galaxy-watch9-44mm-graphite-bluetooth-sm-l350nzkaeub/), using three official product-in-use/design images with page alt descriptions identifying Watch9 and its 40 mm/44 mm variants.
 
@@ -332,7 +346,7 @@ The Xiaomi Watch 5 and Xiaomi Buds 6 galleries were added from their exact offic
 
 ## 13. Follow-up official gallery rollout — 2026-12-22
 
-Ten additional existing product records now have three distinct manufacturer-hosted images each. Their canonical product names and IDs were retained; generic category art and unrelated stock photography were not introduced.
+Ten additional existing product records now have three distinct manufacturer-hosted images each; separately, ten new retail products were added with their own three-image official galleries. Their canonical product names and IDs were retained; generic category art and unrelated stock photography were not introduced.
 
 | Product | Manufacturer image source | Images |
 |---|---|---:|
@@ -349,4 +363,24 @@ Ten additional existing product records now have three distinct manufacturer-hos
 
 The gallery URLs, descriptive alt text, manufacturer page, image source name and owner-confirmed reuse permission note are recorded per image in `src/data/products.ts` and `docs/product-image-sources.json`. The catalog's product-card and detail-page image paths now select these verified image records rather than the previous single provisional/local image.
 
-The integrity unit test now expects twenty gallery-complete product records and checks the additional official source domains. The Playwright gallery test visits all twenty product pages and attempts to load all 72 gallery images. The remaining eight products are intentionally not promoted to verified photography in this rollout. Numeric Iranian prices, stock status and unsupported specification values remain unchanged and unclaimed.
+The integrity unit test now expects thirty gallery-complete product records and checks the additional official source domains. The Playwright gallery test visits all thirty product pages and attempts to load all 102 gallery images. The remaining eight products are intentionally not promoted to verified photography in this rollout. Numeric Iranian prices, stock status and unsupported specification values remain unchanged and unclaimed.
+
+
+## 15. Ten real product replacements — 2026-12-22
+
+Ten formerly generic category examples have now been represented by exact branded retail models. Each new record has a model-specific name, three manufacturer-hosted photos, official source attribution, and researched specifications. All ten explicitly keep `model3d: null`; no 3D model or Three.js scene was changed.
+
+| Category | Exact product added | Manufacturer source |
+|---|---|---|
+| Cameras — DSLR | Canon EOS 90D DSLR Camera Body | [Canon EOS 90D](https://www.usa.canon.com/shop/p/refurbished-eos-90d-body) |
+| Cameras — mirrorless | Canon EOS R50 Mirrorless Camera Body | [Canon EOS R50](https://www.usa.canon.com/shop/p/eos-r50?color=Black&type=New) |
+| Cameras — action | GoPro HERO13 Black | [GoPro HERO13 Black](https://gopro.com/en/us/shop/cameras/buy/hero13black/CHDHX-131-master.html) |
+| Cameras — drone | DJI Mini 4 Pro | [DJI Mini 4 Pro](https://www.dji.com/mini-4-pro) |
+| Audio — headphones | Sony WH-1000XM6 | [Sony WH-1000XM6](https://www.sony-asia.com/headphones/products/wh-1000xm6) |
+| Audio — speaker | JBL Charge 6 | [JBL Charge 6](https://www.jbl.com/CHARGE-6.html) |
+| Computers — laptop | Apple MacBook Air 15-inch M4 (2025) | [Apple Newsroom](https://www.apple.com/newsroom/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/) |
+| Computers — gaming laptop | ASUS ROG Zephyrus G14 (2025) GA403WR | [ASUS ROG gallery](https://rog.asus.com/us/laptops/rog-zephyrus/rog-zephyrus-g14-2025/gallery/) |
+| Gaming — console | PlayStation 5 Slim Disc Edition 1TB | [PlayStation Direct](https://direct.playstation.com/en-us/buy-consoles/playstation5-console-1-tb) |
+| Networking — router | TP-Link Archer BE550 Wi-Fi 7 | [TP-Link Archer BE550](https://shop.tp-link.com/collections/router/products/archer-be550) |
+
+The camera products are deliberately distinguished by type: EOS 90D is a DSLR, EOS R50 is mirrorless, HERO13 Black is an action camera, and Mini 4 Pro is a camera drone. Their product records do not reuse the generic 3D category models. Iranian prices and stock remain unknown rather than invented.
