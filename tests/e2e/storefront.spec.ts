@@ -78,9 +78,12 @@ test("all verified manufacturer product gallery images load", async ({ page }) =
 
     const gallery = page.getByRole("group", { name: "انتخاب تصویر محصول", exact: true });
     const thumbnails = gallery.locator("button:has(img)");
-    await expect(thumbnails).toHaveCount(count);
+    // The listed count is the minimum expected gallery size. Some products
+    // have additional verified official views; validate every rendered one.
+    await expect.poll(() => thumbnails.count()).toBeGreaterThanOrEqual(count);
+    const thumbnailCount = await thumbnails.count();
 
-    for (let index = 0; index < count; index += 1) {
+    for (let index = 0; index < thumbnailCount; index += 1) {
       await thumbnails.nth(index).click();
       const primaryImage = page.locator("main img").first();
       await expect.poll(async () => primaryImage.evaluate((image) => {
