@@ -120,7 +120,7 @@ export default async function InfoPage({ params }: Props) {
   if (!content) notFound();
 
   if (info === "new-arrivals") {
-    const currentYear = 2026;
+    const currentYear = new Date().getFullYear();
     const items = products
       .filter((product) => product.releaseYear !== undefined && product.releaseYear >= currentYear - 2 && product.releaseYear <= currentYear)
       .sort((a, b) => (b.releaseYear ?? 0) - (a.releaseYear ?? 0));
