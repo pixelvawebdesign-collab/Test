@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { products } from "@/data/products";
 import { getProductPriceAmount } from "@/lib/product-pricing";
@@ -30,6 +33,26 @@ describe("published NOVA catalog integrity", () => {
         expect(image.url).toMatch(/^https?:\/\//);
         expect(image.sourceUrl).toMatch(/^https?:\/\//);
         expect(image.sourceName.trim().length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("references existing local files and does not ship duplicate image binaries", () => {
+    const localDirectory = join(process.cwd(), "public", "images", "products");
+    const localImages = readdirSync(localDirectory).filter((file) => /\\.(png|jpe?g|webp)$/i.test(file));
+    const hashes = localImages.map((file) =>
+      createHash("sha256").update(readFileSync(join(localDirectory, file))).digest("hex"),
+    );
+
+    expect(localImages.length).toBe(27);
+    expect(new Set(hashes).size).toBe(hashes.length);
+
+    for (const product of products) {
+      expect(product.image).toBeTruthy();
+      if (product.image?.startsWith("/")) {
+        expect(existsSync(join(process.cwd(), "public", product.image.slice(1)))).toBe(true);
+      } else {
+        expect(product.image).toMatch(/^https?:\\/\\//);
       }
     }
   });
