@@ -47,6 +47,8 @@ test("all verified manufacturer product gallery images load", async ({ page }) =
     { slug: "galaxy-s26-ultra", count: 3 },
     { slug: "oneplus-15", count: 5 },
     { slug: "galaxy-watch9", count: 3 },
+    { slug: "xiaomi-watch-5", count: 5 },
+    { slug: "xiaomi-buds-6", count: 5 },
   ];
 
   for (const { slug, count } of galleries) {
