@@ -64,26 +64,26 @@ describe("published NOVA catalog integrity", () => {
     );
 
     expect(ready.map((product) => product.id).sort()).toEqual([
-      "apple-iphone-18-pro",
       "apple-ipad-pro-m5",
+      "apple-iphone-18-pro",
+      "apple-watch-series-12",
       "google-pixel-11-pro",
-      "google-pixel-watch-5",
       "google-pixel-buds-pro-2",
+      "google-pixel-watch-5",
       "nothing-ear-3",
       "nothing-phone-4a",
       "oneplus-buds-pro-3",
       "oneplus-pad-3",
       "oneplus-watch-3",
-      "samsung-galaxy-tab-s11-ultra",
-      "apple-watch-series-12",
-      "oneplus-15",
       "samsung-galaxy-buds4",
       "samsung-galaxy-s26-ultra",
+      "samsung-galaxy-tab-s11-ultra",
       "samsung-galaxy-watch9",
       "samsung-galaxy-z-fold8",
       "xiaomi-18-pro",
       "xiaomi-buds-6",
       "xiaomi-watch-5",
+      "oneplus-15",
     ]);
   });
 
