@@ -164,3 +164,142 @@ The following public product records were expanded or corrected against the manu
 | Google Pixel Watch 5 | [Google Pixel Watch Help — device specifications](https://support.google.com/googlepixelwatch/answer/12651869?hl=en) | Corrected the battery figures by size: 41 mm: 332 mAh and up to 30 hours AOD; 45 mm: 465 mAh and up to 40 hours AOD. Added display, chipset, Wear OS, 64 GB storage, connectivity, GNSS and IP/ATM ratings. |
 
 These additions improve identity/specification confidence for the five named records but do **not** make their images, Iranian retail prices, stock status or every remaining specification field fully verified. Their image-level provenance state remains separate from the specification-source verification.
+
+## 12. Exact exclusions, corrected records and catalog coverage
+
+### Records withheld from the public product catalog (retained internally)
+
+The following 49 generic illustration slugs remain in `src/data/generic-products.ts` for illustrative 3D/category references only. None is published as a specific retail product:
+
+```text
+modern-smartphone
+retro-flip-phone
+tablet-computer
+square-smartwatch
+over-ear-headphones
+bookshelf-speaker
+portable-speaker
+smart-speaker
+studio-condenser-microphone
+audio-mixing-console
+dj-controller
+turntable-record-player
+action-camera
+dslr-camera
+instant-camera
+professional-video-camera
+camcorder
+quadcopter-drone
+open-laptop-computer
+desktop-computer-monitor
+mechanical-keyboard
+wireless-computer-mouse
+webcam
+desktop-inkjet-printer
+gaming-pc-tower
+home-game-console
+retro-handheld-game-console
+wireless-game-controller
+vr-headset
+rgb-gaming-mouse
+wireless-router
+flat-screen-tv
+blank-phone-case
+power-bank
+wireless-earbuds-case
+smartphone-desk-stand
+foldable-smartphone
+mobile-phone
+round-smartwatch
+gaming-headset
+camera-tripod
+mirrorless-camera
+point-and-shoot-camera
+soundbar-speaker
+telephoto-camera-lens
+tv-remote-control
+white-game-controller
+white-wireless-headphones
+mechanical-pencil
+```
+
+The following 16 generic accessory placeholders remain in `src/data/mobile-accessories.ts`; they have no exact manufacturer/SKU and are excluded from public listings:
+
+```text
+generic-usbc-cable
+generic-usbc-to-lightning
+generic-car-charger
+generic-wireless-charger
+generic-3in1-charger
+generic-screen-protector
+generic-privacy-protector
+generic-camera-protector
+generic-magnetic-car-mount
+generic-foldable-stand
+generic-phone-grip
+generic-phone-wallet
+generic-earbuds-case-cover
+generic-watch-strap
+generic-watch-charger
+generic-usbc-hub
+```
+
+The following three named Anker product records are also retained but withheld until exact-model product photos and image provenance are attached:
+
+```text
+anker-prime-67w-gan
+anker-prime-power-bank-96k
+anker-maggo-power-bank-10k
+```
+
+No product source record was destructively removed. The duplicate binary `public/images/products/apple-iphone-18-pro.png` was deleted after replacing that model's shared image with distinct official Apple images. The Pro Max's remaining image asset is separate.
+
+### Exact public product IDs
+
+Current public catalog: **28** products. The currently exported IDs are:
+
+```text
+apple-iphone-18-pro
+apple-ipad-pro-m5
+apple-watch-series-12
+apple-airpods-5
+samsung-galaxy-s26-ultra
+samsung-galaxy-z-fold8
+samsung-galaxy-tab-s11-ultra
+samsung-galaxy-watch9
+samsung-galaxy-buds4
+xiaomi-18-pro
+xiaomi-pad-8
+xiaomi-watch-5
+xiaomi-buds-6
+google-pixel-11-pro
+google-pixel-watch-5
+google-pixel-buds-pro-2
+oneplus-15
+oneplus-pad-3
+oneplus-watch-3
+oneplus-buds-pro-3
+nothing-phone-4a
+nothing-phone-3
+nothing-ear-3
+cmf-watch-3-pro
+apple-pencil-pro
+oneplus-pad-3-keyboard
+apple-iphone-11-pro-max
+apple-iphone-18-pro-max
+```
+
+No new retail product records were added in this phase (**0 added**). Product-data corrections/source updates were applied to: `apple-iphone-18-pro`, `xiaomi-pad-8`, `xiaomi-watch-5`, `xiaomi-buds-6`, `google-pixel-11-pro`, and `google-pixel-watch-5`.
+
+### Actual category coverage after removing generic products
+
+| Category | Public products |
+|---|---:|
+| Smartphones | 10 |
+| Tablets | 4 |
+| Smartwatches | 6 |
+| Audio | 6 |
+| Accessories | 2 |
+| Cameras | 0 |
+
+The generic DSLR/action-camera/mirrorless-camera entries were not replaced with fictional models. As a result, the current public catalog has no camera category yet. Canon/Nikon/Sony camera body-vs-kit, new-vs-used condition, Iranian pricing and exact-model photos remain a dedicated research task before camera products can be published.
