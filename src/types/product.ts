@@ -143,7 +143,7 @@ export type Product = {
   research?: ProductResearch;
   availability: "unknown";
   image: string | null;
-  imageKind?: "generic-cc0" | "brand-official-cutout" | "brand-product-cutout";
+  imageKind?: "generic-cc0" | "brand-official-cutout" | "brand-product-cutout" | "brand-official-product-photo";
   gallery: readonly string[];
   model3d: Product3DModel | null;
   source: {
