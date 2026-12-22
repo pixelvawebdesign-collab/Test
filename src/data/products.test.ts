@@ -97,6 +97,29 @@ describe("published NOVA catalog integrity", () => {
     ]);
   });
 
+  it("publishes the ten new exact retail models without assigning generic 3D previews", () => {
+    const expected = [
+      ["canon-eos-90d", "Canon EOS 90D DSLR Camera Body", "cameras"],
+      ["canon-eos-r50", "Canon EOS R50 Mirrorless Camera Body", "cameras"],
+      ["gopro-hero13-black", "GoPro HERO13 Black Action Camera", "cameras"],
+      ["dji-mini-4-pro", "DJI Mini 4 Pro Camera Drone", "cameras"],
+      ["sony-wh-1000xm6", "Sony WH-1000XM6 Wireless Noise-Cancelling Headphones", "audio"],
+      ["jbl-charge-6", "JBL Charge 6 Portable Bluetooth Speaker", "audio"],
+      ["apple-macbook-air-15-m4", "Apple MacBook Air 15-inch M4 (2025)", "computers"],
+      ["asus-rog-zephyrus-g14-2025", "ASUS ROG Zephyrus G14 (2025) GA403WR", "computers"],
+      ["playstation-5-slim-disc-1tb", "PlayStation 5 Slim Disc Edition 1TB", "gaming"],
+      ["tp-link-archer-be550", "TP-Link Archer BE550 Wi-Fi 7 Router", "networking"],
+    ] as const;
+
+    for (const [id, name, category] of expected) {
+      const product = products.find((item) => item.id === id);
+      expect(product?.name).toBe(name);
+      expect(product?.category).toBe(category);
+      expect(product?.imageMetadata?.filter((image) => image.verified)).toHaveLength(3);
+      expect(product?.model3d).toBeNull();
+    }
+  });
+
   it("keeps every image marked verified tied to an official manufacturer's domain", () => {
     const officialHosts = [
       "apple.com",
