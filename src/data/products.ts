@@ -145,7 +145,7 @@ const productRecords: readonly Product[] = [
     category: "smartwatches",
     releaseYear: 2026,
     summary: "نسل جدید ساعت هوشمند اپل؛ مشخصات منطقه‌ای و پیکربندی‌ها باید در مرحله بعد تفکیک شوند.",
-    colors: ["آلومینیوم برنز تیره", "آلومینیوم مشکی", "آلومینیوم طلایی روشن", "تیتانیوم طبیعی", "سرامیک سفید مرواریدی"],
+    colors: ["آلومینیوم برنز تیره", "آلومینیوم مشکی", "آلومینیوم طلایی روشن", "آلومینیوم خاکستری فضایی", "تیتانیوم طلایی درخشان", "تیتانیوم طبیعی", "سرامیک سفید مرواریدی", "سرامیک آبی شب"],
     variants: [],
     specifications: [
       { label: "نسل تراشه", value: "Apple S11" },
@@ -268,7 +268,9 @@ const productRecords: readonly Product[] = [
     releaseYear: 2026,
     summary: "مدل پرچم‌دار سری Galaxy S26؛ جزئیات دقیق پیکربندی بر اساس بازار هنوز تکمیل نشده است.",
     colors: ["مشکی", "سفید", "آبی آسمانی", "بنفش کبالت"],
-    variants: [],
+    variants: [
+      { id: "galaxy-s26-ultra-512", label: "حافظه", value: "512 GB storage" },
+    ],
     specifications: [
       { label: "نمایشگر", value: "6.9-inch Dynamic AMOLED 2X، وضوح QHD+، نرخ نوسازی تطبیقی 1–120 Hz؛ Privacy Display" },
       { label: "پردازنده", value: "Snapdragon 8 Elite Gen 5 for Galaxy" },
@@ -345,15 +347,15 @@ const productRecords: readonly Product[] = [
       { id: "zfold8-12-256", label: "حافظه / رم", value: "12 GB RAM / 256 GB storage" },
     ],
     specifications: [
-      { label: "نمایشگر داخلی", value: "7.6-inch Dynamic AMOLED 2X، 1848 × 2448، 120 Hz" },
-      { label: "نمایشگر بیرونی", value: "5.5-inch Dynamic AMOLED 2X، 1972 × 1248" },
+      { label: "نمایشگر داخلی", value: "7.6-inch main display" },
+      { label: "نمایشگر بیرونی", value: "5.5-inch cover display" },
       { label: "پردازنده", value: "Snapdragon 8 Elite Gen 5 for Galaxy" },
       { label: "دوربین پشتی", value: "50 MP wide + 50 MP ultra-wide؛ 2× optical-quality zoom؛ OIS" },
       { label: "دوربین جلو", value: "10 MP در نمایشگر بیرونی + 10 MP در نمایشگر اصلی" },
       { label: "روشنایی اوج نمایشگر", value: "تا 3,000 nits برای هر دو نمایشگر" },
       { label: "باتری", value: "4,800 mAh typical؛ تا 26 ساعت پخش ویدئو" },
       { label: "وزن", value: "201 g" },
-      { label: "ضخامت", value: "4.5 mm باز؛ 9.7 mm بسته" },
+      { label: "ضخامت", value: "بازشده 123.9 × 161.4 × 4.5 mm؛ بسته 123.9 × 81.9 × 9.7 mm" },
       { label: "اتصال", value: "Bluetooth 6.0، Wi‑Fi 7، NFC، UWB، USB-C 3.2 Gen 1" },
     ],
     price: notPriced,
