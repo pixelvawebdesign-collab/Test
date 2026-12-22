@@ -24,7 +24,16 @@
       "model": "Apple Watch Series 12",
       "source_page": "https://www.apple.com/newsroom/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/",
       "source_image_url": "https://www.apple.com/newsroom/images/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/article/Apple-Watch-Series-12-dark-bronze-aluminum-with-olive-Sport-Band_inline.jpg.large.jpg",
-      "source_description": "Apple Newsroom single-product photo; Apple Watch Series 12 in dark bronze."
+      "source_description": "Five official Apple Newsroom product photographs with descriptive alt text identifying Apple Watch Series 12 and specific case/strap finishes.",
+      "gallery_image_urls": [
+        "https://www.apple.com/newsroom/images/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/article/Apple-Watch-Series-12-dark-bronze-aluminum-with-olive-Sport-Band_inline.jpg.large.jpg",
+        "https://www.apple.com/newsroom/images/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/article/Apple-Watch-Series-12-black-aluminum-with-burgundy-plaid-Sport-Loop_inline.jpg.large.jpg",
+        "https://www.apple.com/newsroom/images/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/article/Apple-Watch-Series-12-light-gold-aluminum-with-olive-Sport-Loop_inline.jpg.large.jpg",
+        "https://www.apple.com/newsroom/images/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/article/Apple-Watch-Series-12-natural-titanium-with-Milanese-Loop_inline.jpg.large.jpg",
+        "https://www.apple.com/newsroom/images/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/article/Apple-Watch-Series-12-pearl-white-ceramic-with-sand-Sport-Band_inline.jpg.large.jpg"
+      ],
+      "gallery_image_count": 5,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "cmf-watch-3-pro",
@@ -54,17 +63,33 @@
       "id": "samsung-galaxy-buds4",
       "brand": "Samsung",
       "model": "Galaxy Buds4",
-      "source_page": "https://www.samsungmobilepress.com/media-assets/galaxy-buds4?tab=images",
-      "source_image_url": "https://api.samsungmobilepress.com/api/v1/file/9D40DC8B037F403553A0D1AB184B87B535742F74C7261B8538CF0B35766CAB4CE8D53724A1714221A65736A7D07336D53D09AC9D26B669A34B449EB27AD71806815407F0FB76297441E386DB99B2E02E557D6853B7F761A3D61658FDEBFB8B547F88A164E3D100920A7B6AE298C8639E1AC26555FDCA74AD9377BD3B5F4445DE",
-      "source_description": "Samsung Mobile Press official Galaxy Buds4 media gallery."
+      "source_page": "https://www.samsung.com/nl/audio-sound/galaxy-buds/galaxy-buds4-black-sm-r540nzkaeub/",
+      "source_image_url": "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature--nbsp-551013328?$FB_TYPE_K_JPG$",
+      "source_description": "Five official Samsung NL product-page images for the Galaxy Buds4, including earbuds, exploded driver, charging case, finish views and wearing view.",
+      "gallery_image_urls": [
+        "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature--nbsp-551013328?$FB_TYPE_K_JPG$",
+        "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature-dynamic-wide-range-speaker-for-rich--full-audio-551013374?$900_N_JPG$",
+        "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature--nbsp-551013334?$1204_n_JPG$",
+        "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature--nbsp-551013330?$1204_n_JPG$",
+        "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature-deeper-immersion-that-adapts-with-you-551013326?$FB_TYPE_K_JPG$"
+      ],
+      "gallery_image_count": 5,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "samsung-galaxy-s26-ultra",
       "brand": "Samsung",
       "model": "Galaxy S26 Ultra",
-      "source_page": "https://www.samsungmobilepress.com/media-assets/galaxy-s26-ultra?tab=images",
-      "source_image_url": "https://api.samsungmobilepress.com/api/v1/file/9E8CA27DD1D38E527E4F827FA34A17AF3838F3597E244DC94F382D69E40D740AE4CE2C9ADA8976143239B8C85B8827CF8E807B5816053208E06EB80E579B5BA6CE83D2278F564091FB0DA7A4DC526749FA5EB3BA455EB8586E6BB11808FDFCF4F0768CA223EADC49C05ECF719863A86F3A119CB1C980AC0DEB4C75D0976BD15D99EE360733964C93912775E1E176F891",
-      "source_description": "Samsung Mobile Press official Galaxy S26 Ultra media gallery."
+      "source_page": "https://www.samsung.com/nl/business/smartphones/galaxy-s/galaxy-s26-ultra-silver-shadow-512gb-sm-s948bzsgeub/",
+      "source_image_url": "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature-see-the-details-up-close-551154810?$FB_TYPE_A_JPG$",
+      "source_description": "Three Samsung NL product-page images identifying the Galaxy S26 Ultra device and camera system.",
+      "gallery_image_urls": [
+        "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature-see-the-details-up-close-551154810?$FB_TYPE_A_JPG$",
+        "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature-high-resolution-with-ultra-200-mp-551154818?$FB_TYPE_A_JPG$",
+        "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature-clear-and-bright--even-at-night-551154822?$FB_TYPE_A_JPG$"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "samsung-galaxy-tab-s11-ultra",
@@ -78,9 +103,16 @@
       "id": "samsung-galaxy-z-fold8",
       "brand": "Samsung",
       "model": "Galaxy Z Fold8",
-      "source_page": "https://www.samsungmobilepress.com/media-assets/galaxy-z-fold8?tab=images",
-      "source_image_url": "https://api.samsungmobilepress.com/api/v1/file/35E3A712B489F7D29B4A2943F6EDF3473C937F07AD0C11875B43F49CB0182670C8E5139281C235259550597CB682ED92BA83D813A72AD7841DFC3A1E42A1B9AEF4E8F080B4318C249520BDF4A243FF9F381CCA6161C4EED9AE7CFB532D54F6272B83A15FBE013CE6E3FE45686DB74F08D94820270F93F3C3975E5D077B93151957A1DCE0E95B8F3CD5AA42A6E5E20504",
-      "source_description": "Samsung Mobile Press official Galaxy Z Fold8 media gallery."
+      "source_page": "https://www.samsung.com/nl/smartphones/galaxy-z/galaxy-z-fold8-pistachio-256gb-sm-f971bzgbeub/",
+      "source_image_url": "https://images.samsung.com/is/image/samsung/p6pim/nl/feature/167531909/nl-feature-galaxy-z-554337503?$FB_TYPE_A_JPG$",
+      "source_description": "Three official Samsung NL product-page images with alt descriptions identifying Galaxy Z Fold8 views (in-hand, folded/unfolded and multi-device views).",
+      "gallery_image_urls": [
+        "https://images.samsung.com/is/image/samsung/p6pim/nl/feature/167531909/nl-feature-galaxy-z-554337503?$FB_TYPE_A_JPG$",
+        "https://images.samsung.com/is/image/samsung/p6pim/nl/feature/167531915/nl-feature-galaxy-z-554337517?$FB_TYPE_A_JPG$",
+        "https://images.samsung.com/is/image/samsung/p6pim/nl/feature/167531924/nl-feature-galaxy-z-554337533?$FB_TYPE_A_JPG$"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "xiaomi-buds-6",
@@ -110,9 +142,18 @@
       "id": "xiaomi-18-pro",
       "brand": "Xiaomi",
       "model": "Xiaomi 18 Pro",
-      "source_page": "https://www.mi.com/global/product/xiaomi-18-pro/",
-      "source_image_url": "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-18-pro/pc/bg-screen04-v2.jpg",
-      "source_description": "Xiaomi Global official Xiaomi 18 Pro product-family image showing the four actual colour finishes; background will be removed and the multi-device composition retained."
+      "source_page": "https://www.mi.com/global/product/xiaomi-18-pro/specs/",
+      "source_image_url": "https://i02.appmifile.com/502_operator_sg/08/11/2026/870fc532f271fd62835e1e14ecde252a.png",
+      "source_description": "Five Xiaomi-hosted images extracted from the official specification page, labelled white, black, cosmic blue and velvet red product finishes.",
+      "gallery_image_urls": [
+        "https://i02.appmifile.com/502_operator_sg/08/11/2026/870fc532f271fd62835e1e14ecde252a.png",
+        "https://i02.appmifile.com/978_operator_sg/08/11/2026/2d9f82d41c2df3893f94adea7aa1a671.png",
+        "https://i02.appmifile.com/297_operator_sg/08/11/2026/facb2841027eeec41c62ded37f58cec6.png",
+        "https://i02.appmifile.com/974_operator_sg/08/11/2026/3ab2576ae8558c66fd0fa2af6be65982.png",
+        "https://i02.appmifile.com/339_operator_sg/08/11/2026/f5d0287baccc290a644ca41608b08bce.png"
+      ],
+      "gallery_image_count": 5,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "apple-iphone-18-pro",
@@ -120,7 +161,14 @@
       "model": "iPhone 18 Pro",
       "source_page": "https://www.apple.com/iphone-18-pro/",
       "source_image_url": "https://images.apple.com/v/iphone-18-pro/e/images/overview/product-viewer/3d_viewer__hgotqf9hvvee_large.jpg",
-      "source_description": "Official Apple iPhone 18 Pro product-page photography. The product record includes three distinct official views (front/rear product view, burgundy rear detail, and display/Dynamic Island detail); verified in the official Apple page."
+      "source_description": "Three distinct official Apple product-page images for the listed model; exact model-specific product gallery.",
+      "gallery_image_urls": [
+        "https://images.apple.com/v/iphone-18-pro/e/images/overview/product-viewer/3d_viewer__hgotqf9hvvee_large.jpg",
+        "https://images.apple.com/v/iphone-18-pro/e/images/overview/product-viewer/color_burgundy__f95it7a6dnyq_large.jpg",
+        "https://images.apple.com/v/iphone-18-pro/e/images/overview/product-viewer/dynamic_island_startframe__e29ujwo7xcwi_large.jpg"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "apple-ipad-pro-m5",
@@ -182,9 +230,18 @@
       "id": "oneplus-15",
       "brand": "OnePlus",
       "model": "OnePlus 15",
-      "source_page": "https://www.verkkokauppa.com/fi/product/1021028/OnePlus-15-5G-puhelin-512-16-Gt-Infinite-Black",
-      "source_image_url": "https://cdn.verk.net/images/23/2_1021028-5524x5524.jpg",
-      "source_description": "Verkkokauppa high-resolution product photo of OnePlus 15 front and rear on white background."
+      "source_page": "https://www.oneplus.com/global/15",
+      "source_image_url": "https://www.oneplus.com/content/dam/oneplus/2025/product-station/15/spec/OnePlus15-sand-1080x1080.png",
+      "source_description": "Five official OnePlus product-page image assets associated with the OnePlus 15 product page.",
+      "gallery_image_urls": [
+        "https://www.oneplus.com/content/dam/oneplus/2025/product-station/15/spec/OnePlus15-sand-1080x1080.png",
+        "https://www.oneplus.com/content/dam/oneplus/2025/product-station/15/assets/images-kv-phone-b-02-1-92-77135f.png",
+        "https://www.oneplus.com/content/dam/oneplus/2025/product-station/15/assets/images-kv-phone-b-01-1-92-caa18f.png",
+        "https://www.oneplus.com/content/dam/oneplus/2025/product-station/15/assets/images-kv-phone-s-02-1-95-66c25b.png.webp",
+        "https://www.oneplus.com/content/dam/oneplus/2025/product-station/15/assets/images-kv-phone-s-01-1-92-727afc.png"
+      ],
+      "gallery_image_count": 5,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "apple-iphone-18-pro-max",
