@@ -75,14 +75,14 @@ test("all verified manufacturer product gallery images load", async ({ page }) =
   for (const { slug, count } of galleries) {
     await test.step(`verify gallery: ${slug}`, async () => {
       await page.goto(`./products/${slug}/`);
-      const productGallery = page.getByRole("group", { name: /^گالری تصاویر/ });
-      const gallery = productGallery.getByRole("group", { name: "انتخاب تصویر محصول", exact: true });
+      const productGallery = page.getByRole("group", { name: /^گالری تصاویر/ }).first();
+      const gallery = productGallery.getByRole("group", { name: "انتخاب تصویر محصول", exact: true }).first();
       const thumbnails = gallery.getByRole("button", { name: /^نمایش تصویر شماره/ });
 
       // Use the accessible button name rather than coupling this test to the
       // thumbnail's nested image markup. The count is the minimum expected.
-      await expect.poll(() => thumbnails.count(), { timeout: 15_000 }).toBeGreaterThanOrEqual(count);
-      const thumbnailCount = await thumbnails.count();
+      await expect.poll(() => thumbnails.count(), { timeout: 15_000 }).toBe(count);
+      const thumbnailCount = count;
 
       for (let index = 0; index < thumbnailCount; index += 1) {
         // The product detail page also exposes a synchronized thumbnail
