@@ -2433,7 +2433,21 @@ const productRecords: readonly Product[] = [
 ];
 
 
+const productsWithout3dReference = new Set([
+  "canon-eos-90d",
+  "canon-eos-r50",
+  "gopro-hero13-black",
+  "dji-mini-4-pro",
+  "sony-wh-1000xm6",
+  "jbl-charge-6",
+  "apple-macbook-air-15-m4",
+  "asus-rog-zephyrus-g14-2025",
+  "playstation-5-slim-disc-1tb",
+  "tp-link-archer-be550",
+]);
+
 function getIllustrativeModelId(product: Product): string | null {
+  if (productsWithout3dReference.has(product.id)) return null;
   switch (product.category) {
     case "smartphones":
       return /fold/i.test(product.model) ? "generic-foldable-smartphone" : "generic-mobile-phone";
