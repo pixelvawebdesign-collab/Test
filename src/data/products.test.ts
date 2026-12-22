@@ -72,6 +72,7 @@ describe("published NOVA catalog integrity", () => {
       "google-pixel-watch-5",
       "nothing-ear-3",
       "nothing-phone-4a",
+      "oneplus-15",
       "oneplus-buds-pro-3",
       "oneplus-pad-3",
       "oneplus-watch-3",
@@ -83,7 +84,6 @@ describe("published NOVA catalog integrity", () => {
       "xiaomi-18-pro",
       "xiaomi-buds-6",
       "xiaomi-watch-5",
-      "oneplus-15",
     ]);
   });
 
