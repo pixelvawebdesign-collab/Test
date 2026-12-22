@@ -20,6 +20,14 @@ const brands = [
   { name: "OnePlus", slug: "oneplus" },
   { name: "Nothing", slug: "nothing" },
   { name: "CMF", slug: "cmf" },
+  { name: "Canon", slug: "canon" },
+  { name: "GoPro", slug: "gopro" },
+  { name: "DJI", slug: "dji" },
+  { name: "Sony", slug: "sony" },
+  { name: "JBL", slug: "jbl" },
+  { name: "ASUS", slug: "asus" },
+  { name: "PlayStation", slug: "playstation" },
+  { name: "TP-Link", slug: "tp-link" },
 ];
 
 const featuredProducts = [
