@@ -12,6 +12,8 @@ import { MagneticLink } from "@/components/motion/magnetic-link";
 import { ScrollParallax } from "@/components/motion/scroll-parallax";
 import styles from "./page.module.css";
 
+const currentYear = new Date().getFullYear();
+
 const brands = [
   { name: "Apple", slug: "apple" },
   { name: "Samsung", slug: "samsung" },
@@ -81,7 +83,7 @@ export default function Home() {
 
       <MotionSection className={styles.hero} aria-labelledby="hero-title" reveal={false}>
         <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>CURATED TECHNOLOGY · 2026</p>
+          <p className={styles.eyebrow}>{`CURATED TECHNOLOGY · ${currentYear}`}</p>
           <h1 id="hero-title">
             فناوری،<br />
             <span>با نگاه تازه.</span>
@@ -220,7 +222,7 @@ export default function Home() {
           <Link href="/privacy">حریم خصوصی</Link>
           <Link href="/terms">شرایط استفاده</Link>
         </nav>
-        <span className={styles.footerMeta}>INDEPENDENT DIGITAL STORE · 2026</span>
+        <span className={styles.footerMeta}>{`INDEPENDENT DIGITAL STORE · ${currentYear}`}</span>
       </footer>
     </main>
   );
