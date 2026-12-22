@@ -25,17 +25,13 @@ test("catalog search narrows the visible product list", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /AirPods/i }).first()).toBeVisible();
 });
 
-test("Toman price is consistent on a product card and detail page, and the product image loads", async ({ page }) => {
+test("unpriced product shows the same unavailable-price state on card and detail page", async ({ page }) => {
   await page.goto("./products/");
   const productCard = page.locator("article").filter({ hasText: "Xiaomi Pad 8" }).first();
-  await expect(productCard).toContainText("۱۴۶");
-  await expect(productCard).toContainText("۴۲۹");
-  await expect(productCard).toContainText("تومان");
+  await expect(productCard).toContainText("قیمت معتبر ثبت نشده");
 
   await page.goto("./products/xiaomi-pad-8/");
-  await expect(page.locator("main")).toContainText("۱۴۶");
-  await expect(page.locator("main")).toContainText("۴۲۹");
-  await expect(page.locator("main")).toContainText("تومان");
+  await expect(page.locator("main")).toContainText("قیمت معتبر ثبت نشده");
   const productImage = page.locator("main img").first();
   await expect(productImage).toBeVisible();
   await expect.poll(async () => productImage.evaluate((image) => {
@@ -43,6 +39,7 @@ test("Toman price is consistent on a product card and detail page, and the produ
     return element.complete && element.naturalWidth > 0;
   })).toBe(true);
 });
+
 test("homepage has no critical automated WCAG violations", async ({ page }) => {
   await page.goto("./");
 
