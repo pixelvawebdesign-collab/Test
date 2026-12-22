@@ -27,9 +27,9 @@ export function getProductPriceAmount(product: PricedProduct): number | null {
     !Number.isSafeInteger(pricing.amountToman) ||
     pricing.amountToman <= 0 ||
     !pricing.researchedAt ||
-    !/^\\d{4}-\\d{2}-\\d{2}$/.test(pricing.researchedAt) ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(pricing.researchedAt) ||
     !pricing.sourceUrls.length ||
-    pricing.sourceUrls.some((url) => !/^https?:\\/\\//i.test(url)) ||
+    pricing.sourceUrls.some((url) => !/^https?:\/\//i.test(url)) ||
     !pricing.configuration?.trim() ||
     pricing.condition === "unknown" ||
     pricing.confidence === "unverified"
