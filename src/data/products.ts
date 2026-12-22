@@ -45,20 +45,50 @@ const productRecords: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: "/images/products/apple-iphone-18-pro.png",
-    gallery: ["/images/products/apple-iphone-18-pro.png"],
-    imageKind: "brand-product-cutout",
+    image: "https://images.apple.com/v/iphone-18-pro/e/images/overview/product-viewer/3d_viewer__hgotqf9hvvee_large.jpg",
+    gallery: [
+      "https://images.apple.com/v/iphone-18-pro/e/images/overview/product-viewer/3d_viewer__hgotqf9hvvee_large.jpg",
+      "https://images.apple.com/v/iphone-18-pro/e/images/overview/product-viewer/color_burgundy__f95it7a6dnyq_large.jpg",
+      "https://images.apple.com/v/iphone-18-pro/e/images/overview/product-viewer/dynamic_island_startframe__e29ujwo7xcwi_large.jpg",
+    ],
+    imageKind: "brand-official-product-photo",
     imageSource: {
-      label: "Apple iPhone 18 Pro — product image",
-      url: "https://www.apple.com/newsroom/images/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/article/Apple-iPhone-18-Pro-2up-260909_inline.jpg.large.jpg",
-      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
-      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
+      label: "Apple iPhone 18 Pro — official product photography",
+      url: "https://images.apple.com/v/iphone-18-pro/e/images/overview/product-viewer/3d_viewer__hgotqf9hvvee_large.jpg",
+      license: "Official Apple product-page photography. The project owner's reuse permission is recorded in docs/product-image-sources.json; source-specific terms still apply.",
+      dimensions: "Original JPEG dimensions served by Apple's official image CDN; three distinct product-page views.",
     },
+    imageMetadata: [
+      {
+        url: "https://images.apple.com/v/iphone-18-pro/e/images/overview/product-viewer/3d_viewer__hgotqf9hvvee_large.jpg",
+        alt: "Apple iPhone 18 Pro in burgundy, front and rear product view",
+        sourceUrl: "https://www.apple.com/iphone-18-pro/",
+        sourceName: "Apple — iPhone 18 Pro product page",
+        license: "Project owner-confirmed official Apple media reuse permission",
+        verified: true,
+      },
+      {
+        url: "https://images.apple.com/v/iphone-18-pro/e/images/overview/product-viewer/color_burgundy__f95it7a6dnyq_large.jpg",
+        alt: "Apple iPhone 18 Pro burgundy rear camera and body detail",
+        sourceUrl: "https://www.apple.com/iphone-18-pro/",
+        sourceName: "Apple — iPhone 18 Pro product page",
+        license: "Project owner-confirmed official Apple media reuse permission",
+        verified: true,
+      },
+      {
+        url: "https://images.apple.com/v/iphone-18-pro/e/images/overview/product-viewer/dynamic_island_startframe__e29ujwo7xcwi_large.jpg",
+        alt: "Apple iPhone 18 Pro front display and Dynamic Island detail",
+        sourceUrl: "https://www.apple.com/iphone-18-pro/",
+        sourceName: "Apple — iPhone 18 Pro product page",
+        license: "Project owner-confirmed official Apple media reuse permission",
+        verified: true,
+      },
+    ],
     model3d: null,
     source: {
       label: "Apple Newsroom — iPhone 18 Pro",
       url: "https://www.apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/",
-      checkedAt: "2026-12-15",
+      checkedAt: "2026-12-22",
     },
     seo: {
       title: "Apple iPhone 18 Pro",
@@ -1052,7 +1082,8 @@ export const products: readonly Product[] = publishableProductRecords.map((produ
     ...product,
     pricing: product.pricing ?? unverifiedPricing,
     imageMetadata:
-      product.image && product.imageSource
+      product.imageMetadata ??
+      (product.image && product.imageSource
         ? [
             {
               url: product.image,
@@ -1063,11 +1094,15 @@ export const products: readonly Product[] = publishableProductRecords.map((produ
               verified: false,
             },
           ]
-        : [],
+        : []),
     research: {
       manufacturerUrl: null,
       specificationSources: product.source.url ? [product.source.url] : [],
-      imageSources: product.imageSource?.url ? [product.imageSource.url] : [],
+      imageSources: product.imageMetadata?.length
+        ? product.imageMetadata.map((image) => image.url)
+        : product.imageSource?.url
+          ? [product.imageSource.url]
+          : [],
       pricingSources: product.pricing?.sourceUrls ?? [],
       researchedAt: product.pricing?.researchedAt ?? product.source.checkedAt,
       verificationStatus:
