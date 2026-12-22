@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedOn": "2026-12-19",
+  "generatedOn": "2026-12-22",
   "output": {
     "directory": "public/images/products",
     "format": "PNG",
@@ -118,9 +118,9 @@
       "id": "apple-iphone-18-pro",
       "brand": "Apple",
       "model": "iPhone 18 Pro",
-      "source_page": "https://www.apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/",
-      "source_image_url": "https://www.apple.com/newsroom/images/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/article/Apple-iPhone-18-Pro-2up-260909_inline.jpg.large.jpg",
-      "source_description": "Apple Newsroom official iPhone 18 Pro and Pro Max product pair."
+      "source_page": "https://www.apple.com/iphone-18-pro/",
+      "source_image_url": "https://images.apple.com/v/iphone-18-pro/e/images/overview/product-viewer/3d_viewer__hgotqf9hvvee_large.jpg",
+      "source_description": "Official Apple iPhone 18 Pro product-page photography. The product record includes three distinct official views (front/rear product view, burgundy rear detail, and display/Dynamic Island detail); verified in the official Apple page."
     },
     {
       "id": "apple-ipad-pro-m5",
