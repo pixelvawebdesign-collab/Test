@@ -11,6 +11,17 @@ if (!product) {
 }
 
 describe("ProductMediaGallery", () => {
+  it("does not display unverified candidate images as product photography", () => {
+    const unverified = products.find((item) => item.id === "xiaomi-pad-8");
+    if (!unverified) throw new Error("Missing Xiaomi Pad 8 product fixture.");
+
+    render(<ProductMediaGallery product={unverified} />);
+
+    expect(screen.queryByRole("button", { name: /نمایش تصویر شماره/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /بزرگ‌نمایی تصویر/ })).not.toBeInTheDocument();
+    expect(screen.getByText("عکس دقیق این مدل هنوز تأیید نشده است")).toBeInTheDocument();
+  });
+
   it("navigates thumbnails with ArrowRight and ArrowLeft", async () => {
     const user = userEvent.setup();
     render(<ProductMediaGallery product={product} />);
@@ -28,7 +39,7 @@ describe("ProductMediaGallery", () => {
     );
 
     await user.keyboard("{ArrowRight}");
-    expect(screen.getByRole("button", { name: "نمایش تصویر شماره 5" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "نمایش تصویر شماره 3" })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
@@ -45,7 +56,7 @@ describe("ProductMediaGallery", () => {
     render(<ProductMediaGallery product={product} />);
 
     await user.keyboard("{End}");
-    expect(screen.getByRole("button", { name: "نمایش تصویر شماره 3" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "نمایش تصویر شماره 5" })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
@@ -69,7 +80,7 @@ describe("ProductMediaGallery", () => {
     );
 
     await user.keyboard("{ArrowLeft}");
-    expect(screen.getByRole("button", { name: "نمایش تصویر شماره 3" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "نمایش تصویر شماره 5" })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
