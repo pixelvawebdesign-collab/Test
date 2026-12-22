@@ -83,7 +83,7 @@ Chromatic publishing is optional and requires a user-created project plus the `C
 ## Publication limitations that must remain visible
 
 - This build is frontend-only. It does not accept or process real orders, payments, contact messages or newsletter subscriptions.
-- Iranian Toman prices are shown only when the exact configuration has a dated, traceable Iranian-market source. One configuration (Xiaomi Pad 8 8/256 GB) currently has a sourced market estimate; other public products remain unpriced. Availability remains unknown and no stock claims are fabricated.
+- Iranian Toman prices are shown only when exact-configuration Iranian listings are comparable and current. No public product currently has a validated numeric price; the Xiaomi Pad 8 8/256 GB price was withheld because current seller evidence conflicts. Availability remains unknown and no stock claims are fabricated.
 - Most published product records still need a manual, per-file audit of exact model, finish, image integrity and reuse terms. Their research status is deliberately `partially-verified`; the three-image iPhone 18 Pro gallery is sourced from the official Apple product page and separately recorded.
 - The 3D scene layer is abstract decoration. Exact product GLB/GLTF files remain opt-in and require a verified source plus explicit redistribution rights before a product viewer is enabled.
 - Product media uses `public/images/products/` for the existing local assets and direct official Apple CDN URLs for the three-image iPhone 18 Pro gallery. The duplicate local iPhone 18 Pro PNG was deleted; the Pro Max local asset remains assigned to that model only.
