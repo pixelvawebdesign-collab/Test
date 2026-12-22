@@ -57,11 +57,16 @@ describe("published NOVA catalog integrity", () => {
     }
   });
 
-  it("publishes only one price with an exact configuration and traceable Iranian source", () => {
+  it("does not publish a market price when Iranian seller evidence conflicts", () => {
     const priced = products.filter((product) => getProductPriceAmount(product) !== null);
-    expect(priced.map((product) => product.id)).toEqual(["xiaomi-pad-8"]);
-    expect(priced[0].pricing?.amountToman).toBe(146_429_000);
-    expect(priced[0].pricing?.configuration).toBe("8 GB RAM / 256 GB storage");
-    expect(priced[0].pricing?.researchedAt).toBe("2026-12-22");
+    const pad8 = products.find((product) => product.id === "xiaomi-pad-8");
+
+    expect(priced).toEqual([]);
+    expect(pad8?.pricing?.amountToman).toBeNull();
+    expect(pad8?.pricing?.configuration).toBe("8 GB RAM / 256 GB storage");
+    expect(pad8?.pricing?.condition).toBe("unknown");
+    expect(pad8?.pricing?.confidence).toBe("unverified");
+    expect(pad8?.pricing?.researchedAt).toBe("2026-12-22");
+    expect(pad8?.pricing?.sourceUrls.length).toBeGreaterThanOrEqual(3);
   });
 });
