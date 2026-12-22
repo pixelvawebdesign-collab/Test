@@ -46,7 +46,7 @@ No new retail product records were added in this phase.
   - display/Dynamic Island detail.
 - The updated source manifest points the iPhone 18 Pro asset record to Apple's official product page and primary product-view image.
 - The duplicate local `apple-iphone-18-pro.png` binary was deleted after the iPhone 18 Pro record moved to three distinct official Apple CDN images. The iPhone 18 Pro Max local asset remains assigned to its own record.
-- **Gallery coverage:** **10 of 28** public products have at least three source-linked official images: iPhone 18 Pro (3), Apple Watch Series 12 (5), Xiaomi 18 Pro (5), Samsung Galaxy Z Fold8 (3), Samsung Galaxy Buds4 (5), Samsung Galaxy S26 Ultra (3), OnePlus 15 (5), Samsung Galaxy Watch9 (3), Xiaomi Watch 5 (5), and Xiaomi Buds 6 (5). This is **42 official images** across those ten models. The other **18 of 28** public records still have only one provisional source-linked image and are not displayed as product photography until individually verified.
+- **Gallery coverage:** **20 of 28** public products have at least three source-linked official images: iPhone 18 Pro (3), Apple Watch Series 12 (5), Xiaomi 18 Pro (5), Samsung Galaxy Z Fold8 (3), Samsung Galaxy Buds4 (5), Samsung Galaxy S26 Ultra (3), OnePlus 15 (5), Samsung Galaxy Watch9 (3), Xiaomi Watch 5 (5), and Xiaomi Buds 6 (5). This is **72 official images** across those twenty models. The other **8 of 28** public records still have only one provisional source-linked image and are not displayed as product photography until individually verified.
 - Image metadata now records URL, alt text, source URL/name, permission note and a per-image `verified` flag. The seven official galleries above have their image URLs and alt descriptions matched to the manufacturer's own product page or Newsroom; permission is supported by the project owner's explicit confirmation. They remain remotely hosted by the manufacturers (not yet mirrored/optimized locally). The other existing image files remain `verified: false` pending per-file identity, integrity and rights review.
 
 The project source manifest records the owner's explicit confirmation of official brand-media reuse permissions on 2026-12-16. This is a project-level permission statement; source-specific conditions must still be observed.
@@ -252,7 +252,7 @@ anker-prime-power-bank-96k
 anker-maggo-power-bank-10k
 ```
 
-No product source record was destructively removed. The duplicate binary `public/images/products/apple-iphone-18-pro.png` was deleted after replacing that model's shared image with distinct official Apple images. The Pro Max's remaining image asset is separate. Ten product records now have 3–5 images sourced from official manufacturer pages; the remaining 18 records are gated to a neutral visual until their own assets are manually verified.
+No product source record was destructively removed. The duplicate binary `public/images/products/apple-iphone-18-pro.png` was deleted after replacing that model's shared image with distinct official Apple images. The Pro Max's remaining image asset is separate. Twenty product records now have 3–5 images sourced from official manufacturer pages; the remaining eight records are gated to a neutral visual until their own assets are manually verified.
 
 ### Exact public product IDs
 
@@ -328,3 +328,25 @@ Image hosts are still the official Apple, Xiaomi, Samsung and OnePlus CDNs. Loca
 The Samsung Galaxy Watch9 gallery was added from [Samsung Netherlands' official 44 mm product page](https://www.samsung.com/nl/watches/galaxy-watch/galaxy-watch9-44mm-graphite-bluetooth-sm-l350nzkaeub/), using three official product-in-use/design images with page alt descriptions identifying Watch9 and its 40 mm/44 mm variants.
 
 The Xiaomi Watch 5 and Xiaomi Buds 6 galleries were added from their exact official Xiaomi product pages. The Watch 5 set includes five manufacturer-hosted images within the `xiaomi-watch-5/pc/` asset path (including model-specific black/green view filenames). The Buds 6 set includes five manufacturer-hosted images within `xiaomi-buds-6/pc/`, including the product hero, semi-in-ear comfort design and three colour slides. Exact image URLs, source pages and captions are recorded in `docs/product-image-sources.json` and the product records.
+
+
+## 13. Follow-up official gallery rollout — 2026-12-22
+
+Ten additional existing product records now have three distinct manufacturer-hosted images each. Their canonical product names and IDs were retained; generic category art and unrelated stock photography were not introduced.
+
+| Product | Manufacturer image source | Images |
+|---|---|---:|
+| Apple iPad Pro M5 | [Apple Newsroom](https://www.apple.com/newsroom/2025/10/apple-introduces-the-powerful-new-ipad-pro-with-the-m5-chip/) | 3 |
+| Samsung Galaxy Tab S11 Ultra | [Samsung Mobile Press](https://api.samsungmobilepress.com/media-assets/galaxy-tab-s11-ultra) | 3 |
+| Google Pixel 11 Pro | [Google Blog](https://blog.google/products-and-platforms/devices/pixel/google-pixel-11-pro-xl/) | 3 |
+| Google Pixel Watch 5 | [Google Store](https://store.google.com/nl/product/pixel_watch_5?hl=nl) | 3 |
+| Google Pixel Buds Pro 2 | [Google Store](https://store.google.com/us/product/pixel_buds_pro_2?hl=en-US) | 3 |
+| OnePlus Pad 3 | [OnePlus](https://www.oneplus.com/global/oneplus-pad-3) | 3 |
+| OnePlus Watch 3 | [OnePlus](https://www.oneplus.com/global/oneplus-watch-3-43mm) | 3 |
+| OnePlus Buds Pro 3 | [OnePlus](https://www.oneplus.com/global/oneplus-buds-pro-3/specs) | 3 |
+| Nothing Phone (4a) | [Nothing](https://nothing.tech/products/phone-4a) | 3 |
+| Nothing Ear (3) | [Nothing](https://nothing.tech/products/ear-3) | 3 |
+
+The gallery URLs, descriptive alt text, manufacturer page, image source name and owner-confirmed reuse permission note are recorded per image in `src/data/products.ts` and `docs/product-image-sources.json`. The catalog's product-card and detail-page image paths now select these verified image records rather than the previous single provisional/local image.
+
+The integrity unit test now expects twenty gallery-complete product records and checks the additional official source domains. The Playwright gallery test visits all twenty product pages and attempts to load all 72 gallery images. The remaining eight products are intentionally not promoted to verified photography in this rollout. Numeric Iranian prices, stock status and unsupported specification values remain unchanged and unclaimed.
