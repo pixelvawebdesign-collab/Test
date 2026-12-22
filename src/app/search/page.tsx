@@ -11,6 +11,16 @@ import styles from "./page.module.css";
 
 const RECENT_SEARCH_KEY = "nova-search-history-v1";
 const RECENT_SEARCH_EVENT = "nova-search-history-change";
+
+function normalizeSearchText(value: string) {
+  return value
+    .normalize("NFKC")
+    .replace(/[يى]/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/\\s+/g, " ")
+    .trim()
+    .toLocaleLowerCase("fa-IR");
+}
 let recentSearchMemorySnapshot = "[]";
 
 function subscribeToRecentSearches(callback: () => void) {
@@ -91,18 +101,18 @@ export default function SearchPage() {
   );
   const recentQueries = useMemo(() => parseRecentSearches(recentSearchSnapshot), [recentSearchSnapshot]);
 
-  const normalizedQuery = query.trim().toLocaleLowerCase();
+  const normalizedQuery = normalizeSearchText(query);
 
   const results = useMemo(() => {
     return products.filter((product) => {
-      const searchable = [
+      const searchable = normalizeSearchText([
         product.name,
         product.model,
         product.brand,
         product.summary,
         categoryLabels[product.category],
         ...product.specifications.map((spec) => `${spec.label} ${spec.value}`),
-      ].join(" ").toLocaleLowerCase();
+      ].join(" "));
 
       return (
         (!normalizedQuery || searchable.includes(normalizedQuery)) &&
@@ -117,7 +127,7 @@ export default function SearchPage() {
 
     const productSuggestions = products
       .filter((product) =>
-        `${product.name} ${product.brand} ${product.model}`.toLocaleLowerCase().includes(normalizedQuery),
+        normalizeSearchText(`${product.name} ${product.brand} ${product.model}`).includes(normalizedQuery),
       )
       .slice(0, 5)
       .map((product) => ({
@@ -128,7 +138,7 @@ export default function SearchPage() {
       }));
 
     const brandSuggestions = Object.entries(brandLabels)
-      .filter(([, label]) => label.toLocaleLowerCase().includes(normalizedQuery))
+      .filter(([, label]) => normalizeSearchText(label).includes(normalizedQuery))
       .map(([value, label]) => ({
         id: `brand-${value}`,
         kind: "brand" as const,
