@@ -7,7 +7,7 @@ import { getProductPriceAmount } from "@/lib/product-pricing";
 
 describe("published NOVA catalog integrity", () => {
   it("publishes only named products with a product image and source record", () => {
-    expect(products.length).toBe(28);
+    expect(products.length).toBe(38);
     expect(products.every((product) => product.brand !== "Generic")).toBe(true);
     expect(
       products.every(
@@ -65,17 +65,27 @@ describe("published NOVA catalog integrity", () => {
 
     expect(ready.map((product) => product.id).sort()).toEqual([
       "apple-ipad-pro-m5",
+      "apple-macbook-air-15-m4",
       "apple-iphone-18-pro",
       "apple-watch-series-12",
+      "canon-eos-90d",
+      "canon-eos-r50",
+      "dji-mini-4-pro",
+      "gopro-hero13-black",
       "google-pixel-11-pro",
       "google-pixel-buds-pro-2",
       "google-pixel-watch-5",
       "nothing-ear-3",
       "nothing-phone-4a",
+      "playstation-5-slim-disc-1tb",
       "oneplus-15",
       "oneplus-buds-pro-3",
       "oneplus-pad-3",
       "oneplus-watch-3",
+      "sony-wh-1000xm6",
+      "jbl-charge-6",
+      "asus-rog-zephyrus-g14-2025",
+      "tp-link-archer-be550",
       "samsung-galaxy-buds4",
       "samsung-galaxy-s26-ultra",
       "samsung-galaxy-tab-s11-ultra",
@@ -90,6 +100,15 @@ describe("published NOVA catalog integrity", () => {
   it("keeps every image marked verified tied to an official manufacturer's domain", () => {
     const officialHosts = [
       "apple.com",
+      "canon.com",
+      "gopro.com",
+      "dji.com",
+      "sony.com",
+      "sony-asia.com",
+      "jbl.com",
+      "asus.com",
+      "playstation.com",
+      "tp-link.com",
       "samsung.com",
       "mi.com",
       "xiaomi.com",
