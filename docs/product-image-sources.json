@@ -14,9 +14,15 @@
       "id": "apple-airpods-5",
       "brand": "Apple",
       "model": "AirPods 5",
-      "source_page": "https://www.apple.com/newsroom/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/",
-      "source_image_url": "https://www.apple.com/newsroom/images/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/article/Apple-AirPods-5_inline.jpg.large.jpg",
-      "source_description": "Apple Newsroom single-product photo; AirPods 5 on white background."
+      "source_page": "https://www.apple.com/newsroom/2026/09/apple-introduces-airpods-5-with-best-in-class-open-ear-active-noise-cancellation/",
+      "source_image_url": "https://www.apple.com/newsroom/images/2026/09/apple-introduces-airpods-5-with-best-in-class-open-ear-active-noise-cancellation/article/Apple-AirPods-5-hero-260909_big.jpg.large.jpg",
+      "source_description": "Apple Newsroom — AirPods 5; linked, not visually reviewed.",
+      "gallery_image_urls": [
+        "https://www.apple.com/newsroom/images/2026/09/apple-introduces-airpods-5-with-best-in-class-open-ear-active-noise-cancellation/article/Apple-AirPods-5-hero-260909_big.jpg.large.jpg",
+        "https://www.apple.com/newsroom/images/2026/09/apple-introduces-airpods-5-with-best-in-class-open-ear-active-noise-cancellation/article/Apple-AirPods-5-Wireless-Charging-Case-260909_inline.jpg.large.jpg"
+      ],
+      "gallery_image_count": 2,
+      "checked_at": "2026-12-23"
     },
     {
       "id": "apple-watch-series-12",
@@ -337,15 +343,28 @@
       "model": "iPhone 18 Pro Max",
       "source_page": "https://www.apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/",
       "source_image_url": "https://www.apple.com/newsroom/images/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/article/Apple-iPhone-18-Pro-2up-260909_inline.jpg.large.jpg",
-      "source_description": "Apple Newsroom official iPhone 18 Pro and Pro Max product pair."
+      "source_description": "Apple Newsroom — iPhone 18 Pro and iPhone 18 Pro Max; linked, not visually reviewed.",
+      "gallery_image_urls": [
+        "https://www.apple.com/newsroom/images/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/article/Apple-iPhone-18-Pro-2up-260909_inline.jpg.large.jpg",
+        "https://www.apple.com/newsroom/images/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/article/Apple-iPhone-18-Pro-color-lineup-260909_big.jpg.large.jpg"
+      ],
+      "gallery_image_count": 2,
+      "checked_at": "2026-12-23"
     },
     {
       "id": "apple-iphone-11-pro-max",
       "brand": "Apple",
       "model": "iPhone 11 Pro Max",
-      "source_page": "https://www.zoomit.ir/product/apple-iphone-11-pro-max/",
-      "source_image_url": "https://image.similarpng.com/file/similarpng/very-thumbnail/2021/08/IPhone-11-pro-Max-SG-2-on-transparent-background-PNG.png",
-      "source_description": "Transparent product image already referenced by the iPhone catalog."
+      "source_page": "https://www.apple.com/newsroom/2019/09/iphone-11-pro-and-iphone-11-pro-max-the-most-powerful-and-advanced-smartphones/",
+      "source_image_url": "https://www.apple.com/newsroom/images/product/iphone/lifestyle/Apple_iPhone-11-Pro_Most-Powerful-Advanced_091019_big.jpg.large.jpg",
+      "source_description": "Apple Newsroom — iPhone 11 Pro and iPhone 11 Pro Max; linked, not visually reviewed.",
+      "gallery_image_urls": [
+        "https://www.apple.com/newsroom/images/product/iphone/lifestyle/Apple_iPhone-11-Pro_Most-Powerful-Advanced_091019_big.jpg.large.jpg",
+        "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iPhone-11-Pro_Colors_091019_big.jpg.large.jpg",
+        "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iPhone-11-Pro_Matte-Glass-Back_091019_big.jpg.large.jpg"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-23"
     },
     {
       "id": "nothing-phone-3",
@@ -374,9 +393,14 @@
       "id": "apple-pencil-pro",
       "brand": "Apple",
       "model": "Apple Pencil Pro",
-      "source_page": "https://www.visaovip.com/prod/acessorios/apple-pencil-pro-mx2d3ama-branco/46972/",
-      "source_image_url": "https://cdn.visaovip.com/img/prod/apple-pencil-pro-mx2d3ama-branco/46972/663641.jpg",
-      "source_description": "Apple Pencil Pro white product image on a clean white background."
+      "source_page": "https://www.apple.com/newsroom/2024/05/apple-unveils-stunning-new-ipad-pro-with-m4-chip-and-apple-pencil-pro/",
+      "source_image_url": "https://www.apple.com/newsroom/images/2024/05/apple-unveils-stunning-new-ipad-pro-with-m4-chip-and-apple-pencil-pro/article/Apple-iPad-Pro-Apple-Pencil-Pro-240507_big.jpg.large.jpg",
+      "source_description": "Apple Newsroom — iPad Pro M4 and Apple Pencil Pro; linked, not visually reviewed.",
+      "gallery_image_urls": [
+        "https://www.apple.com/newsroom/images/2024/05/apple-unveils-stunning-new-ipad-pro-with-m4-chip-and-apple-pencil-pro/article/Apple-iPad-Pro-Apple-Pencil-Pro-240507_big.jpg.large.jpg"
+      ],
+      "gallery_image_count": 1,
+      "checked_at": "2026-12-23"
     },
     {
       "id": "oneplus-pad-3-keyboard",
