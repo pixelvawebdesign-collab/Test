@@ -24,7 +24,9 @@ type Props = {
 };
 
 export function generateStaticParams() {
-  return Object.keys(categorySlugs).map((category) => ({ category }));
+  return Object.entries(categorySlugs)
+    .filter(([, key]) => products.some((product) => product.category === key))
+    .map(([category]) => ({ category }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
