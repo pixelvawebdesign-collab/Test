@@ -5,6 +5,7 @@ import { getProductBySlug, products, categoryLabels } from "@/data/products";
 import { ProductViewer3D } from "@/components/three/ProductViewer3D";
 import { ProductMediaGallery } from "@/components/product/product-media-gallery";
 import { ProductActions } from "@/components/store/product-actions";
+import { formatProductPrice, getProductPriceAmount } from "@/lib/product-pricing";
 import { ProductRecommendations } from "@/components/product/product-recommendations";
 import styles from "./page.module.css";
 
@@ -47,6 +48,8 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
     notFound();
   }
 
+  const hasVerifiedPhotos = (product.imageMetadata ?? []).some((image) => image.verified);
+
   return (
     <main className={styles.page}>
       <header className={styles.header}>
@@ -84,7 +87,9 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
             </section>
           ) : (
             <p className={styles.mediaNotice}>
-              تصویر واقعی محصول در گالری نمایش داده می‌شود؛ مدل سه‌بعدی دقیق هنوز ثبت نشده است.
+              {hasVerifiedPhotos
+                ? "گالری عکس‌های رسمی این مدل با منبع سازنده ثبت شده است."
+                : "عکس دقیق این مدل هنوز از نظر هویت، فایل و مجوز بازنشر تأیید نشده است."}
             </p>
           )}
         </div>
@@ -96,7 +101,10 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
 
           <div className={styles.notice}>
             <span>قیمت</span>
-            <strong>در انتظار ثبت قیمت معتبر</strong>
+            <strong>{formatProductPrice(product)}</strong>
+            {getProductPriceAmount(product) !== null && product.pricing?.configuration ? (
+              <span>پیکربندی قیمت‌گذاری‌شده: {product.pricing.configuration}</span>
+            ) : null}
           </div>
           <div className={styles.notice}>
             <span>وضعیت موجودی</span>
@@ -147,7 +155,7 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
           </a>
           {product.imageSource ? (
             <a className={styles.source} href={product.imageSource.url} target="_blank" rel="noreferrer">
-              مشاهده منبع تصویر و مجوز <span aria-hidden="true">↗</span>
+              {hasVerifiedPhotos ? "مشاهده منبع عکس رسمی و مجوز" : "مشاهده منبع نامزد تصویر (در انتظار تأیید)"} <span aria-hidden="true">↗</span>
             </a>
           ) : null}
           <ProductActions product={product} />
@@ -169,7 +177,7 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
               ? "این مدل برای نمایش تعاملی فرم کلی دسته‌بندی است؛ ابعاد، دکمه‌ها، دوربین‌ها، متریال و جزئیات اختصاصی دستگاه را بازسازی نمی‌کند."
               : product.model3d
                 ? "این مدل بر اساس منبع و مجوز ثبت‌شده در کاتالوگ بارگذاری می‌شود."
-                : "تا زمان ثبت مدل دقیق و مجوز معتبر، فقط تصویر واقعی محصول نمایش داده می‌شود."}
+                : "تا زمان تأیید عکس یا مدل سه‌بعدی دقیق، این محصول بدون تصویر اختصاصی نمایش داده می‌شود."}
           </p>
           {product.model3d ? (
             <p>

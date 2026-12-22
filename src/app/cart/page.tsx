@@ -7,6 +7,7 @@ import type { Product } from "@/types/product";
 import type { CartEntry } from "@/components/store/store-provider";
 import { useStore } from "@/components/store/store-provider";
 import { ProductVisual } from "@/components/product/product-visual";
+import { formatProductPrice, formatToman, getProductPriceAmount } from "@/lib/product-pricing";
 import styles from "./page.module.css";
 
 export default function CartPage() {
@@ -26,6 +27,10 @@ export default function CartPage() {
   );
 
   const totalQuantity = items.reduce((total, item) => total + item.entry.quantity, 0);
+  const subtotalToman =
+    items.length > 0 && items.every(({ product }) => getProductPriceAmount(product) !== null)
+      ? items.reduce((total, { entry, product }) => total + (getProductPriceAmount(product) ?? 0) * entry.quantity, 0)
+      : null;
 
   return (
     <main className={styles.page}>
@@ -94,7 +99,7 @@ export default function CartPage() {
                     </button>
                   </div>
                 </div>
-                <div className={styles.price}>قیمت ثبت نشده</div>
+                <div className={styles.price}>{formatProductPrice(product)}</div>
               </article>
             ))}
           </div>
@@ -108,11 +113,11 @@ export default function CartPage() {
             </div>
             <div className={styles.summaryRow}>
               <span>جمع جزء</span>
-              <strong>قابل محاسبه نیست</strong>
+              <strong>{formatToman(subtotalToman) ?? "قابل محاسبه نیست"}</strong>
             </div>
             <div className={styles.summaryTotal}>
               <span>مبلغ نهایی</span>
-              <strong>پس از درج قیمت معتبر</strong>
+              <strong>{formatToman(subtotalToman) ?? "پس از درج قیمت معتبر"}</strong>
             </div>
             <button
               className={styles.checkout}

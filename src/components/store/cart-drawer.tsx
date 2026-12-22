@@ -7,6 +7,7 @@ import type { Product } from "@/types/product";
 import type { CartEntry } from "@/components/store/store-provider";
 import { useStore } from "@/components/store/store-provider";
 import styles from "./cart-drawer.module.css";
+import { formatProductPrice, formatToman, getProductPriceAmount } from "@/lib/product-pricing";
 
 export function CartDrawer() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -24,6 +25,10 @@ export function CartDrawer() {
     [cart],
   );
   const totalQuantity = items.reduce((total, item) => total + item.entry.quantity, 0);
+  const subtotalToman =
+    items.length > 0 && items.every(({ product }) => getProductPriceAmount(product) !== null)
+      ? items.reduce((total, { entry, product }) => total + (getProductPriceAmount(product) ?? 0) * entry.quantity, 0)
+      : null;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -91,7 +96,7 @@ export function CartDrawer() {
                     {entry.variantId ? (
                       <span>{product.variants.find((variant) => variant.id === entry.variantId)?.value ?? "پیکربندی انتخاب‌شده"}</span>
                     ) : null}
-                    <span>قیمت ثبت نشده</span>
+                    <span>{formatProductPrice(product)}</span>
                   </div>
                   <div className={styles.itemActions}>
                     <div className={styles.quantity} aria-label={`تعداد ${product.name}`}>
@@ -134,7 +139,7 @@ export function CartDrawer() {
               <>
                 <div>
                   <span>مبلغ سبد</span>
-                  <strong>در انتظار قیمت معتبر</strong>
+                  <strong>{formatToman(subtotalToman) ?? "در انتظار قیمت معتبر"}</strong>
                 </div>
                 <p>این سبد نمایشی است؛ پرداخت یا ثبت سفارش واقعی انجام نمی‌شود.</p>
                 <Link href="/cart" onClick={closeDrawer}>مشاهده سبد کامل <span aria-hidden="true">↗</span></Link>

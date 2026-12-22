@@ -14,7 +14,15 @@ const brandSlugs: Record<string, ProductBrand> = {
   oneplus: "OnePlus",
   nothing: "Nothing",
   cmf: "CMF",
-  generic: "Generic",
+  anker: "Anker",
+  canon: "Canon",
+  gopro: "GoPro",
+  dji: "DJI",
+  sony: "Sony",
+  jbl: "JBL",
+  asus: "ASUS",
+  playstation: "PlayStation",
+  "tp-link": "TP-Link",
 };
 
 type Props = {
@@ -22,7 +30,9 @@ type Props = {
 };
 
 export function generateStaticParams() {
-  return Object.keys(brandSlugs).map((brand) => ({ brand }));
+  return Object.entries(brandSlugs)
+    .filter(([, key]) => products.some((product) => product.brand === key))
+    .map(([brand]) => ({ brand }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

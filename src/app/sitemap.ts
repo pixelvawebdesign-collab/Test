@@ -10,9 +10,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "", "/products", "/search", "/cart", "/compare", "/finder", "/about", "/contact", "/shipping", "/returns",
     "/faq", "/privacy", "/terms", "/new-arrivals", "/best-sellers", "/accessories",
     "/brands/apple", "/brands/samsung", "/brands/xiaomi", "/brands/google",
-    "/brands/oneplus", "/brands/nothing", "/brands/cmf",
+    "/brands/oneplus", "/brands/nothing", "/brands/cmf", "/brands/canon", "/brands/gopro",
+    "/brands/dji", "/brands/sony", "/brands/jbl", "/brands/asus", "/brands/playstation", "/brands/tp-link",
     "/categories/smartphones", "/categories/tablets", "/categories/smartwatches",
-    "/categories/audio", "/categories/accessories",
+    "/categories/audio", "/categories/accessories", "/categories/computers", "/categories/cameras",
+    "/categories/gaming", "/categories/networking",
   ];
 
   return [

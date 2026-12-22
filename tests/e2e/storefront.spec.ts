@@ -25,6 +25,75 @@ test("catalog search narrows the visible product list", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /AirPods/i }).first()).toBeVisible();
 });
 
+test("unpriced product keeps the same price and image-verification state across card and detail page", async ({ page }) => {
+  await page.goto("./products/");
+  await page.getByRole("searchbox", { name: "جست‌وجو" }).fill("Xiaomi Pad 8");
+  const productCard = page.locator("article").filter({ hasText: "Xiaomi Pad 8" }).first();
+  await expect(productCard).toContainText("قیمت معتبر ثبت نشده");
+  await expect(productCard).toContainText("عکس دقیق این مدل هنوز تأیید نشده است");
+
+  await page.goto("./products/xiaomi-pad-8/");
+  await expect(page.locator("main")).toContainText("قیمت معتبر ثبت نشده");
+  await expect(page.locator("main")).toContainText("عکس دقیق این مدل هنوز تأیید نشده است");
+});
+
+test("all verified manufacturer product gallery images load", async ({ page }) => {
+  test.setTimeout(240_000);
+  const galleries = [
+    { slug: "iphone-18-pro", count: 3 },
+    { slug: "apple-watch-series-12", count: 5 },
+    { slug: "xiaomi-18-pro", count: 5 },
+    { slug: "galaxy-z-fold8", count: 3 },
+    { slug: "galaxy-buds4", count: 5 },
+    { slug: "galaxy-s26-ultra", count: 3 },
+    { slug: "oneplus-15", count: 5 },
+    { slug: "galaxy-watch9", count: 3 },
+    { slug: "xiaomi-watch-5", count: 5 },
+    { slug: "xiaomi-buds-6", count: 5 },
+    { slug: "ipad-pro-m5", count: 3 },
+    { slug: "galaxy-tab-s11-ultra", count: 3 },
+    { slug: "pixel-11-pro", count: 3 },
+    { slug: "pixel-watch-5", count: 3 },
+    { slug: "pixel-buds-pro-2", count: 3 },
+    { slug: "oneplus-pad-3", count: 3 },
+    { slug: "oneplus-watch-3", count: 3 },
+    { slug: "oneplus-buds-pro-3", count: 3 },
+    { slug: "phone-4a", count: 3 },
+    { slug: "ear-3", count: 3 },
+    { slug: "canon-eos-90d", count: 3 },
+    { slug: "canon-eos-r50", count: 3 },
+    { slug: "gopro-hero13-black", count: 3 },
+    { slug: "dji-mini-4-pro", count: 3 },
+    { slug: "sony-wh-1000xm6", count: 3 },
+    { slug: "jbl-charge-6", count: 3 },
+    { slug: "apple-macbook-air-15-m4", count: 3 },
+    { slug: "asus-rog-zephyrus-g14-2025", count: 3 },
+    { slug: "playstation-5-slim-disc-1tb", count: 3 },
+    { slug: "tp-link-archer-be550", count: 3 },
+  ];
+
+  for (const { slug, count } of galleries) {
+    await page.goto(`./products/${slug}/`);
+    await page.waitForLoadState("networkidle");
+
+    const gallery = page.getByRole("group", { name: "انتخاب تصویر محصول", exact: true });
+    const thumbnails = gallery.locator("button:has(img)");
+    // The listed count is the minimum expected gallery size. Some products
+    // have additional verified official views; validate every rendered one.
+    await expect.poll(() => thumbnails.count()).toBeGreaterThanOrEqual(count);
+    const thumbnailCount = await thumbnails.count();
+
+    for (let index = 0; index < thumbnailCount; index += 1) {
+      await thumbnails.nth(index).click();
+      const primaryImage = page.locator("main img").first();
+      await expect.poll(async () => primaryImage.evaluate((image) => {
+        const element = image as HTMLImageElement;
+        return element.complete && element.naturalWidth > 0;
+      }), { timeout: 15_000 }).toBe(true);
+    }
+  }
+});
+
 test("homepage has no critical automated WCAG violations", async ({ page }) => {
   await page.goto("./");
 
@@ -91,7 +160,7 @@ test("cart drawer reflects shared cart state and closes with Escape", async ({ p
   await page.getByRole("button", { name: "بازکردن سبد خرید" }).click();
   const drawer = page.getByRole("dialog", { name: "سبد خرید سریع" });
   await expect(drawer).toBeVisible();
-  await expect(drawer.getByText("قیمت ثبت نشده")).toBeVisible();
+  await expect(drawer.getByText("قیمت معتبر ثبت نشده")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(drawer).not.toBeVisible();
 });
@@ -108,7 +177,7 @@ test("cart clear action asks for confirmation before removing saved items", asyn
   const confirmation = page.getByRole("group", { name: "سبد خرید خالی شود؟" });
   await expect(confirmation).toBeVisible();
   await page.getByRole("button", { name: "انصراف" }).click();
-  await expect(page.getByText("قیمت ثبت نشده").first()).toBeVisible();
+  await expect(page.getByText("قیمت معتبر ثبت نشده").first()).toBeVisible();
 
   await page.getByRole("button", { name: "خالی‌کردن سبد" }).click();
   await page.getByRole("button", { name: "بله، سبد را خالی کن" }).click();
@@ -206,25 +275,23 @@ test("brand products show an honestly labeled category-level 3D reference previe
   await expect(page.locator("main")).toContainText(
     "هندسه دقیق این مدل برنددار نیست",
   );
-  await expect(page.getByRole("button", { name: "بازنشانی زاویه نمایش" })).toBeVisible({ timeout: 20000 });
+  // Bring the lazy-mounted viewer into the viewport before checking its controls.
+  await page.getByRole("heading", { name: "نمایش سه‌بعدی تعاملی" }).scrollIntoViewIfNeeded();
+  await expect(page.getByRole("button", { name: "بازنشانی زاویه نمایش" })).toBeVisible({ timeout: 30000 });
   await expect(page.getByRole("button", { name: /چرخش خودکار/ })).toBeVisible();
   await expect(page.getByRole("button", { name: "نمای انفجاری" })).toHaveCount(0);
 });
 
 
-test("expanded generic catalog exposes matching 3D media and viewer controls", async ({ page }) => {
-  await page.goto("./products/reference-power-bank/");
-
-  await expect(page.getByRole("heading", { name: /Power Bank/ })).toBeVisible();
-  await page.getByRole("heading", { name: "نمایش سه‌بعدی تعاملی" }).scrollIntoViewIfNeeded();
-  await expect(page.getByRole("button", { name: "بازنشانی زاویه نمایش" })).toBeVisible({ timeout: 20000 });
-  await expect(page.getByRole("button", { name: /چرخش خودکار/ })).toBeVisible();
-  await expect(page.locator("canvas").first()).toBeVisible();
+test("generic reference models are not published as retail product listings", async ({ page }) => {
+  await page.goto("./products/");
+  await page.getByRole("searchbox", { name: "جست‌وجو" }).fill("reference-power-bank");
+  await expect(page.getByRole("heading", { name: "محصولی پیدا نشد." })).toBeVisible();
 });
 
 test("catalog cards identify products with an interactive 3D model", async ({ page }) => {
   await page.goto("./products/");
-  await page.getByRole("searchbox", { name: "جست‌وجو" }).fill("Power Bank");
+  await page.getByRole("searchbox", { name: "جست‌وجو" }).fill("Apple Watch Series 12");
 
   await expect(page.getByText("3D قابل‌چرخش").first()).toBeVisible();
 });

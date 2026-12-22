@@ -1,0 +1,167 @@
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { products } from "@/data/products";
+import { getProductPriceAmount } from "@/lib/product-pricing";
+
+describe("published NOVA catalog integrity", () => {
+  it("publishes only named products with a product image and source record", () => {
+    expect(products.length).toBe(38);
+    expect(products.every((product) => product.brand !== "Generic")).toBe(true);
+    expect(
+      products.every(
+        (product) =>
+          Boolean(product.image) &&
+          Boolean(product.source.url) &&
+          Boolean(product.imageSource?.url) &&
+          Boolean(product.research),
+      ),
+    ).toBe(true);
+  });
+
+  it("has unique product IDs, slugs and primary image assignments", () => {
+    expect(new Set(products.map((product) => product.id)).size).toBe(products.length);
+    expect(new Set(products.map((product) => product.slug)).size).toBe(products.length);
+    expect(new Set(products.map((product) => product.image)).size).toBe(products.length);
+  });
+
+  it("keeps image verification separate from source attribution", () => {
+    for (const product of products) {
+      expect(product.imageMetadata?.length).toBeGreaterThan(0);
+      for (const image of product.imageMetadata ?? []) {
+        expect(image.url.startsWith("/") || /^https?:\/\//.test(image.url)).toBe(true);
+        expect(image.sourceUrl).toMatch(/^https?:\/\//);
+        expect(image.sourceName.trim().length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("references existing local files and does not ship duplicate image binaries", () => {
+    const localDirectory = join(process.cwd(), "public", "images", "products");
+    const localImages = readdirSync(localDirectory).filter((file) => /\.(png|jpe?g|webp)$/i.test(file));
+    const hashes = localImages.map((file) =>
+      createHash("sha256").update(readFileSync(join(localDirectory, file))).digest("hex"),
+    );
+
+    expect(localImages.length).toBe(27);
+    expect(new Set(hashes).size).toBe(hashes.length);
+
+    for (const product of products) {
+      expect(product.image).toBeTruthy();
+      if (product.image?.startsWith("/")) {
+        expect(existsSync(join(process.cwd(), "public", product.image.slice(1)))).toBe(true);
+      } else {
+        expect(product.image).toMatch(/^https?:\/\//);
+      }
+    }
+  });
+
+  it("publishes only galleries with at least three source-linked verified images", () => {
+    const ready = products.filter(
+      (product) =>
+        (product.imageMetadata ?? []).filter((image) => image.verified).length >= 3,
+    );
+
+    expect(ready.map((product) => product.id).sort()).toEqual([
+      "apple-ipad-pro-m5",
+      "apple-iphone-18-pro",
+      "apple-macbook-air-15-m4",
+      "apple-watch-series-12",
+      "asus-rog-zephyrus-g14-2025",
+      "canon-eos-90d",
+      "canon-eos-r50",
+      "dji-mini-4-pro",
+      "google-pixel-11-pro",
+      "google-pixel-buds-pro-2",
+      "google-pixel-watch-5",
+      "gopro-hero13-black",
+      "jbl-charge-6",
+      "nothing-ear-3",
+      "nothing-phone-4a",
+      "oneplus-15",
+      "oneplus-buds-pro-3",
+      "oneplus-pad-3",
+      "oneplus-watch-3",
+      "playstation-5-slim-disc-1tb",
+      "samsung-galaxy-buds4",
+      "samsung-galaxy-s26-ultra",
+      "samsung-galaxy-tab-s11-ultra",
+      "samsung-galaxy-watch9",
+      "samsung-galaxy-z-fold8",
+      "sony-wh-1000xm6",
+      "tp-link-archer-be550",
+      "xiaomi-18-pro",
+      "xiaomi-buds-6",
+      "xiaomi-watch-5",
+    ]);
+  });
+
+  it("publishes the ten new exact retail models without assigning generic 3D previews", () => {
+    const expected = [
+      ["canon-eos-90d", "Canon EOS 90D DSLR Camera Body", "cameras"],
+      ["canon-eos-r50", "Canon EOS R50 Mirrorless Camera Body", "cameras"],
+      ["gopro-hero13-black", "GoPro HERO13 Black Action Camera", "cameras"],
+      ["dji-mini-4-pro", "DJI Mini 4 Pro Camera Drone", "cameras"],
+      ["sony-wh-1000xm6", "Sony WH-1000XM6 Wireless Noise-Cancelling Headphones", "audio"],
+      ["jbl-charge-6", "JBL Charge 6 Portable Bluetooth Speaker", "audio"],
+      ["apple-macbook-air-15-m4", "Apple MacBook Air 15-inch M4 (2025)", "computers"],
+      ["asus-rog-zephyrus-g14-2025", "ASUS ROG Zephyrus G14 (2025) GA403WR", "computers"],
+      ["playstation-5-slim-disc-1tb", "PlayStation 5 Slim Disc Edition 1TB", "gaming"],
+      ["tp-link-archer-be550", "TP-Link Archer BE550 Wi-Fi 7 Router", "networking"],
+    ] as const;
+
+    for (const [id, name, category] of expected) {
+      const product = products.find((item) => item.id === id);
+      expect(product?.name).toBe(name);
+      expect(product?.category).toBe(category);
+      expect(product?.imageMetadata?.filter((image) => image.verified)).toHaveLength(3);
+      expect(product?.model3d).toBeNull();
+    }
+  });
+
+  it("keeps every image marked verified tied to an official manufacturer's domain", () => {
+    const officialHosts = [
+      "apple.com",
+      "canon.com",
+      "gopro.com",
+      "dji.com",
+      "sony.com",
+      "sony-asia.com",
+      "jbl.com",
+      "asus.com",
+      "playstation.com",
+      "tp-link.com",
+      "samsung.com",
+      "mi.com",
+      "xiaomi.com",
+      "google.com",
+      "blog.google",
+      "samsungmobilepress.com",
+      "oneplus.com",
+      "nothing.tech",
+    ];
+    for (const product of products) {
+      for (const image of product.imageMetadata ?? []) {
+        if (!image.verified) continue;
+        const host = new URL(image.sourceUrl).hostname.toLowerCase();
+        expect(
+          officialHosts.some((domain) => host === domain || host.endsWith(`.${domain}`)),
+        ).toBe(true);
+      }
+    }
+  });
+
+  it("does not publish a market price when Iranian seller evidence conflicts", () => {
+    const priced = products.filter((product) => getProductPriceAmount(product) !== null);
+    const pad8 = products.find((product) => product.id === "xiaomi-pad-8");
+
+    expect(priced).toEqual([]);
+    expect(pad8?.pricing?.amountToman).toBeNull();
+    expect(pad8?.pricing?.configuration).toBe("8 GB RAM / 256 GB storage");
+    expect(pad8?.pricing?.condition).toBe("unknown");
+    expect(pad8?.pricing?.confidence).toBe("unverified");
+    expect(pad8?.pricing?.researchedAt).toBe("2026-12-22");
+    expect(pad8?.pricing?.sourceUrls.length).toBeGreaterThanOrEqual(3);
+  });
+});

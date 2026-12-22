@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Product } from "@/types/product";
 import { useStore } from "./store-provider";
 import { ProductMediaGallery } from "@/components/product/product-media-gallery";
+import { formatProductPrice } from "@/lib/product-pricing";
 import styles from "./product-quick-view.module.css";
 
 export function ProductQuickView({ product }: { product: Product }) {
@@ -105,7 +106,7 @@ export function ProductQuickView({ product }: { product: Product }) {
 
               <div className={styles.notice}>
                 <span>قیمت</span>
-                <strong>در انتظار ثبت قیمت معتبر</strong>
+                <strong>{formatProductPrice(product)}</strong>
               </div>
               <div className={styles.notice}>
                 <span>موجودی</span>

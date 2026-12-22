@@ -22,11 +22,16 @@ export function ProductMediaGallery({ product }: { product: Product }) {
   const [imageError, setImageError] = useState(false);
   const lastFocusedElement = useRef<HTMLElement | null>(null);
 
+  const verifiedImages = useMemo(
+    () => (product.imageMetadata ?? []).filter((image) => image.verified),
+    [product.imageMetadata],
+  );
   const images = useMemo(
-    () => [...new Set([product.image, ...product.gallery].filter((source): source is string => Boolean(source)))],
-    [product.gallery, product.image],
+    () => [...new Set(verifiedImages.map((image) => image.url))],
+    [verifiedImages],
   );
   const activeImage = images[activeIndex];
+  const activeImageMetadata = verifiedImages.find((image) => image.url === activeImage);
   const resolvedImage = activeImage ? resolveImageUrl(activeImage) : null;
 
   // Navigation helpers — single source of truth for activeIndex.
@@ -168,7 +173,7 @@ export function ProductMediaGallery({ product }: { product: Product }) {
             <Image
               className={`${styles.image} ${imageLoading ? styles.imageLoading : ""}`}
               src={resolvedImage}
-              alt={`تصویر ${product.name} — نمای ${activeIndex + 1}`}
+              alt={activeImageMetadata?.alt ?? `تصویر ${product.name} — نمای ${activeIndex + 1}`}
               width={1200}
               height={1200}
               sizes="(max-width: 650px) 100vw, 50vw"
@@ -283,7 +288,7 @@ export function ProductMediaGallery({ product }: { product: Product }) {
             <span>{product.name}</span>
             <button type="button" onClick={() => setZoomOpen(false)} aria-label="بستن بزرگ‌نمایی">×</button>
           </div>
-          {resolvedImage ? <Image className={styles.zoomImage} src={resolvedImage} alt={product.name} width={1600} height={1600} sizes="94vw" unoptimized /> : null}
+          {resolvedImage ? <Image className={styles.zoomImage} src={resolvedImage} alt={activeImageMetadata?.alt ?? product.name} width={1600} height={1600} sizes="94vw" unoptimized /> : null}
         </div>
       </dialog>
     </div>

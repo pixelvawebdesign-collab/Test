@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { categoryLabels, products } from "@/data/products";
+import { formatProductPrice } from "@/lib/product-pricing";
 import { useStore } from "@/components/store/store-provider";
 import styles from "./page.module.css";
 
@@ -113,7 +114,7 @@ export default function ComparePage() {
                 </tr>
                 <tr>
                   <th scope="row">قیمت</th>
-                  {selected.map((product) => <td key={product.id}>ثبت نشده</td>)}
+                  {selected.map((product) => <td key={product.id}>{formatProductPrice(product)}</td>)}
                 </tr>
                 <tr>
                   <th scope="row">موجودی</th>
