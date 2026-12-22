@@ -10,6 +10,13 @@ import styles from "./page.module.css";
 type SortMode = "featured" | "name-asc" | "newest";
 type ActiveFilter = { id: "query" | "brand" | "category" | "color" | "sort"; label: string };
 
+const availableCategoryOptions = Object.entries(categoryLabels).filter(([value]) =>
+  products.some((product) => product.category === value),
+);
+const availableBrandOptions = Object.entries(brandLabels).filter(([value]) =>
+  products.some((product) => product.brand === value),
+);
+
 export default function ProductsPage() {
   const [query, setQuery] = useState("");
   const [brand, setBrand] = useState<ProductBrand | "all">("all");
@@ -106,7 +113,7 @@ export default function ProductsPage() {
         <div className={styles.headingRow}>
           <div>
             <h1>محصولات، <span>با جزئیات.</span></h1>
-            <p>کاتالوگ گسترده‌ی دستگاه‌ها و تجهیزات دیجیتال؛ ورودی‌های بدون برند با تصویر مرجع عمومی مشخص شده‌اند.</p>
+            <p>محصولات دارای هویت مدل و منبع تصویر ثبت‌شده؛ موارد فاقد عکس یا SKU مشخص تا تکمیل بررسی منتشر نمی‌شوند.</p>
           </div>
           <div className={styles.count}>
             <strong>{filteredProducts.length.toString().padStart(2, "0")}</strong>
@@ -164,7 +171,7 @@ export default function ProductsPage() {
               }}
             >
               <option value="all">همه دسته‌بندی‌ها</option>
-              {Object.entries(categoryLabels).map(([value, label]) => (
+              {availableCategoryOptions.map(([value, label]) => (
                 <option key={value} value={value}>{label}</option>
               ))}
             </select>
@@ -180,7 +187,7 @@ export default function ProductsPage() {
               }}
             >
               <option value="all">همه برندها</option>
-              {Object.entries(brandLabels).map(([value, label]) => (
+              {availableBrandOptions.map(([value, label]) => (
                 <option key={value} value={value}>{label}</option>
               ))}
             </select>
@@ -204,7 +211,7 @@ export default function ProductsPage() {
 
           <div className={styles.disabledPrice}>
             <span>محدوده قیمت</span>
-            <p>فیلتر قیمت تا زمان ثبت قیمت‌های واقعی غیرفعال است.</p>
+            <p>فیلتر قیمت تا زمانی که قیمت‌های قابل استناد برای تنوع بیشتری از محصولات ثبت نشوند غیرفعال است.</p>
             <input type="range" min="0" max="100" disabled aria-label="محدوده قیمت؛ غیرفعال تا ثبت قیمت‌ها" />
           </div>
 
