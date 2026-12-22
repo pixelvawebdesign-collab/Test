@@ -38,7 +38,7 @@ test("unpriced product keeps the same price and image-verification state across 
 });
 
 test("all verified manufacturer product gallery images load", async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
   const galleries = [
     { slug: "iphone-18-pro", count: 3 },
     { slug: "apple-watch-series-12", count: 5 },
@@ -50,6 +50,16 @@ test("all verified manufacturer product gallery images load", async ({ page }) =
     { slug: "galaxy-watch9", count: 3 },
     { slug: "xiaomi-watch-5", count: 5 },
     { slug: "xiaomi-buds-6", count: 5 },
+    { slug: "ipad-pro-m5", count: 3 },
+    { slug: "galaxy-tab-s11-ultra", count: 3 },
+    { slug: "pixel-11-pro", count: 3 },
+    { slug: "pixel-watch-5", count: 3 },
+    { slug: "pixel-buds-pro-2", count: 3 },
+    { slug: "oneplus-pad-3", count: 3 },
+    { slug: "oneplus-watch-3", count: 3 },
+    { slug: "oneplus-buds-pro-3", count: 3 },
+    { slug: "phone-4a", count: 3 },
+    { slug: "ear-3", count: 3 },
   ];
 
   for (const { slug, count } of galleries) {
