@@ -39,7 +39,7 @@ describe("published NOVA catalog integrity", () => {
 
   it("references existing local files and does not ship duplicate image binaries", () => {
     const localDirectory = join(process.cwd(), "public", "images", "products");
-    const localImages = readdirSync(localDirectory).filter((file) => /\\.(png|jpe?g|webp)$/i.test(file));
+    const localImages = readdirSync(localDirectory).filter((file) => /\.(png|jpe?g|webp)$/i.test(file));
     const hashes = localImages.map((file) =>
       createHash("sha256").update(readFileSync(join(localDirectory, file))).digest("hex"),
     );
@@ -52,7 +52,7 @@ describe("published NOVA catalog integrity", () => {
       if (product.image?.startsWith("/")) {
         expect(existsSync(join(process.cwd(), "public", product.image.slice(1)))).toBe(true);
       } else {
-        expect(product.image).toMatch(/^https?:\\/\\//);
+        expect(product.image).toMatch(/^https?:\/\//);
       }
     }
   });
