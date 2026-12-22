@@ -75,7 +75,8 @@ test("all verified manufacturer product gallery images load", async ({ page }) =
   for (const { slug, count } of galleries) {
     await test.step(`verify gallery: ${slug}`, async () => {
       await page.goto(`./products/${slug}/`);
-      const gallery = page.getByRole("group", { name: "انتخاب تصویر محصول", exact: true });
+      const productGallery = page.getByRole("group", { name: /^گالری تصاویر/ });
+      const gallery = productGallery.getByRole("group", { name: "انتخاب تصویر محصول", exact: true });
       const thumbnails = gallery.getByRole("button", { name: /^نمایش تصویر شماره/ });
 
       // Use the accessible button name rather than coupling this test to the
