@@ -48,16 +48,30 @@
       "brand": "Nothing",
       "model": "Phone (4a)",
       "source_page": "https://nothing.tech/products/phone-4a",
-      "source_image_url": "https://cdn.shopify.com/s/files/1/0376/5420/0459/files/Phone-4a-White.png?v=1771948069",
-      "source_description": "Nothing official Shopify product image for Phone (4a), white finish."
+      "source_image_url": "https://cdn.sanity.io/images/gtd4w1cq/production/f4c1ddb75ea287c647d119dfe3511646df82ddef-4096x2305.jpg?auto=format",
+      "source_description": "Three high-resolution images extracted from the official Nothing Phone (4a) product page, including its product hero and exact-model gallery views.",
+      "gallery_image_urls": [
+        "https://cdn.sanity.io/images/gtd4w1cq/production/f4c1ddb75ea287c647d119dfe3511646df82ddef-4096x2305.jpg?auto=format",
+        "https://cdn.sanity.io/images/gtd4w1cq/production/9a19a08bd5a211a5418df133078353b4ec1abf03-4096x2305.jpg?auto=format",
+        "https://cdn.sanity.io/images/gtd4w1cq/production/06fbe69e65155c09a56a0cf4d335bb303305cb81-4096x2305.jpg?auto=format"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "oneplus-buds-pro-3",
       "brand": "OnePlus",
-      "model": "Buds Pro 3",
+      "model": "OnePlus Buds Pro 3",
       "source_page": "https://www.oneplus.com/global/oneplus-buds-pro-3/specs",
       "source_image_url": "https://oasis.opstatics.com/content/dam/oasis/page/2024/global/product/oneplus-buds-pro-3/specs-black.png",
-      "source_description": "OnePlus official product specifications image; black OnePlus Buds Pro 3 and charging case."
+      "source_description": "Three exact-model OnePlus Buds Pro 3 colourway images served from OnePlus's official asset host.",
+      "gallery_image_urls": [
+        "https://oasis.opstatics.com/content/dam/oasis/page/2024/global/product/oneplus-buds-pro-3/specs-black.png",
+        "https://oasis.opstatics.com/content/dam/oasis/page/2024/global/product/oneplus-buds-pro-3/specs-white.png",
+        "https://oasis.opstatics.com/content/dam/oasis/page/2024/global/phones/oneplus-buds-pro-3/specs/Gauss-blue.png"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "samsung-galaxy-buds4",
@@ -95,9 +109,16 @@
       "id": "samsung-galaxy-tab-s11-ultra",
       "brand": "Samsung",
       "model": "Galaxy Tab S11 Ultra",
-      "source_page": "https://www.samsungmobilepress.com/media-assets/galaxy-tab-s11-ultra?tab=images",
-      "source_image_url": "https://api.samsungmobilepress.com/api/v1/file/DBAAAE863DE1AFB9798EE4C76DB5361FD5B49D7FB3276180771CD5E40C89C3C81E6F3175027DA5807C6EF20B4712D3D1C79C51D08F620F3E3D2FBDAC6592EC9EE61126460F46AF73C42FAEFAB235CB2061E509E2C4AD99012093ADECAF226C65B8F9C38583640B0FB206579B546D3DE5D5237B39121BABEF21F0B1587E1516CCD53013A140AC3CA0CC78448620BA88A6",
-      "source_description": "Samsung Mobile Press official Galaxy Tab S11 Ultra media gallery."
+      "source_page": "https://api.samsungmobilepress.com/media-assets/galaxy-tab-s11-ultra",
+      "source_image_url": "https://api.samsungmobilepress.com/file/DBAAAE863DE1AFB9798EE4C76DB5361FD5B49D7FB3276180771CD5E40C89C3C81E6F3175027DA5807C6EF20B4712D3D1C79C51D08F620F3E3D2FBDAC6592EC9EE61126460F46AF73C42FAEFAB235CB2061E509E2C4AD99012093ADECAF226C65B8F9C38583640B0FB206579B546D3DE5D5237B39121BABEF21F0B1587E1516CCD53013A140AC3CA0CC78448620BA88A6",
+      "source_description": "Three Samsung Mobile Press assets named for Galaxy Tab S11 Ultra: front, rear and side product views.",
+      "gallery_image_urls": [
+        "https://api.samsungmobilepress.com/file/DBAAAE863DE1AFB9798EE4C76DB5361FD5B49D7FB3276180771CD5E40C89C3C81E6F3175027DA5807C6EF20B4712D3D1C79C51D08F620F3E3D2FBDAC6592EC9EE61126460F46AF73C42FAEFAB235CB2061E509E2C4AD99012093ADECAF226C65B8F9C38583640B0FB206579B546D3DE5D5237B39121BABEF21F0B1587E1516CCD53013A140AC3CA0CC78448620BA88A6",
+        "https://api.samsungmobilepress.com/file/410ABC1603ABB18EC0105DAB648C84B22CE58FE9160D97908409EE66B0B23ED3C417480BFB572197AD4A06B7AB88728600B16D9822D034981E1EF09C849BFB010A7DD7B86171BBE85B7660D8B9EFC9BAE0FFFF11CEA9A1B95875FACEB9B2B1821A27978F92C27092CB6C211E90008A5DA63CD7349B6203E7DCB0E6EF1F5A67AA",
+        "https://api.samsungmobilepress.com/file/ACF3DFC7A8255E2F587F675FA95F6E064AD4F64DFE9A63E91A49B99CAB3220E6BD8E90255E6EE78B0DE8F215626C6A97783B5EFD7EC632A1465A80019D55F7504A0C53FB5C092122B0E70C03828AE0411C8DB9D4DEA104432B5C4346C4F4E5CB6A30F0F1DA85F9D7793B6CA1A68C6CF3292EAF34768D9D0F5DF2D24597BE60A2BFCF1719259D59C218BE0772F35F0A2A"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "samsung-galaxy-z-fold8",
@@ -201,7 +222,14 @@
       "model": "iPad Pro M5",
       "source_page": "https://www.apple.com/newsroom/2025/10/apple-introduces-the-powerful-new-ipad-pro-with-the-m5-chip/",
       "source_image_url": "https://www.apple.com/newsroom/images/2025/10/apple-introduces-the-powerful-new-ipad-pro-with-the-m5-chip/article/Apple-iPad-Pro-hero-251015_big.jpg.large.jpg",
-      "source_description": "Apple Newsroom official iPad Pro M5 product image."
+      "source_description": "Three distinct Apple Newsroom product images for iPad Pro with M5: hero, space-black/silver lineup and side profile showing the thin design.",
+      "gallery_image_urls": [
+        "https://www.apple.com/newsroom/images/2025/10/apple-introduces-the-powerful-new-ipad-pro-with-the-m5-chip/article/Apple-iPad-Pro-hero-251015_big.jpg.large.jpg",
+        "https://www.apple.com/newsroom/images/2025/10/apple-introduces-the-powerful-new-ipad-pro-with-the-m5-chip/article/Apple-iPad-Pro-color-lineups-251015_inline.jpg.large.jpg",
+        "https://www.apple.com/newsroom/images/2025/10/apple-introduces-the-powerful-new-ipad-pro-with-the-m5-chip/article/Apple-iPad-Pro-thin-design-251015_inline.jpg.large.jpg"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "xiaomi-pad-8",
@@ -217,39 +245,74 @@
       "model": "Pixel 11 Pro",
       "source_page": "https://blog.google/products-and-platforms/devices/pixel/google-pixel-11-pro-xl/",
       "source_image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Pixel-11ProXL_Family-Shot.width-1200.format-webp.webp",
-      "source_description": "Google official Pixel 11 Pro and Pro XL family product image."
+      "source_description": "Three official Google Blog images from the Pixel 11 series announcement showing Pixel 11 Pro and its exact colour/product views.",
+      "gallery_image_urls": [
+        "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Pixel-11ProXL_Family-Shot.width-1200.format-webp.webp",
+        "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Fudge_Sizzle-Grizzly_Thumbnail_2.width-1000.format-webp.webp",
+        "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Pixel_11_Launch_social.width-800.format-webp.webp"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "google-pixel-watch-5",
       "brand": "Google",
       "model": "Pixel Watch 5",
-      "source_page": "https://store.google.com/de/product/pixel_watch_5?hl=de",
+      "source_page": "https://store.google.com/nl/product/pixel_watch_5?hl=nl",
       "source_image_url": "https://lh3.googleusercontent.com/xbsNDU8k4Pl2k5mKm09B_SWX4Xbe1-HHPuTxSNTygrDhe-ClA2GltQgaBqs40FRk05zFKFq4iLdL08F0ZRAljoyJe1RmUdzpSp8=w1604-h1224-rw-nu",
-      "source_description": "Google Store official Pixel Watch 5 product image."
+      "source_description": "Three Google Store product-page images for Pixel Watch 5 showing the watch, case and lifestyle views.",
+      "gallery_image_urls": [
+        "https://lh3.googleusercontent.com/xbsNDU8k4Pl2k5mKm09B_SWX4Xbe1-HHPuTxSNTygrDhe-ClA2GltQgaBqs40FRk05zFKFq4iLdL08F0ZRAljoyJe1RmUdzpSp8=w1604-h1224-rw-nu",
+        "https://lh3.googleusercontent.com/qSvHd40DvBOUO-pcQwxjs0o-v2-Bsgdo_8dnfa38Xp-VEkxjS8mH0-RnzF9gyxV2xyt83nQqYHWouVE9TyY58_r0U3HPZ7Q6LKM=w720-h720-rw-nu",
+        "https://lh3.googleusercontent.com/aS3cV3hbopO9EAmYOUrrrusw0z8qlVlV5azu85j1Jk3QvHWlO18l0T1Dsx4TSCplbS-p8mA-RvVvR9hhZZYz7uaIG-f22QKvVNI=w1132-h906-rw-nu"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "google-pixel-buds-pro-2",
       "brand": "Google",
       "model": "Pixel Buds Pro 2",
-      "source_page": "https://www.bestbuy.ca/en-ca/product/google-pixel-buds-pro-2-in-ear-noise-cancelling-true-wireless-earbuds-porcelain/18167172",
-      "source_image_url": "https://multimedia.bbycastatic.ca/multimedia/products/1500x1500/181/18167/18167172_3.jpg",
-      "source_description": "Best Buy high-resolution product photo of Google Pixel Buds Pro 2 earbuds on a clean white background."
+      "source_page": "https://store.google.com/us/product/pixel_buds_pro_2?hl=en-US",
+      "source_image_url": "https://lh3.googleusercontent.com/lBt3--0wckUZy4p1BQ1bsxkgcu-Tt38erWvD7cmzYULJH9CgbfvJAtdqkFLrFDxLF4YLhfg9ColS8LYIFdub99Wqd1jortwlr3M=s4092-w4092-e365-rw-v0-nu",
+      "source_description": "Three high-resolution Google Store images associated with the exact Pixel Buds Pro 2 product page.",
+      "gallery_image_urls": [
+        "https://lh3.googleusercontent.com/lBt3--0wckUZy4p1BQ1bsxkgcu-Tt38erWvD7cmzYULJH9CgbfvJAtdqkFLrFDxLF4YLhfg9ColS8LYIFdub99Wqd1jortwlr3M=s4092-w4092-e365-rw-v0-nu",
+        "https://lh3.googleusercontent.com/HRGXgNTJrEAtwyrCNf3VqBPPgTG0lylaT6cQApaqmRjFYRbyKoxI_3TLTf_gCXcKal38qS3sBklVakRHlCbHz-laJSG4n6RSaKI=s2400-w2400-e365-rw-v0-nu",
+        "https://lh3.googleusercontent.com/VGyEaE_qEUnuP5dXIDSFSkeWw5v88p6KXEYORg-682i4RLEVo93a97-PzEeixIQyPBJmM8k2rwrWytWcsUs9pzVFunzykJAhnviIzGietrzK86B_"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "oneplus-pad-3",
       "brand": "OnePlus",
       "model": "OnePlus Pad 3",
-      "source_page": "https://www.oneplus.com/us/press/press-release/oneplus-launches-its-flagship-android-tablet-oneplus-pad3-in-the-united-states-and-canada",
-      "source_image_url": "https://www.oneplus.com/content/dam/oneplus/press/press-release/pad3-1.png",
-      "source_description": "OnePlus official Pad 3 press-release product image."
+      "source_page": "https://www.oneplus.com/global/oneplus-pad-3",
+      "source_image_url": "https://www.oneplus.com/content/dam/oneplus/2025/product-station/pad3/assets/images-kv-1-6d5146.png.webp",
+      "source_description": "Three OnePlus-hosted product assets collected from the official OnePlus Pad 3 page and official press materials.",
+      "gallery_image_urls": [
+        "https://www.oneplus.com/content/dam/oneplus/2025/product-station/pad3/assets/images-kv-1-6d5146.png.webp",
+        "https://www.oneplus.com/content/dam/oneplus/press/press-release/pad3-1.png",
+        "https://www.oneplus.com/content/dam/oneplus/2025/product-station/pad3/assets/images-hires-1-e3642e.png.webp"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "oneplus-watch-3",
       "brand": "OnePlus",
       "model": "OnePlus Watch 3",
-      "source_page": "https://www.oneplus.com/us/press/press-release/oneplus-unveils-its-latest-flagship-smartwatch-oneplus-watch-3",
-      "source_image_url": "https://www.oneplus.com/content/dam/oneplus/press/press-release/watch3-1.png",
-      "source_description": "OnePlus official Watch 3 press-release product image."
+      "source_page": "https://www.oneplus.com/global/oneplus-watch-3-43mm",
+      "source_image_url": "https://www.oneplus.com/content/dam/oneplus/2025/product-station/oneplus-watch-3/images/images-kv-kv-8c0998.jpg",
+      "source_description": "Three OnePlus-hosted images from the official OnePlus Watch 3 product page: key visual and two watch-case views.",
+      "gallery_image_urls": [
+        "https://www.oneplus.com/content/dam/oneplus/2025/product-station/oneplus-watch-3/images/images-kv-kv-8c0998.jpg",
+        "https://www.oneplus.com/content/dam/oneplus/2025/product-station/oneplus-watch-3/images/images-design-watch-2-1-6980e2.png.webp",
+        "https://www.oneplus.com/content/dam/oneplus/2025/product-station/oneplus-watch-3/images/images-design-watch-1-1-13dcd8.png.webp"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "oneplus-15",
@@ -296,9 +359,16 @@
       "id": "nothing-ear-3",
       "brand": "Nothing",
       "model": "Ear (3)",
-      "source_page": "https://www.treoo.com/product/nothing-ear-3-true-wireless-bluetooth-noise-cancelling-in-ear-earphone-with-mic-black",
-      "source_image_url": "https://d30ek1sgwm2r4c.cloudfront.net/sites/files/treoo/images/products/202510/nothing_ear_3_black_1.jpg",
-      "source_description": "Product image of Nothing Ear (3) black transparent charging case and earbuds."
+      "source_page": "https://nothing.tech/products/ear-3",
+      "source_image_url": "https://cdn.sanity.io/images/gtd4w1cq/production/93af6a6f88ce484e7947262a8904b378739de91a-4096x2305.jpg?auto=format",
+      "source_description": "Three high-resolution product and feature images extracted from the official Nothing Ear (3) product page.",
+      "gallery_image_urls": [
+        "https://cdn.sanity.io/images/gtd4w1cq/production/93af6a6f88ce484e7947262a8904b378739de91a-4096x2305.jpg?auto=format",
+        "https://cdn.sanity.io/images/gtd4w1cq/production/d8138f73d66aec8ef7f5a0ec7f594a65af52e3a7-4000x4000.webp?auto=format",
+        "https://cdn.sanity.io/images/gtd4w1cq/production/ab99f40d8d9332ba6648631916f762301425ad1b-1920x1080.jpg?auto=format"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "apple-pencil-pro",
