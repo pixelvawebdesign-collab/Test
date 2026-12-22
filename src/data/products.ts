@@ -2474,6 +2474,15 @@ const manufacturerDomains = [
   "google.com",
   "oneplus.com",
   "nothing.tech",
+  "canon.com",
+  "gopro.com",
+  "dji.com",
+  "sony.com",
+  "sony-asia.com",
+  "jbl.com",
+  "asus.com",
+  "playstation.com",
+  "tp-link.com",
 ];
 
 function getManufacturerUrl(sourceUrl: string | null | undefined): string | null {
@@ -2575,6 +2584,14 @@ export const brandLabels: Record<ProductBrand, string> = {
   Nothing: "Nothing",
   CMF: "CMF",
   Anker: "Anker",
+  Canon: "Canon",
+  GoPro: "GoPro",
+  DJI: "DJI",
+  Sony: "Sony",
+  JBL: "JBL",
+  ASUS: "ASUS",
+  PlayStation: "PlayStation",
+  "TP-Link": "TP-Link",
   Generic: "عمومی / بدون برند مشخص",
 };
 
