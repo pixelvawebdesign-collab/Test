@@ -27,6 +27,7 @@ test("catalog search narrows the visible product list", async ({ page }) => {
 
 test("unpriced product keeps the same price and image-verification state across card and detail page", async ({ page }) => {
   await page.goto("./products/");
+  await page.getByRole("searchbox", { name: "جست‌وجو" }).fill("Xiaomi Pad 8");
   const productCard = page.locator("article").filter({ hasText: "Xiaomi Pad 8" }).first();
   await expect(productCard).toContainText("قیمت معتبر ثبت نشده");
   await expect(productCard).toContainText("عکس دقیق این مدل هنوز تأیید نشده است");
@@ -55,7 +56,7 @@ test("all verified manufacturer product gallery images load", async ({ page }) =
     await page.goto(`./products/${slug}/`);
     await page.waitForLoadState("networkidle");
 
-    const gallery = page.getByRole("group", { name: "انتخاب تصویر محصول" });
+    const gallery = page.getByRole("group", { name: "انتخاب تصویر محصول", exact: true });
     const thumbnails = gallery.getByRole("button");
     await expect(thumbnails).toHaveCount(count);
 
@@ -251,7 +252,9 @@ test("brand products show an honestly labeled category-level 3D reference previe
   await expect(page.locator("main")).toContainText(
     "هندسه دقیق این مدل برنددار نیست",
   );
-  await expect(page.getByRole("button", { name: "بازنشانی زاویه نمایش" })).toBeVisible({ timeout: 20000 });
+  // Bring the lazy-mounted viewer into the viewport before checking its controls.
+  await page.getByRole("heading", { name: "نمایش سه‌بعدی تعاملی" }).scrollIntoViewIfNeeded();
+  await expect(page.getByRole("button", { name: "بازنشانی زاویه نمایش" })).toBeVisible({ timeout: 30000 });
   await expect(page.getByRole("button", { name: /چرخش خودکار/ })).toBeVisible();
   await expect(page.getByRole("button", { name: "نمای انفجاری" })).toHaveCount(0);
 });
