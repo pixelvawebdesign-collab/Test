@@ -57,6 +57,44 @@ describe("published NOVA catalog integrity", () => {
     }
   });
 
+  it("publishes only galleries with at least three source-linked verified images", () => {
+    const ready = products.filter(
+      (product) =>
+        (product.imageMetadata ?? []).filter((image) => image.verified).length >= 3,
+    );
+
+    expect(ready.map((product) => product.id).sort()).toEqual([
+      "apple-iphone-18-pro",
+      "apple-watch-series-12",
+      "oneplus-15",
+      "samsung-galaxy-buds4",
+      "samsung-galaxy-s26-ultra",
+      "samsung-galaxy-z-fold8",
+      "xiaomi-18-pro",
+    ]);
+  });
+
+  it("keeps every image marked verified tied to an official manufacturer's domain", () => {
+    const officialHosts = [
+      "apple.com",
+      "samsung.com",
+      "mi.com",
+      "xiaomi.com",
+      "google.com",
+      "oneplus.com",
+      "nothing.tech",
+    ];
+    for (const product of products) {
+      for (const image of product.imageMetadata ?? []) {
+        if (!image.verified) continue;
+        const host = new URL(image.sourceUrl).hostname.toLowerCase();
+        expect(
+          officialHosts.some((domain) => host === domain || host.endsWith(`.${domain}`)),
+        ).toBe(true);
+      }
+    }
+  });
+
   it("does not publish a market price when Iranian seller evidence conflicts", () => {
     const priced = products.filter((product) => getProductPriceAmount(product) !== null);
     const pad8 = products.find((product) => product.id === "xiaomi-pad-8");
