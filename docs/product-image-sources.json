@@ -120,7 +120,16 @@
       "model": "Xiaomi Buds 6",
       "source_page": "https://www.mi.com/global/product/xiaomi-buds-6/",
       "source_image_url": "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/screen01-kv.jpg",
-      "source_description": "Xiaomi Global product-page key visual for Xiaomi Buds 6; previously passed transparency processing."
+      "source_description": "Five Xiaomi-hosted images from the exact Xiaomi Buds 6 page: product hero, semi-in-ear comfort image and three exact colour gallery views (Nebula Purple, Graphite Black, Pearl White).",
+      "gallery_image_urls": [
+        "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/screen01-kv.jpg",
+        "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/pc2_comfort_bg.jpg",
+        "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/screen04-slide-nebula-purple.jpg",
+        "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/screen04-slide-graphite-black.jpg",
+        "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/screen04-slide-pearl-white.jpg"
+      ],
+      "gallery_image_count": 5,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "xiaomi-watch-5",
@@ -128,7 +137,16 @@
       "model": "Xiaomi Watch 5",
       "source_page": "https://www.mi.com/global/product/xiaomi-watch-5/",
       "source_image_url": "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-watch-5/pc/41f7422d635a28113000438c1d8ae863.jpg",
-      "source_description": "Xiaomi Global product-page hero image for Xiaomi Watch 5."
+      "source_description": "Five Xiaomi-hosted images extracted from the exact Xiaomi Watch 5 product page, including named black-front, black exterior and Juniper Green views. Original filename and path identify the model-specific gallery.",
+      "gallery_image_urls": [
+        "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-watch-5/pc/41f7422d635a28113000438c1d8ae863.jpg",
+        "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-watch-5/pc/1398a1da0e70ca2ff1dd272b87f2bbbd.png",
+        "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-watch-5/pc/M61C_Black_Front.png",
+        "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-watch-5/pc/black_out.png",
+        "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-watch-5/pc/green_watch_new.png"
+      ],
+      "gallery_image_count": 5,
+      "checked_at": "2026-12-22"
     },
     {
       "id": "samsung-galaxy-watch9",
