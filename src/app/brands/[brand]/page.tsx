@@ -15,6 +15,14 @@ const brandSlugs: Record<string, ProductBrand> = {
   nothing: "Nothing",
   cmf: "CMF",
   anker: "Anker",
+  canon: "Canon",
+  gopro: "GoPro",
+  dji: "DJI",
+  sony: "Sony",
+  jbl: "JBL",
+  asus: "ASUS",
+  playstation: "PlayStation",
+  "tp-link": "TP-Link",
 };
 
 type Props = {
