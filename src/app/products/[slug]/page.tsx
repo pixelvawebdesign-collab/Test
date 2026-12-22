@@ -5,6 +5,7 @@ import { getProductBySlug, products, categoryLabels } from "@/data/products";
 import { ProductViewer3D } from "@/components/three/ProductViewer3D";
 import { ProductMediaGallery } from "@/components/product/product-media-gallery";
 import { ProductActions } from "@/components/store/product-actions";
+import { formatProductPrice, getProductPriceAmount } from "@/lib/product-pricing";
 import { ProductRecommendations } from "@/components/product/product-recommendations";
 import styles from "./page.module.css";
 
@@ -84,7 +85,7 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
             </section>
           ) : (
             <p className={styles.mediaNotice}>
-              تصویر واقعی محصول در گالری نمایش داده می‌شود؛ مدل سه‌بعدی دقیق هنوز ثبت نشده است.
+              تصویر دارای منبع ثبت‌شده است؛ تطبیق نهایی اصالت فایل و مجوز بازنشر هنوز در حال بررسی است.
             </p>
           )}
         </div>
@@ -96,7 +97,10 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
 
           <div className={styles.notice}>
             <span>قیمت</span>
-            <strong>در انتظار ثبت قیمت معتبر</strong>
+            <strong>{formatProductPrice(product)}</strong>
+            {getProductPriceAmount(product) !== null && product.pricing?.configuration ? (
+              <span>پیکربندی قیمت‌گذاری‌شده: {product.pricing.configuration}</span>
+            ) : null}
           </div>
           <div className={styles.notice}>
             <span>وضعیت موجودی</span>
