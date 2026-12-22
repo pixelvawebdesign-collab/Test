@@ -46,8 +46,8 @@ No new retail product records were added in this phase.
   - display/Dynamic Island detail.
 - The updated source manifest points the iPhone 18 Pro asset record to Apple's official product page and primary product-view image.
 - The duplicate local `apple-iphone-18-pro.png` binary was deleted after the iPhone 18 Pro record moved to three distinct official Apple CDN images. The iPhone 18 Pro Max local asset remains assigned to its own record.
-- **Gallery coverage:** iPhone 18 Pro has 3 source-linked images. The remaining **27 of 28** public products currently have only one assigned primary image each, below the requested 3-image target.
-- Image metadata now records URL, alt text, source URL/name, permission note and a per-image `verified` flag. The three newly sourced iPhone 18 Pro official-page images are marked verified after visual/source review and under the project's recorded owner-confirmed media permission. The other existing image files remain `verified: false` pending a per-file identity, integrity and rights audit.
+- **Gallery coverage:** **7 of 28** public products have at least three source-linked official images: iPhone 18 Pro (3), Apple Watch Series 12 (5), Xiaomi 18 Pro (5), Samsung Galaxy Z Fold8 (3), Samsung Galaxy Buds4 (5), Samsung Galaxy S26 Ultra (3), and OnePlus 15 (5). This is **29 official images** across those seven models. The other **21 of 28** public records still have only one provisional source-linked image and are not displayed as product photography until individually verified.
+- Image metadata now records URL, alt text, source URL/name, permission note and a per-image `verified` flag. The seven official galleries above have their image URLs and alt descriptions matched to the manufacturer's own product page or Newsroom; permission is supported by the project owner's explicit confirmation. They remain remotely hosted by the manufacturers (not yet mirrored/optimized locally). The other existing image files remain `verified: false` pending per-file identity, integrity and rights review.
 
 The project source manifest records the owner's explicit confirmation of official brand-media reuse permissions on 2026-12-16. This is a project-level permission statement; source-specific conditions must still be observed.
 
@@ -60,7 +60,7 @@ Existing named-product records contain official or retailer source links, but ma
 - research date;
 - verification status.
 
-Current status is deliberately **partially verified**, not fully verified, for the overall product record. The iPhone 18 Pro image files have their own image-level verification; that does not make every specification field or its price fully verified.
+Current status is deliberately **partially verified**, not fully verified, for the overall product record. Image-level verification exists for the seven official galleries listed above; that does not make every specification field, Iranian price or stock status fully verified.
 
 No specification was added merely to fill a missing field during this phase. Missing category-specific details remain backlog items.
 
@@ -124,7 +124,7 @@ No Three.js, React Three Fiber, WebGL, HeroScene, scene, model, lighting, camera
 3. Add exact model-specific photos and source records for the three Anker accessories before publishing them.
 4. Research and record defensible Iranian new/used/refurbished prices for all 28 public entries, configuration by configuration.
 5. Expand product specifications using official manufacturer material; preserve unknown fields as unknown.
-6. Decide whether to mirror the three official Apple iPhone 18 Pro CDN images into optimized local files; the old duplicate local file has already been deleted.
+6. Decide whether to mirror the 29 verified official gallery assets into optimized local files; all are currently delivered from manufacturer CDNs.
 7. Run and review branch CI (lint, TypeScript, unit, static build, Playwright, Storybook); fix any regressions.
 8. Merge only after successful CI, then verify the resulting GitHub Pages deployment and live product cards/pages.
 
@@ -252,7 +252,7 @@ anker-prime-power-bank-96k
 anker-maggo-power-bank-10k
 ```
 
-No product source record was destructively removed. The duplicate binary `public/images/products/apple-iphone-18-pro.png` was deleted after replacing that model's shared image with distinct official Apple images. The Pro Max's remaining image asset is separate.
+No product source record was destructively removed. The duplicate binary `public/images/products/apple-iphone-18-pro.png` was deleted after replacing that model's shared image with distinct official Apple images. The Pro Max's remaining image asset is separate. Seven product records now have 3–5 images sourced from official manufacturer pages; the remaining 21 records are gated to a neutral visual until their own assets are manually verified.
 
 ### Exact public product IDs
 
@@ -315,3 +315,12 @@ The generic DSLR/action-camera/mirrorless-camera entries were not replaced with 
 | OnePlus 15 | [OnePlus Global specs](https://www.oneplus.com/global/15/specs) | Corrected exact 12/256 and 16/512 GB variants; added display, Snapdragon 8 Elite Gen 5, camera sensors, battery, charging, connectivity and IP66/IP68/IP69/IP69K ratings | Regional bands and adapter/charger bundle may vary |
 
 These are source-backed specification improvements, not image or market-price verification. The corresponding records remain partially verified overall until image permissions, exact product-photo identity, and Iranian retail pricing are completed.
+
+
+## 14. Official product gallery expansion and public image gate (2026-12-22)
+
+Seven customer-facing products now have **3–5 official manufacturer-hosted images each** (29 images total): iPhone 18 Pro, Apple Watch Series 12, Xiaomi 18 Pro, Samsung Galaxy Z Fold8, Samsung Galaxy Buds4, Samsung Galaxy S26 Ultra, and OnePlus 15. Exact source page URLs, primary image URLs, full gallery URLs, and per-gallery image counts are stored in `docs/product-image-sources.json` and in each product's `imageMetadata`.
+
+The storefront's `ProductVisual` and `ProductMediaGallery` now display only images whose `imageMetadata[].verified` flag is true. The remaining 21 products currently have source-linked candidate assets but no image-level approval, so their cards and product pages display a neutral “image not yet verified” state instead of presenting those files as authentic product photography. This keeps incomplete research out of the public visual catalog.
+
+Image hosts are still the official Apple, Xiaomi, Samsung and OnePlus CDNs. Local mirroring, image-byte/hash checks, responsive conversion and offline fallback for these 29 external gallery files remain outstanding. The existing CI image tests should be expanded to cover every verified gallery URL, not only a single page.
