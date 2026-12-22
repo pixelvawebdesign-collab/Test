@@ -22,6 +22,14 @@ export const PRODUCT_BRANDS = [
   "Nothing",
   "CMF",
   "Anker",
+  "Canon",
+  "GoPro",
+  "DJI",
+  "Sony",
+  "JBL",
+  "ASUS",
+  "PlayStation",
+  "TP-Link",
   "Generic",
 ] as const;
 
