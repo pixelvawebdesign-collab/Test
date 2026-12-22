@@ -84,10 +84,10 @@ test("all verified manufacturer product gallery images load", async ({ page }) =
       const thumbnailCount = await thumbnails.count();
 
       for (let index = 0; index < thumbnailCount; index += 1) {
-        const thumbnail = gallery.getByRole("button", {
-          name: `نمایش تصویر شماره ${index + 1}`,
-          exact: true,
-        });
+        // The product detail page also exposes a synchronized thumbnail
+        // inside the 3D preview region. Both controls share the same label;
+        // exercise the first (primary gallery) control deterministically.
+        const thumbnail = thumbnails.nth(index);
         await expect(thumbnail, `${slug}: thumbnail ${index + 1} remains available`).toBeVisible();
         await thumbnail.scrollIntoViewIfNeeded();
         await thumbnail.click({ timeout: 15_000 });
