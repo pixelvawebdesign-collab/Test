@@ -75,23 +75,23 @@ A shared `ProductPricing` type and central formatter/validator were introduced. 
 - matching configuration;
 - confidence other than `unverified`.
 
-### One published, sourced market estimate
+### Published numeric prices
 
-| Product | Exact configuration | Condition | Toman estimate | Research date | Confidence |
-|---|---|---|---:|---|---|
-| Xiaomi Pad 8 | 8 GB RAM / 256 GB storage | New | **146,429,000 تومان** | 2026-12-22 | Medium |
+**None.** No public product currently has a numeric Iranian Toman price that passes the project's evidence threshold.
 
-Source: [mobile.ir — Xiaomi Pad 8 seller listings](https://www.mobile.ir/tablets/shops-40967-xiaomi-pad-8.aspx). The current listing results showed three new-product seller offers for the 8/256 GB configuration: 145,980,000, 146,429,000 and 151,000,000 Toman. The stored market estimate uses the median offer, 146,429,000 Toman, not a foreign-currency conversion.
+Xiaomi Pad 8 8/256 GB was initially assigned a provisional 146,429,000 Toman estimate based on search snippets suggesting three seller offers. On opening the current [Mobile.ir seller page](https://www.mobile.ir/tablets/shops-40967-xiaomi-pad-8.aspx), it showed only one seller and a materially different 77,980,000 Toman price. Other Iranian listings surfaced materially different amounts for what appears to be the same storage/RAM configuration: [TivezPro](https://tivezpro.com/product/xiaomi-pad-8-8gb-256gb/) at 112,200,000 Toman and [AfraaShop](https://afraa.shop/product/afp-173676-173677-173678-pad-8-8gb-256gb-wifi/) at 155,600,000 Toman. Warranty, supply, seller conditions and listing freshness are not sufficiently reconciled. The earlier 146,429,000 Toman figure was therefore removed and is **not published**.
 
-### Remaining prices
+The Pad 8 retains a research record for the exact 8/256 GB configuration, but `amountToman` is null, condition is unknown and confidence is unverified until comparable same-condition offers can be confirmed.
+
+### Price coverage
 
 - Public products: **28**.
-- Public products with a source-backed numeric Toman price: **1**.
-- Public products still unpriced: **27**.
-- No missing price was fabricated.
+- Public products with a validated numeric Toman price: **0**.
+- Public products still unpriced: **28**.
+- No missing price is fabricated.
 - No Rial amount or foreign-currency conversion is presented as an Iranian retail price.
-- The price range filter remains disabled until there is broader comparable pricing coverage.
-- Cart totals are calculated only when every line item has a validated price; otherwise the subtotal is explicitly unavailable.
+- The price range filter remains disabled.
+- Cart totals remain unavailable unless every line item has a validated price.
 
 ## 6. Canonical display consistency
 
@@ -109,7 +109,7 @@ Cart totals use the same validated product price metadata and quantity, and are 
 
 New Vitest files:
 - `src/lib/product-pricing.test.ts`: Persian-digit/Toman formatting, invalid amounts, source/date/condition/configuration checks and unavailable-price fallback.
-- `src/data/products.test.ts`: exact public product count, non-generic identity, source/image presence, unique IDs/slugs/primary images, image provenance metadata and the single valid Xiaomi Pad 8 price.
+- `src/data/products.test.ts`: exact public product count, non-generic identity, source/image presence, unique IDs/slugs/primary images, image provenance metadata and the explicit unavailable-price state when the available Iranian seller evidence conflicts.
 
 The GitHub Actions baseline run `51011169768` succeeded on the pre-change `main` commit. It is not evidence that the current feature branch passes. The feature-branch lint, TypeScript, unit, build, Playwright and deployment checks are pending the pull-request workflow.
 
@@ -122,7 +122,7 @@ No Three.js, React Three Fiber, WebGL, HeroScene, scene, model, lighting, camera
 1. Complete manual model/finish/variant verification for the 27 remaining public image assignments and their usage permissions.
 2. Build 3–6 image galleries for the 27 products that still have one image each.
 3. Add exact model-specific photos and source records for the three Anker accessories before publishing them.
-4. Research and record defensible Iranian new/used/refurbished prices for the remaining 27 public entries, configuration by configuration.
+4. Research and record defensible Iranian new/used/refurbished prices for all 28 public entries, configuration by configuration.
 5. Expand product specifications using official manufacturer material; preserve unknown fields as unknown.
 6. Decide whether to mirror the three official Apple iPhone 18 Pro CDN images into optimized local files; the old duplicate local file has already been deleted.
 7. Run and review branch CI (lint, TypeScript, unit, static build, Playwright, Storybook); fix any regressions.
@@ -157,7 +157,7 @@ The following public product records were expanded or corrected against the manu
 
 | Product | Official specification source | Data action |
 |---|---|---|
-| Xiaomi Pad 8 | [Xiaomi Global — Pad 8 specs](https://www.mi.com/global/product/xiaomi-pad-8/specs/) | Added official 8/128, 8/256 and 12/512 GB variants; added screen, refresh, chipset, RAM/storage, battery, charging, speaker and stylus notes. The market price remains only for 8/256 GB. |
+| Xiaomi Pad 8 | [Xiaomi Global — Pad 8 specs](https://www.mi.com/global/product/xiaomi-pad-8/specs/) | Added official 8/128, 8/256 and 12/512 GB variants; added screen, refresh, chipset, RAM/storage, battery, charging, speaker and stylus notes. A research record exists for 8/256 GB, but no numeric price is published because seller evidence conflicts. |
 | Xiaomi Watch 5 | [Xiaomi Global — Watch 5 specs](https://www.mi.com/global/product/xiaomi-watch-5/specs/) | Added display, brightness, chipset, RAM/storage, battery, radio, water resistance, GNSS, sensors and dimensions/weight. |
 | Xiaomi Buds 6 | [Xiaomi Global — Buds 6 specs](https://www.mi.com/global/product/xiaomi-buds-6/specs/) | Added model identifiers, driver/frequency range, ANC/battery runtimes, Bluetooth/codecs, IP rating, weight and USB-C. |
 | Google Pixel 11 Pro | [Google Store NL — Pixel 11 Pro](https://store.google.com/nl/config/pixel_11_pro?hl=nl) | Corrected the RAM/storage pairing per official retail configurations: 12/256 GB, 16/512 GB and 16 GB/1 TB; confirmed 6.3-inch display and official colour names. |
