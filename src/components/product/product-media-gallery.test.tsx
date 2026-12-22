@@ -1,41 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { products } from "@/data/products";
 import { ProductMediaGallery } from "./product-media-gallery";
 
-const product = {
-  id: "generic-reference-power-bank",
-  slug: "reference-power-bank",
-  brand: "Generic",
-  model: "Generic Power Bank",
-  name: "Power Bank — نمونه عمومی",
-  category: "accessories",
-  summary: "نمونه‌ی مرجع عمومی.",
-  colors: [],
-  variants: [],
-  specifications: [],
-  price: "notPriced",
-  availability: "unknown",
-  image: "/images/products/oneplus-power-bank.png",
-  gallery: [
-    "/images/products/oneplus-power-bank.png",
-    "/images/products/oneplus-power-bank-side.png",
-    "/images/products/oneplus-power-bank-back.png",
-  ],
-  model3d: null,
-  imageKind: "generic-cc0",
-  source: {
-    label: "Mint — Power Bank CC0 3D model",
-    url: "https://mint.gg/example",
-    checkedAt: "2026-12-18",
-  },
-  imageSource: {
-    label: "Mint — Power Bank 3D-rendered product media",
-    url: "https://mint.gg/example",
-    license: "CC0 1.0 Universal",
-    dimensions: "1200 × 1200 px PNG",
-  },
-} as never;
+const product = products.find((item) => item.id === "apple-watch-series-12");
+
+if (!product) {
+  throw new Error("Expected source-backed Apple Watch Series 12 product fixture.");
+}
 
 describe("ProductMediaGallery", () => {
   it("navigates thumbnails with ArrowRight and ArrowLeft", async () => {
@@ -45,7 +18,7 @@ describe("ProductMediaGallery", () => {
     const thumbnails = screen.getAllByRole("button", {
       name: /نمایش تصویر شماره/,
     });
-    expect(thumbnails).toHaveLength(3);
+    expect(thumbnails).toHaveLength(5);
     expect(thumbnails[0]).toHaveAttribute("aria-pressed", "true");
 
     await user.keyboard("{ArrowRight}");
@@ -55,7 +28,7 @@ describe("ProductMediaGallery", () => {
     );
 
     await user.keyboard("{ArrowRight}");
-    expect(screen.getByRole("button", { name: "نمایش تصویر شماره 3" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "نمایش تصویر شماره 5" })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
