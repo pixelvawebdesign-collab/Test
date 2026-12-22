@@ -36,17 +36,36 @@ test("unpriced product keeps the same price and image-verification state across 
   await expect(page.locator("main")).toContainText("عکس دقیق این مدل هنوز تأیید نشده است");
 });
 
-test("official multi-image gallery loads verified manufacturer photography", async ({ page }) => {
-  await page.goto("./products/apple-watch-series-12/");
-  await page.waitForLoadState("networkidle");
-  const thumbnails = page.getByRole("group", { name: "انتخاب تصویر محصول" }).getByRole("button");
-  await expect(thumbnails).toHaveCount(5);
-  const primaryImage = page.locator("main img").first();
-  await expect(primaryImage).toBeVisible();
-  await expect.poll(async () => primaryImage.evaluate((image) => {
-    const element = image as HTMLImageElement;
-    return element.complete && element.naturalWidth > 0;
-  })).toBe(true);
+test("all verified manufacturer product gallery images load", async ({ page }) => {
+  test.setTimeout(120_000);
+  const galleries = [
+    { slug: "iphone-18-pro", count: 3 },
+    { slug: "apple-watch-series-12", count: 5 },
+    { slug: "xiaomi-18-pro", count: 5 },
+    { slug: "galaxy-z-fold8", count: 3 },
+    { slug: "galaxy-buds4", count: 5 },
+    { slug: "galaxy-s26-ultra", count: 3 },
+    { slug: "oneplus-15", count: 5 },
+    { slug: "galaxy-watch9", count: 3 },
+  ];
+
+  for (const { slug, count } of galleries) {
+    await page.goto(`./products/${slug}/`);
+    await page.waitForLoadState("networkidle");
+
+    const gallery = page.getByRole("group", { name: "انتخاب تصویر محصول" });
+    const thumbnails = gallery.getByRole("button");
+    await expect(thumbnails).toHaveCount(count);
+
+    for (let index = 0; index < count; index += 1) {
+      await thumbnails.nth(index).click();
+      const primaryImage = page.locator("main img").first();
+      await expect.poll(async () => primaryImage.evaluate((image) => {
+        const element = image as HTMLImageElement;
+        return element.complete && element.naturalWidth > 0;
+      }), { timeout: 15_000 }).toBe(true);
+    }
+  }
 });
 
 test("homepage has no critical automated WCAG violations", async ({ page }) => {
