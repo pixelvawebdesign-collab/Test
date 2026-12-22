@@ -5,6 +5,7 @@ import type { PointerEvent } from "react";
 import Link from "next/link";
 import type { Product } from "@/types/product";
 import { categoryLabels } from "@/data/products";
+import { formatProductPrice } from "@/lib/product-pricing";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { ProductVisual } from "./product-visual";
 import { ProductQuickActions } from "@/components/store/product-quick-actions";
@@ -67,7 +68,7 @@ export function ProductCard({ product }: { product: Product }) {
             <span className={styles.pending}>مشخصات تأییدشده در حال تکمیل</span>
           )}
           <div className={styles.bottom}>
-            <span>قیمت هنوز ثبت نشده</span>
+            <span>{formatProductPrice(product)}</span>
             <span className={styles.arrow} aria-hidden="true">↗</span>
           </div>
         </div>
