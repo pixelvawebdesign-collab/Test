@@ -385,6 +385,166 @@
       "source_page": "https://www.oneplus.com/de/product/oneplus-pad-3-smart-keyboard",
       "source_image_url": "https://image01-eu.oneplus.net/media/202505/23/882a95780459434606b93dd02ed113e1.png",
       "source_description": "OnePlus official Pad 3 Smart Keyboard product image showing tablet and detachable keyboard."
+    },
+    {
+      "id": "canon-eos-90d",
+      "brand": "Canon",
+      "model": "EOS 90D",
+      "category": "cameras",
+      "source_page": "https://www.usa.canon.com/shop/p/refurbished-eos-90d-body",
+      "source_image_url": "https://s7d1.scene7.com/is/image/canon/3616C084_eos-90d-body-refurbished_primary?fmt=webp-alpha&wid=800",
+      "source_description": "Three exact-model Canon EOS 90D DSLR body images from Canon's official product gallery: front, rear and angled views.",
+      "gallery_image_urls": [
+        "https://s7d1.scene7.com/is/image/canon/3616C084_eos-90d-body-refurbished_primary?fmt=webp-alpha&wid=800",
+        "https://s7d1.scene7.com/is/image/canon/3616C084_eos-90d-body-refurbished_2?fmt=webp-alpha&wid=800",
+        "https://s7d1.scene7.com/is/image/canon/3616C084_eos-90d-body-refurbished_3?fmt=webp-alpha&wid=800"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "canon-eos-r50",
+      "brand": "Canon",
+      "model": "EOS R50",
+      "category": "cameras",
+      "source_page": "https://www.usa.canon.com/shop/p/eos-r50?color=Black&type=New",
+      "source_image_url": "https://s7d1.scene7.com/is/image/canon/5811C002_eos-r50-body-black_primary?fmt=webp-alpha&wid=800",
+      "source_description": "Three exact-model Canon EOS R50 mirrorless camera body images from Canon's official product gallery: front, rear and angled views.",
+      "gallery_image_urls": [
+        "https://s7d1.scene7.com/is/image/canon/5811C002_eos-r50-body-black_primary?fmt=webp-alpha&wid=800",
+        "https://s7d1.scene7.com/is/image/canon/5811C002_eos-r50-body-black_2?fmt=webp-alpha&wid=800",
+        "https://s7d1.scene7.com/is/image/canon/5811C002_eos-r50-body-black_3?fmt=webp-alpha&wid=800"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "gopro-hero13-black",
+      "brand": "GoPro",
+      "model": "HERO13 Black",
+      "category": "cameras",
+      "source_page": "https://gopro.com/en/us/shop/cameras/buy/hero13black/CHDHX-131-master.html",
+      "source_image_url": "https://static.gopro.com/assets/blta2b8522e5372af40/blt8c2249b5302e98e3/66ac8ab0a4a65755391e0cf8/01-pdp-h13-gallery-1920.png?width=8192&quality=80&auto=webp&disable=upscale",
+      "source_description": "Three HERO13 Black gallery images served from GoPro's official product page.",
+      "gallery_image_urls": [
+        "https://static.gopro.com/assets/blta2b8522e5372af40/blt8c2249b5302e98e3/66ac8ab0a4a65755391e0cf8/01-pdp-h13-gallery-1920.png?width=8192&quality=80&auto=webp&disable=upscale",
+        "https://static.gopro.com/assets/blta2b8522e5372af40/blt4fe40f429c6a5c1d/66ac8ab12fce4533ba6ff849/02-pdp-h13-gallery-1920.png?width=8192&quality=80&auto=webp&disable=upscale",
+        "https://static.gopro.com/assets/blta2b8522e5372af40/blt2eba3d8e2c9599d3/66ac8acfc3ff6abfc509f3d4/03-pdp-h13-gallery-1920.png?width=8192&quality=80&auto=webp&disable=upscale"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "dji-mini-4-pro",
+      "brand": "DJI",
+      "model": "Mini 4 Pro",
+      "category": "cameras",
+      "source_page": "https://www.dji.com/mini-4-pro",
+      "source_image_url": "https://www-cdn.djiits.com/dps/108edd6a433a39220c1b0d05b6cab252.png",
+      "source_description": "Three official DJI Mini 4 Pro product-page assets showing the drone and its remote-control setup.",
+      "gallery_image_urls": [
+        "https://www-cdn.djiits.com/dps/108edd6a433a39220c1b0d05b6cab252.png",
+        "https://www-cdn.djiits.com/dps/f387dfa413e61d07b729f8aaebd2e46f.png",
+        "https://www-cdn.djiits.com/dps/8b292763481cf7f1611c7920cd83f308.jpg"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "sony-wh-1000xm6",
+      "brand": "Sony",
+      "model": "WH-1000XM6",
+      "category": "audio",
+      "source_page": "https://www.sony-asia.com/headphones/products/wh-1000xm6",
+      "source_image_url": "https://sony.scene7.com/is/image/sonyglobalsolutions/WH1000XM6_360_360-image01?$originalDimensions$&fmt=png-alpha",
+      "source_description": "Three distinct Sony WH-1000XM6 product views from Sony's official 360-degree product image gallery.",
+      "gallery_image_urls": [
+        "https://sony.scene7.com/is/image/sonyglobalsolutions/WH1000XM6_360_360-image01?$originalDimensions$&fmt=png-alpha",
+        "https://sony.scene7.com/is/image/sonyglobalsolutions/WH1000XM6_360_360-image02?$originalDimensions$&fmt=png-alpha",
+        "https://sony.scene7.com/is/image/sonyglobalsolutions/WH1000XM6_360_360-image03?$originalDimensions$&fmt=png-alpha"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "jbl-charge-6",
+      "brand": "JBL",
+      "model": "Charge 6",
+      "category": "audio",
+      "source_page": "https://www.jbl.com/CHARGE-6.html",
+      "source_image_url": "https://www.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw49d7fd18/LS_JBL_CHARGE_6_BLACK_HERO_071_x1.png?sw=1200&sh=1200",
+      "source_description": "Three exact-model JBL Charge 6 black product views from JBL's official product gallery: hero, front and rear.",
+      "gallery_image_urls": [
+        "https://www.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw49d7fd18/LS_JBL_CHARGE_6_BLACK_HERO_071_x1.png?sw=1200&sh=1200",
+        "https://www.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwb51189ad/LS_JBL_CHARGE_6_BLACK_FRONT_023_x1.png?sw=1200&sh=1200",
+        "https://www.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwd046d3e6/LS_JBL_CHARGE_6_BLACK_BACK_024_x1.png?sw=1200&sh=1200"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "apple-macbook-air-15-m4",
+      "brand": "Apple",
+      "model": "MacBook Air 15-inch M4 (2025)",
+      "category": "computers",
+      "source_page": "https://www.apple.com/newsroom/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/",
+      "source_image_url": "https://www.apple.com/newsroom/images/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/article/Apple-MacBook-Air-hero-250305_big.jpg.large.jpg",
+      "source_description": "Three Apple Newsroom product photographs for the 15-inch MacBook Air with M4: hero, open sky-blue view and top view.",
+      "gallery_image_urls": [
+        "https://www.apple.com/newsroom/images/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/article/Apple-MacBook-Air-hero-250305_big.jpg.large.jpg",
+        "https://www.apple.com/newsroom/images/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/article/Apple-MacBook-Air-sky-blue-250305_big.jpg.large.jpg",
+        "https://www.apple.com/newsroom/images/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/article/Apple-MacBook-Air-top-view-250305_big.jpg.large.jpg"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "asus-rog-zephyrus-g14-2025",
+      "brand": "ASUS",
+      "model": "ROG Zephyrus G14 (2025) GA403WR-QS107X",
+      "category": "computers",
+      "source_page": "https://rog.asus.com/us/laptops/rog-zephyrus/rog-zephyrus-g14-2025/gallery/",
+      "source_image_url": "https://dlcdnwebimgs.asus.com/gain/9AE74671-11B4-4CCE-8E36-8C2AA86508D9/w1000/h732",
+      "source_description": "Three ASUS ROG gallery images for the Zephyrus G14 (2025) GA403: front, top-down and rear Slash Lighting views.",
+      "gallery_image_urls": [
+        "https://dlcdnwebimgs.asus.com/gain/9AE74671-11B4-4CCE-8E36-8C2AA86508D9/w1000/h732",
+        "https://dlcdnwebimgs.asus.com/gain/5C0FBE7F-3067-45BB-8D89-87FBA3D782A8/w1000/h732",
+        "https://dlcdnwebimgs.asus.com/gain/75CF1D03-7998-40B9-BCE3-DC1A5F0C86E5/w1000/h732"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "playstation-5-slim-disc-1tb",
+      "brand": "PlayStation",
+      "model": "PS5 Slim Disc Edition 1TB (CFI-2000)",
+      "category": "gaming",
+      "source_page": "https://direct.playstation.com/en-us/buy-consoles/playstation5-console-1-tb",
+      "source_image_url": "https://media.direct.playstation.com/is/image/sierialto/2025-PS5-Disc-Hero1",
+      "source_description": "Three PlayStation Direct gallery images for the 1TB PS5 Disc Edition in the slim chassis: hero, front-facing and console with DualSense.",
+      "gallery_image_urls": [
+        "https://media.direct.playstation.com/is/image/sierialto/2025-PS5-Disc-Hero1",
+        "https://media.direct.playstation.com/is/image/sierialto/2025-PS5-Disc-Hero-2-forward-facing",
+        "https://media.direct.playstation.com/is/image/sierialto/2025-PS5-Disc-Hero-4-with-dualsense"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "tp-link-archer-be550",
+      "brand": "TP-Link",
+      "model": "Archer BE550",
+      "category": "networking",
+      "source_page": "https://shop.tp-link.com/collections/router/products/archer-be550",
+      "source_image_url": "https://shop.tp-link.com/cdn/shop/files/tp-link-archer-be550-01_main.jpg?v=1796784841&width=1024",
+      "source_description": "Three official TP-Link Archer BE550 product-gallery assets: main router, gallery image 06 and gallery image 07.",
+      "gallery_image_urls": [
+        "https://shop.tp-link.com/cdn/shop/files/tp-link-archer-be550-01_main.jpg?v=1796784841&width=1024",
+        "https://shop.tp-link.com/cdn/shop/files/tp-link-archer-be550-06_06.jpg?v=1796784841&width=1000",
+        "https://shop.tp-link.com/cdn/shop/files/tp-link-archer-be550-07_07.jpg?v=1796784841&width=1000"
+      ],
+      "gallery_image_count": 3,
+      "checked_at": "2026-12-22"
     }
   ]
 }
