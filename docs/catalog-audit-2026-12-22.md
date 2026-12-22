@@ -303,3 +303,15 @@ No new retail product records were added in this phase (**0 added**). Product-da
 | Cameras | 0 |
 
 The generic DSLR/action-camera/mirrorless-camera entries were not replaced with fictional models. As a result, the current public catalog has no camera category yet. Canon/Nikon/Sony camera body-vs-kit, new-vs-used condition, Iranian pricing and exact-model photos remain a dedicated research task before camera products can be published.
+
+## 13. Further official specification corrections (2026-12-22)
+
+| Product | Primary official source | Confirmed fields added or corrected | Limitation retained |
+|---|---|---|---|
+| Xiaomi 18 Pro | [Xiaomi Global specs](https://www.mi.com/global/product/xiaomi-18-pro/specs/) | 12/256 and 12/512 GB configurations, front/back displays, Snapdragon 8 Elite Gen 6, Leica camera system, 6,000 mAh battery, 90 W/50 W charging and IP68 | Market pricing and exact image galleries still unverified |
+| Samsung Galaxy Z Fold8 | [Samsung Netherlands product listing](https://www.samsung.com/nl/smartphones/galaxy-z/galaxy-z-fold8-pistachio-256gb-sm-f971bzgbeub/) | 7.6-inch inner and 5.5-inch cover display, camera, 4,800 mAh battery, dimensions/weight and connectivity; retained only the 12/256 GB listing variant | Processor name is not stated by the cited product spec page, so it remains unidentified; page represents the 256 GB regional configuration |
+| Samsung Galaxy Watch9 | [Samsung Netherlands 44 mm specs](https://www.samsung.com/nl/watches/galaxy-watch/galaxy-watch9-44mm-graphite-bluetooth-sm-l350nzkaeub/) | 44 mm display, dual-core frequency, 32 GB storage, Bluetooth 6.0, NFC, GNSS, Wear OS and sensors | The listed specifications are explicitly for the 44 mm Bluetooth version, not a full combined spec sheet for both sizes |
+| Samsung Galaxy Buds4 | [Samsung Netherlands specs](https://www.samsung.com/nl/audio-sound/galaxy-buds/galaxy-buds4-black-sm-r540nzkaeub/) | Bluetooth 6.1, 6 microphones, ANC/adaptive ANC, battery runtimes, case/earbud weights and IP54 | Only the black Netherlands listing was directly checked |
+| OnePlus 15 | [OnePlus Global specs](https://www.oneplus.com/global/15/specs) | Corrected exact 12/256 and 16/512 GB variants; added display, Snapdragon 8 Elite Gen 5, camera sensors, battery, charging, connectivity and IP66/IP68/IP69/IP69K ratings | Regional bands and adapter/charger bundle may vary |
+
+These are source-backed specification improvements, not image or market-price verification. The corresponding records remain partially verified overall until image permissions, exact product-photo identity, and Iranian retail pricing are completed.
