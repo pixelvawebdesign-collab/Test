@@ -68,12 +68,12 @@ Chromatic publishing is optional and requires a user-created project plus the `C
 ## Implemented frontend scope
 
 - NOVA visual identity, Persian RTL homepage and responsive layout foundation.
-- The customer-facing catalog currently contains 28 named, source-linked products across Apple, Samsung, Xiaomi, Google, OnePlus, Nothing and CMF. The internal data modules retain 49 generic 3D reference records, 16 generic accessory placeholders and 3 identified Anker accessories without product photography; these are not published as purchasable product listings.
+- The customer-facing catalog currently contains 38 named, source-linked products from multiple manufacturers. The internal data modules retain 49 generic 3D reference records, 16 generic accessory placeholders and 3 identified Anker accessories without product photography; these are not published as purchasable product listings.
 - The 32 existing transparent 1200 × 1200 PNG cutouts from Mint's CC0 1.0 library remain internal reference art. They are generic renders, not manufacturer-specific product photographs, and are excluded from the customer-facing catalog.
 - Search, keyboard-accessible suggestions, recent searches, brand/category/color filters, sorting and progressive catalog listing.
 - Brand/category archives, product detail pages and metadata.
 - Local cart with variant/color selection, quantity changes, remove/clear actions and localStorage persistence.
-- Product comparison (up to three items), browser-local favorites, related products and accessory discovery.
+- Product comparison (up to four items), browser-local favorites, related products and accessory discovery.
 - Lazy-loaded React Three Fiber scenes for the homepage and category visual language, plus an interactive GLB viewer for individually verified and licensed product models.
 - Editorial pages: about, contact, FAQ, privacy, terms, new arrivals, accessories and best-sellers notice.
 - Storybook stories for core Button, ProductCard and ProductVisual components.

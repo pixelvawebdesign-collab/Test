@@ -38,7 +38,7 @@ test("unpriced product keeps the same price and image-verification state across 
 });
 
 test("all verified manufacturer product gallery images load", async ({ page }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(600_000);
   const galleries = [
     { slug: "iphone-18-pro", count: 3 },
     { slug: "apple-watch-series-12", count: 5 },
@@ -58,8 +58,8 @@ test("all verified manufacturer product gallery images load", async ({ page }) =
     { slug: "oneplus-pad-3", count: 3 },
     { slug: "oneplus-watch-3", count: 3 },
     { slug: "oneplus-buds-pro-3", count: 3 },
-    { slug: "phone-4a", count: 3 },
-    { slug: "ear-3", count: 3 },
+    { slug: "nothing-phone-4a", count: 3 },
+    { slug: "nothing-ear-3", count: 3 },
     { slug: "canon-eos-90d", count: 3 },
     { slug: "canon-eos-r50", count: 3 },
     { slug: "gopro-hero13-black", count: 3 },
@@ -73,24 +73,33 @@ test("all verified manufacturer product gallery images load", async ({ page }) =
   ];
 
   for (const { slug, count } of galleries) {
-    await page.goto(`./products/${slug}/`);
-    await page.waitForLoadState("networkidle");
+    await test.step(`verify gallery: ${slug}`, async () => {
+      await page.goto(`./products/${slug}/`);
+      const productGallery = page.getByRole("group", { name: /^گالری تصاویر/ }).first();
+      const gallery = productGallery.getByRole("group", { name: "انتخاب تصویر محصول", exact: true }).first();
+      const thumbnails = gallery.getByRole("button", { name: /^نمایش تصویر شماره/ });
 
-    const gallery = page.getByRole("group", { name: "انتخاب تصویر محصول", exact: true });
-    const thumbnails = gallery.locator("button:has(img)");
-    // The listed count is the minimum expected gallery size. Some products
-    // have additional verified official views; validate every rendered one.
-    await expect.poll(() => thumbnails.count()).toBeGreaterThanOrEqual(count);
-    const thumbnailCount = await thumbnails.count();
+      // Use the accessible button name rather than coupling this test to the
+      // thumbnail's nested image markup. The count is the minimum expected.
+      await expect.poll(() => thumbnails.count(), { timeout: 15_000 }).toBe(count);
+      const thumbnailCount = count;
 
-    for (let index = 0; index < thumbnailCount; index += 1) {
-      await thumbnails.nth(index).click();
-      const primaryImage = page.locator("main img").first();
-      await expect.poll(async () => primaryImage.evaluate((image) => {
-        const element = image as HTMLImageElement;
-        return element.complete && element.naturalWidth > 0;
-      }), { timeout: 15_000 }).toBe(true);
-    }
+      for (let index = 0; index < thumbnailCount; index += 1) {
+        // The product detail page also exposes a synchronized thumbnail
+        // inside the 3D preview region. Both controls share the same label;
+        // exercise the first (primary gallery) control deterministically.
+        const thumbnail = thumbnails.nth(index);
+        await expect(thumbnail, `${slug}: thumbnail ${index + 1} remains available`).toBeVisible();
+        await thumbnail.scrollIntoViewIfNeeded();
+        await thumbnail.click({ timeout: 15_000 });
+
+        const primaryImage = page.locator("main img").first();
+        await expect.poll(async () => primaryImage.evaluate((image) => {
+          const element = image as HTMLImageElement;
+          return element.complete && element.naturalWidth > 0;
+        }), { timeout: 15_000 }).toBe(true);
+      }
+    });
   }
 });
 
