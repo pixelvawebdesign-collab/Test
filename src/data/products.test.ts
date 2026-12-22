@@ -69,6 +69,7 @@ describe("published NOVA catalog integrity", () => {
       "oneplus-15",
       "samsung-galaxy-buds4",
       "samsung-galaxy-s26-ultra",
+      "samsung-galaxy-watch9",
       "samsung-galaxy-z-fold8",
       "xiaomi-18-pro",
     ]);
