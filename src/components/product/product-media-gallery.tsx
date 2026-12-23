@@ -55,6 +55,7 @@ export function ProductMediaGallery({ product }: { product: Product }) {
 
   // A reused gallery must not carry image, loading or zoom state into another product.
   useEffect(() => {
+    setSelection({ productId: product.id, index: 0 });
     setZoomOpen(false);
     setImageLoading(false);
     setImageError(false);
