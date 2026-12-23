@@ -30,6 +30,9 @@ export const PRODUCT_BRANDS = [
   "ASUS",
   "PlayStation",
   "TP-Link",
+  "UGREEN",
+  "Spigen",
+  "Belkin",
   "Generic",
 ] as const;
 

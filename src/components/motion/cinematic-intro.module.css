@@ -1,6 +1,7 @@
 .overlay {
   position: fixed;
-  z-index: 10000;
+  z-index: 2147483000;
+  isolation: isolate;
   inset: 0;
   display: grid;
   place-items: center;
@@ -78,7 +79,7 @@
 
 .skip {
   position: absolute;
-  z-index: 10001;
+  z-index: 2147483001;
   right: max(24px, env(safe-area-inset-right));
   bottom: max(24px, env(safe-area-inset-bottom));
   display: inline-flex;

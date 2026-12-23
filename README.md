@@ -68,7 +68,7 @@ Chromatic publishing is optional and requires a user-created project plus the `C
 ## Implemented frontend scope
 
 - NOVA visual identity, Persian RTL homepage and responsive layout foundation.
-- The customer-facing catalog currently contains 41 named, source-linked products from multiple manufacturers. The internal data modules retain 49 generic 3D reference records, 16 generic accessory placeholders; these remain unpublished until exact SKUs and manufacturer photography are sourced. Three exact Anker products are now published with official product-page galleries, pending manual image-integrity review.
+- The customer-facing catalog currently contains 49 named, source-linked products from multiple manufacturers. This phase added eight exact mobile-accessory SKUs from Anker, UGREEN, Spigen and Belkin. The 16 generic accessory placeholders were removed from `src/data/mobile-accessories.ts` rather than relabelled; only researched, model-specific products remain in that module. The 49 generic reference models retained by the separate 3D data module are internal illustrative assets only and are not retail listings.
 - The 32 existing transparent 1200 × 1200 PNG cutouts from Mint's CC0 1.0 library remain internal reference art. They are generic renders, not manufacturer-specific product photographs, and are excluded from the customer-facing catalog.
 - Search, keyboard-accessible suggestions, recent searches, brand/category/color filters, sorting and progressive catalog listing.
 - Brand/category archives, product detail pages and metadata.
@@ -84,10 +84,10 @@ Chromatic publishing is optional and requires a user-created project plus the `C
 
 - This build is frontend-only. It does not accept or process real orders, payments, contact messages or newsletter subscriptions.
 - Iranian Toman prices are shown only when exact-configuration Iranian listings are comparable and current. No public product currently has a validated numeric price; the Xiaomi Pad 8 8/256 GB price was withheld because current seller evidence conflicts. Availability remains unknown and no stock claims are fabricated.
-- Most published product records still need a manual, per-file audit of exact model, finish, image integrity and reuse terms. Their research status is deliberately `partially-verified`; the three-image iPhone 18 Pro gallery is sourced from the official Apple product page and separately recorded.
+- Published product records still need a manual, per-file audit of exact model, finish, image integrity and reuse terms. The 22 images added with the eight new accessory SKUs are linked to official manufacturer product pages but remain `verified: false` until file integrity and reuse rights are reviewed.
 - The 3D scene layer is abstract decoration. Exact product GLB/GLTF files remain opt-in and require a verified source plus explicit redistribution rights before a product viewer is enabled.
 - Product media uses `public/images/products/` for the existing local assets and direct manufacturer CDN URLs for thirty verified 3-image or 3–5 image galleries (Apple, Canon, Google, Samsung, Xiaomi, OnePlus, Nothing, GoPro, DJI, Sony, JBL, ASUS, PlayStation and TP-Link). Three Anker products additionally use 3-image official product-page galleries; these are explicitly marked unverified until manual file-integrity and rights review. The duplicate local iPhone 18 Pro PNG was deleted; the Pro Max local asset remains assigned to that model only.
-- The current image set is not yet a complete 3–6 image gallery for every product: 8 of the 41 published products still have only one provisional image; the three newly published Anker galleries contain official source-page images but remain marked unverified pending manual file-integrity review. Thirty products now have three or more source-linked official images, totalling 102 official product images. Three Anker products remain unpublished until genuine model-specific imagery and provenance are added.
+- The current image set is not yet a complete 3–6 image gallery for every product. Thirty products have three or more source-linked, verified images, totalling 102 images. The eight new accessory products add 22 official manufacturer-hosted image records; seven have three distinct product-page images and one Spigen bundle currently has one. All 22 remain unverified pending manual file-integrity and rights review.
 - Privacy and terms pages are explicitly marked as drafts and require legal review before operating a commercial service.
 - Runtime axe scans and manual screen-reader/keyboard testing across the complete journey remain outstanding.
 - Chromatic baselines and Lighthouse/Core Web Vitals measurements have not been completed.
@@ -114,7 +114,7 @@ The repository includes fast component tests with Vitest and React Testing Libra
 Run unit/component tests with `npm run test:unit`. After building the static export, run browser tests with `npm run test:e2e`. Install the Chromium browser once with `npx playwright install chromium`.
 
 
-### New real product records added in the current rollout
+### Previously added real product records
 
 Ten exact retail models replaced generic category examples in the customer-facing catalog. Each has three manufacturer-hosted product images, a precise model name, sourced specifications, an official product page, and an explicit `model3d: null` value for this phase:
 
@@ -124,4 +124,20 @@ Ten exact retail models replaced generic category examples in the customer-facin
 - Gaming: PlayStation 5 Slim Disc Edition 1TB.
 - Networking: TP-Link Archer BE550 Wi-Fi 7 router.
 
-The catalog now contains 41 public products. Thirty have three or more official image records (102 images total); eight still need expanded image galleries, and three Anker galleries await manual image-integrity review. No numeric Iranian prices or stock claims were added.
+The catalog now contains 49 public products. Thirty have three or more verified official image records (102 images total). The eight accessory additions use official manufacturer-hosted images but are still marked unverified pending manual review. No numeric Iranian prices or stock claims were added.
+
+
+### Real mobile-accessory expansion — 2026-12-23
+
+Eight exact products were added using manufacturer product pages and manufacturer-hosted image assets:
+
+- Anker Nano Car Charger 75W with Retractable USB-C Cable (A2738).
+- UGREEN Nexode 65W 3-Port GaN Charger.
+- UGREEN Nexode Car Charger 90W with Retractable USB-C Cable.
+- UGREEN Nexode Power Bank 20000mAh 100W (SKU 25188).
+- Spigen Rugged Armor Case for Apple AirPods Pro 2 (ACS05482).
+- Spigen GLAS.tR EZ Fit Sensor Protected for iPhone 16 Pro (AGL07928).
+- Spigen Ultra Hybrid MagFit Pack for iPhone 16 Pro Max (ACS08141).
+- Belkin BoostCharge Pro 3-in-1 Magnetic Wireless Charging Stand with Qi2 15W (WIZ023ttWH).
+
+All eight are unpriced and have unknown availability. Their 22 image records are deliberately marked unverified until per-file review. The previous 16 generic accessory examples were deleted instead of being cosmetically renamed. The 49 generic 3D reference models remain illustrative-only and are not represented as exact branded product geometry.
