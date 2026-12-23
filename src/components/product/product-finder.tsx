@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import { brandLabels, categoryLabels, products } from "@/data/products";
 import type { ProductBrand, ProductCategory } from "@/types/product";
 import { deviceModels, compatibilityRecords } from "@/data/device-compatibility";
@@ -73,15 +72,6 @@ export function ProductFinder() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/" aria-label="NOVA، صفحه اصلی"><span>N</span> NOVA</Link>
-        <nav className={styles.nav} aria-label="راهنمای انتخاب">
-          <Link href="/products">کاتالوگ</Link>
-          <Link href="/search">جست‌وجو</Link>
-          <Link href="/compare">مقایسه</Link>
-        </nav>
-        <span className={styles.headerNote}>PRODUCT FINDER / LOCAL</span>
-      </header>
 
       <section className={styles.intro}>
         <p className={styles.kicker}>DISCOVERY / PRODUCT FINDER</p>
@@ -205,10 +195,6 @@ export function ProductFinder() {
         )}
       </section>
 
-      <footer className={styles.footer}>
-        <Link href="/">NOVA®</Link>
-        <span>LOCAL PRODUCT DISCOVERY / NO PERSONAL DATA SENT</span>
-      </footer>
     </main>
   );
 }
