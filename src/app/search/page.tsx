@@ -216,17 +216,6 @@ export default function SearchPage() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/"><span>N</span> NOVA</Link>
-        <nav className={styles.nav} aria-label="ناوبری">
-          <Link href="/products">کاتالوگ</Link>
-          <Link href="/search" aria-current="page">جست‌وجو</Link>
-          <Link href="/cart">سبد خرید</Link>
-          <Link href="/compare">مقایسه</Link>
-          <Link href="/account">حساب کاربری</Link>
-        </nav>
-      </header>
-
       <section className={styles.intro}>
         <p className={styles.kicker}>02 / DISCOVER</p>
         <h1>دنبال چه چیزی <span>می‌گردید؟</span></h1>
