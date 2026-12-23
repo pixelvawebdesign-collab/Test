@@ -124,4 +124,4 @@ Ten exact retail models replaced generic category examples in the customer-facin
 - Gaming: PlayStation 5 Slim Disc Edition 1TB.
 - Networking: TP-Link Archer BE550 Wi-Fi 7 router.
 
-The catalog now contains 41 public products. Thirty have three or more official image records (102 images total); eight still need individual image-gallery verification. No numeric Iranian prices or stock claims were added.
+The catalog now contains 41 public products. Thirty have three or more official image records (102 images total); eight still need expanded image galleries, and three Anker galleries await manual image-integrity review. No numeric Iranian prices or stock claims were added.
