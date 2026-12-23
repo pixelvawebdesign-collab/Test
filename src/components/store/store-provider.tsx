@@ -138,6 +138,11 @@ function isCartEntry(value: unknown): value is CartEntry {
   );
 }
 
+/** Parse persisted cart JSON defensively using the same quantity bounds as cart actions. */
+export function parseCartSnapshot(snapshot: string): CartEntry[] {
+  return readArray(snapshot).filter(isCartEntry);
+}
+
 function writeSnapshot(key: string, value: unknown) {
   const snapshot = JSON.stringify(value);
   memorySnapshots.set(key, snapshot);
@@ -178,10 +183,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     () => false,
   );
 
-  const cart = useMemo(
-    () => readArray(cartSnapshot).filter(isCartEntry),
-    [cartSnapshot],
-  );
+  const cart = useMemo(() => parseCartSnapshot(cartSnapshot), [cartSnapshot]);
   const compareIds = useMemo(
     () => readStringIds(compareSnapshot).slice(0, MAX_COMPARE_ITEMS),
     [compareSnapshot],
