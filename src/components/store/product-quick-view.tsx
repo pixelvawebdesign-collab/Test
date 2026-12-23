@@ -26,15 +26,29 @@ export function ProductQuickView({ product }: { product: Product }) {
   const exactDevice = getExactDeviceForProduct(product, deviceModels);
   const verifiedAccessoryRecords = exactDevice ? getVerifiedCompatibilityRecords(exactDevice.id, compatibilityRecords) : [];
   const verifiedDeviceRecords = compatibilityRecords.filter((record) => record.productId === product.id && record.status === "verified");
+  const verifiedAccessoryMatches = verifiedAccessoryRecords
+    .map((record) => ({ record, accessory: products.find((item) => item.id === record.productId) }))
+    .filter((match): match is { record: typeof verifiedAccessoryRecords[number]; accessory: Product } => Boolean(match.accessory));
+  const verifiedDeviceMatches = verifiedDeviceRecords
+    .map((record) => ({ record, device: deviceModels.find((item) => item.id === record.deviceId) }))
+    .filter((match): match is { record: typeof verifiedDeviceRecords[number]; device: (typeof deviceModels)[number] } => Boolean(match.device));
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
     if (open && !dialog.open) {
-      dialog.showModal();
+      if (typeof dialog.showModal === "function") {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute("open", "");
+      }
     } else if (!open && dialog.open) {
-      dialog.close();
+      if (typeof dialog.close === "function") {
+        dialog.close();
+      } else {
+        dialog.removeAttribute("open");
+      }
     }
   }, [open]);
 
@@ -110,18 +124,44 @@ export function ProductQuickView({ product }: { product: Product }) {
               <h2 id={titleId}>{product.name}</h2>
               <p className={styles.summary}>{product.summary}</p>
 
-              {(verifiedAccessoryRecords.length > 0 || verifiedDeviceRecords.length > 0) ? (
+              {(verifiedAccessoryMatches.length > 0 || verifiedDeviceMatches.length > 0) ? (
                 <section className={styles.compatibility} aria-label="سازگاری مستند محصول">
                   <strong>سازگاری تأییدشده</strong>
-                  {verifiedAccessoryRecords.map((record) => {
-                    const accessory = products.find((item) => item.id === record.productId);
-                    return accessory ? <p key={record.productId}>{accessory.name} — {compatibilityRelationLabels[record.relationType]}</p> : null;
-                  })}
-                  {verifiedDeviceRecords.map((record) => {
-                    const device = deviceModels.find((item) => item.id === record.deviceId);
-                    return device ? <p key={record.deviceId}>{device.manufacturer} {device.model} — {compatibilityRelationLabels[record.relationType]}</p> : null;
-                  })}
-                  <small>این فهرست فقط روابط ثبت‌شده با مدرک سازنده را نشان می‌دهد.</small>
+                  <ul className={styles.compatibilityList}>
+                    {verifiedAccessoryMatches.map(({ record, accessory }) => (
+                      <li className={styles.compatibilityItem} key={`${record.productId}:${record.deviceId}`}>
+                        <div className={styles.compatibilityDetails}>
+                          <Link href={`/products/${accessory.slug}`} onClick={closeDialog}>{accessory.name}</Link>
+                          <span>{compatibilityRelationLabels[record.relationType]}</span>
+                        </div>
+                        <a
+                          className={styles.compatibilitySource}
+                          href={record.evidence[0]?.sourceUrl ?? exactDevice?.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          مشاهده مدرک سازگاری ↗
+                        </a>
+                      </li>
+                    ))}
+                    {verifiedDeviceMatches.map(({ record, device }) => (
+                      <li className={styles.compatibilityItem} key={`${record.productId}:${record.deviceId}`}>
+                        <div className={styles.compatibilityDetails}>
+                          <strong>{device.manufacturer} {device.model}</strong>
+                          <span>{compatibilityRelationLabels[record.relationType]}</span>
+                        </div>
+                        <a
+                          className={styles.compatibilitySource}
+                          href={record.evidence[0]?.sourceUrl ?? device.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          مشاهده مدرک سازگاری ↗
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  <small>هر پیوند به مدرک سازنده برای همان رابطه دقیق باز می‌شود؛ نبودن رابطه به معنی ناسازگاری نیست.</small>
                 </section>
               ) : null}
 
