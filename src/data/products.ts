@@ -38,14 +38,15 @@ const productRecords: readonly Product[] = [
     specifications: [{"label":"نوع دوربین","value":"DSLR دیجیتال با منظره‌یاب اپتیکال"},{"label":"سنسور","value":"32.5MP APS-C CMOS"},{"label":"پردازشگر","value":"DIGIC 8"},{"label":"سیستم فوکوس","value":"45 نقطه‌ای All Cross-Type AF"},{"label":"عکاسی پیاپی","value":"تا 10 فریم بر ثانیه"},{"label":"ویدئو","value":"4K UHD تا 30p"},{"label":"مانت لنز","value":"Canon EF / EF-S"}],
     price: notPriced,
     availability: "unknown",
-    image: "https://s7d1.scene7.com/is/image/canon/3616C084_eos-90d-body-refurbished_primary?fmt=webp-alpha&wid=800",
-    gallery: ["https://s7d1.scene7.com/is/image/canon/3616C084_eos-90d-body-refurbished_primary?fmt=webp-alpha&wid=800","https://s7d1.scene7.com/is/image/canon/3616C084_eos-90d-body-refurbished_2?fmt=webp-alpha&wid=800","https://s7d1.scene7.com/is/image/canon/3616C084_eos-90d-body-refurbished_3?fmt=webp-alpha&wid=800"],
+    image: "/images/products/canon-eos-90d.png",
+    gallery: ["/images/products/canon-eos-90d.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Canon U.S.A. — EOS 90D official product gallery",
+      label: "Canon EOS 90D — product image",
       url: "https://s7d1.scene7.com/is/image/canon/3616C084_eos-90d-body-refurbished_primary?fmt=webp-alpha&wid=800",
-      license: "Project owner-confirmed official manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Original manufacturer-hosted image asset; native format and dimensions are preserved by the source CDN.",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -98,14 +99,15 @@ const productRecords: readonly Product[] = [
     specifications: [{"label":"نوع دوربین","value":"Mirrorless با مانت RF"},{"label":"سنسور","value":"24.2MP APS-C CMOS"},{"label":"پردازشگر","value":"DIGIC X"},{"label":"فوکوس","value":"Dual Pixel CMOS AF II"},{"label":"ویدئو","value":"4K 30p بدون کراپ، oversampled از 6K"},{"label":"عکاسی پیاپی","value":"تا 12 fps پرده اول الکترونیکی؛ تا 15 fps شاتر الکترونیکی"}],
     price: notPriced,
     availability: "unknown",
-    image: "https://s7d1.scene7.com/is/image/canon/5811C002_eos-r50-body-black_primary?fmt=webp-alpha&wid=800",
-    gallery: ["https://s7d1.scene7.com/is/image/canon/5811C002_eos-r50-body-black_primary?fmt=webp-alpha&wid=800","https://s7d1.scene7.com/is/image/canon/5811C002_eos-r50-body-black_2?fmt=webp-alpha&wid=800","https://s7d1.scene7.com/is/image/canon/5811C002_eos-r50-body-black_3?fmt=webp-alpha&wid=800"],
+    image: "/images/products/canon-eos-r50.png",
+    gallery: ["/images/products/canon-eos-r50.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Canon U.S.A. — EOS R50 official product gallery",
+      label: "Canon EOS R50 — product image",
       url: "https://s7d1.scene7.com/is/image/canon/5811C002_eos-r50-body-black_primary?fmt=webp-alpha&wid=800",
-      license: "Project owner-confirmed official manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Original manufacturer-hosted image asset; native format and dimensions are preserved by the source CDN.",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -158,14 +160,15 @@ const productRecords: readonly Product[] = [
     specifications: [{"label":"سنسور","value":"1/1.9-inch CMOS، حدود 27.6MP active pixels"},{"label":"ویدئو","value":"5.3K تا 60fps؛ 4K تا 120fps"},{"label":"لرزش‌گیر","value":"HyperSmooth 6.0"},{"label":"ضدآب","value":"تا عمق 10 متر بدون کیس"},{"label":"نمایشگر","value":"پشت 2.27 اینچ لمسی؛ جلو 1.4 اینچ"},{"label":"باتری","value":"1900mAh Enduro قابل تعویض"}],
     price: notPriced,
     availability: "unknown",
-    image: "https://static.gopro.com/assets/blta2b8522e5372af40/blt8c2249b5302e98e3/66ac8ab0a4a65755391e0cf8/01-pdp-h13-gallery-1920.png?width=8192&quality=80&auto=webp&disable=upscale",
-    gallery: ["https://static.gopro.com/assets/blta2b8522e5372af40/blt8c2249b5302e98e3/66ac8ab0a4a65755391e0cf8/01-pdp-h13-gallery-1920.png?width=8192&quality=80&auto=webp&disable=upscale","https://static.gopro.com/assets/blta2b8522e5372af40/blt4fe40f429c6a5c1d/66ac8ab12fce4533ba6ff849/02-pdp-h13-gallery-1920.png?width=8192&quality=80&auto=webp&disable=upscale","https://static.gopro.com/assets/blta2b8522e5372af40/blt2eba3d8e2c9599d3/66ac8acfc3ff6abfc509f3d4/03-pdp-h13-gallery-1920.png?width=8192&quality=80&auto=webp&disable=upscale"],
+    image: "/images/products/gopro-hero13-black.png",
+    gallery: ["/images/products/gopro-hero13-black.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "GoPro — HERO13 Black product page",
+      label: "GoPro HERO13 Black — product image",
       url: "https://static.gopro.com/assets/blta2b8522e5372af40/blt8c2249b5302e98e3/66ac8ab0a4a65755391e0cf8/01-pdp-h13-gallery-1920.png?width=8192&quality=80&auto=webp&disable=upscale",
-      license: "Project owner-confirmed official manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Original manufacturer-hosted image asset; native format and dimensions are preserved by the source CDN.",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -218,14 +221,15 @@ const productRecords: readonly Product[] = [
     specifications: [{"label":"وزن","value":"کمتر از 249 گرم در پیکربندی استاندارد اعلام‌شده"},{"label":"حسگر دوربین","value":"1/1.3-inch CMOS"},{"label":"ویدئو","value":"4K/60 HDR؛ 4K/100fps"},{"label":"انتقال تصویر","value":"تا 20 کیلومتر FHD طبق شرایط آزمایش سازنده"},{"label":"ایمنی پرواز","value":"Omnidirectional Obstacle Sensing"},{"label":"ردیابی سوژه","value":"ActiveTrack 360°"}],
     price: notPriced,
     availability: "unknown",
-    image: "https://www-cdn.djiits.com/dps/108edd6a433a39220c1b0d05b6cab252.png",
-    gallery: ["https://www-cdn.djiits.com/dps/108edd6a433a39220c1b0d05b6cab252.png","https://www-cdn.djiits.com/dps/f387dfa413e61d07b729f8aaebd2e46f.png","https://www-cdn.djiits.com/dps/8b292763481cf7f1611c7920cd83f308.jpg"],
+    image: "/images/products/dji-mini-4-pro.png",
+    gallery: ["/images/products/dji-mini-4-pro.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "DJI — Mini 4 Pro product page",
+      label: "DJI Mini 4 Pro — product image",
       url: "https://www-cdn.djiits.com/dps/108edd6a433a39220c1b0d05b6cab252.png",
-      license: "Project owner-confirmed official manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Original manufacturer-hosted image asset; native format and dimensions are preserved by the source CDN.",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -278,14 +282,15 @@ const productRecords: readonly Product[] = [
     specifications: [{"label":"نوع","value":"Closed, Over-Ear"},{"label":"بلوتوث","value":"Bluetooth 5.3"},{"label":"درایور","value":"30mm"},{"label":"پخش موسیقی","value":"حداکثر 30 ساعت با Noise Cancelling روشن؛ 40 ساعت خاموش"},{"label":"کدک‌ها","value":"SBC، AAC، LDAC، LC3"},{"label":"اتصال هم‌زمان","value":"Multipoint"}],
     price: notPriced,
     availability: "unknown",
-    image: "https://sony.scene7.com/is/image/sonyglobalsolutions/WH1000XM6_360_360-image01?$originalDimensions$&fmt=png-alpha",
-    gallery: ["https://sony.scene7.com/is/image/sonyglobalsolutions/WH1000XM6_360_360-image01?$originalDimensions$&fmt=png-alpha","https://sony.scene7.com/is/image/sonyglobalsolutions/WH1000XM6_360_360-image02?$originalDimensions$&fmt=png-alpha","https://sony.scene7.com/is/image/sonyglobalsolutions/WH1000XM6_360_360-image03?$originalDimensions$&fmt=png-alpha"],
+    image: "/images/products/sony-wh-1000xm6.png",
+    gallery: ["/images/products/sony-wh-1000xm6.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Sony — WH-1000XM6 product page",
+      label: "Sony WH-1000XM6 — product image",
       url: "https://sony.scene7.com/is/image/sonyglobalsolutions/WH1000XM6_360_360-image01?$originalDimensions$&fmt=png-alpha",
-      license: "Project owner-confirmed official manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Original manufacturer-hosted image asset; native format and dimensions are preserved by the source CDN.",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -338,14 +343,15 @@ const productRecords: readonly Product[] = [
     specifications: [{"label":"اتصال","value":"Bluetooth"},{"label":"پخش","value":"تا 24 ساعت و تا 4 ساعت افزوده با Playtime Boost طبق اعلام JBL"},{"label":"مقاومت","value":"ضدآب، ضدگردوغبار و مقاوم در برابر سقوط"},{"label":"اتصال چنداسپیکری","value":"Auracast"},{"label":"قابلیت اضافه","value":"Powerbank داخلی"}],
     price: notPriced,
     availability: "unknown",
-    image: "https://www.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw49d7fd18/LS_JBL_CHARGE_6_BLACK_HERO_071_x1.png?sw=1200&sh=1200",
-    gallery: ["https://www.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw49d7fd18/LS_JBL_CHARGE_6_BLACK_HERO_071_x1.png?sw=1200&sh=1200","https://www.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwb51189ad/LS_JBL_CHARGE_6_BLACK_FRONT_023_x1.png?sw=1200&sh=1200","https://www.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwd046d3e6/LS_JBL_CHARGE_6_BLACK_BACK_024_x1.png?sw=1200&sh=1200"],
+    image: "/images/products/jbl-charge-6.png",
+    gallery: ["/images/products/jbl-charge-6.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "JBL — Charge 6 official product page",
+      label: "JBL Charge 6 — product image",
       url: "https://www.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw49d7fd18/LS_JBL_CHARGE_6_BLACK_HERO_071_x1.png?sw=1200&sh=1200",
-      license: "Project owner-confirmed official manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Original manufacturer-hosted image asset; native format and dimensions are preserved by the source CDN.",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -398,14 +404,15 @@ const productRecords: readonly Product[] = [
     specifications: [{"label":"تراشه","value":"Apple M4"},{"label":"نمایشگر","value":"15.3-inch Liquid Retina، 2880 × 1864"},{"label":"حافظه یکپارچه","value":"16GB پایه؛ قابل سفارش 24GB یا 32GB"},{"label":"ذخیره‌سازی","value":"256GB پایه؛ گزینه‌های 512GB، 1TB و 2TB"},{"label":"دوربین","value":"12MP Center Stage"},{"label":"عمر باتری","value":"تا 18 ساعت پخش ویدئو طبق اعلام Apple"}],
     price: notPriced,
     availability: "unknown",
-    image: "https://www.apple.com/newsroom/images/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/article/Apple-MacBook-Air-hero-250305_big.jpg.large.jpg",
-    gallery: ["https://www.apple.com/newsroom/images/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/article/Apple-MacBook-Air-hero-250305_big.jpg.large.jpg","https://www.apple.com/newsroom/images/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/article/Apple-MacBook-Air-sky-blue-250305_big.jpg.large.jpg","https://www.apple.com/newsroom/images/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/article/Apple-MacBook-Air-top-view-250305_big.jpg.large.jpg"],
+    image: "/images/products/apple-macbook-air-15-m4.png",
+    gallery: ["/images/products/apple-macbook-air-15-m4.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Apple Newsroom — MacBook Air M4",
+      label: "Apple MacBook Air 15-inch M4 (2025) — product image",
       url: "https://www.apple.com/newsroom/images/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/article/Apple-MacBook-Air-hero-250305_big.jpg.large.jpg",
-      license: "Project owner-confirmed official manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Original manufacturer-hosted image asset; native format and dimensions are preserved by the source CDN.",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -458,14 +465,15 @@ const productRecords: readonly Product[] = [
     specifications: [{"label":"پردازنده","value":"AMD Ryzen AI 9 HX 370"},{"label":"گرافیک","value":"NVIDIA GeForce RTX 5070 Ti Laptop GPU، 12GB GDDR7"},{"label":"نمایشگر","value":"14-inch 3K OLED، 2880 × 1800، 120Hz"},{"label":"حافظه","value":"32GB LPDDR5X"},{"label":"ذخیره‌سازی","value":"1TB PCIe 4.0 NVMe SSD"},{"label":"اتصال بی‌سیم","value":"Wi-Fi 7 و Bluetooth 5.4"}],
     price: notPriced,
     availability: "unknown",
-    image: "https://dlcdnwebimgs.asus.com/gain/9AE74671-11B4-4CCE-8E36-8C2AA86508D9/w1000/h732",
-    gallery: ["https://dlcdnwebimgs.asus.com/gain/9AE74671-11B4-4CCE-8E36-8C2AA86508D9/w1000/h732","https://dlcdnwebimgs.asus.com/gain/5C0FBE7F-3067-45BB-8D89-87FBA3D782A8/w1000/h732","https://dlcdnwebimgs.asus.com/gain/75CF1D03-7998-40B9-BCE3-DC1A5F0C86E5/w1000/h732"],
+    image: "/images/products/asus-rog-zephyrus-g14-2025.png",
+    gallery: ["/images/products/asus-rog-zephyrus-g14-2025.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "ASUS ROG — Zephyrus G14 (2025) official gallery",
-      url: "https://dlcdnwebimgs.asus.com/gain/9AE74671-11B4-4CCE-8E36-8C2AA86508D9/w1000/h732",
-      license: "Project owner-confirmed official manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Original manufacturer-hosted image asset; native format and dimensions are preserved by the source CDN.",
+      label: "ASUS ROG Zephyrus G14 (2025) GA403WR-QS107X — product image",
+      url: "https://dlcdnwebimgs.asus.com/gain/4EF58E53-1C62-44B8-8163-A6A2F4C5BC11/w1000/h732",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -518,14 +526,15 @@ const productRecords: readonly Product[] = [
     specifications: [{"label":"ذخیره‌سازی","value":"1TB Custom SSD"},{"label":"پردازنده","value":"AMD Zen 2، هشت هسته / شانزده رشته"},{"label":"گرافیک","value":"AMD RDNA-based، توان 10 TFLOPS"},{"label":"حافظه","value":"16GB GDDR6"},{"label":"خروجی تصویر","value":"4K و تا 120Hz در بازی‌های پشتیبانی‌شده"},{"label":"درایو","value":"Ultra HD Blu-ray Disc Drive"}],
     price: notPriced,
     availability: "unknown",
-    image: "https://media.direct.playstation.com/is/image/sierialto/2025-PS5-Disc-Hero1",
-    gallery: ["https://media.direct.playstation.com/is/image/sierialto/2025-PS5-Disc-Hero1","https://media.direct.playstation.com/is/image/sierialto/2025-PS5-Disc-Hero-2-forward-facing","https://media.direct.playstation.com/is/image/sierialto/2025-PS5-Disc-Hero-4-with-dualsense"],
+    image: "/images/products/playstation-5-slim-disc-1tb.png",
+    gallery: ["/images/products/playstation-5-slim-disc-1tb.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "PlayStation Direct — PS5 Console 1 TB product gallery",
+      label: "PlayStation PS5 Slim Disc Edition 1TB (CFI-2000) — product image",
       url: "https://media.direct.playstation.com/is/image/sierialto/2025-PS5-Disc-Hero1",
-      license: "Project owner-confirmed official manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Original manufacturer-hosted image asset; native format and dimensions are preserved by the source CDN.",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -578,14 +587,15 @@ const productRecords: readonly Product[] = [
     specifications: [{"label":"استاندارد","value":"Wi-Fi 7 / 802.11be"},{"label":"رده سرعت","value":"BE9300؛ تا 9.2Gbps مجموع اسمی سه‌باند"},{"label":"پورت WAN","value":"1 × 2.5Gbps"},{"label":"پورت LAN","value":"4 × 2.5Gbps"},{"label":"آنتن","value":"6 آنتن داخلی"},{"label":"USB","value":"1 × USB 3.0"}],
     price: notPriced,
     availability: "unknown",
-    image: "https://shop.tp-link.com/cdn/shop/files/tp-link-archer-be550-01_main.jpg?v=1796784841&width=1024",
-    gallery: ["https://shop.tp-link.com/cdn/shop/files/tp-link-archer-be550-01_main.jpg?v=1796784841&width=1024","https://shop.tp-link.com/cdn/shop/files/tp-link-archer-be550-06_06.jpg?v=1796784841&width=1000","https://shop.tp-link.com/cdn/shop/files/tp-link-archer-be550-07_07.jpg?v=1796784841&width=1000"],
+    image: "/images/products/tp-link-archer-be550.png",
+    gallery: ["/images/products/tp-link-archer-be550.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "TP-Link Store — Archer BE550 official product page",
+      label: "TP-Link Archer BE550 — product image",
       url: "https://shop.tp-link.com/cdn/shop/files/tp-link-archer-be550-01_main.jpg?v=1796784841&width=1024",
-      license: "Project owner-confirmed official manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Original manufacturer-hosted image asset; native format and dimensions are preserved by the source CDN.",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -672,18 +682,15 @@ const productRecords: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: "https://images.apple.com/v/iphone-18-pro/e/images/overview/product-viewer/3d_viewer__hgotqf9hvvee_large.jpg",
-    gallery: [
-      "https://images.apple.com/v/iphone-18-pro/e/images/overview/product-viewer/3d_viewer__hgotqf9hvvee_large.jpg",
-      "https://images.apple.com/v/iphone-18-pro/e/images/overview/product-viewer/color_burgundy__f95it7a6dnyq_large.jpg",
-      "https://images.apple.com/v/iphone-18-pro/e/images/overview/product-viewer/dynamic_island_startframe__e29ujwo7xcwi_large.jpg",
-    ],
+    image: "/images/products/apple-iphone-18-pro.png",
+    gallery: ["/images/products/apple-iphone-18-pro.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Apple iPhone 18 Pro — official product photography",
+      label: "Apple iPhone 18 Pro — product image",
       url: "https://images.apple.com/v/iphone-18-pro/e/images/overview/product-viewer/3d_viewer__hgotqf9hvvee_large.jpg",
-      license: "Official Apple product-page photography. The project owner's reuse permission is recorded in docs/product-image-sources.json; source-specific terms still apply.",
-      dimensions: "Original JPEG dimensions served by Apple's official image CDN; three distinct product-page views.",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -743,18 +750,15 @@ const productRecords: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: "https://www.apple.com/newsroom/images/2025/10/apple-introduces-the-powerful-new-ipad-pro-with-the-m5-chip/article/Apple-iPad-Pro-hero-251015_big.jpg.large.jpg",
-    gallery: [
-          "https://www.apple.com/newsroom/images/2025/10/apple-introduces-the-powerful-new-ipad-pro-with-the-m5-chip/article/Apple-iPad-Pro-hero-251015_big.jpg.large.jpg",
-          "https://www.apple.com/newsroom/images/2025/10/apple-introduces-the-powerful-new-ipad-pro-with-the-m5-chip/article/Apple-iPad-Pro-color-lineups-251015_inline.jpg.large.jpg",
-          "https://www.apple.com/newsroom/images/2025/10/apple-introduces-the-powerful-new-ipad-pro-with-the-m5-chip/article/Apple-iPad-Pro-thin-design-251015_inline.jpg.large.jpg"
-    ],
+    image: "/images/products/apple-ipad-pro-m5.png",
+    gallery: ["/images/products/apple-ipad-pro-m5.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Apple Newsroom — iPad Pro with M5",
+      label: "Apple iPad Pro M5 — product image",
       url: "https://www.apple.com/newsroom/images/2025/10/apple-introduces-the-powerful-new-ipad-pro-with-the-m5-chip/article/Apple-iPad-Pro-hero-251015_big.jpg.large.jpg",
-      license: "Project owner-confirmed official manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Original manufacturer-hosted image assets; native format and dimensions are preserved by the source CDN.",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -810,20 +814,15 @@ const productRecords: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: "https://www.apple.com/newsroom/images/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/article/Apple-Watch-Series-12-dark-bronze-aluminum-with-olive-Sport-Band_inline.jpg.large.jpg",
-    gallery: [
-      "https://www.apple.com/newsroom/images/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/article/Apple-Watch-Series-12-dark-bronze-aluminum-with-olive-Sport-Band_inline.jpg.large.jpg",
-      "https://www.apple.com/newsroom/images/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/article/Apple-Watch-Series-12-black-aluminum-with-burgundy-plaid-Sport-Loop_inline.jpg.large.jpg",
-      "https://www.apple.com/newsroom/images/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/article/Apple-Watch-Series-12-light-gold-aluminum-with-olive-Sport-Loop_inline.jpg.large.jpg",
-      "https://www.apple.com/newsroom/images/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/article/Apple-Watch-Series-12-natural-titanium-with-Milanese-Loop_inline.jpg.large.jpg",
-      "https://www.apple.com/newsroom/images/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/article/Apple-Watch-Series-12-pearl-white-ceramic-with-sand-Sport-Band_inline.jpg.large.jpg",
-    ],
+    image: "/images/products/apple-watch-series-12.png",
+    gallery: ["/images/products/apple-watch-series-12.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Apple Newsroom — Apple Watch Series 12 lineup",
-      url: "https://www.apple.com/newsroom/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/",
-      license: "Project owner-confirmed manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Official manufacturer-hosted image assets; dimensions not independently measured.",
+      label: "Apple Apple Watch Series 12 — product image",
+      url: "https://www.apple.com/newsroom/images/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/article/Apple-Watch-Series-12-dark-bronze-aluminum-with-olive-Sport-Band_inline.jpg.large.jpg",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -964,18 +963,15 @@ const productRecords: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature-see-the-details-up-close-551154810?$FB_TYPE_A_JPG$",
-    gallery: [
-      "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature-see-the-details-up-close-551154810?$FB_TYPE_A_JPG$",
-      "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature-high-resolution-with-ultra-200-mp-551154818?$FB_TYPE_A_JPG$",
-      "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature-clear-and-bright--even-at-night-551154822?$FB_TYPE_A_JPG$",
-    ],
+    image: "/images/products/samsung-galaxy-s26-ultra.png",
+    gallery: ["/images/products/samsung-galaxy-s26-ultra.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Samsung Netherlands — Galaxy S26 Ultra product page",
-      url: "https://www.samsung.com/nl/business/smartphones/galaxy-s/galaxy-s26-ultra-silver-shadow-512gb-sm-s948bzsgeub/",
-      license: "Project owner-confirmed manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Official manufacturer-hosted image assets; dimensions not independently measured.",
+      label: "Samsung Galaxy S26 Ultra — product image",
+      url: "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature-see-the-details-up-close-551154810?$FB_TYPE_A_JPG$",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -1061,18 +1057,15 @@ const productRecords: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: "https://images.samsung.com/is/image/samsung/p6pim/nl/feature/167531909/nl-feature-galaxy-z-554337503?$FB_TYPE_A_JPG$",
-    gallery: [
-      "https://images.samsung.com/is/image/samsung/p6pim/nl/feature/167531909/nl-feature-galaxy-z-554337503?$FB_TYPE_A_JPG$",
-      "https://images.samsung.com/is/image/samsung/p6pim/nl/feature/167531915/nl-feature-galaxy-z-554337517?$FB_TYPE_A_JPG$",
-      "https://images.samsung.com/is/image/samsung/p6pim/nl/feature/167531924/nl-feature-galaxy-z-554337533?$FB_TYPE_A_JPG$",
-    ],
+    image: "/images/products/samsung-galaxy-z-fold8.png",
+    gallery: ["/images/products/samsung-galaxy-z-fold8.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Samsung Netherlands — Galaxy Z Fold8 official product photography",
-      url: "https://www.samsung.com/nl/smartphones/galaxy-z/galaxy-z-fold8-pistachio-256gb-sm-f971bzgbeub/",
-      license: "Project owner-confirmed manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Official Samsung image-service assets; dimensions not independently measured.",
+      label: "Samsung Galaxy Z Fold8 — product image",
+      url: "https://images.samsung.com/is/image/samsung/p6pim/nl/feature/167531909/nl-feature-galaxy-z-554337503?$FB_TYPE_A_JPG$",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -1130,18 +1123,15 @@ const productRecords: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: "https://api.samsungmobilepress.com/file/DBAAAE863DE1AFB9798EE4C76DB5361FD5B49D7FB3276180771CD5E40C89C3C81E6F3175027DA5807C6EF20B4712D3D1C79C51D08F620F3E3D2FBDAC6592EC9EE61126460F46AF73C42FAEFAB235CB2061E509E2C4AD99012093ADECAF226C65B8F9C38583640B0FB206579B546D3DE5D5237B39121BABEF21F0B1587E1516CCD53013A140AC3CA0CC78448620BA88A6",
-    gallery: [
-          "https://api.samsungmobilepress.com/file/DBAAAE863DE1AFB9798EE4C76DB5361FD5B49D7FB3276180771CD5E40C89C3C81E6F3175027DA5807C6EF20B4712D3D1C79C51D08F620F3E3D2FBDAC6592EC9EE61126460F46AF73C42FAEFAB235CB2061E509E2C4AD99012093ADECAF226C65B8F9C38583640B0FB206579B546D3DE5D5237B39121BABEF21F0B1587E1516CCD53013A140AC3CA0CC78448620BA88A6",
-          "https://api.samsungmobilepress.com/file/410ABC1603ABB18EC0105DAB648C84B22CE58FE9160D97908409EE66B0B23ED3C417480BFB572197AD4A06B7AB88728600B16D9822D034981E1EF09C849BFB010A7DD7B86171BBE85B7660D8B9EFC9BAE0FFFF11CEA9A1B95875FACEB9B2B1821A27978F92C27092CB6C211E90008A5DA63CD7349B6203E7DCB0E6EF1F5A67AA",
-          "https://api.samsungmobilepress.com/file/ACF3DFC7A8255E2F587F675FA95F6E064AD4F64DFE9A63E91A49B99CAB3220E6BD8E90255E6EE78B0DE8F215626C6A97783B5EFD7EC632A1465A80019D55F7504A0C53FB5C092122B0E70C03828AE0411C8DB9D4DEA104432B5C4346C4F4E5CB6A30F0F1DA85F9D7793B6CA1A68C6CF3292EAF34768D9D0F5DF2D24597BE60A2BFCF1719259D59C218BE0772F35F0A2A"
-    ],
+    image: "/images/products/samsung-galaxy-tab-s11-ultra.png",
+    gallery: ["/images/products/samsung-galaxy-tab-s11-ultra.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Samsung Mobile Press — Galaxy Tab S11 Ultra media assets",
+      label: "Samsung Galaxy Tab S11 Ultra — product image",
       url: "https://api.samsungmobilepress.com/file/DBAAAE863DE1AFB9798EE4C76DB5361FD5B49D7FB3276180771CD5E40C89C3C81E6F3175027DA5807C6EF20B4712D3D1C79C51D08F620F3E3D2FBDAC6592EC9EE61126460F46AF73C42FAEFAB235CB2061E509E2C4AD99012093ADECAF226C65B8F9C38583640B0FB206579B546D3DE5D5237B39121BABEF21F0B1587E1516CCD53013A140AC3CA0CC78448620BA88A6",
-      license: "Project owner-confirmed official manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Original manufacturer-hosted image assets; native format and dimensions are preserved by the source CDN.",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -1206,18 +1196,15 @@ const productRecords: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: "https://images.samsung.com/is/image/samsung/assets/nl/galaxy-watch9/feature/Galaxy-Watch9_KV_PC.jpg?imbypass=true",
-    gallery: [
-      "https://images.samsung.com/is/image/samsung/assets/nl/galaxy-watch9/feature/Galaxy-Watch9_KV_PC.jpg?imbypass=true",
-      "https://images.samsung.com/is/image/samsung/assets/nl/galaxy-watch9/feature/Galaxy-Watch9_Highlights-vitals_PC.jpg?imbypass=true",
-      "https://images.samsung.com/is/image/samsung/assets/nl/galaxy-watch9/feature/Galaxy-Watch9_Health-running-fitness_PC.jpg?imbypass=true",
-    ],
+    image: "/images/products/samsung-galaxy-watch9.png",
+    gallery: ["/images/products/samsung-galaxy-watch9.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Samsung Netherlands — Galaxy Watch9 official product photography",
-      url: "https://www.samsung.com/nl/watches/galaxy-watch/galaxy-watch9-44mm-graphite-bluetooth-sm-l350nzkaeub/",
-      license: "Project owner-confirmed manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Official Samsung-hosted image assets; dimensions not independently measured.",
+      label: "Samsung Galaxy Watch9 — product image",
+      url: "https://images.samsung.com/is/image/samsung/assets/nl/galaxy-watch9/feature/Galaxy-Watch9_KV_PC.jpg?imbypass=true",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -1281,20 +1268,15 @@ const productRecords: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature--nbsp-551013328?$FB_TYPE_K_JPG$",
-    gallery: [
-      "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature--nbsp-551013328?$FB_TYPE_K_JPG$",
-      "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature-dynamic-wide-range-speaker-for-rich--full-audio-551013374?$900_N_JPG$",
-      "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature--nbsp-551013334?$1204_n_JPG$",
-      "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature--nbsp-551013330?$1204_n_JPG$",
-      "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature-deeper-immersion-that-adapts-with-you-551013326?$FB_TYPE_K_JPG$",
-    ],
+    image: "/images/products/samsung-galaxy-buds4.png",
+    gallery: ["/images/products/samsung-galaxy-buds4.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Samsung Netherlands — Galaxy Buds4 official product photography",
-      url: "https://www.samsung.com/nl/audio-sound/galaxy-buds/galaxy-buds4-black-sm-r540nzkaeub/",
-      license: "Project owner-confirmed manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Official Samsung image-service assets; dimensions not independently measured.",
+      label: "Samsung Galaxy Buds4 — product image",
+      url: "https://images.samsung.com/is/image/samsung/p6pim/nl/s2602/feature/nl-feature--nbsp-551013328?$FB_TYPE_K_JPG$",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -1395,20 +1377,15 @@ const productRecords: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: "https://i02.appmifile.com/502_operator_sg/08/11/2026/870fc532f271fd62835e1e14ecde252a.png",
-    gallery: [
-      "https://i02.appmifile.com/502_operator_sg/08/11/2026/870fc532f271fd62835e1e14ecde252a.png",
-      "https://i02.appmifile.com/978_operator_sg/08/11/2026/2d9f82d41c2df3893f94adea7aa1a671.png",
-      "https://i02.appmifile.com/297_operator_sg/08/11/2026/facb2841027eeec41c62ded37f58cec6.png",
-      "https://i02.appmifile.com/974_operator_sg/08/11/2026/3ab2576ae8558c66fd0fa2af6be65982.png",
-      "https://i02.appmifile.com/339_operator_sg/08/11/2026/f5d0287baccc290a644ca41608b08bce.png",
-    ],
+    image: "/images/products/xiaomi-18-pro.png",
+    gallery: ["/images/products/xiaomi-18-pro.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Xiaomi Global — Xiaomi 18 Pro official product photography",
-      url: "https://www.mi.com/global/product/xiaomi-18-pro/specs/",
-      license: "Project owner-confirmed manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Manufacturer-hosted PNG images; dimensions not independently measured.",
+      label: "Xiaomi Xiaomi 18 Pro — product image",
+      url: "https://i02.appmifile.com/502_operator_sg/08/11/2026/870fc532f271fd62835e1e14ecde252a.png",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -1549,20 +1526,15 @@ const productRecords: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-watch-5/pc/41f7422d635a28113000438c1d8ae863.jpg",
-    gallery: [
-      "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-watch-5/pc/41f7422d635a28113000438c1d8ae863.jpg",
-      "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-watch-5/pc/1398a1da0e70ca2ff1dd272b87f2bbbd.png",
-      "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-watch-5/pc/M61C_Black_Front.png",
-      "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-watch-5/pc/black_out.png",
-      "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-watch-5/pc/green_watch_new.png",
-    ],
+    image: "/images/products/xiaomi-watch-5.png",
+    gallery: ["/images/products/xiaomi-watch-5.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Xiaomi Global — Xiaomi Watch 5 official product photography",
-      url: "https://www.mi.com/global/product/xiaomi-watch-5/",
-      license: "Project owner-confirmed manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Official Xiaomi product-page image assets; dimensions not independently measured.",
+      label: "Xiaomi Xiaomi Watch 5 — product image",
+      url: "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-watch-5/pc/41f7422d635a28113000438c1d8ae863.jpg",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -1641,20 +1613,15 @@ const productRecords: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/screen01-kv.jpg",
-    gallery: [
-      "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/screen01-kv.jpg",
-      "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/pc2_comfort_bg.jpg",
-      "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/screen04-slide-nebula-purple.jpg",
-      "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/screen04-slide-graphite-black.jpg",
-      "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/screen04-slide-pearl-white.jpg",
-    ],
+    image: "/images/products/xiaomi-buds-6.png",
+    gallery: ["/images/products/xiaomi-buds-6.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Xiaomi Global — Xiaomi Buds 6 official product photography",
-      url: "https://www.mi.com/global/product/xiaomi-buds-6/",
-      license: "Project owner-confirmed manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Official Xiaomi product-page image assets; dimensions not independently measured.",
+      label: "Xiaomi Xiaomi Buds 6 — product image",
+      url: "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-buds-6/pc/screen01-kv.jpg",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -1756,18 +1723,15 @@ const productRecords: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Pixel-11ProXL_Family-Shot.width-1200.format-webp.webp",
-    gallery: [
-          "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Pixel-11ProXL_Family-Shot.width-1200.format-webp.webp",
-          "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Fudge_Sizzle-Grizzly_Thumbnail_2.width-1000.format-webp.webp",
-          "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Pixel_11_Launch_social.width-800.format-webp.webp"
-    ],
+    image: "/images/products/google-pixel-11-pro.png",
+    gallery: ["/images/products/google-pixel-11-pro.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Google Blog — Pixel 11 Pro and Pixel 11 Pro XL",
+      label: "Google Pixel 11 Pro — product image",
       url: "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Pixel-11ProXL_Family-Shot.width-1200.format-webp.webp",
-      license: "Project owner-confirmed official manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Original manufacturer-hosted image assets; native format and dimensions are preserved by the source CDN.",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -1835,18 +1799,15 @@ const productRecords: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: "https://lh3.googleusercontent.com/xbsNDU8k4Pl2k5mKm09B_SWX4Xbe1-HHPuTxSNTygrDhe-ClA2GltQgaBqs40FRk05zFKFq4iLdL08F0ZRAljoyJe1RmUdzpSp8=w1604-h1224-rw-nu",
-    gallery: [
-          "https://lh3.googleusercontent.com/xbsNDU8k4Pl2k5mKm09B_SWX4Xbe1-HHPuTxSNTygrDhe-ClA2GltQgaBqs40FRk05zFKFq4iLdL08F0ZRAljoyJe1RmUdzpSp8=w1604-h1224-rw-nu",
-          "https://lh3.googleusercontent.com/qSvHd40DvBOUO-pcQwxjs0o-v2-Bsgdo_8dnfa38Xp-VEkxjS8mH0-RnzF9gyxV2xyt83nQqYHWouVE9TyY58_r0U3HPZ7Q6LKM=w720-h720-rw-nu",
-          "https://lh3.googleusercontent.com/aS3cV3hbopO9EAmYOUrrrusw0z8qlVlV5azu85j1Jk3QvHWlO18l0T1Dsx4TSCplbS-p8mA-RvVvR9hhZZYz7uaIG-f22QKvVNI=w1132-h906-rw-nu"
-    ],
+    image: "/images/products/google-pixel-watch-5.png",
+    gallery: ["/images/products/google-pixel-watch-5.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Google Store — Pixel Watch 5",
+      label: "Google Pixel Watch 5 — product image",
       url: "https://lh3.googleusercontent.com/xbsNDU8k4Pl2k5mKm09B_SWX4Xbe1-HHPuTxSNTygrDhe-ClA2GltQgaBqs40FRk05zFKFq4iLdL08F0ZRAljoyJe1RmUdzpSp8=w1604-h1224-rw-nu",
-      license: "Project owner-confirmed official manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Original manufacturer-hosted image assets; native format and dimensions are preserved by the source CDN.",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -1899,18 +1860,15 @@ const productRecords: readonly Product[] = [
     specifications: [],
     price: notPriced,
     availability: "unknown",
-    image: "https://lh3.googleusercontent.com/lBt3--0wckUZy4p1BQ1bsxkgcu-Tt38erWvD7cmzYULJH9CgbfvJAtdqkFLrFDxLF4YLhfg9ColS8LYIFdub99Wqd1jortwlr3M=s4092-w4092-e365-rw-v0-nu",
-    gallery: [
-          "https://lh3.googleusercontent.com/lBt3--0wckUZy4p1BQ1bsxkgcu-Tt38erWvD7cmzYULJH9CgbfvJAtdqkFLrFDxLF4YLhfg9ColS8LYIFdub99Wqd1jortwlr3M=s4092-w4092-e365-rw-v0-nu",
-          "https://lh3.googleusercontent.com/HRGXgNTJrEAtwyrCNf3VqBPPgTG0lylaT6cQApaqmRjFYRbyKoxI_3TLTf_gCXcKal38qS3sBklVakRHlCbHz-laJSG4n6RSaKI=s2400-w2400-e365-rw-v0-nu",
-          "https://lh3.googleusercontent.com/VGyEaE_qEUnuP5dXIDSFSkeWw5v88p6KXEYORg-682i4RLEVo93a97-PzEeixIQyPBJmM8k2rwrWytWcsUs9pzVFunzykJAhnviIzGietrzK86B_"
-    ],
+    image: "/images/products/google-pixel-buds-pro-2.png",
+    gallery: ["/images/products/google-pixel-buds-pro-2.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Google Store — Pixel Buds Pro 2",
+      label: "Google Pixel Buds Pro 2 — product image",
       url: "https://lh3.googleusercontent.com/lBt3--0wckUZy4p1BQ1bsxkgcu-Tt38erWvD7cmzYULJH9CgbfvJAtdqkFLrFDxLF4YLhfg9ColS8LYIFdub99Wqd1jortwlr3M=s4092-w4092-e365-rw-v0-nu",
-      license: "Project owner-confirmed official manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Original manufacturer-hosted image assets; native format and dimensions are preserved by the source CDN.",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -1995,20 +1953,15 @@ const productRecords: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: "https://www.oneplus.com/content/dam/oneplus/2025/product-station/15/spec/OnePlus15-sand-1080x1080.png",
-    gallery: [
-      "https://www.oneplus.com/content/dam/oneplus/2025/product-station/15/spec/OnePlus15-sand-1080x1080.png",
-      "https://www.oneplus.com/content/dam/oneplus/2025/product-station/15/assets/images-kv-phone-b-02-1-92-77135f.png",
-      "https://www.oneplus.com/content/dam/oneplus/2025/product-station/15/assets/images-kv-phone-b-01-1-92-caa18f.png",
-      "https://www.oneplus.com/content/dam/oneplus/2025/product-station/15/assets/images-kv-phone-s-02-1-95-66c25b.png.webp",
-      "https://www.oneplus.com/content/dam/oneplus/2025/product-station/15/assets/images-kv-phone-s-01-1-92-727afc.png",
-    ],
+    image: "/images/products/oneplus-15.png",
+    gallery: ["/images/products/oneplus-15.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "OnePlus Global — OnePlus 15 official product photography",
-      url: "https://www.oneplus.com/global/15",
-      license: "Project owner-confirmed manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Official OnePlus product-page images; dimensions vary by asset and are not independently measured.",
+      label: "OnePlus OnePlus 15 — product image",
+      url: "https://www.oneplus.com/content/dam/oneplus/2025/product-station/15/spec/OnePlus15-sand-1080x1080.png",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -2150,18 +2103,15 @@ const productRecords: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: "https://www.oneplus.com/content/dam/oneplus/2025/product-station/oneplus-watch-3/images/images-kv-kv-8c0998.jpg",
-    gallery: [
-          "https://www.oneplus.com/content/dam/oneplus/2025/product-station/oneplus-watch-3/images/images-kv-kv-8c0998.jpg",
-          "https://www.oneplus.com/content/dam/oneplus/2025/product-station/oneplus-watch-3/images/images-design-watch-2-1-6980e2.png.webp",
-          "https://www.oneplus.com/content/dam/oneplus/2025/product-station/oneplus-watch-3/images/images-design-watch-1-1-13dcd8.png.webp"
-    ],
+    image: "/images/products/oneplus-watch-3.png",
+    gallery: ["/images/products/oneplus-watch-3.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "OnePlus — OnePlus Watch 3 product page",
+      label: "OnePlus OnePlus Watch 3 — product image",
       url: "https://www.oneplus.com/content/dam/oneplus/2025/product-station/oneplus-watch-3/images/images-kv-kv-8c0998.jpg",
-      license: "Project owner-confirmed official manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Original manufacturer-hosted image assets; native format and dimensions are preserved by the source CDN.",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -2217,18 +2167,15 @@ const productRecords: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: "https://oasis.opstatics.com/content/dam/oasis/page/2024/global/product/oneplus-buds-pro-3/specs-black.png",
-    gallery: [
-          "https://oasis.opstatics.com/content/dam/oasis/page/2024/global/product/oneplus-buds-pro-3/specs-black.png",
-          "https://oasis.opstatics.com/content/dam/oasis/page/2024/global/product/oneplus-buds-pro-3/specs-white.png",
-          "https://oasis.opstatics.com/content/dam/oasis/page/2024/global/phones/oneplus-buds-pro-3/specs/Gauss-blue.png"
-    ],
+    image: "/images/products/oneplus-buds-pro-3.png",
+    gallery: ["/images/products/oneplus-buds-pro-3.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "OnePlus — Buds Pro 3 official specifications and colourways",
+      label: "OnePlus OnePlus Buds Pro 3 — product image",
       url: "https://oasis.opstatics.com/content/dam/oasis/page/2024/global/product/oneplus-buds-pro-3/specs-black.png",
-      license: "Project owner-confirmed official manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Original manufacturer-hosted image assets; native format and dimensions are preserved by the source CDN.",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -2315,18 +2262,15 @@ const productRecords: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: "https://cdn.sanity.io/images/gtd4w1cq/production/f4c1ddb75ea287c647d119dfe3511646df82ddef-4096x2305.jpg?auto=format",
-    gallery: [
-          "https://cdn.sanity.io/images/gtd4w1cq/production/f4c1ddb75ea287c647d119dfe3511646df82ddef-4096x2305.jpg?auto=format",
-          "https://cdn.sanity.io/images/gtd4w1cq/production/9a19a08bd5a211a5418df133078353b4ec1abf03-4096x2305.jpg?auto=format",
-          "https://cdn.sanity.io/images/gtd4w1cq/production/06fbe69e65155c09a56a0cf4d335bb303305cb81-4096x2305.jpg?auto=format"
-    ],
+    image: "/images/products/nothing-phone-4a.png",
+    gallery: ["/images/products/nothing-phone-4a.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Nothing — Phone (4a) product page",
+      label: "Nothing Phone (4a) — product image",
       url: "https://cdn.sanity.io/images/gtd4w1cq/production/f4c1ddb75ea287c647d119dfe3511646df82ddef-4096x2305.jpg?auto=format",
-      license: "Project owner-confirmed official manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Original manufacturer-hosted image assets; native format and dimensions are preserved by the source CDN.",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
@@ -2451,18 +2395,15 @@ const productRecords: readonly Product[] = [
     ],
     price: notPriced,
     availability: "unknown",
-    image: "https://cdn.sanity.io/images/gtd4w1cq/production/93af6a6f88ce484e7947262a8904b378739de91a-4096x2305.jpg?auto=format",
-    gallery: [
-          "https://cdn.sanity.io/images/gtd4w1cq/production/93af6a6f88ce484e7947262a8904b378739de91a-4096x2305.jpg?auto=format",
-          "https://cdn.sanity.io/images/gtd4w1cq/production/d8138f73d66aec8ef7f5a0ec7f594a65af52e3a7-4000x4000.webp?auto=format",
-          "https://cdn.sanity.io/images/gtd4w1cq/production/ab99f40d8d9332ba6648631916f762301425ad1b-1920x1080.jpg?auto=format"
-    ],
+    image: "/images/products/nothing-ear-3.png",
+    gallery: ["/images/products/nothing-ear-3.png"],
     imageKind: "brand-official-product-photo",
+    imageKind: "brand-product-cutout",
     imageSource: {
-      label: "Nothing — Ear (3) product page",
+      label: "Nothing Ear (3) — product image",
       url: "https://cdn.sanity.io/images/gtd4w1cq/production/93af6a6f88ce484e7947262a8904b378739de91a-4096x2305.jpg?auto=format",
-      license: "Project owner-confirmed official manufacturer media reuse permission; source-page attribution retained. Source-specific conditions remain applicable.",
-      dimensions: "Original manufacturer-hosted image assets; native format and dimensions are preserved by the source CDN.",
+      license: "The linked manufacturer or retailer page is the source of this product image. The project owner confirms NOVA has the required reuse authorization for this project; any source-specific conditions still apply.",
+      dimensions: "1200 × 1200 px; RGBA PNG; transparent alpha verified; cropped to foreground bounds",
     },
     imageMetadata: [
       {
