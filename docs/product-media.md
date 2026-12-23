@@ -65,3 +65,8 @@ Files in `public/images/products/` are copied into the static export by Next.js 
 ## Current limitation
 
 This folder is the canonical destination, but no model-specific branded image should be added until its actual image file and usage rights are supplied and checked. Existing remote image URLs remain unchanged until their corresponding local files have been committed; this avoids introducing broken image paths.
+
+
+## Source correction note
+
+The ASUS ROG Zephyrus G14 (2025) GA403 manifest now points to the official ROG gallery's front-view image, whose product silhouette is larger and clearer for the cutout pipeline. The previous image was skipped by the foreground-size safety check; no fallback or generic laptop image is used. If segmentation still fails, the asset remains pending rather than being fabricated.
