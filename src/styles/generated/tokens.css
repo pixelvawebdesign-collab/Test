@@ -83,8 +83,6 @@
   --scene-camera-product-z: 4.8;
   --scene-light-intensity: 1.6;
   --scene-particle-count: 120;
-}
-
   --color-brand-obsidian: #090d12;
   --color-brand-graphite: #111923;
   --color-brand-steel: #202c38;
@@ -109,3 +107,4 @@
   --motion-duration-cinematic: 560ms;
   --motion-duration-interaction: 180ms;
   --motion-easing-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+}
