@@ -132,6 +132,7 @@ function isCartEntry(value: unknown): value is CartEntry {
     typeof entry.quantity === "number" &&
     Number.isInteger(entry.quantity) &&
     entry.quantity > 0 &&
+    entry.quantity <= 99 &&
     (entry.variantId === undefined || typeof entry.variantId === "string") &&
     (entry.color === undefined || typeof entry.color === "string")
   );
