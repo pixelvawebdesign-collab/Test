@@ -2675,6 +2675,9 @@ const manufacturerDomains = [
   "playstation.com",
   "tp-link.com",
   "anker.com",
+  "ugreen.com",
+  "spigen.com",
+  "belkin.com",
 ];
 
 function getManufacturerUrl(sourceUrl: string | null | undefined): string | null {
@@ -2784,6 +2787,9 @@ export const brandLabels: Record<ProductBrand, string> = {
   ASUS: "ASUS",
   PlayStation: "PlayStation",
   "TP-Link": "TP-Link",
+  UGREEN: "UGREEN",
+  Spigen: "Spigen",
+  Belkin: "Belkin",
   Generic: "عمومی / بدون برند مشخص",
 };
 
