@@ -43,6 +43,11 @@ describe("getVerifiedCompatibleProductIds", () => {
     expect([...getVerifiedCompatibleProductIds("apple-iphone-16-pro", unverified)]).toEqual([]);
   });
 
+  it("does not infer compatibility for unlisted Apple Watch generations", () => {
+    expect([...getVerifiedCompatibleProductIds("apple-watch-series-11", compatibilityRecords)]).toEqual([]);
+    expect([...getVerifiedCompatibleProductIds("apple-watch-ultra-3", compatibilityRecords)]).toEqual([]);
+  });
+
   it("does not leak matches between similar device variants", () => {
     expect(getVerifiedCompatibleProductIds("apple-iphone-16-pro", compatibilityRecords).has(
       "spigen-ultra-hybrid-magfit-pack-iphone-16-pro-max",
