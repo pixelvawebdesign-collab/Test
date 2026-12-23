@@ -29,7 +29,8 @@ export function StoreHeader() {
   const hasBasePath = BASE_PATH && (rawPathname === BASE_PATH || rawPathname.startsWith(`${BASE_PATH}/`));
   const pathname = hasBasePath ? rawPathname.slice(BASE_PATH.length) || "/" : rawPathname;
   const { cart, favoriteIds, compareIds } = useStore();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [openMenuPath, setOpenMenuPath] = useState<string | null>(null);
+  const menuOpen = openMenuPath === pathname;
   const headerRef = useRef<HTMLElement | null>(null);
   const menuPanelRef = useRef<HTMLDivElement | null>(null);
   const mobileMenuButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -42,12 +43,12 @@ export function StoreHeader() {
     menuPanelRef.current?.querySelector<HTMLAnchorElement>("a[href]")?.focus();
     function handlePointerDown(event: PointerEvent) {
       if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
-        setMenuOpen(false);
+        setOpenMenuPath(null);
       }
     }
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setMenuOpen(false);
+        setOpenMenuPath(null);
         lastMenuTriggerRef.current?.focus();
       }
     }
@@ -58,10 +59,6 @@ export function StoreHeader() {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [menuOpen]);
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
 
   return (
     <header className={styles.header} ref={headerRef}>
@@ -112,7 +109,7 @@ export function StoreHeader() {
             aria-controls="nova-global-menu"
             onClick={(event) => {
               lastMenuTriggerRef.current = event.currentTarget;
-              setMenuOpen((open) => !open);
+              setOpenMenuPath((openPath) => openPath === pathname ? null : pathname);
             }}
           >
             <StoreIcon name={menuOpen ? "close" : "menu"} size={21} />
@@ -131,7 +128,7 @@ export function StoreHeader() {
               aria-controls="nova-global-menu"
               onClick={(event) => {
                 lastMenuTriggerRef.current = event.currentTarget;
-                setMenuOpen((open) => !open);
+                setOpenMenuPath((openPath) => openPath === pathname ? null : pathname);
               }}
             >
               <StoreIcon name="grid" size={17} />
@@ -144,7 +141,7 @@ export function StoreHeader() {
                 href={item.href}
                 key={item.href}
                 aria-current={isCurrentPath(pathname, item.href) ? "page" : undefined}
-                onClick={() => setMenuOpen(false)}
+                onClick={() => setOpenMenuPath(null)}
               >
                 {item.label}
               </Link>
@@ -162,13 +159,13 @@ export function StoreHeader() {
               <h2>از نیازت شروع کن.</h2>
               <p>دسته‌ها و مسیرهای کشف محصول را بررسی کن.</p>
             </div>
-            <Link href="/products" className={styles.menuAll} onClick={() => setMenuOpen(false)}>
+            <Link href="/products" className={styles.menuAll} onClick={() => setOpenMenuPath(null)}>
               همه محصولات <StoreIcon name="arrow" size={16} />
             </Link>
           </div>
           <div className={styles.menuGrid}>
             {categoryLinks.map((item, index) => (
-              <Link className={styles.categoryCard} href={item.href} key={item.href} onClick={() => setMenuOpen(false)}>
+              <Link className={styles.categoryCard} href={item.href} key={item.href} onClick={() => setOpenMenuPath(null)}>
                 <span className={styles.categoryNumber}>0{index + 1}</span>
                 <span className={styles.categoryIcon}><StoreIcon name={item.icon} size={23} /></span>
                 <span className={styles.categoryEnglish}>{item.english}</span>
@@ -177,7 +174,7 @@ export function StoreHeader() {
                 <StoreIcon name="arrow" size={17} className={styles.categoryArrow} />
               </Link>
             ))}
-            <Link className={styles.finderCard} href="/finder" onClick={() => setMenuOpen(false)}>
+            <Link className={styles.finderCard} href="/finder" onClick={() => setOpenMenuPath(null)}>
               <span className={styles.finderEyebrow}>NOVA INTELLIGENCE</span>
               <span className={styles.finderIcon}><StoreIcon name="compass" size={25} /></span>
               <strong>لوازم سازگار با دستگاهت را پیدا کن.</strong>
@@ -186,9 +183,9 @@ export function StoreHeader() {
             </Link>
           </div>
           <div className={styles.menuFooter}>
-            <Link href="/brands" onClick={() => setMenuOpen(false)}>برندهای کاتالوگ</Link>
-            <Link href="/search" onClick={() => setMenuOpen(false)}>جست‌وجوی محصولات</Link>
-            <Link href="/compare" onClick={() => setMenuOpen(false)}>مقایسه محصولات</Link>
+            <Link href="/brands" onClick={() => setOpenMenuPath(null)}>برندهای کاتالوگ</Link>
+            <Link href="/search" onClick={() => setOpenMenuPath(null)}>جست‌وجوی محصولات</Link>
+            <Link href="/compare" onClick={() => setOpenMenuPath(null)}>مقایسه محصولات</Link>
           </div>
         </div>
       </div>
