@@ -2,20 +2,25 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/components/store/store-provider";
+import { StoreIcon } from "./store-icon";
 import styles from "./store-header.module.css";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const navigation = [
   { href: "/products", label: "فروشگاه" },
-  { href: "/finder", label: "یافتن لوازم سازگار" },
-  { href: "/#categories", label: "دسته‌بندی‌ها" },
-  { href: "/#brands", label: "برندها" },
+  { href: "/finder", label: "راهنمای سازگاری" },
+  { href: "/brands", label: "برندها" },
+];
+
+const categoryLinks = [
+  { href: "/categories/accessories", label: "لوازم جانبی موبایل", english: "MOBILE ACCESSORIES", icon: "shield" as const, detail: "شارژ، محافظت و ابزارهای روزمره" },
+  { href: "/categories/audio", label: "صوت و هدفون", english: "AUDIO & HEADPHONES", icon: "headphones" as const, detail: "تجهیزات شنیداری و لوازم صوتی" },
 ];
 
 function isCurrentPath(pathname: string, href: string) {
-  if (href.startsWith("/#")) return false;
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -25,14 +30,34 @@ export function StoreHeader() {
     ? rawPathname.slice(BASE_PATH.length) || "/"
     : rawPathname;
   const { cart, favoriteIds, compareIds } = useStore();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    function handlePointerDown(event: PointerEvent) {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setMenuOpen(false);
+    }
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen]);
+
   return (
-    <header className={styles.header}>
+    <header className={styles.header} ref={headerRef}>
       <div className={styles.utilityBar}>
         <div className={styles.inner}>
-          <span>انتخاب دقیق‌تر برای استفاده روزمره</span>
-          <span className={styles.utilityNote}>NOVA / MOBILE ACCESSORIES</span>
+          <span className={styles.utilityMessage}><span className={styles.statusDot} /> انتخاب دقیق‌تر، تجربه بهتر</span>
+          <span className={styles.utilityNote}>DISCOVER · EXPLORE · SHOP</span>
         </div>
       </div>
 
@@ -42,40 +67,109 @@ export function StoreHeader() {
             <span className={styles.brandMark} aria-hidden="true">N</span>
             <span className={styles.brandText}>
               <strong>NOVA</strong>
-              <small>ACCESSORIES, CONSIDERED</small>
+              <small>TECHNOLOGY, REDEFINED</small>
             </span>
           </Link>
 
+          <Link className={styles.searchLink} href="/search">
+            <StoreIcon name="search" size={18} />
+            <span>جست‌وجو در NOVA</span>
+          </Link>
+
+          <div className={styles.actions} aria-label="ابزارهای فروشگاه">
+            <Link className={styles.iconAction} href="/favorites" aria-label={`علاقه‌مندی‌ها، ${favoriteIds.length} مورد`}>
+              <StoreIcon name="heart" />
+              {favoriteIds.length > 0 ? <span className={styles.count}>{favoriteIds.length > 99 ? "99+" : favoriteIds.length}</span> : null}
+            </Link>
+            <Link className={styles.iconAction} href="/compare" aria-label={`مقایسه، ${compareIds.length} محصول`}>
+              <StoreIcon name="compare" />
+              {compareIds.length > 0 ? <span className={styles.count}>{compareIds.length > 99 ? "99+" : compareIds.length}</span> : null}
+            </Link>
+            <Link className={styles.cartAction} href="/cart" aria-label={`سبد خرید، ${cartCount} کالا`}>
+              <StoreIcon name="cart" />
+              <span className={styles.cartLabel}>سبد خرید</span>
+              <span className={styles.cartCount}>{cartCount > 99 ? "99+" : cartCount}</span>
+            </Link>
+          </div>
+
+          <button
+            className={styles.mobileMenuButton}
+            type="button"
+            aria-label={menuOpen ? "بستن منوی فروشگاه" : "باز کردن منوی فروشگاه"}
+            aria-expanded={menuOpen}
+            aria-controls="nova-global-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <StoreIcon name={menuOpen ? "close" : "menu"} size={21} />
+          </button>
+        </div>
+      </div>
+
+      <div className={styles.navigationRow}>
+        <div className={styles.inner}>
           <nav className={styles.navigation} aria-label="ناوبری اصلی">
+            <button
+              className={styles.categoryTrigger}
+              type="button"
+              aria-expanded={menuOpen}
+              aria-controls="nova-global-menu"
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              <StoreIcon name="grid" size={17} />
+              دسته‌بندی‌ها
+              <span className={styles.chevron} aria-hidden="true">⌄</span>
+            </button>
             {navigation.map((item) => (
               <Link
+                className={styles.navLink}
                 href={item.href}
                 key={item.href}
                 aria-current={isCurrentPath(pathname, item.href) ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
               >
                 {item.label}
               </Link>
             ))}
           </nav>
+          <p className={styles.navStatement}>TECHNOLOGY, CHOSEN WITH INTENTION.</p>
+        </div>
+      </div>
 
-          <div className={styles.actions} aria-label="ابزارهای فروشگاه">
-            <Link className={styles.action} href="/search" aria-label="جست‌وجوی محصولات">
-              <span aria-hidden="true">⌕</span>
-              <span className={styles.actionLabel}>جست‌وجو</span>
+      <div id="nova-global-menu" className={styles.menuPanel} role="region" aria-label="منوی اصلی فروشگاه" hidden={!menuOpen}>
+        <div className={styles.menuInner}>
+          <div className={styles.menuHeading}>
+            <div>
+              <span className={styles.menuEyebrow}>EXPLORE NOVA / 01</span>
+              <h2>از نیازت شروع کن.</h2>
+              <p>دسته‌ها و مسیرهای کشف محصول را بررسی کن.</p>
+            </div>
+            <Link href="/products" className={styles.menuAll} onClick={() => setMenuOpen(false)}>
+              همه محصولات <StoreIcon name="arrow" size={16} />
             </Link>
-            <Link className={styles.action} href="/favorites" aria-label={`علاقه‌مندی‌ها، ${favoriteIds.length} مورد`}>
-              <span aria-hidden="true">♡</span>
-              {favoriteIds.length > 0 ? <span className={styles.count}>{favoriteIds.length > 99 ? "99+" : favoriteIds.length}</span> : null}
+          </div>
+          <div className={styles.menuGrid}>
+            {categoryLinks.map((item, index) => (
+              <Link className={styles.categoryCard} href={item.href} key={item.href} onClick={() => setMenuOpen(false)}>
+                <span className={styles.categoryNumber}>0{index + 1}</span>
+                <span className={styles.categoryIcon}><StoreIcon name={item.icon} size={23} /></span>
+                <span className={styles.categoryEnglish}>{item.english}</span>
+                <strong>{item.label}</strong>
+                <span className={styles.categoryDetail}>{item.detail}</span>
+                <StoreIcon name="arrow" size={17} className={styles.categoryArrow} />
+              </Link>
+            ))}
+            <Link className={styles.finderCard} href="/finder" onClick={() => setMenuOpen(false)}>
+              <span className={styles.finderEyebrow}>NOVA INTELLIGENCE</span>
+              <span className={styles.finderIcon}><StoreIcon name="compass" size={25} /></span>
+              <strong>لوازم سازگار با دستگاهت را پیدا کن.</strong>
+              <span>راهنمای سازگاری دستگاه</span>
+              <StoreIcon name="arrow" size={17} />
             </Link>
-            <Link className={styles.action} href="/compare" aria-label={`مقایسه، ${compareIds.length} محصول`}>
-              <span aria-hidden="true">⇄</span>
-              {compareIds.length > 0 ? <span className={styles.count}>{compareIds.length}</span> : null}
-            </Link>
-            <Link className={`${styles.action} ${styles.cartAction}`} href="/cart" aria-label={`سبد خرید، ${cartCount} کالا`}>
-              <span aria-hidden="true">▱</span>
-              <span className={styles.actionLabel}>سبد خرید</span>
-              {cartCount > 0 ? <span className={styles.count}>{cartCount > 99 ? "99+" : cartCount}</span> : null}
-            </Link>
+          </div>
+          <div className={styles.menuFooter}>
+            <Link href="/brands" onClick={() => setMenuOpen(false)}>برندهای کاتالوگ</Link>
+            <Link href="/search" onClick={() => setMenuOpen(false)}>جست‌وجوی محصولات</Link>
+            <Link href="/compare" onClick={() => setMenuOpen(false)}>مقایسه محصولات</Link>
           </div>
         </div>
       </div>

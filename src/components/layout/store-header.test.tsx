@@ -38,8 +38,32 @@ describe("StoreHeader", () => {
 
     expect(screen.getByRole("navigation", { name: "ناوبری اصلی" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "فروشگاه" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("link", { name: "یافتن لوازم سازگار" })).toHaveAttribute("href", "/finder");
-    expect(screen.getByRole("link", { name: "جست‌وجوی محصولات" })).toHaveAttribute("href", "/search");
+    expect(screen.getByRole("link", { name: "راهنمای سازگاری" })).toHaveAttribute("href", "/finder");
+    expect(screen.getByRole("link", { name: "جست‌وجو در NOVA" })).toHaveAttribute("href", "/search");
+  });
+
+  it("opens the category menu and closes it with Escape", () => {
+    render(
+      <StoreProvider>
+        <StoreHeader />
+      </StoreProvider>,
+    );
+
+    const trigger = screen.getByRole("button", { name: /دسته‌بندی‌ها/ });
+    const panel = document.getElementById("nova-global-menu") as HTMLElement;
+
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(panel).not.toBeVisible();
+
+    fireEvent.click(trigger);
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    expect(panel).toBeVisible();
+    expect(screen.getByRole("link", { name: /لوازم جانبی موبایل/ })).toHaveAttribute("href", "/categories/accessories");
+    expect(screen.getByRole("link", { name: /راهنمای سازگاری دستگاه/ })).toHaveAttribute("href", "/finder");
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(panel).not.toBeVisible();
   });
 
   it("reflects browser-local cart quantity without claiming a server cart", () => {

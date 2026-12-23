@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { StoreProvider } from "@/components/store/store-provider";
 import { StoreMobileNavigation } from "@/components/layout/store-mobile-navigation";
 import { StoreHeader } from "@/components/layout/store-header";
+import { StoreFooter } from "@/components/layout/store-footer";
 import { CartDrawer } from "@/components/store/cart-drawer";
 import { CompareTray } from "@/components/store/compare-tray";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
@@ -39,7 +40,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fa" dir="rtl">
-      <body>
+      <body id="top">
         <CinematicIntro />
         <ScrollProgress />
         <StoreProvider>
@@ -48,6 +49,7 @@ export default function RootLayout({
           <div id="main-content" className="main-content" tabIndex={-1}>
             {children}
           </div>
+          <StoreFooter />
           <StoreMobileNavigation />
           <CartDrawer />
           <CompareTray />
