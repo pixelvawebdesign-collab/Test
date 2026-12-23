@@ -18,6 +18,15 @@ test("the shared storefront shell is available across shopping routes", async ({
   }
 });
 
+test("mobile navigation exposes the primary shopping destinations", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+
+  await expect(page.getByRole("navigation", { name: "ناوبری موبایل" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "ناوبری موبایل" }).getByRole("link", { name: "مقایسه" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "ناوبری اصلی" })).toBeHidden();
+});
+
 test("visitors can open the catalog from the homepage", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("link", { name: "فروشگاه", exact: true }).click();
