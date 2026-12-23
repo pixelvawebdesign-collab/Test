@@ -12,9 +12,9 @@
     grid-template-columns: repeat(6, minmax(0, 1fr));
     min-height: calc(66px + env(safe-area-inset-bottom));
     padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--color-border-subtle);
-    background: rgb(250 250 248 / 96%);
-    box-shadow: 0 -12px 32px rgb(16 24 40 / 8%);
+    border-top: 1px solid var(--color-dark-border-subtle);
+    background: rgb(17 25 35 / 96%);
+    box-shadow: 0 -12px 32px rgb(9 13 18 / 24%);
     backdrop-filter: blur(16px);
   }
 
@@ -25,14 +25,14 @@
     justify-content: center;
     flex-direction: column;
     gap: 3px;
-    color: var(--color-text-muted);
+    color: var(--color-dark-text-muted);
     font-size: 9px;
     text-align: center;
     transition: color 140ms ease;
   }
 
   .item[aria-current="page"] {
-    color: var(--color-accent-primary);
+    color: var(--color-brand-electric);
   }
 
   .iconWrap {
