@@ -122,6 +122,15 @@ describe("ProductMediaGallery", () => {
     expect(screen.getByRole("button", { name: /بزرگ‌نمایی تصویر Gallery Switch Fixture/ })).toBeInTheDocument();
   });
 
+  it("does not enter a loading state when the already-active thumbnail is clicked", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<ProductMediaGallery product={product} />);
+
+    await user.click(screen.getByRole("button", { name: "نمایش تصویر شماره 1" }));
+
+    expect(container.querySelector('[class*="loadingOverlay"]')).not.toBeInTheDocument();
+  });
+
   it("does not use global arrow keys while the user is typing in an input", async () => {
     const user = userEvent.setup();
     render(
