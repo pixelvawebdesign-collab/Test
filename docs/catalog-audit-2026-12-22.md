@@ -1,4 +1,4 @@
-# NOVA catalog audit — 2026-12-22
+# NOVA catalog audit — 2026-12-23
 
 ## Executive result
 
@@ -409,3 +409,38 @@ The 16 generic accessory placeholders remain excluded from the public catalog. T
 - Newly published Anker products with three official source-page images each, pending manual image verification: **3 products / 9 source images**.
 - Remaining products needing expanded galleries: **8**.
 - Numeric Iranian Toman prices: **0**.
+ 
+
+## 12. Real mobile-accessory expansion (2026-12-23)
+
+This section supersedes earlier customer-facing catalog counts in this dated audit. The original findings above remain as a historical snapshot of the 2026-12-22 review.
+
+- Customer-facing catalog before this phase: 41 products.
+- Customer-facing catalog after this phase: **49 products**.
+- New exact accessory records added: **8**.
+- Generic accessory placeholders removed from `src/data/mobile-accessories.ts`: **16**.
+- New manufacturer-hosted image records added: **22**.
+- New image records marked `verified: false`: **22**.
+- Numeric Iranian Toman prices added: **0**.
+- Availability/stock assertions added: **0**; every new product remains `unknown`.
+- Product-specific 3D models assigned: **0**; every new accessory has `model3d: null`.
+
+### Added models and primary sources
+
+| Manufacturer | Exact product | Manufacturer product page | Media |
+| --- | --- | --- | --- |
+| Anker | Nano Car Charger 75W with Retractable USB-C Cable (A2738) | https://www.anker.com/eu-en/products/a2738 | 3 images |
+| UGREEN | Nexode 65W 3-Port GaN Charger | https://us.ugreen.com/products/65w-3-ports-gan-fast-charger | 3 images |
+| UGREEN | Nexode Car Charger 90W with Retractable USB-C Cable | https://us.ugreen.com/products/ugreen-90w-car-charger-retractable-cable | 3 images |
+| UGREEN | Nexode Power Bank 20000mAh 100W (SKU 25188) | https://uk.ugreen.com/products/ugreen-nexode-100w-20000mah-3-port-power-bank | 3 images |
+| Spigen | Rugged Armor Case for Apple AirPods Pro 2 (ACS05482) | https://www.spigen.com/products/airpods-series-case-rugged-armor | 3 images |
+| Spigen | GLAS.tR EZ Fit Sensor Protected for iPhone 16 Pro (AGL07928) | https://www.spigen.com/products/iphone-16-series-glas-tr-ez-fit-sensor-protected | 3 images |
+| Spigen | Ultra Hybrid MagFit Pack for iPhone 16 Pro Max (ACS08141) | https://www.spigen.com/products/iphone-16-series-ultra-hybrid-pack-magfit | 1 image |
+| Belkin | BoostCharge Pro 3-in-1 Magnetic Wireless Charging Stand with Qi2 15W (WIZ023ttWH) | https://www.belkin.com/p/3-in-1-magnetic-wireless-charging-stand-with-qi2-15w/WIZ023ttWH.html | 3 images |
+
+### Verification boundaries
+
+All 22 new media URLs were taken from the relevant manufacturer's product page or its official image CDN. That establishes source attribution, not an independent file-byte integrity check or a legal determination for commercial redistribution. Therefore each new image stays `verified: false`, and the UI/tests must not count these galleries as manually verified galleries yet. The Spigen bundle has one distinct source-linked product image; duplicate image URLs were not used to inflate the gallery.
+
+The 16 former generic accessory records were deleted rather than assigned invented SKUs or stock photography. This batch adds eight researched products; it does not pretend that every accessory category is now covered. The separate generic 3D reference data remains internal visual-reference content only and is not published as retail product photography or exact product geometry.
+
