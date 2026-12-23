@@ -246,10 +246,6 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <footer className={styles.footer}>
-        <Link href="/">NOVA®</Link>
-        <span>ACCESSORIES FIRST / VERIFIED PRODUCT DATA</span>
-      </footer>
     </main>
   );
 }
