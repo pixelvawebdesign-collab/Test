@@ -17,8 +17,9 @@ The current release is a **static frontend catalog preview**, not a transactiona
 
 ## Requirements and local development
 
-- Node.js 22.12+
-- npm 10+
+- Node.js 22.12+ and npm 10+ for the Next.js application and frontend tooling.
+- Python 3.11 for the isolated product-image processing pipeline.
+- Ruff 0.17.7 for Python lint checks (install with `python -m pip install -r requirements-dev.txt`).
 
 ```bash
 npm install
