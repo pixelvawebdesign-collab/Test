@@ -135,7 +135,7 @@ export function StoreHeader() {
         </div>
       </div>
 
-      <div id="nova-global-menu" className={styles.menuPanel} role="region" aria-label="منوی دسته‌بندی‌های فروشگاه" hidden={!menuOpen}>
+      <div id="nova-global-menu" className={styles.menuPanel} role="region" aria-label="منوی اصلی فروشگاه" hidden={!menuOpen}>
         <div className={styles.menuInner}>
           <div className={styles.menuHeading}>
             <div>
