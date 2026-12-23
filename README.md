@@ -69,7 +69,7 @@ Chromatic publishing is optional and requires a user-created project plus the `C
 ## Implemented frontend scope
 
 - NOVA visual identity, Persian RTL homepage and responsive layout foundation.
-- The customer-facing catalog currently contains 49 named, source-linked products from multiple manufacturers. This phase added eight exact mobile-accessory SKUs from Anker, UGREEN, Spigen and Belkin. The 16 generic accessory placeholders were removed from `src/data/mobile-accessories.ts` rather than relabelled; only researched, model-specific products remain in that module. The 49 generic reference models retained by the separate 3D data module are internal illustrative assets only and are not retail listings.
+- The customer-facing catalog currently contains 53 named, source-linked products from multiple manufacturers. This phase added eight exact mobile-accessory SKUs from Anker, UGREEN, Spigen and Belkin. The 16 generic accessory placeholders were removed from `src/data/mobile-accessories.ts` rather than relabelled; only researched, model-specific products remain in that module. The 49 generic reference models retained by the separate 3D data module are internal illustrative assets only and are not retail listings.
 - The 32 existing transparent 1200 × 1200 PNG cutouts from Mint's CC0 1.0 library remain internal reference art. They are generic renders, not manufacturer-specific product photographs, and are excluded from the customer-facing catalog.
 - Search, keyboard-accessible suggestions, recent searches, brand/category/color filters, sorting and progressive catalog listing.
 - Brand/category archives, product detail pages and metadata.
@@ -125,7 +125,7 @@ Ten exact retail models replaced generic category examples in the customer-facin
 - Gaming: PlayStation 5 Slim Disc Edition 1TB.
 - Networking: TP-Link Archer BE550 Wi-Fi 7 router.
 
-The catalog now contains 49 public products. Thirty have three or more verified official image records (102 images total). The eight accessory additions use official manufacturer-hosted images but are still marked unverified pending manual review. No numeric Iranian prices or stock claims were added.
+The catalog now contains 53 public products. Thirty have three or more verified official image records (102 images total). The eight accessory additions use official manufacturer-hosted images but are still marked unverified pending manual review. No numeric Iranian prices or stock claims were added.
 
 
 ### Real mobile-accessory expansion — 2026-12-23
