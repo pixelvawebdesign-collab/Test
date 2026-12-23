@@ -360,7 +360,8 @@ test("reduced-motion preference keeps content available without the scroll anima
 
 
 test("cinematic intro can be skipped without blocking storefront navigation", async ({ page }) => {
-  await page.goto("./");
+  // The intro auto-dismisses after 5.2s; do not make this test wait for every remote image.
+  await page.goto("./", { waitUntil: "domcontentloaded" });
 
   const intro = page.getByRole("region", { name: "معرفی NOVA" });
   await expect(intro).toBeVisible();
