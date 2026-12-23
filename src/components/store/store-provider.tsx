@@ -30,6 +30,7 @@ type StoreContextValue = {
   removeFromCompare: (productId: string) => void;
   clearCompare: () => void;
   toggleFavorite: (productId: string) => boolean;
+  clearFavorites: () => void;
   recordViewedProduct: (productId: string) => void;
 };
 
@@ -291,6 +292,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [],
   );
 
+  const clearFavorites = useCallback(() => writeSnapshot(FAVORITES_STORAGE_KEY, []), []);
+
   const toggleFavorite = useCallback((productId: string) => {
     if (favoriteIds.includes(productId)) {
       writeSnapshot(
@@ -330,6 +333,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       removeFromCompare,
       clearCompare,
       toggleFavorite,
+      clearFavorites,
       recordViewedProduct,
     }),
     [
@@ -346,6 +350,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       removeFromCompare,
       clearCompare,
       toggleFavorite,
+      clearFavorites,
       recordViewedProduct,
     ],
   );
