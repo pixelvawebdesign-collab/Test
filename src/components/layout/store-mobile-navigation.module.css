@@ -8,4 +8,8 @@
   .label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .count { position: absolute; top: -5px; inset-inline-end: -10px; display: grid; min-width: 15px; height: 15px; place-items: center; padding-inline: 3px; border: 2px solid #111923; border-radius: 999px; background: #43d9e8; color: #071116; font-size: 8px; font-variant-numeric: tabular-nums; line-height: 1; }
 }
-@media (max-width: 360px) {\n  .item { font-size: 8px; }\n  .navigation { column-gap: 1px; padding-inline: 4px; }\n}\n@media (prefers-reduced-motion: reduce) { .item { transition: none; } }
+@media (max-width: 360px) {
+  .item { font-size: 8px; }
+  .navigation { column-gap: 1px; padding-inline: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .item { transition: none; } }
