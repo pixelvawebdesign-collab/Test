@@ -7,7 +7,7 @@ import { getProductPriceAmount } from "@/lib/product-pricing";
 
 describe("published NOVA catalog integrity", () => {
   it("publishes only named products with a product image and source record", () => {
-    expect(products.length).toBe(49);
+    expect(products.length).toBe(53);
     expect(products.every((product) => product.brand !== "Generic")).toBe(true);
     expect(
       products.every(
@@ -168,6 +168,34 @@ describe("published NOVA catalog integrity", () => {
       expect(product?.model3d).toBeNull();
       expect(getProductPriceAmount(product!)).toBeNull();
     }
+  });
+
+  it("publishes the new Samsung, Xiaomi and Google accessories with explicit provenance", () => {
+    const expected = [
+      ["samsung-galaxy-s25-ultra-standing-grip-case", "Samsung Galaxy S25 Ultra Standing Grip Case (White)", "Samsung", 3],
+      ["samsung-galaxy-s25-ultra-anti-reflecting-film", "Samsung Galaxy S25 Ultra Anti-reflecting Film", "Samsung", 3],
+      ["xiaomi-15-ultra-photography-kit", "Xiaomi 15 Ultra Photography Kit", "Xiaomi", 3],
+      ["google-pixel-9-9-pro-case", "Google Pixel 9 / Pixel 9 Pro Case", "Google", 3],
+    ] as const;
+
+    for (const [id, name, brand, imageCount] of expected) {
+      const product = products.find((item) => item.id === id);
+      expect(product?.name).toBe(name);
+      expect(product?.brand).toBe(brand);
+      expect(product?.gallery).toHaveLength(imageCount);
+      expect(product?.imageMetadata).toHaveLength(imageCount);
+      expect(product?.imageMetadata?.every((image) => image.verified === false)).toBe(true);
+      expect(product?.research?.verificationStatus).toBe("partially-verified");
+      expect(product?.source.url).toMatch(/^https:\/\//);
+      expect(product?.imageSource?.url).toBe(product?.source.url);
+      expect(product?.model3d).toBeNull();
+      expect(getProductPriceAmount(product!)).toBeNull();
+    }
+
+    expect(products.find((item) => item.id === "samsung-galaxy-s25-ultra-standing-grip-case")?.sku)
+      .toBe("EF-GS938CWEGWW");
+    expect(products.find((item) => item.id === "samsung-galaxy-s25-ultra-anti-reflecting-film")?.sku)
+      .toBe("EF-US938CTEGWW");
   });
 
   it("keeps every image marked verified tied to an official manufacturer's domain", () => {
