@@ -31,12 +31,8 @@ export function StoreHeader() {
     : rawPathname;
   const { cart, favoriteIds, compareIds } = useStore();
   const [menuOpen, setMenuOpen] = useState(false);
-  const headerRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLElement | null>(null);
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -78,7 +74,6 @@ export function StoreHeader() {
           <Link className={styles.searchLink} href="/search">
             <StoreIcon name="search" size={18} />
             <span>جست‌وجو در NOVA</span>
-            <kbd>/</kbd>
           </Link>
 
           <div className={styles.actions} aria-label="ابزارهای فروشگاه">
@@ -130,6 +125,7 @@ export function StoreHeader() {
                 href={item.href}
                 key={item.href}
                 aria-current={isCurrentPath(pathname, item.href) ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
               >
                 {item.label}
               </Link>
