@@ -17,8 +17,9 @@ The current release is a **static frontend catalog preview**, not a transactiona
 
 ## Requirements and local development
 
-- Node.js 22.12+
-- npm 10+
+- Node.js 22.12+ and npm 10+ for the Next.js application and frontend tooling.
+- Python 3.11 for the isolated product-image processing pipeline.
+- Ruff 0.17.7 for Python lint checks (install with `python -m pip install -r requirements-dev.txt`).
 
 ```bash
 npm install
@@ -92,7 +93,7 @@ Chromatic publishing is optional and requires a user-created project plus the `C
 - Runtime axe scans and manual screen-reader/keyboard testing across the complete journey remain outstanding.
 - Chromatic baselines and Lighthouse/Core Web Vitals measurements have not been completed.
 - Storybook does not yet cover every UI component and state.
-- Dependency versions are not fully pinned and a committed lockfile is still required for fully reproducible installs.
+- JavaScript dependencies are pinned in `package.json` and `package-lock.json`; CI installs them with `npm ci`. Python development lint tooling is pinned in `requirements-dev.txt`.\n- CodeQL, Gitleaks and Dependabot workflows provide automated static security analysis, secret scanning and dependency update proposals.
 
 ## Product media integrity
 
