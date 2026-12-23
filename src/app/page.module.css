@@ -588,52 +588,6 @@
   line-height: 2.1;
 }
 
-.footer {
-  display: flex;
-  min-height: 125px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  color: var(--color-text-muted);
-  font-size: 11px;
-}
-
-.footerBrand {
-  color: var(--color-text-primary);
-  direction: ltr;
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-}
-
-.footerBrand span {
-  margin-left: 4px;
-  color: var(--color-accent-primary);
-  font-size: 8px;
-  vertical-align: top;
-}
-
-.footer p {
-  margin: 0;
-}
-
-.footerLinks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  color: var(--color-text-secondary);
-  font-size: 9px;
-}
-
-.footerLinks a:hover { color: var(--color-accent-primary); }
-
-.footerMeta {
-  direction: ltr;
-  font-family: var(--font-display);
-  font-size: 8px;
-  letter-spacing: 0.14em;
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .heroCopy > * {
@@ -798,22 +752,6 @@
   .philosophyVisual {
     min-height: 250px;
   }
-
-  .footer {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    padding: 28px 0;
-  }
-
-  .footerLinks {
-    order: 4;
-    width: 100%;
-  }
-
-  .footer p {
-    order: 3;
-    width: 100%;
-  }
 }
 
 @media (max-width: 480px) {
@@ -858,10 +796,6 @@
 
   .categoryCard h3 {
     font-size: 17px;
-  }
-
-  .footerMeta {
-    font-size: 7px;
   }
 }
 
