@@ -2641,11 +2641,10 @@ function getIllustrativeModelId(product: Product): string | null {
     case "smartwatches":
       return "generic-round-smartwatch";
     case "audio":
-      return "generic-wireless-earbuds-case";
     case "accessories":
-      return /pencil|stylus/i.test(product.model)
-        ? "generic-mechanical-pencil"
-        : "generic-mechanical-keyboard";
+      // A category-level placeholder must never be shown as product-specific
+      // geometry for headphones, cases, chargers, cables or screen protectors.
+      return null;
     default:
       return null;
   }
