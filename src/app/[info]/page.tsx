@@ -291,10 +291,6 @@ export default async function InfoPage({ params }: Props) {
         <AccountPanels kind={info as AccountPanelKind} />
       ) : null}
 
-      <footer className={styles.footer}>
-        <Link href="/">NOVA®</Link>
-        <span>INDEPENDENT DIGITAL STORE</span>
-      </footer>
     </main>
   );
 }
