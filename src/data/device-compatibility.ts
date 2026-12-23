@@ -27,6 +27,28 @@ export const deviceModels: readonly DeviceModel[] = [
     sourceName: "Apple Support — iPhone 16 Pro Max Tech Specs",
     checkedAt: "2026-12-23",
   },
+  {
+    id: "apple-airpods-pro-2-lightning",
+    manufacturer: "Apple",
+    family: "AirPods Pro 2",
+    model: "AirPods Pro 2 with MagSafe Charging Case (Lightning)",
+    deviceType: "audio",
+    releaseYear: 2022,
+    sourceUrl: "https://support.apple.com/en-us/109525",
+    sourceName: "Apple Support — Identify your AirPods (models A2931, A2699, A2698)",
+    checkedAt: "2026-12-23",
+  },
+  {
+    id: "apple-airpods-pro-2-usbc",
+    manufacturer: "Apple",
+    family: "AirPods Pro 2",
+    model: "AirPods Pro 2 with MagSafe Charging Case (USB-C)",
+    deviceType: "audio",
+    releaseYear: 2023,
+    sourceUrl: "https://support.apple.com/en-us/111834",
+    sourceName: "Apple Support — AirPods Pro 2 USB-C Tech Specs (models A3047, A3048, A3049)",
+    checkedAt: "2026-12-23",
+  },
 ];
 
 /**
@@ -53,6 +75,48 @@ export const compatibilityRecords: readonly AccessoryCompatibility[] = [
         evidenceType: "manufacturer-device-reference",
         checkedAt: "2026-12-23",
         statement: "Apple identifies the exact device model as iPhone 16 Pro, introduced in 2024.",
+      },
+    ],
+  },
+  {
+    productId: "spigen-airpods-pro-2-rugged-armor",
+    deviceId: "apple-airpods-pro-2-lightning",
+    status: "verified",
+    evidence: [
+      {
+        sourceUrl: "https://www.spigen.com/products/airpods-series-case-rugged-armor",
+        sourceName: "Spigen — Rugged Armor AirPods Pro 2 Case, SKU ACS05482",
+        evidenceType: "manufacturer-compatibility",
+        checkedAt: "2026-12-23",
+        statement: "Spigen lists AirPods Pro 2 as a supported device and explicitly states the case works with Lightning and USB-C versions.",
+      },
+      {
+        sourceUrl: "https://support.apple.com/en-us/109525",
+        sourceName: "Apple Support — Identify your AirPods",
+        evidenceType: "manufacturer-device-reference",
+        checkedAt: "2026-12-23",
+        statement: "Apple identifies AirPods Pro 2 with the Lightning charging case as models A2931, A2699 and A2698, introduced in 2022.",
+      },
+    ],
+  },
+  {
+    productId: "spigen-airpods-pro-2-rugged-armor",
+    deviceId: "apple-airpods-pro-2-usbc",
+    status: "verified",
+    evidence: [
+      {
+        sourceUrl: "https://www.spigen.com/products/airpods-series-case-rugged-armor",
+        sourceName: "Spigen — Rugged Armor AirPods Pro 2 Case, SKU ACS05482",
+        evidenceType: "manufacturer-compatibility",
+        checkedAt: "2026-12-23",
+        statement: "Spigen lists AirPods Pro 2 as a supported device and explicitly states the case works with Lightning and USB-C versions.",
+      },
+      {
+        sourceUrl: "https://support.apple.com/en-us/111834",
+        sourceName: "Apple Support — AirPods Pro 2 USB-C Tech Specs",
+        evidenceType: "manufacturer-device-reference",
+        checkedAt: "2026-12-23",
+        statement: "Apple identifies the USB-C AirPods Pro 2 charging-case generation, introduced in 2023, with earbud model numbers A3047, A3048 and A3049.",
       },
     ],
   },
