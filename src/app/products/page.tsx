@@ -5,11 +5,11 @@ import { useMemo, useState } from "react";
 import { brandLabels, categoryLabels, products } from "@/data/products";
 import { normalizeSearchText } from "@/lib/search-normalization";
 import { getProductPriceAmount } from "@/lib/product-pricing";
+import { sortProducts, type ProductSortMode } from "@/lib/product-catalog";
 import type { ProductBrand, ProductCategory } from "@/types/product";
 import { ProductCard } from "@/components/product/product-card";
 import styles from "./page.module.css";
 
-type SortMode = "featured" | "name-asc" | "newest" | "price-asc" | "price-desc";
 type ActiveFilter = { id: "query" | "brand" | "category" | "color" | "sort"; label: string };
 
 const availableCategoryOptions = Object.entries(categoryLabels).filter(([value]) =>
@@ -26,7 +26,7 @@ export default function ProductsPage() {
   const [brand, setBrand] = useState<ProductBrand | "all">("all");
   const [category, setCategory] = useState<ProductCategory | "all">("all");
   const [color, setColor] = useState("all");
-  const [sort, setSort] = useState<SortMode>("featured");
+  const [sort, setSort] = useState<ProductSortMode>("featured");
   const [visibleCount, setVisibleCount] = useState(12);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
@@ -63,18 +63,7 @@ export default function ProductsPage() {
       );
     });
 
-    if (sort === "name-asc") filtered.sort((a, b) => a.name.localeCompare(b.name, "fa"));
-    if (sort === "newest") filtered.sort((a, b) => (b.releaseYear ?? 0) - (a.releaseYear ?? 0));
-    if (sort === "price-asc" || sort === "price-desc") {
-      filtered.sort((a, b) => {
-        const aPrice = getProductPriceAmount(a);
-        const bPrice = getProductPriceAmount(b);
-        if (aPrice === null) return 1;
-        if (bPrice === null) return -1;
-        return sort === "price-asc" ? aPrice - bPrice : bPrice - aPrice;
-      });
-    }
-    return filtered;
+    return sortProducts(filtered, sort);
   }, [brand, category, color, query, sort]);
 
   const activeFilters: ActiveFilter[] = [
@@ -204,7 +193,7 @@ export default function ProductsPage() {
 
           <label className={styles.field}>
             <span>مرتب‌سازی</span>
-            <select value={sort} onChange={(event) => { setSort(event.target.value as SortMode); resetPagination(); }}>
+            <select value={sort} onChange={(event) => { setSort(event.target.value as ProductSortMode); resetPagination(); }}>
               <option value="featured">ترتیب پیش‌فرض کاتالوگ</option>
               <option value="newest">جدیدترین سال معرفی</option>
               <option value="name-asc">نام محصول</option>
