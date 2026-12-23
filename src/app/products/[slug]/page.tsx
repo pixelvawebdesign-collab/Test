@@ -53,23 +53,6 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/" aria-label="NOVA، صفحه اصلی">
-          <span>N</span> NOVA
-        </Link>
-        <nav className={styles.nav} aria-label="مسیر صفحه">
-          <Link href="/">خانه</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/products">محصولات</Link>
-          <Link href="/search">جست‌وجو</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">{product.model}</span>
-          <Link href="/cart">سبد خرید</Link>
-          <Link href="/compare">مقایسه</Link>
-          <Link href="/account">حساب کاربری</Link>
-        </nav>
-      </header>
-
       <section className={styles.product} aria-labelledby="product-title">
         <div className={styles.media}>
           <ProductMediaGallery product={product} />
