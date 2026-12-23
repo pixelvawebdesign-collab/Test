@@ -17,6 +17,15 @@ describe("getVerifiedCompatibleProductIds", () => {
     expect([...getVerifiedCompatibleProductIds("apple-airpods-pro-2-usbc", compatibilityRecords)]).toEqual([
       "spigen-airpods-pro-2-rugged-armor",
     ]);
+    expect([...getVerifiedCompatibleProductIds("apple-ipad-pro-11-m5", compatibilityRecords)]).toEqual([
+      "apple-pencil-pro",
+    ]);
+    expect([...getVerifiedCompatibleProductIds("apple-ipad-pro-13-m5", compatibilityRecords)]).toEqual([
+      "apple-pencil-pro",
+    ]);
+    expect([...getVerifiedCompatibleProductIds("oneplus-pad-3", compatibilityRecords)]).toEqual([
+      "oneplus-pad-3-keyboard",
+    ]);
   });
 
   it("does not treat unknown devices or unverified records as compatible", () => {
@@ -54,6 +63,11 @@ describe("compatibility registry integrity", () => {
     expect(airpodsPairs.map((record) => record.deviceId).sort()).toEqual([
       "apple-airpods-pro-2-lightning",
       "apple-airpods-pro-2-usbc",
+    ]);
+    const pencilPairs = compatibilityRecords.filter((record) => record.productId === "apple-pencil-pro");
+    expect(pencilPairs.map((record) => record.deviceId).sort()).toEqual([
+      "apple-ipad-pro-11-m5",
+      "apple-ipad-pro-13-m5",
     ]);
   });
 
