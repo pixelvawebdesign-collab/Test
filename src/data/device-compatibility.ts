@@ -172,6 +172,7 @@ export const compatibilityRecords: readonly AccessoryCompatibility[] = [
     productId: "xiaomi-15-ultra-photography-kit",
     deviceId: "xiaomi-15-ultra",
     status: "verified",
+    relationType: "device-specific-kit",
     evidence: [
       {
         sourceUrl: "https://www.mi.com/uk/product/xiaomi-15-ultra-photography-kit/",
@@ -193,6 +194,7 @@ export const compatibilityRecords: readonly AccessoryCompatibility[] = [
     productId: "google-pixel-9-9-pro-case",
     deviceId: "google-pixel-9",
     status: "verified",
+    relationType: "physical-fit",
     evidence: [
       {
         sourceUrl: "https://store.google.com/us/product/pixel_9_pro_phone_case?hl=en-US",
@@ -214,6 +216,7 @@ export const compatibilityRecords: readonly AccessoryCompatibility[] = [
     productId: "google-pixel-9-9-pro-case",
     deviceId: "google-pixel-9-pro",
     status: "verified",
+    relationType: "physical-fit",
     evidence: [
       {
         sourceUrl: "https://store.google.com/us/product/pixel_9_pro_phone_case?hl=en-US",
@@ -235,6 +238,7 @@ export const compatibilityRecords: readonly AccessoryCompatibility[] = [
     productId: "samsung-galaxy-s25-ultra-standing-grip-case",
     deviceId: "samsung-galaxy-s25-ultra",
     status: "verified",
+    relationType: "physical-fit",
     evidence: [
       {
         sourceUrl: "https://www.samsung.com/levant/mobile-accessories/galaxy-s25-ultra-standing-grip-case-white-ef-gs938cwegww/",
@@ -256,6 +260,7 @@ export const compatibilityRecords: readonly AccessoryCompatibility[] = [
     productId: "samsung-galaxy-s25-ultra-anti-reflecting-film",
     deviceId: "samsung-galaxy-s25-ultra",
     status: "verified",
+    relationType: "physical-fit",
     evidence: [
       {
         sourceUrl: "https://www.samsung.com/au/business/mobile-accessories/galaxy-s25-ultra-anti-reflecting-film-transparent-ef-us938ctegww/",
@@ -277,6 +282,7 @@ export const compatibilityRecords: readonly AccessoryCompatibility[] = [
     productId: "spigen-glas-tr-ez-fit-iphone-16-pro",
     deviceId: "apple-iphone-16-pro",
     status: "verified",
+    relationType: "physical-fit",
     evidence: [
       {
         sourceUrl: "https://www.spigen.com/products/iphone-16-series-glas-tr-ez-fit-sensor-protected?variant=43188634419247",
@@ -298,6 +304,7 @@ export const compatibilityRecords: readonly AccessoryCompatibility[] = [
     productId: "spigen-airpods-pro-2-rugged-armor",
     deviceId: "apple-airpods-pro-2-lightning",
     status: "verified",
+    relationType: "physical-fit",
     evidence: [
       {
         sourceUrl: "https://www.spigen.com/products/airpods-series-case-rugged-armor",
@@ -319,6 +326,7 @@ export const compatibilityRecords: readonly AccessoryCompatibility[] = [
     productId: "spigen-airpods-pro-2-rugged-armor",
     deviceId: "apple-airpods-pro-2-usbc",
     status: "verified",
+    relationType: "physical-fit",
     evidence: [
       {
         sourceUrl: "https://www.spigen.com/products/airpods-series-case-rugged-armor",
@@ -340,6 +348,7 @@ export const compatibilityRecords: readonly AccessoryCompatibility[] = [
     productId: "belkin-boostcharge-pro-3in1-qi2-15w",
     deviceId: "apple-watch-series-9",
     status: "verified",
+    relationType: "charging-protocol",
     evidence: [
       {
         sourceUrl: "https://www.belkin.com/p/3-in-1-magnetic-wireless-charging-stand-with-qi2-15w/WIZ023ttWH.html",
@@ -361,6 +370,7 @@ export const compatibilityRecords: readonly AccessoryCompatibility[] = [
     productId: "belkin-boostcharge-pro-3in1-qi2-15w",
     deviceId: "apple-watch-series-10",
     status: "verified",
+    relationType: "charging-protocol",
     evidence: [
       {
         sourceUrl: "https://www.belkin.com/p/3-in-1-magnetic-wireless-charging-stand-with-qi2-15w/WIZ023ttWH.html",
@@ -382,6 +392,7 @@ export const compatibilityRecords: readonly AccessoryCompatibility[] = [
     productId: "belkin-boostcharge-pro-3in1-qi2-15w",
     deviceId: "apple-watch-ultra-2",
     status: "verified",
+    relationType: "charging-protocol",
     evidence: [
       {
         sourceUrl: "https://www.belkin.com/p/3-in-1-magnetic-wireless-charging-stand-with-qi2-15w/WIZ023ttWH.html",
@@ -403,6 +414,7 @@ export const compatibilityRecords: readonly AccessoryCompatibility[] = [
     productId: "apple-pencil-pro",
     deviceId: "apple-ipad-pro-11-m5",
     status: "verified",
+    relationType: "input-accessory",
     evidence: [
       {
         sourceUrl: "https://support.apple.com/en-us/108937",
@@ -424,6 +436,7 @@ export const compatibilityRecords: readonly AccessoryCompatibility[] = [
     productId: "apple-pencil-pro",
     deviceId: "apple-ipad-pro-13-m5",
     status: "verified",
+    relationType: "input-accessory",
     evidence: [
       {
         sourceUrl: "https://support.apple.com/en-us/108937",
@@ -445,6 +458,7 @@ export const compatibilityRecords: readonly AccessoryCompatibility[] = [
     productId: "oneplus-pad-3-keyboard",
     deviceId: "oneplus-pad-3",
     status: "verified",
+    relationType: "input-accessory",
     evidence: [
       {
         sourceUrl: "https://www.oneplus.com/cy_tr/product/oneplus-pad-3-smart-keyboard",
@@ -466,6 +480,7 @@ export const compatibilityRecords: readonly AccessoryCompatibility[] = [
     productId: "spigen-ultra-hybrid-magfit-pack-iphone-16-pro-max",
     deviceId: "apple-iphone-16-pro-max",
     status: "verified",
+    relationType: "physical-fit",
     evidence: [
       {
         sourceUrl: "https://www.spigen.com/products/iphone-16-series-ultra-hybrid-pack-magfit",

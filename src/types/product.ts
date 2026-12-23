@@ -150,6 +150,13 @@ export interface DeviceModel {
 
 export type CompatibilityStatus = "verified" | "unverified" | "incompatible";
 
+/** Describes the nature of the verified relationship; it is not inferred from ports or branding. */
+export type CompatibilityRelationType =
+  | "physical-fit"
+  | "charging-protocol"
+  | "input-accessory"
+  | "device-specific-kit";
+
 export interface CompatibilityEvidence {
   sourceUrl: string;
   sourceName: string;
@@ -164,6 +171,7 @@ export interface AccessoryCompatibility {
   productId: string;
   deviceId: string;
   status: CompatibilityStatus;
+  relationType: CompatibilityRelationType;
   evidence: readonly CompatibilityEvidence[];
   notes?: string;
 }

@@ -7,7 +7,8 @@ This registry connects an exact accessory product/SKU to an exact device model u
 ## Data contract
 
 - `DeviceModel` identifies a concrete manufacturer model, not a broad family. Each record has a stable ID, manufacturer, family, exact model, device type, release year, primary source URL and checked date.
-- `AccessoryCompatibility` links an existing product ID to one exact device ID. It stores a status and one or more evidence records.
+- `AccessoryCompatibility` links an existing product ID to one exact device ID. It stores a status, a required `relationType`, and one or more evidence records.
+- `relationType` is one of `physical-fit`, `charging-protocol`, `input-accessory` or `device-specific-kit`. It describes what the manufacturer has confirmed; it must never be guessed from USB-C, Qi/Qi2, Bluetooth, brand or product category.
 - Evidence records identify the source URL/name, evidence type, checked date and a short factual statement.
 - Allowed statuses are `verified`, `unverified` and `incompatible`. Only `verified` records may appear as compatible results.
 - A missing relationship means unknown. It must never be inferred from connector type, brand, family, marketing imagery or a similar model name.
@@ -36,9 +37,10 @@ This registry connects an exact accessory product/SKU to an exact device model u
 
 - The registry currently contains fourteen exact device models (two iPhone models, two AirPods Pro 2 charging-case variants, two iPad Pro M5 sizes, OnePlus Pad 3, three Apple Watch models, Galaxy S25 Ultra, Xiaomi 15 Ultra, Pixel 9 and Pixel 9 Pro) and fifteen verified accessory/model relationships. This is intentionally small; it is not a claim that the wider NOVA accessory catalog is fully compatibility-audited.
 - USB-C, Qi2, MagSafe, Bluetooth and charging-power support are protocol/capability evidence, not proof that a particular accessory physically fits or fully supports every device. Do not convert protocol support into exact model compatibility without manufacturer evidence.
-- The current finder displays only verified relationships when a device is selected. Unknown and unverified pairs are excluded.
+- The current finder displays only verified relationships when a device is selected, labels the relationship type and links directly to the first manufacturer evidence record. Unknown and unverified pairs are excluded.
+- A charging-protocol relationship confirms the accessory/device charging support stated by the cited manufacturer source; it does not imply a physical case fit. An input-accessory relationship covers products such as keyboards or styluses. A device-specific kit may contain several parts but remains tied only to the exact device named by its manufacturer.
 - Add new phones, tablets and watches only after checking the exact manufacturer model and a matching accessory SKU against primary sources.
 
 ## Validation
 
-`src/lib/device-compatibility.test.ts` verifies exact model matching, exclusion of unknown/unverified pairs, no cross-match between Pro and Pro Max, and referential integrity for device/product IDs and evidence URLs.
+`src/lib/device-compatibility.test.ts` verifies exact model matching, exclusion of unknown/unverified pairs, no cross-match between Pro and Pro Max, explicit relationship typing, evidence-bearing finder results, and referential integrity for device/product IDs and evidence URLs.

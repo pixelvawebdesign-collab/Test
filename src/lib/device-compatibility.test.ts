@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { compatibilityRecords, deviceModels } from "@/data/device-compatibility";
 import { products } from "@/data/products";
-import { getVerifiedCompatibleProductIds } from "@/lib/device-compatibility";
+import { getVerifiedCompatibleProductIds, getVerifiedCompatibilityRecords } from "@/lib/device-compatibility";
 
 describe("getVerifiedCompatibleProductIds", () => {
   it("returns only exact verified matches for the selected device", () => {
@@ -118,5 +118,28 @@ describe("compatibility registry integrity", () => {
 
   it("keeps device model IDs unique", () => {
     expect(new Set(deviceModels.map((device) => device.id)).size).toBe(deviceModels.length);
+  });
+});
+
+
+describe("typed compatibility relationships", () => {
+  it("classifies physical fit, charging, input accessories and device-specific kits explicitly", () => {
+    const relationFor = (productId: string) => compatibilityRecords.find((record) => record.productId === productId)?.relationType;
+    expect(relationFor("samsung-galaxy-s25-ultra-standing-grip-case")).toBe("physical-fit");
+    expect(relationFor("belkin-boostcharge-pro-3in1-qi2-15w")).toBe("charging-protocol");
+    expect(relationFor("apple-pencil-pro")).toBe("input-accessory");
+    expect(relationFor("xiaomi-15-ultra-photography-kit")).toBe("device-specific-kit");
+  });
+
+  it("returns evidence-bearing verified records only for the selected exact device", () => {
+    const records = getVerifiedCompatibilityRecords("samsung-galaxy-s25-ultra", compatibilityRecords);
+    expect(records).toHaveLength(2);
+    expect(records.every((record) => record.status === "verified" && record.evidence.length >= 2)).toBe(true);
+    expect(getVerifiedCompatibilityRecords("google-pixel-9-pro-xl", compatibilityRecords)).toEqual([]);
+  });
+
+  it("requires every relationship to declare an explicit relation type", () => {
+    const allowed = new Set(["physical-fit", "charging-protocol", "input-accessory", "device-specific-kit"]);
+    expect(compatibilityRecords.every((record) => allowed.has(record.relationType))).toBe(true);
   });
 });
