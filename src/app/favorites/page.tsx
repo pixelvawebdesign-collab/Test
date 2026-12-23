@@ -62,10 +62,6 @@ export default function FavoritesPage() {
         </section>
       )}
 
-      <footer className={styles.footer}>
-        <Link href="/">NOVA®</Link>
-        <span>LOCAL BROWSER FAVORITES / NO ACCOUNT REQUIRED</span>
-      </footer>
     </main>
   );
 }
