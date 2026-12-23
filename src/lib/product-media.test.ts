@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ProductImage } from "@/types/product";
+import type { Product, ProductImage, ProductResearch } from "@/types/product";
 import { getDisplayableProductImages } from "./product-media";
 
 const image = (
@@ -15,17 +15,29 @@ const image = (
   verified,
 });
 
+const galleryInput = (
+  imageMetadata: readonly ProductImage[],
+  manufacturerUrl: string | null,
+): Pick<Product, "imageMetadata" | "research"> => ({
+  imageMetadata,
+  research: {
+    manufacturerUrl,
+    specificationSources: [],
+    imageSources: [],
+    pricingSources: [],
+    researchedAt: "2026-12-23",
+    verificationStatus: "unverified",
+  } satisfies ProductResearch,
+});
+
 describe("getDisplayableProductImages", () => {
   it("keeps verified images and manufacturer-linked candidates only", () => {
     const manufacturerUrl = "https://manufacturer.example/device";
-    const result = getDisplayableProductImages({
-      research: { manufacturerUrl } as never,
-      imageMetadata: [
-        image("/verified.png", "https://images.example/file", true),
-        image("/candidate.png", manufacturerUrl, false),
-        image("/unrelated.png", "https://retailer.example/product", false),
-      ],
-    });
+    const result = getDisplayableProductImages(galleryInput([
+      image("/verified.png", "https://images.example/file", true),
+      image("/candidate.png", manufacturerUrl, false),
+      image("/unrelated.png", "https://retailer.example/product", false),
+    ], manufacturerUrl));
 
     expect(result.map((item) => item.url)).toEqual([
       "/verified.png",
@@ -35,14 +47,11 @@ describe("getDisplayableProductImages", () => {
 
   it("deduplicates URLs and prefers verified metadata over a pending duplicate", () => {
     const manufacturerUrl = "https://manufacturer.example/device";
-    const result = getDisplayableProductImages({
-      research: { manufacturerUrl } as never,
-      imageMetadata: [
-        image("/same.png", manufacturerUrl, false),
-        image("/second.png", manufacturerUrl, false),
-        image("/same.png", "https://verified.example/image", true),
-      ],
-    });
+    const result = getDisplayableProductImages(galleryInput([
+      image("/same.png", manufacturerUrl, false),
+      image("/second.png", manufacturerUrl, false),
+      image("/same.png", "https://verified.example/image", true),
+    ], manufacturerUrl));
 
     expect(result.map((item) => item.url)).toEqual(["/same.png", "/second.png"]);
     expect(result[0].verified).toBe(true);
@@ -50,9 +59,8 @@ describe("getDisplayableProductImages", () => {
   });
 
   it("does not display pending images when no manufacturer source is recorded", () => {
-    expect(getDisplayableProductImages({
-      research: { manufacturerUrl: null } as never,
-      imageMetadata: [image("/pending.png", "https://manufacturer.example/device", false)],
-    })).toEqual([]);
+    expect(getDisplayableProductImages(galleryInput([
+      image("/pending.png", "https://manufacturer.example/device", false),
+    ], null))).toEqual([]);
   });
 });
