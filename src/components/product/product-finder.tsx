@@ -4,6 +4,8 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { brandLabels, categoryLabels, products } from "@/data/products";
 import type { ProductBrand, ProductCategory } from "@/types/product";
+import { deviceModels, compatibilityRecords } from "@/data/device-compatibility";
+import { getVerifiedCompatibleProductIds } from "@/lib/device-compatibility";
 import { ProductCard } from "@/components/product/product-card";
 import styles from "./product-finder.module.css";
 
@@ -15,6 +17,11 @@ export function ProductFinder() {
   const [category, setCategory] = useState<ProductCategory | "all">("all");
   const [color, setColor] = useState("all");
   const [sort, setSort] = useState<SortMode>("catalog");
+  const [deviceId, setDeviceId] = useState("all");
+  const compatibleProductIds = useMemo(
+    () => deviceId === "all" ? null : getVerifiedCompatibleProductIds(deviceId, compatibilityRecords),
+    [deviceId],
+  );
 
   const colors = useMemo(
     () => [...new Set(products.flatMap((product) => product.colors))].sort((a, b) => a.localeCompare(b, "fa")),
@@ -36,7 +43,8 @@ export function ProductFinder() {
         (!normalized || searchable.includes(normalized)) &&
         (brand === "all" || product.brand === brand) &&
         (category === "all" || product.category === category) &&
-        (color === "all" || product.colors.includes(color))
+        (color === "all" || product.colors.includes(color)) &&
+        (compatibleProductIds === null || compatibleProductIds.has(product.id))
       );
     });
 
@@ -47,7 +55,7 @@ export function ProductFinder() {
     }
 
     return matching;
-  }, [brand, category, color, query, sort]);
+  }, [brand, category, color, compatibleProductIds, query, sort]);
 
   function reset() {
     setQuery("");
@@ -55,6 +63,7 @@ export function ProductFinder() {
     setCategory("all");
     setColor("all");
     setSort("catalog");
+    setDeviceId("all");
   }
 
   return (
@@ -114,6 +123,15 @@ export function ProductFinder() {
             </select>
           </label>
           <label>
+            <span>مدل دقیق دستگاه</span>
+            <select value={deviceId} onChange={(event) => setDeviceId(event.target.value)}>
+              <option value="all">همه دستگاه‌ها</option>
+              {deviceModels.map((device) => (
+                <option key={device.id} value={device.id}>{device.manufacturer} {device.model}</option>
+              ))}
+            </select>
+          </label>
+          <label>
             <span>جست‌وجوی دقیق‌تر</span>
             <input
               type="search"
@@ -133,15 +151,17 @@ export function ProductFinder() {
         </div>
 
         <p className={styles.note}>
-          فیلتر قیمت فعال نیست، چون قیمت معتبر برای محصولات در کاتالوگ ثبت نشده است.
-          وضعیت موجودی نیز تا زمان دریافت داده واقعی نامشخص باقی می‌ماند.
+          {deviceId === "all"
+            ? "با انتخاب مدل دقیق دستگاه، فقط لوازمی نمایش داده می‌شوند که سازگاری آن‌ها در منبع سازنده تأیید شده است."
+            : "نتایج این فیلتر فقط شامل ارتباط‌های سازگاری تأییدشده با مدل انتخابی است؛ موارد نامشخص یا حدسی نمایش داده نمی‌شوند."}
+          {" "}فیلتر قیمت فعال نیست، چون قیمت معتبر برای محصولات در کاتالوگ ثبت نشده است. موجودی نیز نامشخص است.
         </p>
       </section>
 
       <section className={styles.results} aria-live="polite" aria-labelledby="finder-results-title">
         <div className={styles.resultsHeading}>
           <div>
-            <p className={styles.kicker}>02 / MATCHING CATALOG ITEMS</p>
+            <p className={styles.kicker}>02 / VERIFIED DEVICE MATCHES</p>
             <h2 id="finder-results-title">گزینه‌های منطبق</h2>
           </div>
           <strong><span>{results.length.toLocaleString("fa-IR")}</span> محصول</strong>
