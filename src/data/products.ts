@@ -2626,6 +2626,9 @@ const productsWithout3dReference = new Set([
   "asus-rog-zephyrus-g14-2025",
   "playstation-5-slim-disc-1tb",
   "tp-link-archer-be550",
+  "anker-prime-67w-gan",
+  "anker-prime-power-bank-96k",
+  "anker-maggo-power-bank-10k",
 ]);
 
 function getIllustrativeModelId(product: Product): string | null {
