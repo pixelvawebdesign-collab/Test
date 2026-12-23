@@ -4,6 +4,8 @@ import { readFileSync } from "node:fs";
 
 const tokens = JSON.parse(readFileSync("src/design-tokens/tokens.json", "utf8"));
 const css = readFileSync("src/styles/generated/tokens.css", "utf8");
+const introMotion = readFileSync("src/components/motion/cinematic-intro.module.css", "utf8");
+const scrollMotion = readFileSync("src/components/motion/scroll-progress.module.css", "utf8");
 
 function luminance(hex) {
   const channels = hex.replace("#", "").match(/.{2}/g).map((part) => parseInt(part, 16) / 255);
@@ -62,6 +64,15 @@ test("scene palette follows the NOVA identity", () => {
   assert.match(css, /--scene-background: #090d12;/);
   assert.match(css, /--scene-accent: #43d9e8;/);
   assert.match(css, /--scene-highlight: #a7f06b;/);
+});
+
+test("cinematic intro and scroll feedback use the NOVA brand palette", () => {
+  assert.match(introMotion, /var\(--color-brand-obsidian\)/);
+  assert.match(introMotion, /var\(--color-brand-electric\)/);
+  assert.match(introMotion, /rgb\(167 240 107 \/ 8%\)/);
+  assert.match(scrollMotion, /var\(--color-brand-signal\)/);
+  assert.match(scrollMotion, /var\(--color-brand-electric\)/);
+  assert.doesNotMatch(introMotion + scrollMotion, /#7dd3fc|#a8e8d8|rgb\(37 99 235/);
 });
 
 test("core text and focus color pairs meet contrast thresholds", () => {
