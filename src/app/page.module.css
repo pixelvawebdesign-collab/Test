@@ -895,3 +895,144 @@
     transform: translateY(-2px);
   }
 }
+
+
+/* Commerce-first homepage refinements. */
+.hero {
+  min-height: min(700px, calc(100svh - 110px));
+  margin-top: 28px;
+  padding: clamp(32px, 5vw, 72px) 5%;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 34px;
+  background:
+    radial-gradient(ellipse at 76% 48%, rgb(67 217 232 / 12%), transparent 48%),
+    radial-gradient(ellipse at 12% 100%, rgb(167 240 107 / 7%), transparent 45%),
+    linear-gradient(132deg, #090d12 0%, #111923 58%, #172431 100%);
+}
+
+.hero h1 {
+  color: #f7f9fa;
+  letter-spacing: -0.055em;
+}
+
+.hero h1 span {
+  color: #43d9e8;
+}
+
+.heroDescription {
+  color: #c3ced7;
+}
+
+.heroFootnote {
+  color: #a4b2bf;
+}
+
+.statusDot {
+  background: #a7f06b;
+  box-shadow: 0 0 0 5px rgb(167 240 107 / 12%);
+}
+
+.primaryAction {
+  border-color: #43d9e8;
+  background: #43d9e8;
+  color: #090d12;
+}
+
+.primaryAction:hover {
+  border-color: #a7f06b;
+  background: #a7f06b;
+}
+
+.hero .textAction {
+  color: #d7e1e8;
+}
+
+.visualStage {
+  min-height: 500px;
+  border-color: rgb(255 255 255 / 7%);
+  background:
+    radial-gradient(ellipse at 50% 48%, rgb(67 217 232 / 14%), transparent 58%),
+    radial-gradient(ellipse at 50% 82%, rgb(167 240 107 / 7%), transparent 64%),
+    linear-gradient(145deg, rgb(255 255 255 / 2%), transparent 58%);
+}
+
+.brandList {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.brandItem {
+  min-height: 76px;
+  padding: 10px 12px;
+}
+
+.categoryGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 900px;
+}
+
+.categoryCard {
+  min-height: 270px;
+  padding: 25px 24px;
+}
+
+.finderActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.finderActions .primaryAction {
+  width: fit-content;
+}
+
+@media (max-width: 1050px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .visualStage {
+    min-height: 430px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    margin-top: 16px;
+    padding: 34px 24px 28px;
+    border-radius: 26px;
+  }
+
+  .visualStage {
+    min-height: 380px;
+  }
+
+  .categoryGrid {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+
+  .categoryCard {
+    min-height: 235px;
+  }
+
+  .finderActions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 30px 19px 24px;
+  }
+
+  .visualStage {
+    min-height: 330px;
+  }
+
+  .brandList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
