@@ -36,6 +36,30 @@ a {
   text-decoration: none;
 }
 
+.main-content {
+  min-height: calc(100vh - 106px);
+  outline: none;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 10px;
+  inset-inline-start: 10px;
+  padding: 10px 16px;
+  transform: translateY(-160%);
+  border: 1px solid var(--color-brand-electric);
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-obsidian);
+  color: #ffffff;
+  font-size: 12px;
+  transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 button,
 input,
 textarea,
