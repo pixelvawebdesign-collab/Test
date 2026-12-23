@@ -43,11 +43,12 @@ export function ProductMediaGallery({ product }: { product: Product }) {
     (index: number) => {
       if (images.length === 0) return;
       const nextIndex = ((index % images.length) + images.length) % images.length;
+      if (selection.productId === product.id && nextIndex === activeIndex) return;
       setSelection({ productId: product.id, index: nextIndex });
       setImageLoading(true);
       setImageError(false);
     },
-    [images.length, product.id],
+    [activeIndex, images.length, product.id, selection.productId],
   );
 
   const goNext = useCallback(() => goToImage(activeIndex + 1), [activeIndex, goToImage]);
