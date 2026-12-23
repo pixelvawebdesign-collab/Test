@@ -16,7 +16,7 @@ export function normalizeSearchText(value: string) {
       return String(codePoint - zero);
     })
     .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
-    .replace(/[\u200C\u200D]/g, " ")
+    .replace(/[\u200C\u200D]/g, "")
     .replace(/\s+/g, " ")
     .trim()
     .toLocaleLowerCase("fa-IR");
