@@ -368,7 +368,7 @@ test("cart quantity controls respect safe bounds and show a per-line total only 
 test("favorites list can be cleared only after an explicit confirmation", async ({ page }) => {
   await page.goto("./products/");
   await page.getByRole("button", { name: "نمایش سریع" }).first().click();
-  await page.getByRole("button", { name: /علاقه‌مندی/ }).click();
+  await page.getByRole("dialog").getByRole("button", { name: /علاقه‌مندی/ }).click();
   await page.getByRole("button", { name: "بستن نمایش سریع" }).click();
   await page.goto("./favorites/");
 
