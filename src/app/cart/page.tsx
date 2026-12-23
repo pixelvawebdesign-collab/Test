@@ -34,16 +34,6 @@ export default function CartPage() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/"><span>N</span> NOVA</Link>
-        <nav className={styles.nav} aria-label="ناوبری">
-          <Link href="/products">ادامه خرید</Link>
-          <Link href="/search">جست‌وجو</Link>
-          <Link href="/compare">مقایسه</Link>
-          <Link href="/account">حساب کاربری</Link>
-        </nav>
-      </header>
-
       <section className={styles.intro}>
         <p className={styles.kicker}>04 / YOUR SELECTION</p>
         <h1>سبد خرید، <span>شفاف و ساده.</span></h1>
