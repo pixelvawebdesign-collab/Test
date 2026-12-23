@@ -68,6 +68,19 @@ test("unpriced product keeps the same price and image-verification state across 
   await expect(page.locator("main")).toContainText("عکس دقیق این مدل هنوز تأیید نشده است");
 });
 
+test("product detail exposes data provenance and clearly labels local-only cart behavior", async ({ page }) => {
+  await page.goto("./products/xiaomi-pad-8/");
+
+  const integrity = page.getByRole("region", { name: "شفافیت اطلاعات محصول" });
+  await expect(integrity).toBeVisible();
+  await expect(integrity).toContainText("عکس تأییدشده");
+  await expect(integrity).toContainText("منابع مشخصات");
+  await expect(integrity).toContainText("قیمت ثبت نشده");
+  await expect(integrity).toContainText("موجودی کالا هنوز تأیید نشده است");
+  await expect(page.getByText(/سبد نمایشی فقط در همین مرورگر ذخیره می‌شود/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "افزودن به سبد نمایشی" })).toBeVisible();
+});
+
 test("all verified manufacturer product gallery images load", async ({ page }) => {
   test.setTimeout(600_000);
   const galleries = [

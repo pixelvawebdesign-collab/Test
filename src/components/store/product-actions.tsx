@@ -119,6 +119,9 @@ export function ProductActions({ product }: { product: Product }) {
         </button>
       </div>
       <p className={styles.notice} aria-live="polite">{message}</p>
+      <p className={styles.localCartNote}>
+        سبد نمایشی فقط در همین مرورگر ذخیره می‌شود؛ ثبت سفارش، پرداخت و بررسی موجودی در این نسخه فعال نیست.
+      </p>
     </div>
   );
 }
