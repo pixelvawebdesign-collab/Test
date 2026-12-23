@@ -20,10 +20,13 @@ This registry connects an exact accessory product/SKU to an exact device model u
 | Spigen Ultra Hybrid Pack (Mag Fit), SKU ACS08141 | Apple iPhone 16 Pro Max | [Spigen product page](https://www.spigen.com/products/iphone-16-series-ultra-hybrid-pack-magfit) and [Apple model reference](https://support.apple.com/en-us/121032) |
 | Spigen Rugged Armor, SKU ACS05482 | AirPods Pro 2 with Lightning case (A2931/A2699/A2698) | [Spigen compatibility page](https://www.spigen.com/products/airpods-series-case-rugged-armor) and [Apple model identification](https://support.apple.com/en-us/109525) |
 | Spigen Rugged Armor, SKU ACS05482 | AirPods Pro 2 with USB-C case (A3047/A3048/A3049) | [Spigen compatibility page](https://www.spigen.com/products/airpods-series-case-rugged-armor) and [Apple USB-C specifications](https://support.apple.com/en-us/111834) |
+| Apple Pencil Pro | iPad Pro 11-inch (M5) | [Apple Pencil compatibility](https://support.apple.com/en-us/108937) and [iPad Pro 11-inch (M5) specs](https://support.apple.com/en-us/125406) |
+| Apple Pencil Pro | iPad Pro 13-inch (M5) | [Apple Pencil compatibility](https://support.apple.com/en-us/108937) and [iPad Pro 13-inch (M5) specs](https://support.apple.com/en-us/125407) |
+| OnePlus Pad 3 Smart Keyboard | OnePlus Pad 3 | [OnePlus Pad 3 Smart Keyboard product page](https://www.oneplus.com/cy_tr/product/oneplus-pad-3-smart-keyboard) and [OnePlus Pad 3 official product page](https://www.oneplus.com/global/oneplus-pad-3) |
 
 ## Current limitations
 
-- The registry currently contains four exact Apple device variants (two iPhone models and two AirPods Pro 2 charging-case variants) and four verified accessory/model relationships. This is intentionally small; it is not a claim that the wider NOVA accessory catalog is fully compatibility-audited.
+- The registry currently contains seven exact device models (two iPhone models, two AirPods Pro 2 charging-case variants, two iPad Pro M5 sizes and OnePlus Pad 3) and seven verified accessory/model relationships. This is intentionally small; it is not a claim that the wider NOVA accessory catalog is fully compatibility-audited.
 - USB-C, Qi2, MagSafe, Bluetooth and charging-power support are protocol/capability evidence, not proof that a particular accessory physically fits or fully supports every device. Do not convert protocol support into exact model compatibility without manufacturer evidence.
 - The current finder displays only verified relationships when a device is selected. Unknown and unverified pairs are excluded.
 - Add new phones, tablets and watches only after checking the exact manufacturer model and a matching accessory SKU against primary sources.
