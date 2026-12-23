@@ -4,6 +4,7 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
 import { categoryLabels, products } from "@/data/products";
+import { normalizeSearchText } from "@/lib/search-normalization";
 import { AdminProductDrafts } from "./admin-product-drafts";
 import styles from "./account-panels.module.css";
 
@@ -122,12 +123,16 @@ export function AccountPanels({ kind }: { kind: PanelKind }) {
   const [loginEmail, setLoginEmail] = useState("");
   const [adminSection, setAdminSection] = useState<AdminSection>("overview");
   const [adminQuery, setAdminQuery] = useState("");
-  const adminProducts = useMemo(() => {
-    const normalized = adminQuery.trim().toLocaleLowerCase();
-    return products.filter((product) =>
-      !normalized || `${product.name} ${product.model} ${product.brand}`.toLocaleLowerCase().includes(normalized),
-    );
-  }, [adminQuery]);
+  const normalizedAdminQuery = normalizeSearchText(adminQuery);
+  const adminProducts = useMemo(() => products.filter((product) => {
+    const searchable = normalizeSearchText([
+      product.name,
+      product.model,
+      product.brand,
+      categoryLabels[product.category],
+    ].join(" "));
+    return !normalizedAdminQuery || searchable.includes(normalizedAdminQuery);
+  }), [normalizedAdminQuery]);
   const adminCategories = useMemo(
     () => Object.entries(categoryLabels).map(([id, label]) => ({
       id,
