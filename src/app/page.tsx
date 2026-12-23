@@ -1,10 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { products } from "@/data/products";
 import type { Product, ProductCategory } from "@/types/product";
 import { ProductCard } from "@/components/product/product-card";
 import { HeroSceneSlot } from "@/components/three/HeroSceneSlot";
 import { RecentlyViewedProducts } from "@/components/product/product-recommendations";
-import { CategorySceneSlot } from "@/components/three/CategorySceneSlot";
 import { MotionReveal, MotionSection } from "@/components/motion/motion-reveal";
 import { MagneticLink } from "@/components/motion/magnetic-link";
 import { ScrollParallax } from "@/components/motion/scroll-parallax";
@@ -124,24 +124,69 @@ export default function Home() {
         <div className={styles.categoryGrid}>
           {categories
             .filter((category) => storefrontProducts.some((product) => product.category === category.slug))
-            .map((category) => (
-              <MotionReveal className={styles.categoryReveal} key={category.number} delay={Number(category.number) * 0.04}>
-                <article className={styles.categoryCard}>
-                  <Link className={styles.categoryLink} href={`/categories/${category.slug}`}>
-                    <div className={styles.categoryTop}>
-                      <span>{category.number}</span>
-                      <span className={styles.categoryArrow} aria-hidden="true">↗</span>
-                    </div>
-                    <CategorySceneSlot category={category.slug} />
-                    <div>
-                      <p className={styles.categoryEnglish}>{category.english}</p>
-                      <h3>{category.name}</h3>
-                      <p className={styles.categoryDetail}>{category.detail}</p>
-                    </div>
-                  </Link>
-                </article>
-              </MotionReveal>
-            ))}
+            .map((category) => {
+              const categoryProduct = storefrontProducts.find(
+                (product) =>
+                  product.category === category.slug &&
+                  product.imageMetadata?.some(
+                    (image) => image.verified || image.sourceUrl === product.research?.manufacturerUrl,
+                  ),
+              );
+              const categoryImage =
+                categoryProduct?.imageMetadata?.find((image) => image.verified) ??
+                categoryProduct?.imageMetadata?.find(
+                  (image) => image.sourceUrl === categoryProduct.research?.manufacturerUrl,
+                );
+              const imageIsVerified = Boolean(categoryImage?.verified);
+              const categoryCount = storefrontProducts.filter(
+                (product) => product.category === category.slug,
+              ).length;
+
+              return (
+                <MotionReveal className={styles.categoryReveal} key={category.number} delay={Number(category.number) * 0.04}>
+                  <article className={styles.categoryCard}>
+                    <Link className={styles.categoryLink} href={`/categories/${category.slug}`}>
+                      <div className={styles.categoryTop}>
+                        <span>{category.number}</span>
+                        <span className={styles.categoryCount}>{categoryCount} مدل در کاتالوگ</span>
+                        <span className={styles.categoryArrow} aria-hidden="true">↗</span>
+                      </div>
+                      <div className={styles.categoryVisual}>
+                        {categoryImage && categoryProduct ? (
+                          <>
+                            <Image
+                              className={styles.categoryProductImage}
+                              src={categoryImage.url.startsWith("/")
+                                ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${categoryImage.url}`
+                                : categoryImage.url}
+                              alt={categoryImage.alt || `تصویر ${categoryProduct.name}`}
+                              width={900}
+                              height={600}
+                              sizes="(max-width: 760px) 90vw, 42vw"
+                              unoptimized
+                              loading="lazy"
+                              decoding="async"
+                            />
+                            <span className={styles.categoryImageStatus}>
+                              {imageIsVerified ? "تصویر تأییدشده محصول" : "تصویر منبع سازنده • در انتظار بازبینی"}
+                            </span>
+                          </>
+                        ) : (
+                          <div className={styles.categoryVisualFallback} aria-hidden="true">
+                            <span>{category.slug === "audio" ? "〰" : "◇"}</span>
+                          </div>
+                        )}
+                      </div>
+                      <div>
+                        <p className={styles.categoryEnglish}>{category.english}</p>
+                        <h3>{category.name}</h3>
+                        <p className={styles.categoryDetail}>{category.detail}</p>
+                      </div>
+                    </Link>
+                  </article>
+                </MotionReveal>
+              );
+            })}
         </div>
       </MotionSection>
 
