@@ -6,6 +6,18 @@ import type { AccessoryCompatibility, DeviceModel } from "@/types/product";
  */
 export const deviceModels: readonly DeviceModel[] = [
   {
+    id: "samsung-galaxy-s25-ultra",
+    manufacturer: "Samsung",
+    family: "Galaxy S25",
+    model: "Galaxy S25 Ultra",
+    modelNumber: "SM-S938B/DS",
+    deviceType: "smartphone",
+    releaseYear: 2025,
+    sourceUrl: "https://www.samsung.com/levant/smartphones/galaxy-s25-ultra/specs/",
+    sourceName: "Samsung — Galaxy S25 Ultra official specifications",
+    checkedAt: "2026-12-23",
+  },
+  {
     id: "apple-iphone-16-pro",
     manufacturer: "Apple",
     family: "iPhone 16",
@@ -123,6 +135,48 @@ export const deviceModels: readonly DeviceModel[] = [
  * incompatible status, but those statuses must never be shown as a match.
  */
 export const compatibilityRecords: readonly AccessoryCompatibility[] = [
+  {
+    productId: "samsung-galaxy-s25-ultra-standing-grip-case",
+    deviceId: "samsung-galaxy-s25-ultra",
+    status: "verified",
+    evidence: [
+      {
+        sourceUrl: "https://www.samsung.com/levant/mobile-accessories/galaxy-s25-ultra-standing-grip-case-white-ef-gs938cwegww/",
+        sourceName: "Samsung — Galaxy S25 Ultra Standing Grip Case, SKU EF-GS938CWEGWW",
+        evidenceType: "manufacturer-compatibility",
+        checkedAt: "2026-12-23",
+        statement: "Samsung's official product page names the accessory Galaxy S25 Ultra Standing Grip Case and identifies the exact white SKU EF-GS938CWEGWW.",
+      },
+      {
+        sourceUrl: "https://www.samsung.com/levant/smartphones/galaxy-s25-ultra/specs/",
+        sourceName: "Samsung — Galaxy S25 Ultra official specifications",
+        evidenceType: "manufacturer-device-reference",
+        checkedAt: "2026-12-23",
+        statement: "Samsung's official specification page identifies the exact Galaxy S25 Ultra device family and model.",
+      },
+    ],
+  },
+  {
+    productId: "samsung-galaxy-s25-ultra-anti-reflecting-film",
+    deviceId: "samsung-galaxy-s25-ultra",
+    status: "verified",
+    evidence: [
+      {
+        sourceUrl: "https://www.samsung.com/au/business/mobile-accessories/galaxy-s25-ultra-anti-reflecting-film-transparent-ef-us938ctegww/",
+        sourceName: "Samsung — Galaxy S25 Ultra Anti-reflecting Film, SKU EF-US938CTEGWW",
+        evidenceType: "manufacturer-compatibility",
+        checkedAt: "2026-12-23",
+        statement: "Samsung's official specifications explicitly list Galaxy S25 Ultra under Compatible Models for SKU EF-US938CTEGWW.",
+      },
+      {
+        sourceUrl: "https://www.samsung.com/levant/smartphones/galaxy-s25-ultra/specs/",
+        sourceName: "Samsung — Galaxy S25 Ultra official specifications",
+        evidenceType: "manufacturer-device-reference",
+        checkedAt: "2026-12-23",
+        statement: "Samsung's official specification page identifies the exact Galaxy S25 Ultra device family and model.",
+      },
+    ],
+  },
   {
     productId: "spigen-glas-tr-ez-fit-iphone-16-pro",
     deviceId: "apple-iphone-16-pro",
