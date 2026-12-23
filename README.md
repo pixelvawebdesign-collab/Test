@@ -92,7 +92,7 @@ Chromatic publishing is optional and requires a user-created project plus the `C
 - Runtime axe scans and manual screen-reader/keyboard testing across the complete journey remain outstanding.
 - Chromatic baselines and Lighthouse/Core Web Vitals measurements have not been completed.
 - Storybook does not yet cover every UI component and state.
-- Dependency versions are not fully pinned and a committed lockfile is still required for fully reproducible installs.
+- JavaScript dependencies are pinned in `package.json` and `package-lock.json`; CI installs them with `npm ci`. Python development lint tooling is pinned in `requirements-dev.txt`.\n- CodeQL, Gitleaks and Dependabot workflows provide automated static security analysis, secret scanning and dependency update proposals.
 
 ## Product media integrity
 
