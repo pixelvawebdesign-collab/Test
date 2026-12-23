@@ -64,7 +64,7 @@ Files in `public/images/products/` are copied into the static export by Next.js 
 
 ## Current limitation
 
-This folder is the canonical destination, but no model-specific branded image should be added until its actual image file and usage rights are supplied and checked. Existing remote image URLs remain unchanged until their corresponding local files have been committed; this avoids introducing broken image paths.
+The repository currently contains 38 manifest-backed local PNG cutouts in `public/images/products/`. The pipeline validates dimensions, alpha channel, file integrity and duplicate binary hashes, but this technical validation does not replace a human review of exact model, finish, crop, visible details and applicable reuse terms. Product gallery metadata also contains remote manufacturer-hosted photos; each image keeps its own `verified` state. Do not mark pending photos or local cutouts visually verified without a recorded review. Some recently added accessories still have incomplete or pending-review galleries.
 
 ## Source correction note
 
