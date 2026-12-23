@@ -380,3 +380,32 @@
   border-color: var(--color-status-error);
   color: var(--color-status-error);
 }
+
+
+.price {
+  display: grid;
+  justify-items: end;
+  gap: 7px;
+  white-space: normal;
+  text-align: end;
+}
+
+.price strong {
+  color: var(--color-text-primary);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.quantity button:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.quantity button:focus-visible,
+.remove:focus-visible,
+.clear:focus-visible,
+.checkout:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 3px;
+}

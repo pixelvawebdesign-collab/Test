@@ -1,14 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { products } from "@/data/products";
 import { ProductCard } from "@/components/product/product-card";
 import { useStore } from "@/components/store/store-provider";
 import styles from "./page.module.css";
 
 export default function FavoritesPage() {
-  const { favoriteIds, isReady } = useStore();
+  const { favoriteIds, isReady, clearFavorites } = useStore();
+  const [confirmClear, setConfirmClear] = useState(false);
 
   const favorites = useMemo(
     () => favoriteIds
@@ -24,6 +25,27 @@ export default function FavoritesPage() {
         <h1>انتخاب‌های شما، <span>یک‌جا.</span></h1>
         <p>علاقه‌مندی‌ها در همین مرورگر ذخیره می‌شوند و به حساب کاربری یا سرور متصل نیستند.</p>
       </section>
+
+      {isReady && favorites.length > 0 ? (
+        <div className={styles.toolbar}>
+          <p role="status">{favorites.length.toLocaleString("fa-IR")} محصول در فهرست شما ذخیره شده است.</p>
+          {!confirmClear ? (
+            <button type="button" onClick={() => setConfirmClear(true)}>پاک‌کردن فهرست</button>
+          ) : (
+            <div className={styles.confirmClear} role="group" aria-label="تأیید پاک‌کردن علاقه‌مندی‌ها">
+              <span>همه محصولات ذخیره‌شده حذف شوند؟</span>
+              <button
+                type="button"
+                onClick={() => {
+                  clearFavorites();
+                  setConfirmClear(false);
+                }}
+              >بله، پاک کن</button>
+              <button type="button" onClick={() => setConfirmClear(false)}>انصراف</button>
+            </div>
+          )}
+        </div>
+      ) : null}
 
       {!isReady ? (
         <p className={styles.status} role="status">در حال بازیابی علاقه‌مندی‌ها…</p>

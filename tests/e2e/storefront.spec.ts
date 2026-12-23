@@ -348,3 +348,38 @@ test("catalog cards identify products with an interactive 3D model", async ({ pa
 
   await expect(page.getByText("مدل سه‌بعدی مفهومی").first()).toBeVisible();
 });
+
+
+test("cart quantity controls respect safe bounds and show a per-line total only for valid prices", async ({ page }) => {
+  await page.goto("./products/");
+  await page.getByRole("button", { name: "نمایش سریع" }).first().click();
+  await page.getByRole("button", { name: "افزودن به سبد نمایشی" }).click();
+  await page.getByRole("button", { name: "بستن نمایش سریع" }).click();
+  await page.goto("./cart/");
+
+  const item = page.locator("article").filter({ hasText: /قیمت معتبر ثبت نشده/ }).first();
+  await expect(item.getByRole("button", { name: /کاهش تعداد/ })).toBeDisabled();
+  await expect(item.getByRole("button", { name: /افزایش تعداد/ })).toBeEnabled();
+  await expect(item).toContainText("جمع این قلم نامشخص");
+  await item.getByRole("button", { name: /افزایش تعداد/ }).click();
+  await expect(item.locator("output")).toHaveText("۲");
+});
+
+test("favorites list can be cleared only after an explicit confirmation", async ({ page }) => {
+  await page.goto("./products/");
+  await page.getByRole("button", { name: "نمایش سریع" }).first().click();
+  await page.getByRole("dialog").getByRole("button", { name: /علاقه‌مندی/ }).click();
+  await page.getByRole("button", { name: "بستن نمایش سریع" }).click();
+  await page.goto("./favorites/");
+
+  await expect(page.getByRole("status")).toContainText("محصول در فهرست شما ذخیره شده است");
+  await page.getByRole("button", { name: "پاک‌کردن فهرست" }).click();
+  const confirmation = page.getByRole("group", { name: "تأیید پاک‌کردن علاقه‌مندی‌ها" });
+  await expect(confirmation).toBeVisible();
+  await confirmation.getByRole("button", { name: "انصراف" }).click();
+  await expect(page.getByRole("heading", { name: "هنوز محصولی ذخیره نکرده‌اید." })).toHaveCount(0);
+
+  await page.getByRole("button", { name: "پاک‌کردن فهرست" }).click();
+  await page.getByRole("button", { name: "بله، پاک کن" }).click();
+  await expect(page.getByRole("heading", { name: "هنوز محصولی ذخیره نکرده‌اید." })).toBeVisible();
+});
