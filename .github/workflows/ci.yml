@@ -16,6 +16,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  python-quality:
+    name: Python image-pipeline lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install pinned Python development tools
+        run: python -m pip install -r requirements-dev.txt
+      - name: Lint image-processing pipeline
+        run: ruff check scripts/process_product_images.py
+
   process-product-images:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[process-product-images]')
     runs-on: ubuntu-latest
