@@ -143,3 +143,26 @@ describe("typed compatibility relationships", () => {
     expect(compatibilityRecords.every((record) => allowed.has(record.relationType))).toBe(true);
   });
 });
+
+
+describe("getExactDeviceForProduct", () => {
+  it("resolves only an exact manufacturer and full model match", async () => {
+    const { getExactDeviceForProduct } = await import("@/lib/device-compatibility");
+    expect(getExactDeviceForProduct(
+      { brand: "Samsung", model: "Galaxy S25 Ultra" },
+      deviceModels,
+    )?.id).toBe("samsung-galaxy-s25-ultra");
+    expect(getExactDeviceForProduct(
+      { brand: "Samsung", model: "Galaxy S25" },
+      deviceModels,
+    )).toBeUndefined();
+    expect(getExactDeviceForProduct(
+      { brand: "Google", model: "Pixel 9 Pro XL" },
+      deviceModels,
+    )).toBeUndefined();
+    expect(getExactDeviceForProduct(
+      { brand: "Apple", model: "iPhone 16 Pro" },
+      deviceModels,
+    )?.id).toBe("apple-iphone-16-pro");
+  });
+});

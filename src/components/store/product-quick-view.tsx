@@ -6,6 +6,9 @@ import type { Product } from "@/types/product";
 import { useStore } from "./store-provider";
 import { ProductMediaGallery } from "@/components/product/product-media-gallery";
 import { formatProductPrice } from "@/lib/product-pricing";
+import { compatibilityRecords, deviceModels } from "@/data/device-compatibility";
+import { compatibilityRelationLabels, getExactDeviceForProduct, getVerifiedCompatibilityRecords } from "@/lib/device-compatibility";
+import { products } from "@/data/products";
 import styles from "./product-quick-view.module.css";
 
 export function ProductQuickView({ product }: { product: Product }) {
@@ -20,6 +23,9 @@ export function ProductQuickView({ product }: { product: Product }) {
 
   const isFavorite = favoriteIds.includes(product.id);
   const isCompared = compareIds.includes(product.id);
+  const exactDevice = getExactDeviceForProduct(product, deviceModels);
+  const verifiedAccessoryRecords = exactDevice ? getVerifiedCompatibilityRecords(exactDevice.id, compatibilityRecords) : [];
+  const verifiedDeviceRecords = compatibilityRecords.filter((record) => record.productId === product.id && record.status === "verified");
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -103,6 +109,21 @@ export function ProductQuickView({ product }: { product: Product }) {
               <p className={styles.brand}>{product.brand} / {product.model}</p>
               <h2 id={titleId}>{product.name}</h2>
               <p className={styles.summary}>{product.summary}</p>
+
+              {(verifiedAccessoryRecords.length > 0 || verifiedDeviceRecords.length > 0) ? (
+                <section className={styles.compatibility} aria-label="سازگاری مستند محصول">
+                  <strong>سازگاری تأییدشده</strong>
+                  {verifiedAccessoryRecords.map((record) => {
+                    const accessory = products.find((item) => item.id === record.productId);
+                    return accessory ? <p key={record.productId}>{accessory.name} — {compatibilityRelationLabels[record.relationType]}</p> : null;
+                  })}
+                  {verifiedDeviceRecords.map((record) => {
+                    const device = deviceModels.find((item) => item.id === record.deviceId);
+                    return device ? <p key={record.deviceId}>{device.manufacturer} {device.model} — {compatibilityRelationLabels[record.relationType]}</p> : null;
+                  })}
+                  <small>این فهرست فقط روابط ثبت‌شده با مدرک سازنده را نشان می‌دهد.</small>
+                </section>
+              ) : null}
 
               <div className={styles.notice}>
                 <span>قیمت</span>

@@ -22,3 +22,17 @@ export function getVerifiedCompatibleProductIds(
 ): ReadonlySet<string> {
   return new Set(getVerifiedCompatibilityRecords(deviceId, records).map((record) => record.productId));
 }
+
+
+/**
+ * Resolve a catalog device only when both manufacturer and full model label
+ * match the researched registry exactly. Similar family names are not enough.
+ */
+export function getExactDeviceForProduct(
+  product: Pick<import("@/types/product").Product, "brand" | "model">,
+  devices: readonly import("@/types/product").DeviceModel[],
+): import("@/types/product").DeviceModel | undefined {
+  return devices.find(
+    (device) => device.manufacturer === product.brand && device.model === product.model,
+  );
+}
