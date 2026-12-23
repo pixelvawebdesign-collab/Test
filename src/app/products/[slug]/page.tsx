@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SpecValue } from "@/components/product/spec-value";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProductBySlug, products, categoryLabels } from "@/data/products";
@@ -141,7 +142,7 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
                 {product.specifications.map((item) => (
                   <div key={item.label}>
                     <dt>{item.label}</dt>
-                    <dd>{item.value}</dd>
+                    <dd><SpecValue value={item.value} /></dd>
                   </div>
                 ))}
               </dl>
@@ -153,6 +154,11 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
           <a className={styles.source} href={product.source.url} target="_blank" rel="noreferrer">
             مشاهده منبع مشخصات فنی <span aria-hidden="true">↗</span>
           </a>
+          {product.research?.specificationSources.slice(1).map((url) => (
+            <a key={url} className={styles.source} href={url} target="_blank" rel="noreferrer">
+              منبع تکمیلی: {new URL(url).hostname} <span aria-hidden="true">↗</span>
+            </a>
+          ))}
           {product.imageSource ? (
             <a className={styles.source} href={product.imageSource.url} target="_blank" rel="noreferrer">
               {hasVerifiedPhotos ? "مشاهده منبع عکس رسمی و مجوز" : "مشاهده منبع نامزد تصویر (در انتظار تأیید)"} <span aria-hidden="true">↗</span>

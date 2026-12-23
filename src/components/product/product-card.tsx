@@ -1,5 +1,6 @@
 "use client";
 
+import { SpecValue } from "@/components/product/spec-value";
 import { useRef } from "react";
 import type { PointerEvent } from "react";
 import Link from "next/link";
@@ -60,7 +61,7 @@ export function ProductCard({ product }: { product: Product }) {
               {highlights.map((item) => (
                 <li key={item.label}>
                   <span>{item.label}</span>
-                  <strong>{item.value}</strong>
+                  <strong><SpecValue value={item.value} /></strong>
                 </li>
               ))}
             </ul>
