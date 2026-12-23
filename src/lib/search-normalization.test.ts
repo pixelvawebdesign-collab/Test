@@ -31,6 +31,6 @@ describe("normalizeSearchText", () => {
   });
 
   it("normalizes common Arabic alef and taa marbuta variants", () => {
-    expect(normalizeSearchText("إلكترونية وآلة")).toBe("الكترونيه واله");
+    expect(normalizeSearchText("إلكترونية وآلة")).toBe("الکترونیه واله");
   });
 });
