@@ -26,6 +26,15 @@ describe("getVerifiedCompatibleProductIds", () => {
     expect([...getVerifiedCompatibleProductIds("oneplus-pad-3", compatibilityRecords)]).toEqual([
       "oneplus-pad-3-keyboard",
     ]);
+    expect([...getVerifiedCompatibleProductIds("apple-watch-series-9", compatibilityRecords)]).toEqual([
+      "belkin-boostcharge-pro-3in1-qi2-15w",
+    ]);
+    expect([...getVerifiedCompatibleProductIds("apple-watch-series-10", compatibilityRecords)]).toEqual([
+      "belkin-boostcharge-pro-3in1-qi2-15w",
+    ]);
+    expect([...getVerifiedCompatibleProductIds("apple-watch-ultra-2", compatibilityRecords)]).toEqual([
+      "belkin-boostcharge-pro-3in1-qi2-15w",
+    ]);
   });
 
   it("does not treat unknown devices or unverified records as compatible", () => {
@@ -63,6 +72,12 @@ describe("compatibility registry integrity", () => {
     expect(airpodsPairs.map((record) => record.deviceId).sort()).toEqual([
       "apple-airpods-pro-2-lightning",
       "apple-airpods-pro-2-usbc",
+    ]);
+    const watchPairs = compatibilityRecords.filter((record) => record.productId === "belkin-boostcharge-pro-3in1-qi2-15w");
+    expect(watchPairs.map((record) => record.deviceId).sort()).toEqual([
+      "apple-watch-series-10",
+      "apple-watch-series-9",
+      "apple-watch-ultra-2",
     ]);
     const pencilPairs = compatibilityRecords.filter((record) => record.productId === "apple-pencil-pro");
     expect(pencilPairs.map((record) => record.deviceId).sort()).toEqual([
