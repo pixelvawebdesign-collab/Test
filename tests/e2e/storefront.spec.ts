@@ -41,6 +41,53 @@ test("mobile navigation exposes the primary shopping destinations", async ({ pag
   await expect(page.getByRole("navigation", { name: "ناوبری اصلی" })).toBeHidden();
 });
 
+test("mobile menu supports keyboard dismissal and closes after route navigation", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("./");
+
+  const trigger = page.getByRole("button", { name: "باز کردن منوی فروشگاه" });
+  await trigger.click();
+  const menu = page.getByRole("region", { name: "منوی اصلی فروشگاه" });
+  await expect(menu).toBeVisible();
+  await expect(menu.getByRole("link", { name: /همه محصولات/ })).toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await expect(page.getByRole("button", { name: "باز کردن منوی فروشگاه" })).toBeFocused();
+
+  await page.getByRole("button", { name: "باز کردن منوی فروشگاه" }).click();
+  await menu.getByRole("link", { name: /لوازم جانبی موبایل/ }).click();
+  await expect(page).toHaveURL(/\/categories\/accessories\/?$/);
+  await expect(menu).toBeHidden();
+});
+
+test("mobile navigation fits narrow screens and keeps touch targets usable", async ({ page }) => {
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto("./");
+    const navigation = page.getByRole("navigation", { name: "ناوبری موبایل" });
+    await expect(navigation).toBeVisible();
+
+    const metrics = await navigation.evaluate((element) => {
+      const links = Array.from(element.querySelectorAll("a"));
+      const bounds = links.map((link) => link.getBoundingClientRect());
+      return {
+        clientWidth: element.clientWidth,
+        scrollWidth: element.scrollWidth,
+        minWidth: Math.min(...bounds.map((rect) => rect.width)),
+        minHeight: Math.min(...bounds.map((rect) => rect.height)),
+        navigationHeight: element.getBoundingClientRect().height,
+        bodyPaddingBottom: Number.parseFloat(getComputedStyle(document.body).paddingBottom),
+      };
+    });
+
+    expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.clientWidth + 1);
+    expect(metrics.minWidth).toBeGreaterThanOrEqual(44);
+    expect(metrics.minHeight).toBeGreaterThanOrEqual(44);
+    expect(metrics.bodyPaddingBottom).toBeGreaterThanOrEqual(metrics.navigationHeight - 1);
+  }
+});
+
 test("visitors can open the catalog from the homepage", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("link", { name: "فروشگاه", exact: true }).click();
