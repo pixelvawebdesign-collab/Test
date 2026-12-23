@@ -8,7 +8,7 @@ import { useStore } from "@/components/store/store-provider";
 import styles from "./page.module.css";
 
 export default function FavoritesPage() {
-  const { favoriteIds, isReady, toggleFavorite } = useStore();
+  const { favoriteIds, isReady, clearFavorites } = useStore();
   const [confirmClear, setConfirmClear] = useState(false);
 
   const favorites = useMemo(
@@ -37,7 +37,7 @@ export default function FavoritesPage() {
               <button
                 type="button"
                 onClick={() => {
-                  favoriteIds.forEach((id) => toggleFavorite(id));
+                  clearFavorites();
                   setConfirmClear(false);
                 }}
               >بله، پاک کن</button>
