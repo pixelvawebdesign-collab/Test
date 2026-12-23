@@ -10,6 +10,20 @@ test("homepage renders the Persian RTL storefront", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "ناوبری اصلی" })).toBeVisible();
 });
 
+test("homepage category cards show catalog counts and sourced product imagery", async ({ page }) => {
+  await page.goto("./");
+
+  const accessories = page.getByRole("link", { name: /لوازم جانبی موبایل/ }).first();
+  const audio = page.getByRole("link", { name: /صوت و هدفون/ }).first();
+  await expect(accessories).toBeVisible();
+  await expect(audio).toBeVisible();
+  await expect(accessories).toContainText(/\d+ مدل در کاتالوگ/);
+  await expect(audio).toContainText(/\d+ مدل در کاتالوگ/);
+
+  await accessories.scrollIntoViewIfNeeded();
+  await expect(page.getByText(/تصویر تأییدشده محصول|تصویر منبع سازنده • در انتظار بازبینی/).first()).toBeVisible();
+});
+
 test("the shared storefront shell is available across shopping routes", async ({ page }) => {
   for (const route of ["./", "./products/", "./cart/", "./compare/", "./favorites/", "./search/", "./finder/"]) {
     await page.goto(route);
