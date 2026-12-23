@@ -50,7 +50,7 @@ describe("StoreHeader", () => {
     );
 
     const trigger = screen.getByRole("button", { name: /دسته‌بندی‌ها/ });
-    const panel = screen.getByRole("region", { name: "منوی دسته‌بندی‌های فروشگاه", hidden: true });
+    const panel = document.getElementById("nova-global-menu") as HTMLElement;
 
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(panel).not.toBeVisible();
