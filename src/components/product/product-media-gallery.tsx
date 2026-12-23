@@ -17,23 +17,46 @@ export function ProductMediaGallery({ product }: { product: Product }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const thumbnailsContainerRef = useRef<HTMLDivElement>(null);
   const zoomTriggerRef = useRef<HTMLButtonElement>(null);
-  const [selection, setSelection] = useState({ productId: product.id, index: 0 });
-  const [zoomOpen, setZoomOpen] = useState(false);
-  const [imageLoading, setImageLoading] = useState(false);
-  const [imageError, setImageError] = useState(false);
+  const [interaction, setInteraction] = useState({
+    productId: product.id,
+    activeIndex: 0,
+    zoomOpen: false,
+    imageLoading: false,
+    imageError: false,
+  });
+  const isCurrentProduct = interaction.productId === product.id;
   const lastFocusedElement = useRef<HTMLElement | null>(null);
 
   const displayableImages = useMemo(
     () => getDisplayableProductImages(product),
-    [product.imageMetadata, product.research?.manufacturerUrl],
+    [product],
   );
   const images = useMemo(
     () => displayableImages.map((image) => image.url),
     [displayableImages],
   );
-  const activeIndex = selection.productId === product.id
-    ? Math.min(selection.index, Math.max(images.length - 1, 0))
+  const activeIndex = isCurrentProduct
+    ? Math.min(interaction.activeIndex, Math.max(images.length - 1, 0))
     : 0;
+  const zoomOpen = isCurrentProduct && interaction.zoomOpen;
+  const imageLoading = isCurrentProduct && interaction.imageLoading;
+  const imageError = isCurrentProduct && interaction.imageError;
+
+  const updateInteraction = useCallback((updates: Partial<Omit<typeof interaction, "productId">>) => {
+    setInteraction((current) => ({
+      ...(current.productId === product.id
+        ? current
+        : {
+            productId: product.id,
+            activeIndex: 0,
+            zoomOpen: false,
+            imageLoading: false,
+            imageError: false,
+          }),
+      ...updates,
+      productId: product.id,
+    }));
+  }, [product.id]);
   const activeImage = images[activeIndex];
   const activeImageMetadata = displayableImages.find((image) => image.url === activeImage);
   const resolvedImage = activeImage ? resolveImageUrl(activeImage) : null;
@@ -43,24 +66,18 @@ export function ProductMediaGallery({ product }: { product: Product }) {
     (index: number) => {
       if (images.length === 0) return;
       const nextIndex = ((index % images.length) + images.length) % images.length;
-      if (selection.productId === product.id && nextIndex === activeIndex) return;
-      setSelection({ productId: product.id, index: nextIndex });
-      setImageLoading(true);
-      setImageError(false);
+      if (nextIndex === activeIndex) return;
+      updateInteraction({
+        activeIndex: nextIndex,
+        imageLoading: true,
+        imageError: false,
+      });
     },
-    [activeIndex, images.length, product.id, selection.productId],
+    [activeIndex, images.length, updateInteraction],
   );
 
   const goNext = useCallback(() => goToImage(activeIndex + 1), [activeIndex, goToImage]);
   const goPrev = useCallback(() => goToImage(activeIndex - 1), [activeIndex, goToImage]);
-
-  // A reused gallery must not carry image, loading or zoom state into another product.
-  useEffect(() => {
-    setSelection({ productId: product.id, index: 0 });
-    setZoomOpen(false);
-    setImageLoading(false);
-    setImageError(false);
-  }, [product.id]);
 
   // Prevent background scrolling while the zoom dialog is open.
   useEffect(() => {
@@ -118,7 +135,7 @@ export function ProductMediaGallery({ product }: { product: Product }) {
     function handleDocumentClick(event: MouseEvent) {
       const dialog = dialogRef.current;
       if (dialog && event.target === dialog) {
-        setZoomOpen(false);
+        updateInteraction({ zoomOpen: false });
       }
     }
     document.addEventListener("click", handleDocumentClick);
@@ -205,10 +222,10 @@ export function ProductMediaGallery({ product }: { product: Product }) {
               unoptimized
               loading={activeIndex === 0 ? "eager" : "lazy"}
               decoding="async"
-              onLoad={() => setImageLoading(false)}
+              onLoad={() => updateInteraction({ imageLoading: false })}
               onError={() => {
-                setImageLoading(false);
-                setImageError(true);
+                updateInteraction({ imageLoading: false });
+                updateInteraction({ imageError: true });
               }}
             />
             {imageLoading ? (
@@ -230,7 +247,7 @@ export function ProductMediaGallery({ product }: { product: Product }) {
             type="button"
             onClick={() => {
               lastFocusedElement.current = zoomTriggerRef.current;
-              setZoomOpen(true);
+              updateInteraction({ zoomOpen: true });
             }}
             aria-label={`بزرگ‌نمایی تصویر ${product.name}`}
           >
@@ -311,12 +328,12 @@ export function ProductMediaGallery({ product }: { product: Product }) {
         ref={dialogRef}
         className={styles.zoomDialog}
         aria-label={`نمایش بزرگ تصویر ${product.name}`}
-        onCancel={() => setZoomOpen(false)}
+        onCancel={() => updateInteraction({ zoomOpen: false })}
       >
         <div className={styles.zoomContent}>
           <div className={styles.zoomHeader}>
             <span>{product.name}</span>
-            <button type="button" onClick={() => setZoomOpen(false)} aria-label="بستن بزرگ‌نمایی">×</button>
+            <button type="button" onClick={() => updateInteraction({ zoomOpen: false })} aria-label="بستن بزرگ‌نمایی">×</button>
           </div>
           {resolvedImage ? <Image className={styles.zoomImage} src={resolvedImage} alt={activeImageMetadata?.alt ?? product.name} width={1600} height={1600} sizes="94vw" unoptimized /> : null}
         </div>
