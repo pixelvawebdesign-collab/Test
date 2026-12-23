@@ -11,6 +11,12 @@ describe("getVerifiedCompatibleProductIds", () => {
     expect([...getVerifiedCompatibleProductIds("apple-iphone-16-pro-max", compatibilityRecords)]).toEqual([
       "spigen-ultra-hybrid-magfit-pack-iphone-16-pro-max",
     ]);
+    expect([...getVerifiedCompatibleProductIds("apple-airpods-pro-2-lightning", compatibilityRecords)]).toEqual([
+      "spigen-airpods-pro-2-rugged-armor",
+    ]);
+    expect([...getVerifiedCompatibleProductIds("apple-airpods-pro-2-usbc", compatibilityRecords)]).toEqual([
+      "spigen-airpods-pro-2-rugged-armor",
+    ]);
   });
 
   it("does not treat unknown devices or unverified records as compatible", () => {
@@ -41,6 +47,14 @@ describe("compatibility registry integrity", () => {
       expect(record.evidence.length).toBeGreaterThanOrEqual(2);
       expect(record.evidence.every((item) => item.sourceUrl.startsWith("https://"))).toBe(true);
     }
+  });
+
+  it("allows the same accessory to map to separately identified case variants only when evidence explicitly covers both", () => {
+    const airpodsPairs = compatibilityRecords.filter((record) => record.productId === "spigen-airpods-pro-2-rugged-armor");
+    expect(airpodsPairs.map((record) => record.deviceId).sort()).toEqual([
+      "apple-airpods-pro-2-lightning",
+      "apple-airpods-pro-2-usbc",
+    ]);
   });
 
   it("keeps device model IDs unique", () => {
