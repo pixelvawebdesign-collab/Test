@@ -163,7 +163,7 @@ describe("published NOVA catalog integrity", () => {
       expect(product?.gallery).toHaveLength(imageCount);
       expect(product?.imageMetadata).toHaveLength(imageCount);
       expect(product?.imageMetadata?.every((image) => image.verified === false)).toBe(true);
-      expect(product?.source.url).toMatch(/^https:\\/\\//);
+      expect(product?.source.url).toMatch(/^https:\/\//);
       expect(product?.imageSource?.url).toBe(product?.source.url);
       expect(product?.model3d).toBeNull();
       expect(getProductPriceAmount(product!)).toBeNull();
