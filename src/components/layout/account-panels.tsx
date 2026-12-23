@@ -4,6 +4,7 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
 import { categoryLabels, products } from "@/data/products";
+import { AdminProductDrafts } from "./admin-product-drafts";
 import styles from "./account-panels.module.css";
 
 type PanelKind = "account" | "login" | "orders" | "addresses" | "admin";
@@ -349,7 +350,8 @@ export function AccountPanels({ kind }: { kind: PanelKind }) {
                 </table>
               </div>
               {adminProducts.length === 0 ? <p className={styles.empty}>محصولی با این عبارت پیدا نشد.</p> : null}
-              <p className={styles.adminFootnote}>این فهرست فقط‌خواندنی است؛ ویرایش یا حذف محصول تا زمان وجود API و مجوز مدیریتی فعال نیست.</p>
+              <p className={styles.adminFootnote}>کاتالوگ اصلی فقط‌خواندنی باقی می‌ماند. برای آماده‌سازی رکوردهای جدید، پیش‌نویس محلی و منبع‌دار زیر را استفاده کنید.</p>
+              <AdminProductDrafts />
             </>
           ) : null}
 
