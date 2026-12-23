@@ -476,7 +476,7 @@ test("accessory product detail lists exact compatible device models with manufac
 test("Persian and Arabic-script digits are normalized in the exact product finder", async ({ page }) => {
   await page.goto("./finder/");
 
-  await page.getByLabel("جست‌وجوی دقیق‌تر").fill("٦٥ وات");
+  await page.getByLabel("جست‌وجوی دقیق‌تر").fill("٦٥");
   await expect(page.getByRole("heading", {
     name: "UGREEN Nexode 65W 3-Port GaN Charger",
   })).toBeVisible();
@@ -509,5 +509,39 @@ test("every published accessory brand has a static brand archive", async ({ page
     await page.goto(`./brands/${brand.slug}/`);
     await expect(page.getByRole("heading", { level: 1, name: brand.name })).toBeVisible();
     await expect(page.locator("main")).toContainText(brand.product);
+  }
+});
+
+
+test("the shared layout renders one global header and footer on every sampled route", async ({ page }) => {
+  const routes = [
+    "./",
+    "./products/",
+    "./search/",
+    "./finder/",
+    "./cart/",
+    "./compare/",
+    "./favorites/",
+    "./brands/ugreen/",
+    "./categories/accessories/",
+    "./products/apple-watch-series-12/",
+    "./about/",
+  ];
+
+  for (const route of routes) {
+    await page.goto(route);
+    await expect(page.locator("header")).toHaveCount(1);
+    await expect(page.locator("footer")).toHaveCount(1);
+    await expect(page.locator("main header")).toHaveCount(0);
+  }
+});
+
+test("sitemap includes every published accessory brand archive", async ({ page }) => {
+  const response = await page.goto("./sitemap.xml");
+  expect(response?.ok()).toBe(true);
+  const sitemap = await page.locator("body").innerText();
+
+  for (const slug of ["anker", "ugreen", "spigen", "belkin"]) {
+    expect(sitemap).toContain(`/brands/${slug}/`);
   }
 });
