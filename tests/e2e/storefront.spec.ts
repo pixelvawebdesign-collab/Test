@@ -267,7 +267,7 @@ test("motion system renders page transitions and the global scroll indicator", a
   await expect(page.getByTestId("nova-page-transition")).toBeVisible();
   await expect(page.getByTestId("nova-scroll-progress")).toBeAttached();
 
-  await page.getByRole("link", { name: "همه محصولات" }).first().click();
+  await page.getByRole("link", { name: /مشاهده کاتالوگ/ }).click();
   await expect(page.getByTestId("nova-page-transition")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("محصولات");
 });
