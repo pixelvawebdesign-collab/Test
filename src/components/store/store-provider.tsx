@@ -129,6 +129,7 @@ function isCartEntry(value: unknown): value is CartEntry {
   const entry = value as Record<string, unknown>;
   return (
     typeof entry.productId === "string" &&
+    entry.productId.trim().length > 0 &&
     typeof entry.quantity === "number" &&
     Number.isInteger(entry.quantity) &&
     entry.quantity > 0 &&
