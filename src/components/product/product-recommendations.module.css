@@ -78,3 +78,71 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+.compatibilityItem {
+  min-width: 0;
+}
+
+.compatibilityMeta {
+  margin: 9px 0 3px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.evidenceLink {
+  color: var(--color-accent-primary);
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.compatibleDeviceList {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compatibleDeviceList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 14px;
+  background: var(--color-surface-raised);
+}
+
+.compatibleDeviceList li div {
+  display: grid;
+  gap: 5px;
+}
+
+.compatibleDeviceList li strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.compatibleDeviceList li span,
+.compatibleDeviceList li a {
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.compatibleDeviceList li a {
+  color: var(--color-accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .compatibleDeviceList li {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
