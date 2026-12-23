@@ -5,6 +5,19 @@ import { getVerifiedCompatibleProductIds } from "@/lib/device-compatibility";
 
 describe("getVerifiedCompatibleProductIds", () => {
   it("returns only exact verified matches for the selected device", () => {
+    expect([...getVerifiedCompatibleProductIds("xiaomi-15-ultra", compatibilityRecords)]).toEqual([
+      "xiaomi-15-ultra-photography-kit",
+    ]);
+    expect([...getVerifiedCompatibleProductIds("google-pixel-9", compatibilityRecords)]).toEqual([
+      "google-pixel-9-9-pro-case",
+    ]);
+    expect([...getVerifiedCompatibleProductIds("google-pixel-9-pro", compatibilityRecords)]).toEqual([
+      "google-pixel-9-9-pro-case",
+    ]);
+    expect([...getVerifiedCompatibleProductIds("samsung-galaxy-s25-ultra", compatibilityRecords)]).toEqual([
+      "samsung-galaxy-s25-ultra-standing-grip-case",
+      "samsung-galaxy-s25-ultra-anti-reflecting-film",
+    ]);
     expect([...getVerifiedCompatibleProductIds("apple-iphone-16-pro", compatibilityRecords)]).toEqual([
       "spigen-glas-tr-ez-fit-iphone-16-pro",
     ]);
@@ -89,6 +102,18 @@ describe("compatibility registry integrity", () => {
       "apple-ipad-pro-11-m5",
       "apple-ipad-pro-13-m5",
     ]);
+  });
+
+  it("keeps the Google Pixel 9 Pro XL case variant out of the shared Pixel 9 / 9 Pro match", () => {
+    expect([...getVerifiedCompatibleProductIds("google-pixel-9-pro-xl", compatibilityRecords)]).toEqual([]);
+  });
+
+  it("records canonical SKUs for newly verified Samsung accessories", () => {
+    const samsungCase = products.find((product) => product.id === "samsung-galaxy-s25-ultra-standing-grip-case");
+    const samsungFilm = products.find((product) => product.id === "samsung-galaxy-s25-ultra-anti-reflecting-film");
+    expect(samsungCase?.sku).toBe("EF-GS938CWEGWW");
+    expect(samsungFilm?.sku).toBe("EF-US938CTEGWW");
+    expect(deviceModels.find((device) => device.id === "samsung-galaxy-s25-ultra")?.modelNumber).toBe("SM-S938B/DS");
   });
 
   it("keeps device model IDs unique", () => {

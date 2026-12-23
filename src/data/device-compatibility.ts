@@ -6,6 +6,18 @@ import type { AccessoryCompatibility, DeviceModel } from "@/types/product";
  */
 export const deviceModels: readonly DeviceModel[] = [
   {
+    id: "samsung-galaxy-s25-ultra",
+    manufacturer: "Samsung",
+    family: "Galaxy S25",
+    model: "Galaxy S25 Ultra",
+    modelNumber: "SM-S938B/DS",
+    deviceType: "smartphone",
+    releaseYear: 2025,
+    sourceUrl: "https://www.samsung.com/levant/smartphones/galaxy-s25-ultra/specs/",
+    sourceName: "Samsung — Galaxy S25 Ultra official specifications",
+    checkedAt: "2026-12-23",
+  },
+  {
     id: "apple-iphone-16-pro",
     manufacturer: "Apple",
     family: "iPhone 16",
@@ -115,6 +127,39 @@ export const deviceModels: readonly DeviceModel[] = [
     sourceName: "Apple Support — AirPods Pro 2 USB-C Tech Specs (models A3047, A3048, A3049)",
     checkedAt: "2026-12-23",
   },
+  {
+    id: "xiaomi-15-ultra",
+    manufacturer: "Xiaomi",
+    family: "Xiaomi 15",
+    model: "Xiaomi 15 Ultra",
+    deviceType: "smartphone",
+    releaseYear: 2025,
+    sourceUrl: "https://www.mi.com/global/product/xiaomi-15-ultra/specs/",
+    sourceName: "Xiaomi — Xiaomi 15 Ultra official specifications",
+    checkedAt: "2026-12-23",
+  },
+  {
+    id: "google-pixel-9",
+    manufacturer: "Google",
+    family: "Pixel 9",
+    model: "Pixel 9",
+    deviceType: "smartphone",
+    releaseYear: 2024,
+    sourceUrl: "https://support.google.com/pixelphone/answer/7158570?hl=en",
+    sourceName: "Google Support — Pixel phone hardware tech specs",
+    checkedAt: "2026-12-23",
+  },
+  {
+    id: "google-pixel-9-pro",
+    manufacturer: "Google",
+    family: "Pixel 9",
+    model: "Pixel 9 Pro",
+    deviceType: "smartphone",
+    releaseYear: 2024,
+    sourceUrl: "https://support.google.com/pixelphone/answer/7158570?hl=en",
+    sourceName: "Google Support — Pixel phone hardware tech specs",
+    checkedAt: "2026-12-23",
+  },
 ];
 
 /**
@@ -123,6 +168,111 @@ export const deviceModels: readonly DeviceModel[] = [
  * incompatible status, but those statuses must never be shown as a match.
  */
 export const compatibilityRecords: readonly AccessoryCompatibility[] = [
+  {
+    productId: "xiaomi-15-ultra-photography-kit",
+    deviceId: "xiaomi-15-ultra",
+    status: "verified",
+    evidence: [
+      {
+        sourceUrl: "https://www.mi.com/uk/product/xiaomi-15-ultra-photography-kit/",
+        sourceName: "Xiaomi — Xiaomi 15 Ultra Photography Kit",
+        evidenceType: "manufacturer-compatibility",
+        checkedAt: "2026-12-23",
+        statement: "Xiaomi explicitly states Compatible Device: Xiaomi 15 Ultra and lists the protective case and photography grip in the kit contents.",
+      },
+      {
+        sourceUrl: "https://www.mi.com/global/product/xiaomi-15-ultra/specs/",
+        sourceName: "Xiaomi — Xiaomi 15 Ultra official specifications",
+        evidenceType: "manufacturer-device-reference",
+        checkedAt: "2026-12-23",
+        statement: "Xiaomi identifies the exact device as Xiaomi 15 Ultra in its official specifications.",
+      },
+    ],
+  },
+  {
+    productId: "google-pixel-9-9-pro-case",
+    deviceId: "google-pixel-9",
+    status: "verified",
+    evidence: [
+      {
+        sourceUrl: "https://store.google.com/us/product/pixel_9_pro_phone_case?hl=en-US",
+        sourceName: "Google Store — Pixel 9, 9 Pro, 9 Pro XL Cases",
+        evidenceType: "manufacturer-compatibility",
+        checkedAt: "2026-12-23",
+        statement: "Google explicitly offers a shared Pixel 9 + Pixel 9 Pro Case size and states the case is custom-made to fit Pixel 9.",
+      },
+      {
+        sourceUrl: "https://support.google.com/pixelphone/answer/7158570?hl=en",
+        sourceName: "Google Support — Pixel phone hardware tech specs",
+        evidenceType: "manufacturer-device-reference",
+        checkedAt: "2026-12-23",
+        statement: "Google identifies Pixel 9 as a distinct 2024 phone model in its official hardware specifications.",
+      },
+    ],
+  },
+  {
+    productId: "google-pixel-9-9-pro-case",
+    deviceId: "google-pixel-9-pro",
+    status: "verified",
+    evidence: [
+      {
+        sourceUrl: "https://store.google.com/us/product/pixel_9_pro_phone_case?hl=en-US",
+        sourceName: "Google Store — Pixel 9, 9 Pro, 9 Pro XL Cases",
+        evidenceType: "manufacturer-compatibility",
+        checkedAt: "2026-12-23",
+        statement: "Google explicitly offers a shared Pixel 9 + Pixel 9 Pro Case size and states the case is custom-made to fit Pixel 9 Pro.",
+      },
+      {
+        sourceUrl: "https://support.google.com/pixelphone/answer/7158570?hl=en",
+        sourceName: "Google Support — Pixel phone hardware tech specs",
+        evidenceType: "manufacturer-device-reference",
+        checkedAt: "2026-12-23",
+        statement: "Google identifies Pixel 9 Pro as a distinct 2024 phone model in its official hardware specifications.",
+      },
+    ],
+  },
+  {
+    productId: "samsung-galaxy-s25-ultra-standing-grip-case",
+    deviceId: "samsung-galaxy-s25-ultra",
+    status: "verified",
+    evidence: [
+      {
+        sourceUrl: "https://www.samsung.com/levant/mobile-accessories/galaxy-s25-ultra-standing-grip-case-white-ef-gs938cwegww/",
+        sourceName: "Samsung — Galaxy S25 Ultra Standing Grip Case, SKU EF-GS938CWEGWW",
+        evidenceType: "manufacturer-compatibility",
+        checkedAt: "2026-12-23",
+        statement: "Samsung's official product page names the accessory Galaxy S25 Ultra Standing Grip Case and identifies the exact white SKU EF-GS938CWEGWW.",
+      },
+      {
+        sourceUrl: "https://www.samsung.com/levant/smartphones/galaxy-s25-ultra/specs/",
+        sourceName: "Samsung — Galaxy S25 Ultra official specifications",
+        evidenceType: "manufacturer-device-reference",
+        checkedAt: "2026-12-23",
+        statement: "Samsung's official specification page identifies the exact Galaxy S25 Ultra device family and model.",
+      },
+    ],
+  },
+  {
+    productId: "samsung-galaxy-s25-ultra-anti-reflecting-film",
+    deviceId: "samsung-galaxy-s25-ultra",
+    status: "verified",
+    evidence: [
+      {
+        sourceUrl: "https://www.samsung.com/au/business/mobile-accessories/galaxy-s25-ultra-anti-reflecting-film-transparent-ef-us938ctegww/",
+        sourceName: "Samsung — Galaxy S25 Ultra Anti-reflecting Film, SKU EF-US938CTEGWW",
+        evidenceType: "manufacturer-compatibility",
+        checkedAt: "2026-12-23",
+        statement: "Samsung's official specifications explicitly list Galaxy S25 Ultra under Compatible Models for SKU EF-US938CTEGWW.",
+      },
+      {
+        sourceUrl: "https://www.samsung.com/levant/smartphones/galaxy-s25-ultra/specs/",
+        sourceName: "Samsung — Galaxy S25 Ultra official specifications",
+        evidenceType: "manufacturer-device-reference",
+        checkedAt: "2026-12-23",
+        statement: "Samsung's official specification page identifies the exact Galaxy S25 Ultra device family and model.",
+      },
+    ],
+  },
   {
     productId: "spigen-glas-tr-ez-fit-iphone-16-pro",
     deviceId: "apple-iphone-16-pro",

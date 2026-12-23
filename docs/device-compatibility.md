@@ -16,6 +16,11 @@ This registry connects an exact accessory product/SKU to an exact device model u
 
 | Accessory | Exact device | Manufacturer evidence |
 | --- | --- | --- |
+| Xiaomi 15 Ultra Photography Kit | Xiaomi 15 Ultra | [Xiaomi kit page with explicit Compatible Device and package contents](https://www.mi.com/uk/product/xiaomi-15-ultra-photography-kit/) and [Xiaomi 15 Ultra specs](https://www.mi.com/global/product/xiaomi-15-ultra/specs/) |
+| Google Pixel 9 / Pixel 9 Pro Case | Google Pixel 9 | [Google Store page listing Pixel 9 + Pixel 9 Pro case size](https://store.google.com/us/product/pixel_9_pro_phone_case?hl=en-US) and [Google Pixel hardware specs](https://support.google.com/pixelphone/answer/7158570?hl=en) |
+| Google Pixel 9 / Pixel 9 Pro Case | Google Pixel 9 Pro | [Google Store page listing Pixel 9 + Pixel 9 Pro case size](https://store.google.com/us/product/pixel_9_pro_phone_case?hl=en-US) and [Google Pixel hardware specs](https://support.google.com/pixelphone/answer/7158570?hl=en) |
+| Samsung Galaxy S25 Ultra Standing Grip Case, SKU EF-GS938CWEGWW | Samsung Galaxy S25 Ultra (SM-S938B/DS) | [Samsung exact case product page](https://www.samsung.com/levant/mobile-accessories/galaxy-s25-ultra-standing-grip-case-white-ef-gs938cwegww/) and [Samsung device specs](https://www.samsung.com/levant/smartphones/galaxy-s25-ultra/specs/) |
+| Samsung Galaxy S25 Ultra Anti-reflecting Film, SKU EF-US938CTEGWW | Samsung Galaxy S25 Ultra (SM-S938B/DS) | [Samsung film page with explicit Compatible Models](https://www.samsung.com/au/business/mobile-accessories/galaxy-s25-ultra-anti-reflecting-film-transparent-ef-us938ctegww/) and [Samsung device specs](https://www.samsung.com/levant/smartphones/galaxy-s25-ultra/specs/) |
 | Spigen GLAS.tR EZ Fit Sensor Protected, SKU AGL07928 | Apple iPhone 16 Pro | [Spigen selected variant](https://www.spigen.com/products/iphone-16-series-glas-tr-ez-fit-sensor-protected?variant=43188634419247) and [Apple model reference](https://support.apple.com/en-us/121031) |
 | Spigen Ultra Hybrid Pack (Mag Fit), SKU ACS08141 | Apple iPhone 16 Pro Max | [Spigen product page](https://www.spigen.com/products/iphone-16-series-ultra-hybrid-pack-magfit) and [Apple model reference](https://support.apple.com/en-us/121032) |
 | Spigen Rugged Armor, SKU ACS05482 | AirPods Pro 2 with Lightning case (A2931/A2699/A2698) | [Spigen compatibility page](https://www.spigen.com/products/airpods-series-case-rugged-armor) and [Apple model identification](https://support.apple.com/en-us/109525) |
@@ -29,7 +34,7 @@ This registry connects an exact accessory product/SKU to an exact device model u
 
 ## Current limitations
 
-- The registry currently contains ten exact device models (two iPhone models, two AirPods Pro 2 charging-case variants, two iPad Pro M5 sizes, OnePlus Pad 3 and three Apple Watch models) and ten verified accessory/model relationships. This is intentionally small; it is not a claim that the wider NOVA accessory catalog is fully compatibility-audited.
+- The registry currently contains fourteen exact device models (two iPhone models, two AirPods Pro 2 charging-case variants, two iPad Pro M5 sizes, OnePlus Pad 3, three Apple Watch models, Galaxy S25 Ultra, Xiaomi 15 Ultra, Pixel 9 and Pixel 9 Pro) and fifteen verified accessory/model relationships. This is intentionally small; it is not a claim that the wider NOVA accessory catalog is fully compatibility-audited.
 - USB-C, Qi2, MagSafe, Bluetooth and charging-power support are protocol/capability evidence, not proof that a particular accessory physically fits or fully supports every device. Do not convert protocol support into exact model compatibility without manufacturer evidence.
 - The current finder displays only verified relationships when a device is selected. Unknown and unverified pairs are excluded.
 - Add new phones, tablets and watches only after checking the exact manufacturer model and a matching accessory SKU against primary sources.

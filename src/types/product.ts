@@ -140,6 +140,8 @@ export interface DeviceModel {
   model: string;
   deviceType: DeviceModelType;
   releaseYear: number;
+  /** Manufacturer model number when the source identifies a concrete regional hardware code. */
+  modelNumber?: string;
   /** Primary manufacturer reference for model identity and specifications. */
   sourceUrl: string;
   sourceName: string;
@@ -168,6 +170,8 @@ export interface AccessoryCompatibility {
 
 export type Product = {
   id: string;
+  /** Manufacturer SKU / MPN for exact catalog and compatibility matching. */
+  sku?: string;
   slug: string;
   brand: ProductBrand;
   model: string;

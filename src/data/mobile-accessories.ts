@@ -40,6 +40,7 @@ function officialMedia(
 function accessory(input: {
   id: string;
   slug: string;
+  sku?: string;
   brand: Product["brand"];
   model: string;
   category?: Product["category"];
@@ -58,6 +59,7 @@ function accessory(input: {
   return {
     id: input.id,
     slug: input.slug,
+    sku: input.sku,
     brand: input.brand,
     model: input.model,
     name: `${input.brand} ${input.model}`,
@@ -74,6 +76,14 @@ function accessory(input: {
     imageKind: input.imageKind,
     imageSource: input.imageSource,
     imageMetadata: input.imageMetadata,
+    research: {
+      manufacturerUrl: input.sourceUrl,
+      specificationSources: input.specificationSources ?? [input.sourceUrl],
+      imageSources: [input.sourceUrl],
+      pricingSources: [],
+      researchedAt: "2026-12-23",
+      verificationStatus: "partially-verified",
+    },
     model3d: null,
     source: {
       label: input.sourceLabel,
@@ -323,5 +333,89 @@ export const mobileAccessoryProducts: readonly Product[] = [
       "https://www.belkin.com/dw/image/v2/BGBH_PRD/on/demandware.static/-/Library-Sites-Belkin-Shared-Library/default/dwe07d8de5/img/PDP/WIZ023/WIZ023ttBK-WH/belkin-WIZ023WH-BoostChargePro_3in1Stand-amazon-A++1-v01-r01-2928x1200-us.jpg?sw=1440&sfrm=jpg&q=95",
       "https://www.belkin.com/dw/image/v2/BGBH_PRD/on/demandware.static/-/Library-Sites-Belkin-Shared-Library/default/dwb8157192/img/PDP/WIZ023/WIZ023ttBK-WH/belkin-WIZ023WH-BoostChargePro_3in1Stand-amazon-A++2-v01-r01-2928x1200-us.jpg?sw=1440&sfrm=jpg&q=95",
     ], ["white product hero", "front feature presentation", "charging-stand detail"]),
+  }),
+  accessory({
+    id: "samsung-galaxy-s25-ultra-standing-grip-case",
+    slug: "samsung-galaxy-s25-ultra-standing-grip-case-ef-gs938cwegww",
+    sku: "EF-GS938CWEGWW",
+    brand: "Samsung",
+    model: "Galaxy S25 Ultra Standing Grip Case (White)",
+    summary: "قاب رسمی Samsung برای Galaxy S25 Ultra با گریپ تاشو و پایه نگه‌دارنده؛ SKU سفید EF-GS938CWEGWW.",
+    sourceLabel: "Samsung official product page",
+    sourceUrl: "https://www.samsung.com/levant/mobile-accessories/galaxy-s25-ultra-standing-grip-case-white-ef-gs938cwegww/",
+    specifications: [
+      { label: "SKU", value: "EF-GS938CWEGWW" },
+      { label: "دستگاه سازگار", value: "Samsung Galaxy S25 Ultra" },
+      { label: "رنگ", value: "White" },
+      { label: "قابلیت", value: "Standing grip / kickstand" },
+    ],
+    ...officialMedia("Samsung", "Galaxy S25 Ultra Standing Grip Case (White)", "Samsung official product page", "https://www.samsung.com/levant/mobile-accessories/galaxy-s25-ultra-standing-grip-case-white-ef-gs938cwegww/", [
+      "https://images.samsung.com/is/image/samsung/p6pim/levant/2501/gallery/levant-galaxy-s25ultra-gs938-ef-gs938cwegww-544463441?$Q90_2052_1641_JPG$",
+      "https://images.samsung.com/is/image/samsung/p6pim/levant/2501/gallery/levant-galaxy-s25ultra-gs938-ef-gs938cwegww-544463430?$Q90_2052_1641_JPG$",
+      "https://images.samsung.com/is/image/samsung/p6pim/levant/2501/gallery/levant-galaxy-s25ultra-gs938-ef-gs938cwegww-544463431?$Q90_2052_1641_JPG$",
+    ], ["front view", "rear view", "alternate product view"]),
+  }),
+  accessory({
+    id: "samsung-galaxy-s25-ultra-anti-reflecting-film",
+    slug: "samsung-galaxy-s25-ultra-anti-reflecting-film-ef-us938ctegww",
+    sku: "EF-US938CTEGWW",
+    brand: "Samsung",
+    model: "Galaxy S25 Ultra Anti-reflecting Film",
+    summary: "محافظ فیلمی ضدبازتاب رسمی سامسونگ برای Galaxy S25 Ultra با تمرکز بر کاهش بازتاب و حفظ وضوح نمایشگر.",
+    sourceLabel: "Samsung official product page",
+    sourceUrl: "https://www.samsung.com/au/business/mobile-accessories/galaxy-s25-ultra-anti-reflecting-film-transparent-ef-us938ctegww/",
+    specifications: [
+      { label: "SKU", value: "EF-US938CTEGWW" },
+      { label: "دستگاه سازگار", value: "Samsung Galaxy S25 Ultra" },
+      { label: "رنگ", value: "Transparent" },
+      { label: "ابعاد", value: "74.0 × 183.2 × 0.23 mm" },
+      { label: "وزن", value: "3.7 g" },
+    ],
+    ...officialMedia("Samsung", "Galaxy S25 Ultra Anti-reflecting Film", "Samsung official product page", "https://www.samsung.com/au/business/mobile-accessories/galaxy-s25-ultra-anti-reflecting-film-transparent-ef-us938ctegww/", [
+      "https://images.samsung.com/is/image/samsung/p6pim/au/2501/gallery/au-galaxy-s25ultra-us938-ef-us938ctegww-544427998?$Q90_1368_1094_F_JPG$",
+      "https://images.samsung.com/is/image/samsung/p6pim/au/2501/gallery/au-galaxy-s25ultra-us938-ef-us938ctegww-544427999?$Q90_1368_1094_F_JPG$",
+      "https://images.samsung.com/is/image/samsung/p6pim/au/2501/gallery/au-galaxy-s25ultra-us938-ef-us938ctegww-544428000?$Q90_1368_1094_F_JPG$",
+    ], ["packaging and film set", "film product detail", "rear view"]),
+  }),
+  accessory({
+    id: "xiaomi-15-ultra-photography-kit",
+    slug: "xiaomi-15-ultra-photography-kit",
+    brand: "Xiaomi",
+    model: "15 Ultra Photography Kit",
+    summary: "کیت عکاسی رسمی Xiaomi شامل قاب محافظ اختصاصی، گریپ عکاسی، حلقه فیلتر ۶۷ میلی‌متری و دکمه شاتر جداشدنی.",
+    sourceLabel: "Xiaomi official product page",
+    sourceUrl: "https://www.mi.com/uk/product/xiaomi-15-ultra-photography-kit/",
+    specifications: [
+      { label: "دستگاه سازگار", value: "Xiaomi 15 Ultra" },
+      { label: "محتویات", value: "Protective Case، Photography Grip، 67mm Filter Adapter Ring، Detachable Shutter Button" },
+      { label: "ظرفیت باتری گریپ", value: "2000 mAh (typ)" },
+      { label: "درگاه", value: "USB Type-C" },
+      { label: "استاندارد مقاومت", value: "IP54 با گریپ متصل، طبق اعلام سازنده" },
+    ],
+    ...officialMedia("Xiaomi", "15 Ultra Photography Kit", "Xiaomi official product page", "https://www.mi.com/uk/product/xiaomi-15-ultra-photography-kit/", [
+      "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-15-ultra-photography-kit/pc/358c75af6c7ad837492d01cda1603837.jpg",
+      "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-15-ultra-photography-kit/pc/7ab215fdb782c175cba189439e9312b7.png",
+      "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-15-ultra-photography-kit/pc/pct_1.webp",
+    ], ["photography kit overview", "kit and grip detail", "photography grip feature"]),
+  }),
+  accessory({
+    id: "google-pixel-9-9-pro-case",
+    slug: "google-pixel-9-9-pro-case",
+    brand: "Google",
+    model: "Pixel 9 / Pixel 9 Pro Case",
+    summary: "قاب رسمی Google Store با فیت اختصاصی مشترک Pixel 9 و Pixel 9 Pro؛ نسخه Pixel 9 Pro XL اندازه جداگانه دارد و در این محصول ادغام نشده است.",
+    sourceLabel: "Google Store official product page",
+    sourceUrl: "https://store.google.com/us/product/pixel_9_pro_phone_case?hl=en-US",
+    specifications: [
+      { label: "مدل‌های سازگار", value: "Pixel 9، Pixel 9 Pro" },
+      { label: "جنس", value: "Silicone، Polycarbonate، Microfiber lining" },
+      { label: "مواد بازیافتی", value: "حداقل 42% وزن محصول طبق اعلام Google" },
+      { label: "ابعاد نسخه Pixel 9 / 9 Pro", value: "76.2 × 157.5 × 12.7 mm" },
+    ],
+    ...officialMedia("Google", "Pixel 9 / Pixel 9 Pro Case", "Google Store official product page", "https://store.google.com/us/product/pixel_9_pro_phone_case?hl=en-US", [
+      "https://lh3.googleusercontent.com/w5dJvDPyJGM_WEv5IfLBm-W2vQMCvvgCN1-MI4lesN6UxuiR2BZi1YiZroS5mx4st5BUqX5N13kLukcUQXWVcdPLLxo48Wpy9g=s3000-w3000-e365-rw-v0-nu",
+      "https://lh3.googleusercontent.com/dt-2cZn1mLrrV-zhK7WH037iChHUslT9RmuJtBZ-lbnq_JIqDRgusxtvBGl95txjQhMPZWq9W9G06aBULBvrt15tGrfX6_6IEwn2=s2400-w2400-e365-rw-v0-nu",
+      "https://lh3.googleusercontent.com/SCcQcxttGmOAYQVQ3ivV38qiLrIWQFSCLJ3Y6Wqwl6bANkaKbDF8cyc2de0k7AJ6JkZi24dQoolaYh5l6X6zCMJaeXTjrDKMO-A=s2400-w2400-e365-rw-v0-nu",
+    ], ["official case product view", "alternate case view", "case detail"]),
   }),
 ];
