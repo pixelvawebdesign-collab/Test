@@ -60,10 +60,12 @@ describe("StoreHeader", () => {
     expect(panel).toBeVisible();
     expect(screen.getByRole("link", { name: /لوازم جانبی موبایل/ })).toHaveAttribute("href", "/categories/accessories");
     expect(screen.getByRole("link", { name: /راهنمای سازگاری دستگاه/ })).toHaveAttribute("href", "/finder");
+    expect(panel.querySelector("a")).toHaveFocus();
 
     fireEvent.keyDown(document, { key: "Escape" });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(panel).not.toBeVisible();
+    expect(trigger).toHaveFocus();
   });
 
   it("reflects browser-local cart quantity without claiming a server cart", () => {
