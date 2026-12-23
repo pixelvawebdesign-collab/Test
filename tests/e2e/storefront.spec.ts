@@ -297,6 +297,22 @@ test("admin preview exposes read-only catalog sections", async ({ page }) => {
   await expect(page.getByText("محصول در کاتالوگ محلی").first()).toBeVisible();
 });
 
+test("admin catalog search normalizes Persian and Arabic characters", async ({ page }) => {
+  await page.goto("./admin/");
+  await page.getByRole("tab", { name: "محصولات" }).click();
+
+  const search = page.getByLabel("جست‌وجوی کاتالوگ");
+  await search.fill("٦٥");
+  await expect(page.getByRole("link", {
+    name: "Anker Nano Car Charger 75W with Retractable USB-C Cable (A2738)",
+  })).toBeVisible();
+
+  await search.fill("أکسسوری");
+  await expect(page.getByRole("link", {
+    name: "Anker Nano Car Charger 75W with Retractable USB-C Cable (A2738)",
+  })).toBeVisible();
+});
+
 test("address book allows a local default address and persists it", async ({ page }) => {
   await page.goto("./addresses/");
   await page.getByLabel("عنوان نشانی").fill("خانه نمایشی");
