@@ -198,20 +198,7 @@ export default function Home() {
         </div>
       </MotionSection>
 
-      <footer className={styles.footer}>
-        <Link className={styles.footerBrand} href="/" aria-label="NOVA، صفحه اصلی">NOVA<span>®</span></Link>
-        <p>انتخاب دقیق‌تر لوازم جانبی موبایل.</p>
-        <nav className={styles.footerLinks} aria-label="پیوندهای تکمیلی">
-          <Link href="/about">درباره ما</Link>
-          <Link href="/contact">تماس</Link>
-          <Link href="/faq">پرسش‌های متداول</Link>
-          <Link href="/shipping">اطلاعات ارسال</Link>
-          <Link href="/returns">بازگشت کالا</Link>
-          <Link href="/privacy">حریم خصوصی</Link>
-          <Link href="/terms">شرایط استفاده</Link>
-        </nav>
-        <span className={styles.footerMeta}>{`NOVA / MOBILE ACCESSORIES · ${currentYear}`}</span>
-      </footer>
+
     </main>
   );
 }
