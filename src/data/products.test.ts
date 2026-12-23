@@ -137,7 +137,7 @@ describe("published NOVA catalog integrity", () => {
       expect(product?.imageMetadata?.every(
         (image) =>
           image.sourceName === "Anker official product page" &&
-          image.sourceUrl === product.source.url &&
+          image.sourceUrl === product?.source.url &&
           image.verified === false,
       )).toBe(true);
       expect(product?.model3d).toBeNull();
