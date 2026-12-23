@@ -85,7 +85,7 @@ export default function SearchPage() {
   const [brand, setBrand] = useState<ProductBrand | "all">("all");
   const [category, setCategory] = useState<ProductCategory | "all">("all");
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const recentSearchSnapshot = useSyncExternalStore(
     subscribeToRecentSearches,
     getRecentSearchSnapshot,
@@ -160,7 +160,7 @@ export default function SearchPage() {
   function selectSuggestion(suggestion: Suggestion) {
     rememberSearch(query);
     setSuggestionsOpen(false);
-    setActiveIndex(0);
+    setActiveIndex(-1);
 
     if (suggestion.kind === "product") {
       const productId = suggestion.id.replace("product-", "");
@@ -185,13 +185,14 @@ export default function SearchPage() {
     if (event.key === "ArrowDown" && suggestions.length > 0) {
       event.preventDefault();
       setSuggestionsOpen(true);
-      setActiveIndex((index) => (index + 1) % suggestions.length);
+      setActiveIndex((index) => index < 0 ? 0 : (index + 1) % suggestions.length);
     } else if (event.key === "ArrowUp" && suggestions.length > 0) {
       event.preventDefault();
       setSuggestionsOpen(true);
-      setActiveIndex((index) => (index - 1 + suggestions.length) % suggestions.length);
+      setActiveIndex((index) => index < 0 ? suggestions.length - 1 : (index - 1 + suggestions.length) % suggestions.length);
     } else if (event.key === "Escape") {
       setSuggestionsOpen(false);
+      setActiveIndex(-1);
     } else if (event.key === "Enter") {
       event.preventDefault();
       if (suggestionsOpen && suggestions[activeIndex]) {
@@ -212,6 +213,7 @@ export default function SearchPage() {
     setBrand("all");
     setCategory("all");
     setSuggestionsOpen(false);
+    setActiveIndex(-1);
   }
 
   return (
@@ -236,7 +238,7 @@ export default function SearchPage() {
             onChange={(event) => {
               setQuery(event.target.value);
               setSuggestionsOpen(true);
-              setActiveIndex(0);
+              setActiveIndex(-1);
               setBrand("all");
               setCategory("all");
             }}
