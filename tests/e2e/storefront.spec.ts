@@ -360,13 +360,17 @@ test("reduced-motion preference keeps content available without the scroll anima
 
 
 test("cinematic intro can be skipped without blocking storefront navigation", async ({ page }) => {
-  // The intro auto-dismisses after 5.2s; do not make this test wait for every remote image.
+  // Make the optional intro deterministic even if the browser context is reused.
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    window.sessionStorage.removeItem("nova-cinematic-intro-seen-v1");
+  });
+  // The intro is independent of remote product imagery; wait only for the app shell.
   await page.goto("./", { waitUntil: "domcontentloaded" });
 
   const intro = page.getByRole("region", { name: "معرفی NOVA" });
-  await expect(intro).toBeVisible();
+  await expect(intro).toBeVisible({ timeout: 10_000 });
   const skipButton = intro.getByRole("button", { name: /رد شدن/ });
-  // Focus first so the intro's own auto-dismiss timer cannot race the click.
   await skipButton.focus();
   await expect(skipButton).toBeFocused();
   await skipButton.click();

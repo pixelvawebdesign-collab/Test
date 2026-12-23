@@ -39,6 +39,25 @@ Before adding an image:
 5. Record the source page, license/permission, dimensions, and review date in the product's `imageSource` metadata.
 6. Check the image at card and detail-page sizes after the site build.
 
+## Automated provenance and asset audit
+
+Run the standard-library audit locally:
+
+```bash
+python scripts/audit_product_images.py
+python -m unittest discover -s scripts -p "test_*.py"
+```
+
+The audit cross-checks manifest IDs against the product catalog, checks exact model labels, HTTPS source URLs, gallery URL uniqueness/counts, local PNG dimensions/alpha-channel metadata and byte-identical duplicate files. Missing local files are reported as pending; they are not silently replaced with generic imagery.
+
+After the image-processing workflow runs, it must pass:
+
+```bash
+python scripts/audit_product_images.py --require-all-local
+```
+
+Technical validation is not visual identity verification. Every local image remains marked as requiring human review of exact model, finish, crop and visible product details. The audit never promotes an image to `verified` automatically.
+
 ## Deployment
 
 Files in `public/images/products/` are copied into the static export by Next.js and published with the GitHub Pages artifact. This does not require Supabase, a server, or a separate backend. The deployed URL includes the repository base path automatically through the app's configured asset handling.
