@@ -194,6 +194,10 @@ def register_product(product_text: str, asset: dict[str, Any], filename: str) ->
         "The project owner confirms NOVA has the required reuse authorization for this project; "
         "any source-specific conditions still apply."
     )
+    image_kind_pattern = re.compile(r'\bimageKind:\s*"[^"]+",')
+    if image_kind_pattern.search(segment):
+        segment = image_kind_pattern.sub('imageKind: "brand-product-cutout",', segment, count=1)
+
     image_source = (
         '\n    imageKind: "brand-product-cutout",'
         '\n    imageSource: {'

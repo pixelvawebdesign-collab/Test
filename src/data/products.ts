@@ -40,7 +40,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/canon-eos-90d.png",
     gallery: ["/images/products/canon-eos-90d.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Canon EOS 90D — product image",
@@ -101,7 +100,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/canon-eos-r50.png",
     gallery: ["/images/products/canon-eos-r50.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Canon EOS R50 — product image",
@@ -162,7 +160,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/gopro-hero13-black.png",
     gallery: ["/images/products/gopro-hero13-black.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "GoPro HERO13 Black — product image",
@@ -223,7 +220,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/dji-mini-4-pro.png",
     gallery: ["/images/products/dji-mini-4-pro.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "DJI Mini 4 Pro — product image",
@@ -284,7 +280,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/sony-wh-1000xm6.png",
     gallery: ["/images/products/sony-wh-1000xm6.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Sony WH-1000XM6 — product image",
@@ -345,7 +340,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/jbl-charge-6.png",
     gallery: ["/images/products/jbl-charge-6.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "JBL Charge 6 — product image",
@@ -406,7 +400,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/apple-macbook-air-15-m4.png",
     gallery: ["/images/products/apple-macbook-air-15-m4.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Apple MacBook Air 15-inch M4 (2025) — product image",
@@ -467,7 +460,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/asus-rog-zephyrus-g14-2025.png",
     gallery: ["/images/products/asus-rog-zephyrus-g14-2025.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "ASUS ROG Zephyrus G14 (2025) GA403WR-QS107X — product image",
@@ -528,7 +520,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/playstation-5-slim-disc-1tb.png",
     gallery: ["/images/products/playstation-5-slim-disc-1tb.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "PlayStation PS5 Slim Disc Edition 1TB (CFI-2000) — product image",
@@ -589,7 +580,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/tp-link-archer-be550.png",
     gallery: ["/images/products/tp-link-archer-be550.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "TP-Link Archer BE550 — product image",
@@ -684,7 +674,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/apple-iphone-18-pro.png",
     gallery: ["/images/products/apple-iphone-18-pro.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Apple iPhone 18 Pro — product image",
@@ -752,7 +741,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/apple-ipad-pro-m5.png",
     gallery: ["/images/products/apple-ipad-pro-m5.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Apple iPad Pro M5 — product image",
@@ -816,7 +804,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/apple-watch-series-12.png",
     gallery: ["/images/products/apple-watch-series-12.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Apple Apple Watch Series 12 — product image",
@@ -965,7 +952,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/samsung-galaxy-s26-ultra.png",
     gallery: ["/images/products/samsung-galaxy-s26-ultra.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Samsung Galaxy S26 Ultra — product image",
@@ -1059,7 +1045,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/samsung-galaxy-z-fold8.png",
     gallery: ["/images/products/samsung-galaxy-z-fold8.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Samsung Galaxy Z Fold8 — product image",
@@ -1125,7 +1110,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/samsung-galaxy-tab-s11-ultra.png",
     gallery: ["/images/products/samsung-galaxy-tab-s11-ultra.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Samsung Galaxy Tab S11 Ultra — product image",
@@ -1198,7 +1182,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/samsung-galaxy-watch9.png",
     gallery: ["/images/products/samsung-galaxy-watch9.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Samsung Galaxy Watch9 — product image",
@@ -1270,7 +1253,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/samsung-galaxy-buds4.png",
     gallery: ["/images/products/samsung-galaxy-buds4.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Samsung Galaxy Buds4 — product image",
@@ -1379,7 +1361,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/xiaomi-18-pro.png",
     gallery: ["/images/products/xiaomi-18-pro.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Xiaomi Xiaomi 18 Pro — product image",
@@ -1528,7 +1509,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/xiaomi-watch-5.png",
     gallery: ["/images/products/xiaomi-watch-5.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Xiaomi Xiaomi Watch 5 — product image",
@@ -1615,7 +1595,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/xiaomi-buds-6.png",
     gallery: ["/images/products/xiaomi-buds-6.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Xiaomi Xiaomi Buds 6 — product image",
@@ -1725,7 +1704,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/google-pixel-11-pro.png",
     gallery: ["/images/products/google-pixel-11-pro.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Google Pixel 11 Pro — product image",
@@ -1801,7 +1779,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/google-pixel-watch-5.png",
     gallery: ["/images/products/google-pixel-watch-5.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Google Pixel Watch 5 — product image",
@@ -1862,7 +1839,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/google-pixel-buds-pro-2.png",
     gallery: ["/images/products/google-pixel-buds-pro-2.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Google Pixel Buds Pro 2 — product image",
@@ -1955,7 +1931,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/oneplus-15.png",
     gallery: ["/images/products/oneplus-15.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "OnePlus OnePlus 15 — product image",
@@ -2105,7 +2080,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/oneplus-watch-3.png",
     gallery: ["/images/products/oneplus-watch-3.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "OnePlus OnePlus Watch 3 — product image",
@@ -2169,7 +2143,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/oneplus-buds-pro-3.png",
     gallery: ["/images/products/oneplus-buds-pro-3.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "OnePlus OnePlus Buds Pro 3 — product image",
@@ -2264,7 +2237,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/nothing-phone-4a.png",
     gallery: ["/images/products/nothing-phone-4a.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Nothing Phone (4a) — product image",
@@ -2397,7 +2369,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/nothing-ear-3.png",
     gallery: ["/images/products/nothing-ear-3.png"],
-    imageKind: "brand-official-product-photo",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Nothing Ear (3) — product image",
