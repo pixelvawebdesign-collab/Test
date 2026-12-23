@@ -128,6 +128,44 @@ export interface ProductResearch {
   verificationStatus: "verified" | "partially-verified" | "unverified";
 }
 
+
+
+export type DeviceModelType = "smartphone" | "tablet" | "smartwatch" | "audio";
+
+/** A concrete manufacturer device model; never a family-level guess. */
+export interface DeviceModel {
+  id: string;
+  manufacturer: ProductBrand;
+  family: string;
+  model: string;
+  deviceType: DeviceModelType;
+  releaseYear: number;
+  /** Primary manufacturer reference for model identity and specifications. */
+  sourceUrl: string;
+  sourceName: string;
+  checkedAt: string;
+}
+
+export type CompatibilityStatus = "verified" | "unverified" | "incompatible";
+
+export interface CompatibilityEvidence {
+  sourceUrl: string;
+  sourceName: string;
+  evidenceType: "manufacturer-compatibility" | "manufacturer-device-reference";
+  checkedAt: string;
+  /** Short factual statement grounded in the cited manufacturer page. */
+  statement: string;
+}
+
+/** Exact accessory SKU ↔ exact device-model relationship with traceable evidence. */
+export interface AccessoryCompatibility {
+  productId: string;
+  deviceId: string;
+  status: CompatibilityStatus;
+  evidence: readonly CompatibilityEvidence[];
+  notes?: string;
+}
+
 export type Product = {
   id: string;
   slug: string;
