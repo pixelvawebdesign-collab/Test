@@ -6,6 +6,7 @@ import { brandLabels, categoryLabels, products } from "@/data/products";
 import type { ProductBrand, ProductCategory } from "@/types/product";
 import { deviceModels, compatibilityRecords } from "@/data/device-compatibility";
 import { compatibilityRelationLabels, getVerifiedCompatibilityRecords } from "@/lib/device-compatibility";
+import { groupDeviceModels } from "@/lib/device-model-groups";
 import { ProductCard } from "@/components/product/product-card";
 import styles from "./product-finder.module.css";
 
@@ -18,6 +19,7 @@ export function ProductFinder() {
   const [color, setColor] = useState("all");
   const [sort, setSort] = useState<SortMode>("catalog");
   const [deviceId, setDeviceId] = useState("all");
+  const deviceModelGroups = useMemo(() => groupDeviceModels(deviceModels), []);
   const compatibilityByProductId = useMemo(() => {
     if (deviceId === "all") return null;
     return new Map(getVerifiedCompatibilityRecords(deviceId, compatibilityRecords).map((record) => [record.productId, record] as const));
@@ -126,8 +128,12 @@ export function ProductFinder() {
             <span>مدل دقیق دستگاه</span>
             <select value={deviceId} onChange={(event) => setDeviceId(event.target.value)}>
               <option value="all">همه دستگاه‌ها</option>
-              {deviceModels.map((device) => (
-                <option key={device.id} value={device.id}>{device.manufacturer} {device.model}</option>
+              {deviceModelGroups.map((group) => (
+                <optgroup key={group.id} label={group.label}>
+                  {group.models.map((device) => (
+                    <option key={device.id} value={device.id}>{device.model}</option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </label>
