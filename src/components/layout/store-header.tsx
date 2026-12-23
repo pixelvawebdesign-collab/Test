@@ -32,17 +32,25 @@ export function StoreHeader() {
   const { cart, favoriteIds, compareIds } = useStore();
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
+  const menuPanelRef = useRef<HTMLDivElement | null>(null);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const categoryTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const lastMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
   useEffect(() => {
     if (!menuOpen) return;
+    menuPanelRef.current?.querySelector<HTMLAnchorElement>("a[href]")?.focus();
     function handlePointerDown(event: PointerEvent) {
       if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
         setMenuOpen(false);
       }
     }
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        lastMenuTriggerRef.current?.focus();
+      }
     }
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
@@ -51,6 +59,10 @@ export function StoreHeader() {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [menuOpen]);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
   return (
     <header className={styles.header} ref={headerRef}>
@@ -93,12 +105,16 @@ export function StoreHeader() {
           </div>
 
           <button
+            ref={mobileMenuButtonRef}
             className={styles.mobileMenuButton}
             type="button"
             aria-label={menuOpen ? "بستن منوی فروشگاه" : "باز کردن منوی فروشگاه"}
             aria-expanded={menuOpen}
             aria-controls="nova-global-menu"
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={(event) => {
+              lastMenuTriggerRef.current = event.currentTarget;
+              setMenuOpen((open) => !open);
+            }}
           >
             <StoreIcon name={menuOpen ? "close" : "menu"} size={21} />
           </button>
@@ -109,11 +125,15 @@ export function StoreHeader() {
         <div className={styles.inner}>
           <nav className={styles.navigation} aria-label="ناوبری اصلی">
             <button
+              ref={categoryTriggerRef}
               className={styles.categoryTrigger}
               type="button"
               aria-expanded={menuOpen}
               aria-controls="nova-global-menu"
-              onClick={() => setMenuOpen((open) => !open)}
+              onClick={(event) => {
+                lastMenuTriggerRef.current = event.currentTarget;
+                setMenuOpen((open) => !open);
+              }}
             >
               <StoreIcon name="grid" size={17} />
               دسته‌بندی‌ها
@@ -135,7 +155,7 @@ export function StoreHeader() {
         </div>
       </div>
 
-      <div id="nova-global-menu" className={styles.menuPanel} role="region" aria-label="منوی اصلی فروشگاه" hidden={!menuOpen}>
+      <div ref={menuPanelRef} id="nova-global-menu" className={styles.menuPanel} role="region" aria-label="منوی اصلی فروشگاه" hidden={!menuOpen}>
         <div className={styles.menuInner}>
           <div className={styles.menuHeading}>
             <div>
