@@ -302,12 +302,12 @@ test("admin catalog search normalizes Persian and Arabic characters", async ({ p
   await page.getByRole("tab", { name: "محصولات" }).click();
 
   const search = page.getByLabel("جست‌وجوی کاتالوگ");
-  await search.fill("٦٥");
+  await search.fill("٧٥");
   await expect(page.getByRole("link", {
     name: "Anker Nano Car Charger 75W with Retractable USB-C Cable (A2738)",
   })).toBeVisible();
 
-  await search.fill("أکسسوری");
+  await search.fill("لوازم جانبى");
   await expect(page.getByRole("link", {
     name: "Anker Nano Car Charger 75W with Retractable USB-C Cable (A2738)",
   })).toBeVisible();
