@@ -51,7 +51,7 @@ test("semantic tokens are present in generated CSS", () => {
     ["--color-focus-ring", "#087e8b"],
     ["--color-status-info", "#087e8b"],
   ]) {
-    assert.match(css, new RegExp(name + ":\\s*" + expected.replace("#", "\\#") + ";"));
+    assert.ok(css.includes(`${name}: ${expected};`), `Missing or incorrect generated token: ${name}`);
   }
 });
 
