@@ -72,5 +72,21 @@ describe("StoreProvider local state", () => {
     expect(recent[0]).toBe("recent-9");
     expect(recent[7]).toBe("recent-2");
     expect(JSON.parse(window.localStorage.getItem("nova-store-recently-viewed-v1") ?? "[]")).toEqual(recent);
+
+    const legacyCart = [
+      { productId: "over-limit", quantity: 100 },
+      { productId: "valid-limit", quantity: 99 },
+      { productId: "zero-quantity", quantity: 0 },
+    ];
+    const legacySnapshot = JSON.stringify(legacyCart);
+    window.localStorage.setItem("nova-store-cart-v1", legacySnapshot);
+    window.dispatchEvent(new StorageEvent("storage", {
+      key: "nova-store-cart-v1",
+      newValue: legacySnapshot,
+    }));
+
+    expect(JSON.parse(screen.getByTestId("cart").textContent ?? "[]")).toEqual([
+      { productId: "valid-limit", quantity: 99 },
+    ]);
   });
 });
