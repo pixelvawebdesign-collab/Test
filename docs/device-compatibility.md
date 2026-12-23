@@ -1,0 +1,31 @@
+# NOVA exact-device compatibility registry — Stage 9
+
+## Purpose
+
+This registry connects an exact accessory product/SKU to an exact device model using traceable manufacturer evidence. It is a static frontend data contract; it does not introduce an API, database, account system, checkout or inventory integration.
+
+## Data contract
+
+- `DeviceModel` identifies a concrete manufacturer model, not a broad family. Each record has a stable ID, manufacturer, family, exact model, device type, release year, primary source URL and checked date.
+- `AccessoryCompatibility` links an existing product ID to one exact device ID. It stores a status and one or more evidence records.
+- Evidence records identify the source URL/name, evidence type, checked date and a short factual statement.
+- Allowed statuses are `verified`, `unverified` and `incompatible`. Only `verified` records may appear as compatible results.
+- A missing relationship means unknown. It must never be inferred from connector type, brand, family, marketing imagery or a similar model name.
+
+## Initial verified coverage
+
+| Accessory | Exact device | Manufacturer evidence |
+| --- | --- | --- |
+| Spigen GLAS.tR EZ Fit Sensor Protected, SKU AGL07928 | Apple iPhone 16 Pro | [Spigen selected variant](https://www.spigen.com/products/iphone-16-series-glas-tr-ez-fit-sensor-protected?variant=43188634419247) and [Apple model reference](https://support.apple.com/en-us/121031) |
+| Spigen Ultra Hybrid Pack (Mag Fit), SKU ACS08141 | Apple iPhone 16 Pro Max | [Spigen product page](https://www.spigen.com/products/iphone-16-series-ultra-hybrid-pack-magfit) and [Apple model reference](https://support.apple.com/en-us/121032) |
+
+## Current limitations
+
+- The registry currently contains two exact Apple phone models and two verified accessory/model relationships. This is intentionally small; it is not a claim that the wider NOVA accessory catalog is fully compatibility-audited.
+- USB-C, Qi2, MagSafe, Bluetooth and charging-power support are protocol/capability evidence, not proof that a particular accessory physically fits or fully supports every device. Do not convert protocol support into exact model compatibility without manufacturer evidence.
+- The current finder displays only verified relationships when a device is selected. Unknown and unverified pairs are excluded.
+- Add new phones, tablets and watches only after checking the exact manufacturer model and a matching accessory SKU against primary sources.
+
+## Validation
+
+`src/lib/device-compatibility.test.ts` verifies exact model matching, exclusion of unknown/unverified pairs, no cross-match between Pro and Pro Max, and referential integrity for device/product IDs and evidence URLs.
