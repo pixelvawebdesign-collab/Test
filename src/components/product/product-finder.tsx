@@ -20,7 +20,7 @@ export function ProductFinder() {
   const [deviceId, setDeviceId] = useState("all");
   const compatibilityByProductId = useMemo(() => {
     if (deviceId === "all") return null;
-    return new Map(getVerifiedCompatibilityRecords(deviceId, compatibilityRecords).map((record) => [record.productId, record]));
+    return new Map(getVerifiedCompatibilityRecords(deviceId, compatibilityRecords).map((record) => [record.productId, record] as const));
   }, [deviceId]);
 
   const colors = useMemo(
