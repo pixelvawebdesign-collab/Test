@@ -142,7 +142,7 @@ export function ProductMediaGallery({ product }: { product: Product }) {
     return () => {
       document.removeEventListener("click", handleDocumentClick);
     };
-  }, [zoomOpen]);
+  }, [updateInteraction, zoomOpen]);
 
   // Document-level thumbnail keyboard navigation (captures global key presses
   // when no button is focused, e.g. from userEvent.keyboard in tests).
@@ -223,10 +223,7 @@ export function ProductMediaGallery({ product }: { product: Product }) {
               loading={activeIndex === 0 ? "eager" : "lazy"}
               decoding="async"
               onLoad={() => updateInteraction({ imageLoading: false })}
-              onError={() => {
-                updateInteraction({ imageLoading: false });
-                updateInteraction({ imageError: true });
-              }}
+              onError={() => updateInteraction({ imageLoading: false, imageError: true })}
             />
             {imageLoading ? (
               <div className={styles.loadingOverlay} aria-hidden="true" />
