@@ -12,7 +12,6 @@
 .brandText small { color: var(--color-dark-text-muted); font-family: var(--font-display); font-size: 7px; letter-spacing: .15em; white-space: nowrap; }
 .searchLink { display: flex; width: min(330px, 30vw); min-height: 42px; align-items: center; gap: 11px; padding-inline: 14px; border: 1px solid rgb(233 238 242 / 13%); border-radius: var(--radius-pill); background: rgb(255 255 255 / 4%); color: #aebbc6; font-size: 11px; transition: border-color 180ms ease, background 180ms ease, color 180ms ease; }
 .searchLink:hover { border-color: rgb(67 217 232 / 42%); background: rgb(67 217 232 / 7%); color: #f7f9fa; }
-.searchLink kbd { margin-inline-start: auto; padding: 2px 7px; border: 1px solid rgb(233 238 242 / 18%); border-radius: 5px; color: #8293a2; direction: ltr; font-family: var(--font-display); font-size: 10px; }
 .actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
 .iconAction { position: relative; display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid transparent; border-radius: 50%; color: #d3dde5; transition: border-color 180ms ease, background 180ms ease, color 180ms ease; }
 .iconAction:hover { border-color: rgb(67 217 232 / 26%); background: rgb(67 217 232 / 8%); color: var(--color-brand-electric); }
@@ -64,7 +63,7 @@
   .brandText strong { font-size: 14px; }
   .brandText small { font-size: 6px; }
   .searchLink { width: 39px; min-width: 39px; min-height: 39px; justify-content: center; margin-inline-start: auto; padding: 0; border-radius: 50%; }
-  .searchLink span, .searchLink kbd, .iconAction, .cartLabel { display: none; }
+  .searchLink span, .iconAction, .cartLabel { display: none; }
   .actions { margin-inline-start: 0; }
   .cartAction { min-height: 39px; gap: 6px; padding-inline: 10px; }
   .mobileMenuButton { display: grid; width: 39px; height: 39px; flex: 0 0 auto; place-items: center; border: 1px solid rgb(233 238 242 / 15%); border-radius: 50%; background: transparent; color: #f7f9fa; cursor: pointer; }
