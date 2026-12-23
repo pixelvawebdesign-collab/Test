@@ -7,6 +7,7 @@ import type { ProductBrand, ProductCategory } from "@/types/product";
 import { deviceModels, compatibilityRecords } from "@/data/device-compatibility";
 import { compatibilityRelationLabels, getVerifiedCompatibilityRecords } from "@/lib/device-compatibility";
 import { groupDeviceModels } from "@/lib/device-model-groups";
+import { normalizeSearchText } from "@/lib/search-normalization";
 import { ProductCard } from "@/components/product/product-card";
 import styles from "./product-finder.module.css";
 
@@ -30,19 +31,21 @@ export function ProductFinder() {
     [],
   );
 
+  const normalizedQuery = normalizeSearchText(query);
+
   const results = useMemo(() => {
-    const normalized = query.trim().toLocaleLowerCase();
     const matching = products.filter((product) => {
-      const searchable = [
+      const searchable = normalizeSearchText([
         product.name,
         product.model,
         product.brand,
         product.summary,
+        categoryLabels[product.category],
         ...product.specifications.map((spec) => spec.label + " " + spec.value),
-      ].join(" ").toLocaleLowerCase();
+      ].join(" "));
 
       return (
-        (!normalized || searchable.includes(normalized)) &&
+        (!normalizedQuery || searchable.includes(normalizedQuery)) &&
         (brand === "all" || product.brand === brand) &&
         (category === "all" || product.category === category) &&
         (color === "all" || product.colors.includes(color)) &&
@@ -57,7 +60,7 @@ export function ProductFinder() {
     }
 
     return matching;
-  }, [brand, category, color, compatibilityByProductId, query, sort]);
+  }, [brand, category, color, compatibilityByProductId, normalizedQuery, sort]);
 
   function reset() {
     setQuery("");
