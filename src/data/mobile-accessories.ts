@@ -40,6 +40,7 @@ function officialMedia(
 function accessory(input: {
   id: string;
   slug: string;
+  sku?: string;
   brand: Product["brand"];
   model: string;
   category?: Product["category"];
@@ -58,6 +59,7 @@ function accessory(input: {
   return {
     id: input.id,
     slug: input.slug,
+    sku: input.sku,
     brand: input.brand,
     model: input.model,
     name: `${input.brand} ${input.model}`,
@@ -323,5 +325,48 @@ export const mobileAccessoryProducts: readonly Product[] = [
       "https://www.belkin.com/dw/image/v2/BGBH_PRD/on/demandware.static/-/Library-Sites-Belkin-Shared-Library/default/dwe07d8de5/img/PDP/WIZ023/WIZ023ttBK-WH/belkin-WIZ023WH-BoostChargePro_3in1Stand-amazon-A++1-v01-r01-2928x1200-us.jpg?sw=1440&sfrm=jpg&q=95",
       "https://www.belkin.com/dw/image/v2/BGBH_PRD/on/demandware.static/-/Library-Sites-Belkin-Shared-Library/default/dwb8157192/img/PDP/WIZ023/WIZ023ttBK-WH/belkin-WIZ023WH-BoostChargePro_3in1Stand-amazon-A++2-v01-r01-2928x1200-us.jpg?sw=1440&sfrm=jpg&q=95",
     ], ["white product hero", "front feature presentation", "charging-stand detail"]),
+  }),
+  accessory({
+    id: "samsung-galaxy-s25-ultra-standing-grip-case",
+    slug: "samsung-galaxy-s25-ultra-standing-grip-case-ef-gs938cwegww",
+    sku: "EF-GS938CWEGWW",
+    brand: "Samsung",
+    model: "Galaxy S25 Ultra Standing Grip Case (White)",
+    summary: "قاب رسمی Samsung برای Galaxy S25 Ultra با گریپ تاشو و پایه نگه‌دارنده؛ SKU سفید EF-GS938CWEGWW.",
+    sourceLabel: "Samsung official product page",
+    sourceUrl: "https://www.samsung.com/levant/mobile-accessories/galaxy-s25-ultra-standing-grip-case-white-ef-gs938cwegww/",
+    specifications: [
+      { label: "SKU", value: "EF-GS938CWEGWW" },
+      { label: "دستگاه سازگار", value: "Samsung Galaxy S25 Ultra" },
+      { label: "رنگ", value: "White" },
+      { label: "قابلیت", value: "Standing grip / kickstand" },
+    ],
+    ...officialMedia("Samsung", "Galaxy S25 Ultra Standing Grip Case (White)", "Samsung official product page", "https://www.samsung.com/levant/mobile-accessories/galaxy-s25-ultra-standing-grip-case-white-ef-gs938cwegww/", [
+      "https://images.samsung.com/is/image/samsung/p6pim/levant/2501/gallery/levant-galaxy-s25ultra-gs938-ef-gs938cwegww-544463441?$Q90_2052_1641_JPG$",
+      "https://images.samsung.com/is/image/samsung/p6pim/levant/2501/gallery/levant-galaxy-s25ultra-gs938-ef-gs938cwegww-544463430?$Q90_2052_1641_JPG$",
+      "https://images.samsung.com/is/image/samsung/p6pim/levant/2501/gallery/levant-galaxy-s25ultra-gs938-ef-gs938cwegww-544463431?$Q90_2052_1641_JPG$",
+    ], ["front view", "rear view", "alternate product view"]),
+  }),
+  accessory({
+    id: "samsung-galaxy-s25-ultra-anti-reflecting-film",
+    slug: "samsung-galaxy-s25-ultra-anti-reflecting-film-ef-us938ctegww",
+    sku: "EF-US938CTEGWW",
+    brand: "Samsung",
+    model: "Galaxy S25 Ultra Anti-reflecting Film",
+    summary: "محافظ فیلمی ضدبازتاب رسمی سامسونگ برای Galaxy S25 Ultra با تمرکز بر کاهش بازتاب و حفظ وضوح نمایشگر.",
+    sourceLabel: "Samsung official product page",
+    sourceUrl: "https://www.samsung.com/au/business/mobile-accessories/galaxy-s25-ultra-anti-reflecting-film-transparent-ef-us938ctegww/",
+    specifications: [
+      { label: "SKU", value: "EF-US938CTEGWW" },
+      { label: "دستگاه سازگار", value: "Samsung Galaxy S25 Ultra" },
+      { label: "رنگ", value: "Transparent" },
+      { label: "ابعاد", value: "74.0 × 183.2 × 0.23 mm" },
+      { label: "وزن", value: "3.7 g" },
+    ],
+    ...officialMedia("Samsung", "Galaxy S25 Ultra Anti-reflecting Film", "Samsung official product page", "https://www.samsung.com/au/business/mobile-accessories/galaxy-s25-ultra-anti-reflecting-film-transparent-ef-us938ctegww/", [
+      "https://images.samsung.com/is/image/samsung/p6pim/au/2501/gallery/au-galaxy-s25ultra-us938-ef-us938ctegww-544427998?$Q90_1368_1094_F_JPG$",
+      "https://images.samsung.com/is/image/samsung/p6pim/au/2501/gallery/au-galaxy-s25ultra-us938-ef-us938ctegww-544427999?$Q90_1368_1094_F_JPG$",
+      "https://images.samsung.com/is/image/samsung/p6pim/au/2501/gallery/au-galaxy-s25ultra-us938-ef-us938ctegww-544428000?$Q90_1368_1094_F_JPG$",
+    ], ["packaging and film set", "film product detail", "rear view"]),
   }),
 ];
