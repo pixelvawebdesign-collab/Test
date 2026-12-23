@@ -1,10 +1,10 @@
-import type { SVGProps } from "react";
+import type { ReactNode, SVGProps } from "react";
 
 export type StoreIconName =
   | "home" | "grid" | "search" | "heart" | "cart" | "compare"
   | "menu" | "close" | "arrow" | "compass" | "headphones" | "shield" | "spark";
 
-const paths: Record<StoreIconName, React.ReactNode> = {
+const paths: Record<StoreIconName, ReactNode> = {
   home: <><path d="m3 10 9-7 9 7" /><path d="M5 9v11h14V9M9 20v-6h6v6" /></>,
   grid: <><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" /></>,
   search: <><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></>,
