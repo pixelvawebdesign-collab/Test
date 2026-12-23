@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useStore } from "@/components/store/store-provider";
 import styles from "./store-header.module.css";
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const navigation = [
   { href: "/products", label: "فروشگاه" },
   { href: "/finder", label: "یافتن لوازم سازگار" },
@@ -18,7 +20,10 @@ function isCurrentPath(pathname: string, href: string) {
 }
 
 export function StoreHeader() {
-  const pathname = usePathname() ?? "/";
+  const rawPathname = usePathname() ?? "/";
+  const pathname = BASE_PATH && rawPathname.startsWith(BASE_PATH)
+    ? rawPathname.slice(BASE_PATH.length) || "/"
+    : rawPathname;
   const { cart, favoriteIds, compareIds } = useStore();
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
