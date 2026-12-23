@@ -60,30 +60,6 @@ const categories = [
 export default function Home() {
   return (
     <main className={styles.main}>
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/" aria-label="NOVA، صفحه اصلی">
-          <span className={styles.brandMark} aria-hidden="true">N</span>
-          <span className={styles.brandName}>NOVA</span>
-        </Link>
-
-        <nav className={styles.navigation} aria-label="ناوبری اصلی">
-          <Link href="/products">همه محصولات</Link>
-          <Link href="/search">جست‌وجو</Link>
-          <Link href="/finder">راهنمای انتخاب</Link>
-          <Link href="#brands">برندها</Link>
-          <Link href="#categories">دسته‌بندی‌ها</Link>
-          <Link href="#philosophy">رویکرد ما</Link>
-          <Link href="/cart">سبد خرید</Link>
-          <Link href="/compare">مقایسه</Link>
-          <Link href="/favorites">علاقه‌مندی‌ها</Link>
-          <Link href="/account">حساب کاربری</Link>
-        </nav>
-
-        <Link className={styles.headerAction} href="/products">
-          کشف مجموعه <span aria-hidden="true">↗</span>
-        </Link>
-      </header>
-
       <MotionSection className={styles.hero} aria-labelledby="hero-title" reveal={false}>
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>{`CURATED TECHNOLOGY · ${currentYear}`}</p>

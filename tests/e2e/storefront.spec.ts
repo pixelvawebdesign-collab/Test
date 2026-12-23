@@ -10,9 +10,26 @@ test("homepage renders the Persian RTL storefront", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "ناوبری اصلی" })).toBeVisible();
 });
 
+test("the shared storefront shell is available across shopping routes", async ({ page }) => {
+  for (const route of ["./", "./products/", "./cart/", "./compare/", "./favorites/", "./search/", "./finder/"]) {
+    await page.goto(route);
+    await expect(page.getByRole("link", { name: "NOVA، صفحه اصلی" }).first()).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "ناوبری اصلی" })).toBeVisible();
+  }
+});
+
+test("mobile navigation exposes the primary shopping destinations", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+
+  await expect(page.getByRole("navigation", { name: "ناوبری موبایل" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "ناوبری موبایل" }).getByRole("link", { name: "مقایسه" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "ناوبری اصلی" })).toBeHidden();
+});
+
 test("visitors can open the catalog from the homepage", async ({ page }) => {
   await page.goto("./");
-  await page.getByRole("link", { name: "همه محصولات" }).first().click();
+  await page.getByRole("link", { name: "فروشگاه", exact: true }).click();
 
   await expect(page.getByRole("heading", { level: 1 })).toContainText("محصولات");
   await expect(page.getByRole("searchbox", { name: "جست‌وجو" })).toBeVisible();
@@ -146,7 +163,7 @@ test("mobile navigation is available at a narrow viewport", async ({ page }) => 
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("./");
   await expect(page.getByRole("navigation", { name: "ناوبری موبایل" })).toBeVisible();
-  await expect(page.getByRole("link", { name: /سبد خرید/ })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "ناوبری موبایل" }).getByRole("link", { name: "سبد خرید", exact: true })).toBeVisible();
 });
 
 test("product detail image supports an accessible zoom dialog", async ({ page }) => {
@@ -218,7 +235,7 @@ test("address book allows a local default address and persists it", async ({ pag
 
 test("recent search terms persist in this browser and can be cleared", async ({ page }) => {
   await page.goto("./search/");
-  await page.getByLabel("جست‌وجوی محصولات").fill("NOVA_TEST_HISTORY");
+  await page.getByRole("combobox", { name: "جست‌وجوی محصولات" }).fill("NOVA_TEST_HISTORY");
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "NOVA_TEST_HISTORY" })).toBeVisible();
   await page.reload();

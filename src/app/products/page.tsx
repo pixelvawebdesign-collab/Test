@@ -93,21 +93,6 @@ export default function ProductsPage() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/" aria-label="NOVA، صفحه اصلی">
-          <span>N</span> NOVA
-        </Link>
-        <nav className={styles.nav} aria-label="ناوبری اصلی">
-          <Link href="/">خانه</Link>
-          <Link href="/products" aria-current="page">همه محصولات</Link>
-          <Link href="/search">جست‌وجو</Link>
-          <Link href="/cart">سبد خرید</Link>
-          <Link href="/compare">مقایسه</Link>
-          <Link href="/account">حساب کاربری</Link>
-        </nav>
-        <span className={styles.headerNote}>PRODUCT INDEX / 2026</span>
-      </header>
-
       <section className={styles.intro}>
         <p className={styles.kicker}>01 / PRODUCT INDEX</p>
         <div className={styles.headingRow}>

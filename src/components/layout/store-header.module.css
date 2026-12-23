@@ -1,0 +1,254 @@
+.header {
+  position: sticky;
+  z-index: var(--z-index-header);
+  top: 0;
+  color: var(--color-dark-text-primary);
+  background: rgb(17 25 35 / 96%);
+  border-bottom: 1px solid rgb(233 238 242 / 10%);
+  backdrop-filter: blur(18px);
+}
+
+.utilityBar {
+  min-height: 30px;
+  border-bottom: 1px solid rgb(233 238 242 / 8%);
+  color: var(--color-dark-text-muted);
+  font-size: 10px;
+}
+
+.inner {
+  display: flex;
+  width: min(var(--layout-width), calc(100% - var(--layout-gutter) * 2));
+  min-height: inherit;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-inline: auto;
+}
+
+.utilityNote {
+  direction: ltr;
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.mainRow {
+  min-height: 76px;
+}
+
+.brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 11px;
+  direction: ltr;
+}
+
+.brandMark {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  place-items: center;
+  border: 1px solid rgb(67 217 232 / 48%);
+  border-radius: 13px;
+  color: var(--color-brand-electric);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  box-shadow: inset 0 0 18px rgb(67 217 232 / 7%);
+}
+
+.brandText {
+  display: grid;
+  gap: 2px;
+}
+
+.brandText strong {
+  color: #f7f9fa;
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.22em;
+  line-height: 1.2;
+}
+
+.brandText small {
+  color: var(--color-dark-text-muted);
+  font-family: var(--font-display);
+  font-size: 7px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.navigation {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 32px);
+  color: #c3cdd6;
+  font-size: 12px;
+}
+
+.navigation a {
+  position: relative;
+  padding-block: 10px;
+  transition: color var(--motion-duration-fast) var(--motion-easing-standard);
+  white-space: nowrap;
+}
+
+.navigation a::after {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  height: 1px;
+  background: var(--color-brand-electric);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--motion-duration-normal) var(--motion-easing-standard);
+}
+
+.navigation a:hover,
+.navigation a[aria-current="page"] {
+  color: #ffffff;
+}
+
+.navigation a:hover::after,
+.navigation a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+}
+
+.action {
+  position: relative;
+  display: inline-flex;
+  min-width: 40px;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding-inline: 9px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  color: #d7e0e7;
+  font-size: 11px;
+  transition:
+    color var(--motion-duration-fast) var(--motion-easing-standard),
+    background var(--motion-duration-fast) var(--motion-easing-standard),
+    border-color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+
+.action > span:first-child {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.action:hover {
+  border-color: rgb(67 217 232 / 24%);
+  background: rgb(67 217 232 / 8%);
+  color: #ffffff;
+}
+
+.cartAction {
+  padding-inline: 13px;
+  border-color: rgb(233 238 242 / 17%);
+}
+
+.count {
+  display: inline-grid;
+  min-width: 17px;
+  height: 17px;
+  place-items: center;
+  padding-inline: 4px;
+  border-radius: 999px;
+  background: var(--color-brand-electric);
+  color: #071116;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+@media (max-width: 1120px) {
+  .inner {
+    gap: 14px;
+  }
+
+  .navigation {
+    gap: 14px;
+    font-size: 11px;
+  }
+
+  .action {
+    min-width: 36px;
+    padding-inline: 7px;
+  }
+}
+
+@media (max-width: 900px) {
+  .navigation {
+    display: none;
+  }
+
+  .mainRow {
+    min-height: 68px;
+  }
+
+  .actions {
+    margin-inline-start: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .utilityBar {
+    display: none;
+  }
+
+  .mainRow {
+    min-height: 64px;
+  }
+
+  .inner {
+    width: calc(100% - 28px);
+  }
+
+  .brandMark {
+    width: 35px;
+    height: 35px;
+  }
+
+  .brandText small {
+    font-size: 6px;
+  }
+
+  .actions {
+    gap: 2px;
+  }
+
+  .action {
+    min-width: 34px;
+    min-height: 36px;
+    padding-inline: 5px;
+  }
+
+  .actionLabel {
+    display: none;
+  }
+
+  .cartAction {
+    border-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navigation a,
+  .navigation a::after,
+  .action {
+    transition: none;
+  }
+}
