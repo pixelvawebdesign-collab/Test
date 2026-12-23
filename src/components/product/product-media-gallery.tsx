@@ -22,16 +22,20 @@ export function ProductMediaGallery({ product }: { product: Product }) {
   const [imageError, setImageError] = useState(false);
   const lastFocusedElement = useRef<HTMLElement | null>(null);
 
-  const verifiedImages = useMemo(
-    () => (product.imageMetadata ?? []).filter((image) => image.verified),
-    [product.imageMetadata],
-  );
+  const displayableImages = useMemo(() => {
+    const manufacturerUrl = product.research?.manufacturerUrl;
+    return (product.imageMetadata ?? []).filter(
+      (image) =>
+        image.verified ||
+        Boolean(manufacturerUrl && image.sourceUrl === manufacturerUrl),
+    );
+  }, [product.imageMetadata, product.research?.manufacturerUrl]);
   const images = useMemo(
-    () => [...new Set(verifiedImages.map((image) => image.url))],
-    [verifiedImages],
+    () => [...new Set(displayableImages.map((image) => image.url))],
+    [displayableImages],
   );
   const activeImage = images[activeIndex];
-  const activeImageMetadata = verifiedImages.find((image) => image.url === activeImage);
+  const activeImageMetadata = displayableImages.find((image) => image.url === activeImage);
   const resolvedImage = activeImage ? resolveImageUrl(activeImage) : null;
 
   // Navigation helpers — single source of truth for activeIndex.
@@ -249,6 +253,14 @@ export function ProductMediaGallery({ product }: { product: Product }) {
           </>
         ) : null}
       </div>
+
+      {activeImageMetadata ? (
+        <p className={styles.mediaNotice} role="status" aria-live="polite">
+          {activeImageMetadata.verified
+            ? "تصویر تأییدشده محصول از منبع ثبت‌شده"
+            : "تصویر منبع سازنده — در انتظار بازبینی نهایی"}
+        </p>
+      ) : null}
 
       {images.length > 1 ? (
         <div
