@@ -76,6 +76,14 @@ function accessory(input: {
     imageKind: input.imageKind,
     imageSource: input.imageSource,
     imageMetadata: input.imageMetadata,
+    research: {
+      manufacturerUrl: input.sourceUrl,
+      specificationSources: input.specificationSources ?? [input.sourceUrl],
+      imageSources: [input.sourceUrl],
+      pricingSources: [],
+      researchedAt: "2026-12-23",
+      verificationStatus: "partially-verified",
+    },
     model3d: null,
     source: {
       label: input.sourceLabel,
