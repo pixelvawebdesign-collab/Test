@@ -21,9 +21,10 @@ describe("normalizeSearchText", () => {
     expect(normalizeSearchText("USB-C 100W")).toBe("usb-c 100w");
   });
 
-  it("normalizes zero-width joiners and non-joiners as word boundaries", () => {
-    expect(normalizeSearchText("پاور‌بانک")).toBe("پاور بانک");
-    expect(normalizeSearchText("پاور‍بانک")).toBe("پاور بانک");
+  it("treats zero-width joiners and non-joiners as optional inside compound product terms", () => {
+    const canonical = normalizeSearchText("پاوربانک");
+    expect(normalizeSearchText("پاور‌بانک")).toBe(canonical);
+    expect(normalizeSearchText("پاور‍بانک")).toBe(canonical);
   });
 
   it("removes Arabic diacritics and tatweel without changing the word", () => {
