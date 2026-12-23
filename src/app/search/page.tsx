@@ -139,7 +139,7 @@ export default function SearchPage() {
       }));
 
     const categorySuggestions = Object.entries(categoryLabels)
-      .filter(([, label]) => label.toLocaleLowerCase().includes(normalizedQuery))
+      .filter(([, label]) => normalizeSearchText(label).includes(normalizedQuery))
       .map(([value, label]) => ({
         id: `category-${value}`,
         kind: "category" as const,

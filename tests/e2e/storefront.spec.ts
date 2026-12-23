@@ -43,6 +43,10 @@ test("mobile navigation exposes the primary shopping destinations", async ({ pag
 
 test("mobile menu supports keyboard dismissal and closes after route navigation", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
+  // This test covers navigation, not the optional cinematic intro overlay.
+  await page.addInitScript(() => {
+    window.sessionStorage.setItem("nova-cinematic-intro-seen-v1", "1");
+  });
   await page.goto("./");
 
   const trigger = page.getByRole("button", { name: "باز کردن منوی فروشگاه" });
@@ -360,7 +364,11 @@ test("cinematic intro can be skipped without blocking storefront navigation", as
 
   const intro = page.getByRole("region", { name: "معرفی NOVA" });
   await expect(intro).toBeVisible();
-  await intro.getByRole("button", { name: /رد شدن/ }).click();
+  const skipButton = intro.getByRole("button", { name: /رد شدن/ });
+  // Focus first so the intro's own auto-dismiss timer cannot race the click.
+  await skipButton.focus();
+  await expect(skipButton).toBeFocused();
+  await skipButton.click();
   await expect(intro).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
