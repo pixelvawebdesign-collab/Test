@@ -1,0 +1,2 @@
+# Python development tooling for NOVA's image-processing pipeline.
+ruff==0.17.7
