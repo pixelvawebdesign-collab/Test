@@ -141,10 +141,6 @@ export default function ComparePage() {
         </section>
       )}
 
-      <footer className={styles.footer}>
-        <Link href="/">NOVA®</Link>
-        <span>LOCAL PRODUCT COMPARISON</span>
-      </footer>
     </main>
   );
 }
