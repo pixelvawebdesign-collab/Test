@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { StoreProvider } from "@/components/store/store-provider";
 import { StoreMobileNavigation } from "@/components/layout/store-mobile-navigation";
+import { StoreHeader } from "@/components/layout/store-header";
 import { CartDrawer } from "@/components/store/cart-drawer";
 import { CompareTray } from "@/components/store/compare-tray";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
@@ -11,17 +12,17 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://pixelvawebdesign-collab.github.io/Test/"),
   icons: { icon: "icon.svg" },
   title: {
-    default: "NOVA — فروشگاه دیجیتال",
+    default: "NOVA — فروشگاه تخصصی لوازم جانبی موبایل",
     template: "%s | NOVA",
   },
   description:
-    "تجربه‌ای دقیق و مینیمال برای کشف محصولات دیجیتال، دستگاه‌های هوشمند و لوازم جانبی.",
+    "فروشگاه NOVA برای کشف و انتخاب دقیق لوازم جانبی موبایل؛ با اطلاعات روشن، تصاویر قابل ردیابی و تجربه خریدی ساده.",
   openGraph: {
     type: "website",
     siteName: "NOVA",
-    title: "NOVA — Premium Digital Store",
+    title: "NOVA — Mobile Accessories",
     description:
-      "کشف محصولات دیجیتال با تجربه‌ای متمایز، طراحی دقیق و ارائه‌ای شفاف.",
+      "کشف و انتخاب لوازم جانبی موبایل با تجربه‌ای دقیق و شفاف.",
   },
   twitter: {
     card: "summary_large_image",
@@ -42,7 +43,11 @@ export default function RootLayout({
         <CinematicIntro />
         <ScrollProgress />
         <StoreProvider>
-          {children}
+          <a className="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+          <StoreHeader />
+          <div id="main-content" className="main-content" tabIndex={-1}>
+            {children}
+          </div>
           <StoreMobileNavigation />
           <CartDrawer />
           <CompareTray />
