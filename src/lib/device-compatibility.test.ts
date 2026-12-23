@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { compatibilityRecords } from "@/data/device-compatibility";
+import { compatibilityRecords, deviceModels } from "@/data/device-compatibility";
+import { products } from "@/data/products";
 import { getVerifiedCompatibleProductIds } from "@/lib/device-compatibility";
 
 describe("getVerifiedCompatibleProductIds", () => {
@@ -25,5 +26,24 @@ describe("getVerifiedCompatibleProductIds", () => {
     expect(getVerifiedCompatibleProductIds("apple-iphone-16-pro-max", compatibilityRecords).has(
       "spigen-glas-tr-ez-fit-iphone-16-pro",
     )).toBe(false);
+  });
+});
+
+
+describe("compatibility registry integrity", () => {
+  it("references existing exact device and product records", () => {
+    const productIds = new Set(products.map((product) => product.id));
+    const deviceIds = new Set(deviceModels.map((device) => device.id));
+
+    for (const record of compatibilityRecords) {
+      expect(productIds.has(record.productId)).toBe(true);
+      expect(deviceIds.has(record.deviceId)).toBe(true);
+      expect(record.evidence.length).toBeGreaterThanOrEqual(2);
+      expect(record.evidence.every((item) => item.sourceUrl.startsWith("https://"))).toBe(true);
+    }
+  });
+
+  it("keeps device model IDs unique", () => {
+    expect(new Set(deviceModels.map((device) => device.id)).size).toBe(deviceModels.length);
   });
 });
