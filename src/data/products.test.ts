@@ -164,6 +164,7 @@ describe("published NOVA catalog integrity", () => {
       "samsungmobilepress.com",
       "oneplus.com",
       "nothing.tech",
+      "anker.com",
     ];
     for (const product of products) {
       for (const image of product.imageMetadata ?? []) {
