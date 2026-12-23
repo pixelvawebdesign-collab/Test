@@ -33,3 +33,18 @@ export const ProductWithNoPrice: Story = {
     product: products.find((product) => product.price.amount === null) ?? sampleProduct,
   },
 };
+
+const onePlusPad = products.find((product) => product.id === "oneplus-pad-3") ?? sampleProduct;
+const applePencil = products.find((product) => product.id === "apple-pencil-pro") ?? sampleProduct;
+
+export const DeviceWithVerifiedAccessories: Story = {
+  args: {
+    product: onePlusPad,
+  },
+};
+
+export const AccessoryWithExactDeviceMatches: Story = {
+  args: {
+    product: applePencil,
+  },
+};
