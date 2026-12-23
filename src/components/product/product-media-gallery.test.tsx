@@ -22,6 +22,17 @@ describe("ProductMediaGallery", () => {
     expect(screen.getByText("عکس دقیق این مدل هنوز تأیید نشده است")).toBeInTheDocument();
   });
 
+  it("shows manufacturer-linked unverified photos with an explicit pending-review label", () => {
+    const candidate = products.find((item) => item.id === "ugreen-nexode-65w-3-port-charger");
+    if (!candidate) throw new Error("Missing UGREEN Nexode 65W product fixture.");
+
+    render(<ProductMediaGallery product={candidate} />);
+
+    expect(screen.getAllByRole("button", { name: /نمایش تصویر شماره/ })).toHaveLength(3);
+    expect(screen.getByRole("img", { name: /front product view/ })).toBeInTheDocument();
+    expect(screen.getByText("تصویر منبع سازنده — در انتظار بازبینی نهایی")).toBeInTheDocument();
+  });
+
   it("navigates thumbnails with ArrowRight and ArrowLeft", async () => {
     const user = userEvent.setup();
     render(<ProductMediaGallery product={product} />);
