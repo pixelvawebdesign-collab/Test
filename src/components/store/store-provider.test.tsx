@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, beforeEach } from "vitest";
-import { StoreProvider, useStore } from "./store-provider";
+import { parseCartSnapshot, StoreProvider, useStore } from "./store-provider";
 
 function StoreHarness() {
   const store = useStore();
@@ -73,20 +73,32 @@ describe("StoreProvider local state", () => {
     expect(recent[7]).toBe("recent-2");
     expect(JSON.parse(window.localStorage.getItem("nova-store-recently-viewed-v1") ?? "[]")).toEqual(recent);
 
-    const legacyCart = [
-      { productId: "over-limit", quantity: 100 },
-      { productId: "valid-limit", quantity: 99 },
-      { productId: "zero-quantity", quantity: 0 },
-    ];
-    const legacySnapshot = JSON.stringify(legacyCart);
-    window.localStorage.setItem("nova-store-cart-v1", legacySnapshot);
-    window.dispatchEvent(new StorageEvent("storage", {
-      key: "nova-store-cart-v1",
-      newValue: legacySnapshot,
-    }));
 
-    expect(JSON.parse(screen.getByTestId("cart").textContent ?? "[]")).toEqual([
-      { productId: "valid-limit", quantity: 99 },
+  });
+});
+
+
+describe("parseCartSnapshot persisted-data validation", () => {
+  it("keeps only valid integer quantities from 1 through 99", () => {
+    const snapshot = JSON.stringify([
+      { productId: "zero", quantity: 0 },
+      { productId: "negative", quantity: -1 },
+      { productId: "fractional", quantity: 1.5 },
+      { productId: "over-limit", quantity: 100 },
+      { productId: "", quantity: 2 },
+      { productId: "valid-min", quantity: 1 },
+      { productId: "valid-max", quantity: 99, variantId: "black", color: "black" },
     ]);
+
+    expect(parseCartSnapshot(snapshot)).toEqual([
+      { productId: "valid-min", quantity: 1 },
+      { productId: "valid-max", quantity: 99, variantId: "black", color: "black" },
+    ]);
+  });
+
+  it("recovers safely from malformed, null and non-array snapshots", () => {
+    expect(parseCartSnapshot("{invalid-json")).toEqual([]);
+    expect(parseCartSnapshot("null")).toEqual([]);
+    expect(parseCartSnapshot(JSON.stringify({ productId: "single", quantity: 1 }))).toEqual([]);
   });
 });
