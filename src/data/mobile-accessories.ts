@@ -17,6 +17,11 @@ function accessory(input: {
   sourceUrl: string;
   specifications?: readonly { label: string; value: string }[];
   variants?: readonly { id: string; label: string; value: string }[];
+  image?: string;
+  gallery?: readonly string[];
+  imageSource?: NonNullable<Product["imageSource"]>;
+  imageMetadata?: Product["imageMetadata"];
+  imageKind?: Product["imageKind"];
 }): Product {
   return {
     id: input.id,
@@ -31,18 +36,45 @@ function accessory(input: {
     specifications: input.specifications ?? [],
     price: notPriced,
     availability: "unknown",
-    image: null,
-    gallery: [],
+    image: input.image ?? null,
+    gallery: input.gallery ?? [],
+    imageKind: input.imageKind,
+    imageSource: input.imageSource,
+    imageMetadata: input.imageMetadata,
     model3d: null,
     source: {
       label: input.sourceLabel,
       url: input.sourceUrl,
-      checkedAt: "2026-12-19",
+      checkedAt: "2026-12-23",
     },
     seo: {
       title: input.brand === "Generic" ? input.model : `${input.brand} ${input.model}`,
       description: input.summary,
     },
+  };
+}
+
+const ANKER_MEDIA_LICENSE =
+  "Official Anker product-page media. The project owner confirms NOVA has the required reuse authorization; source-specific conditions still apply. Human file-integrity and rights review remains pending.";
+
+function officialAnkerMedia(model: string, sourceUrl: string, urls: readonly string[]) {
+  return {
+    image: urls[0],
+    gallery: urls,
+    imageKind: "brand-official-product-photo" as const,
+    imageSource: {
+      label: `Anker — ${model} official product gallery`,
+      url: sourceUrl,
+      license: ANKER_MEDIA_LICENSE,
+    },
+    imageMetadata: urls.map((url, index) => ({
+      url,
+      alt: `Anker ${model} — official product image ${index + 1}`,
+      sourceUrl,
+      sourceName: "Anker official product page",
+      license: ANKER_MEDIA_LICENSE,
+      verified: false,
+    })),
   };
 }
 
@@ -61,6 +93,11 @@ export const mobileAccessoryProducts: readonly Product[] = [
     summary: "شارژر دیواری سه‌درگاه با توان کل ۶۷ وات؛ دو درگاه USB-C و یک USB-A.",
     sourceLabel: "Anker official product page",
     sourceUrl: "https://www.anker.com/products/a2669-3-port-wall-charger",
+    ...officialAnkerMedia("Prime 67W GaN Wall Charger (3 Ports)", "https://www.anker.com/products/a2669-3-port-wall-charger", [
+      "https://cdn.shopify.com/s/files/1/1034/7603/5955/files/Rectangle8.png?v=1796799260&width=1600",
+      "https://cdn.shopify.com/s/files/1/1034/7603/5955/files/A2669111_TD02_V1.jpg?v=1796799260&width=1600",
+      "https://cdn.shopify.com/s/files/1/1034/7603/5955/files/A2669111_TD03_V1.jpg?v=1796799260&width=1600",
+    ]),
     specifications: [
       { label: "توان کل", value: "67 W" },
       { label: "درگاه‌ها", value: "2× USB-C، 1× USB-A" },
@@ -75,6 +112,11 @@ export const mobileAccessoryProducts: readonly Product[] = [
     summary: "پاوربانک فشرده با ظرفیت ۹۶۰۰ میلی‌آمپرساعت و شارژ خروجی تا ۶۵ وات.",
     sourceLabel: "Anker official product page",
     sourceUrl: "https://www.anker.com/products/a1339-anker-prime-power-bank-9600mah-65w-fusion",
+    ...officialAnkerMedia("Prime Power Bank (9.6K, 65W, Fusion)", "https://www.anker.com/products/a1339-anker-prime-power-bank-9600mah-65w-fusion", [
+      "https://cdn.shopify.com/s/files/1/1034/7603/5955/files/A1339111_Rich_image_TD01_US_V1_3840x.png?v=1796797771",
+      "https://cdn.shopify.com/s/files/1/1034/7603/5955/files/A1339111_Richimage_TD03_US_V2_3840x.jpg?v=1796797771",
+      "https://cdn.shopify.com/s/files/1/1034/7603/5955/files/A1339111_Richimage_TD04_US_V2_3840x.jpg?v=1796797771",
+    ]),
     specifications: [
       { label: "ظرفیت", value: "9,600 mAh" },
       { label: "توان خروجی", value: "تا 65 W" },
@@ -89,6 +131,11 @@ export const mobileAccessoryProducts: readonly Product[] = [
     summary: "پاوربانک مغناطیسی با شارژ بی‌سیم Qi2، نمایشگر وضعیت و پایه نگه‌دارنده.",
     sourceLabel: "Anker official product page",
     sourceUrl: "https://www.anker.com/products/a1654-maggo-10000mah-qi2-power-bank-magsafe-compatible",
+    ...officialAnkerMedia("MagGo Power Bank (10K)", "https://www.anker.com/products/a1654-maggo-10000mah-qi2-power-bank-magsafe-compatible", [
+      "https://cdn.shopify.com/s/files/1/1034/7603/5955/files/A1654011_TD01_V1-removebg-preview_3840x.png?v=1796799212",
+      "https://cdn.shopify.com/s/files/1/1034/7603/5955/files/A1654011_TD02_V1_3840x.jpg?v=1796797790",
+      "https://cdn.shopify.com/s/files/1/1034/7603/5955/files/A1654011_TD03_V1_3840x.jpg?v=1796799212",
+    ]),
     specifications: [
       { label: "ظرفیت", value: "10,000 mAh" },
       { label: "استاندارد شارژ بی‌سیم", value: "Qi2" },
