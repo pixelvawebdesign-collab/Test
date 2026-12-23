@@ -307,3 +307,87 @@
     padding: 22px 0;
   }
 }
+
+
+/* Stage 5 — product data confidence and provenance summary. */
+.integrityPanel {
+  margin: 22px 0 24px;
+  padding: 17px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(145deg, rgb(37 99 235 / 5%), transparent 58%),
+    var(--color-background-raised);
+}
+
+.integrityHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 14px;
+}
+
+.integrityHeading h2 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.integrityHeading > span {
+  color: var(--color-text-muted);
+  font-size: 9px;
+}
+
+.integrityGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.integrityItem {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  padding: 11px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 2%);
+}
+
+.integrityItem > span {
+  color: var(--color-text-muted);
+  font-size: 9px;
+}
+
+.integrityItem strong {
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.integrityItem small {
+  color: var(--color-text-muted);
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+.integrityFootnote {
+  margin: 12px 0 0;
+  color: var(--color-text-muted);
+  font-size: 9px;
+  line-height: 1.85;
+}
+
+@media (max-width: 460px) {
+  .integrityPanel {
+    padding: 13px;
+  }
+
+  .integrityGrid {
+    grid-template-columns: 1fr;
+  }
+}
