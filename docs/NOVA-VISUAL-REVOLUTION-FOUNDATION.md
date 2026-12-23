@@ -380,7 +380,7 @@ Never weaken CI gates to make a PR green. Never merge autonomously; leave the PR
 - Record approved design direction and token mapping.
 - Define page inventory, component inventory, interaction contracts, data boundaries, and quality gates.
 - Prepare the implementation sequence and agent responsibilities.
-- No public UI redesign or backend integration in this foundation-only workstream.
+- Foundation planning is documented; the shared design tokens and global storefront shell are now being implemented in Workstream 1.
 
 ### Workstream 1 — Design tokens and shared shell
 - Semantic hybrid tokens and contrast review.
@@ -473,3 +473,21 @@ After this foundation is reviewed, begin Workstream 1 on a dedicated implementat
 - A list of any unresolved asset/licensing questions.
 
 **Final instruction:** Build NOVA as a fast, credible, premium Iranian mobile-accessories shopping experience. Commerce clarity, authentic product data, Persian RTL, accessibility, and performance outrank visual spectacle. The backend is a later, separately designed phase.
+
+
+## 15. Workstream 1 — implementation record
+
+The first implementation slice establishes the shared design foundation and global shell:
+
+- Replaced the previous blue-first token values with the approved Obsidian / Graphite / Steel and Mist / Snow / Electric palette.
+- Added brand, dark-surface, action, and cinematic motion semantic tokens to the Style Dictionary source.
+- Refreshed the generated CSS token file and retained the existing Style Dictionary build pipeline.
+- Added a reusable responsive StoreHeader with active-route state, search/favorites/compare/cart entry points, and browser-local cart/favorite/compare counts.
+- Installed the shared header in the root layout and removed duplicate page-level headers from home, catalog, product detail, cart, compare, favorites, search, and information routes.
+- Updated mobile bottom navigation to include comparison as a primary shopping destination and applied the dark shell palette.
+- Added a keyboard skip link and a focusable main-content target.
+- Updated social metadata to describe NOVA as a mobile-accessories storefront.
+- Added Storybook coverage for the shared header and unit/E2E coverage for shared navigation and mobile comparison access.
+- Kept the existing local-only store, static export, product records, provenance, and GitHub Pages base path intact.
+
+This record describes code committed to the working branch; it is not a claim that CI or production deployment has passed. Final validation is determined by the workflow run attached to the implementation PR.
