@@ -1,43 +1,22 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { brandLabels, products } from "@/data/products";
-import type { ProductBrand } from "@/types/product";
+import { getBrandForSlug, getPublishedBrandSlugs } from "@/lib/brand-routing";
 import { ProductArchive } from "@/components/product/product-archive";
 
 export const dynamicParams = false;
-
-const brandSlugs: Record<string, ProductBrand> = {
-  apple: "Apple",
-  samsung: "Samsung",
-  xiaomi: "Xiaomi",
-  google: "Google",
-  oneplus: "OnePlus",
-  nothing: "Nothing",
-  cmf: "CMF",
-  anker: "Anker",
-  canon: "Canon",
-  gopro: "GoPro",
-  dji: "DJI",
-  sony: "Sony",
-  jbl: "JBL",
-  asus: "ASUS",
-  playstation: "PlayStation",
-  "tp-link": "TP-Link",
-};
 
 type Props = {
   params: Promise<{ brand: string }>;
 };
 
 export function generateStaticParams() {
-  return Object.entries(brandSlugs)
-    .filter(([, key]) => products.some((product) => product.brand === key))
-    .map(([brand]) => ({ brand }));
+  return getPublishedBrandSlugs(products).map((brand) => ({ brand }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { brand } = await params;
-  const brandName = brandSlugs[brand];
+  const brandName = getBrandForSlug(brand);
 
   return brandName
     ? {
@@ -49,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BrandPage({ params }: Props) {
   const { brand } = await params;
-  const brandName = brandSlugs[brand];
+  const brandName = getBrandForSlug(brand);
 
   if (!brandName) notFound();
 
