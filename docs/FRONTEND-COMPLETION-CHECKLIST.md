@@ -58,7 +58,7 @@ This checklist tracks the existing implementation against the approved Persian R
 - [x] Show active filter/sort chips and allow each active control to be cleared independently.
 - [ ] Review sort modes and ensure labels accurately describe the actual ordering.
 - [ ] Review pagination/progressive listing behavior and reset behavior after filter changes.
-- [ ] Consolidate repeated page headers/footers into shared layout components where this can be done without regressions.
+- [x] Remove duplicate page-level headers/footers and use the single shared storefront shell.
 - [ ] Verify all button/link targets and remove any dead controls.
 - [ ] Verify cart and comparison behavior at the three-product limit and across browser reloads/tabs.
 - [ ] Add clear loading, empty, validation, and error states where appropriate.
