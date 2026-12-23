@@ -5,7 +5,7 @@ import Link from "next/link";
 import { brandLabels, categoryLabels, products } from "@/data/products";
 import type { ProductBrand, ProductCategory } from "@/types/product";
 import { deviceModels, compatibilityRecords } from "@/data/device-compatibility";
-import { getVerifiedCompatibleProductIds } from "@/lib/device-compatibility";
+import { compatibilityRelationLabels, getVerifiedCompatibilityRecords } from "@/lib/device-compatibility";
 import { ProductCard } from "@/components/product/product-card";
 import styles from "./product-finder.module.css";
 
@@ -18,10 +18,10 @@ export function ProductFinder() {
   const [color, setColor] = useState("all");
   const [sort, setSort] = useState<SortMode>("catalog");
   const [deviceId, setDeviceId] = useState("all");
-  const compatibleProductIds = useMemo(
-    () => deviceId === "all" ? null : getVerifiedCompatibleProductIds(deviceId, compatibilityRecords),
-    [deviceId],
-  );
+  const compatibilityByProductId = useMemo(() => {
+    if (deviceId === "all") return null;
+    return new Map(getVerifiedCompatibilityRecords(deviceId, compatibilityRecords).map((record) => [record.productId, record]));
+  }, [deviceId]);
 
   const colors = useMemo(
     () => [...new Set(products.flatMap((product) => product.colors))].sort((a, b) => a.localeCompare(b, "fa")),
@@ -44,7 +44,7 @@ export function ProductFinder() {
         (brand === "all" || product.brand === brand) &&
         (category === "all" || product.category === category) &&
         (color === "all" || product.colors.includes(color)) &&
-        (compatibleProductIds === null || compatibleProductIds.has(product.id))
+        (compatibilityByProductId === null || compatibilityByProductId.has(product.id))
       );
     });
 
@@ -55,7 +55,7 @@ export function ProductFinder() {
     }
 
     return matching;
-  }, [brand, category, color, compatibleProductIds, query, sort]);
+  }, [brand, category, color, compatibilityByProductId, query, sort]);
 
   function reset() {
     setQuery("");
@@ -169,7 +169,22 @@ export function ProductFinder() {
 
         {results.length > 0 ? (
           <div className={styles.grid}>
-            {results.map((product) => <ProductCard key={product.id} product={product} />)}
+            {results.map((product) => {
+              const compatibility = compatibilityByProductId?.get(product.id);
+              return (
+                <div className={styles.productResult} key={product.id}>
+                  {compatibility ? (
+                    <div className={styles.compatibilityMeta}>
+                      <span>{compatibilityRelationLabels[compatibility.relationType]}</span>
+                      <a href={compatibility.evidence[0].sourceUrl} target="_blank" rel="noreferrer">
+                        مشاهده منبع سازنده
+                      </a>
+                    </div>
+                  ) : null}
+                  <ProductCard product={product} />
+                </div>
+              );
+            })}
           </div>
         ) : (
           <div className={styles.empty}>
