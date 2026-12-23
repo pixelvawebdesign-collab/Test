@@ -471,3 +471,43 @@ test("accessory product detail lists exact compatible device models with manufac
     "https://support.apple.com/en-us/108937",
   );
 });
+
+
+test("Persian and Arabic-script digits are normalized in the exact product finder", async ({ page }) => {
+  await page.goto("./finder/");
+
+  await page.getByLabel("جست‌وجوی دقیق‌تر").fill("٦٥ وات");
+  await expect(page.getByRole("heading", {
+    name: "UGREEN Nexode 65W 3-Port GaN Charger",
+  })).toBeVisible();
+});
+
+test("search suggestions do not preselect or skip the first result", async ({ page }) => {
+  await page.goto("./search/");
+
+  const input = page.getByRole("combobox", { name: "جست‌وجوی محصولات" });
+  await input.fill("iPhone 18 Pro");
+
+  const firstOption = page.getByRole("option").first();
+  await expect(firstOption).toBeVisible();
+  await expect(firstOption).toHaveAttribute("aria-selected", "false");
+
+  await input.press("ArrowDown");
+  await expect(firstOption).toHaveAttribute("aria-selected", "true");
+  await expect(input).toHaveAttribute("aria-activedescendant", await firstOption.getAttribute("id") ?? "");
+});
+
+test("every published accessory brand has a static brand archive", async ({ page }) => {
+  const brands = [
+    { slug: "anker", name: "Anker", product: "Anker Prime" },
+    { slug: "ugreen", name: "UGREEN", product: "UGREEN Nexode" },
+    { slug: "spigen", name: "Spigen", product: "Spigen" },
+    { slug: "belkin", name: "Belkin", product: "Belkin" },
+  ];
+
+  for (const brand of brands) {
+    await page.goto(`./brands/${brand.slug}/`);
+    await expect(page.getByRole("heading", { level: 1, name: brand.name })).toBeVisible();
+    await expect(page.locator("main")).toContainText(brand.product);
+  }
+});
