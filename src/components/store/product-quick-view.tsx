@@ -116,7 +116,7 @@ export function ProductQuickView({ product }: { product: Product }) {
 
           <div className={styles.layout}>
             <div className={styles.media}>
-              <ProductMediaGallery product={product} />
+              <ProductMediaGallery key={product.id} product={product} />
             </div>
 
             <div className={styles.details}>
