@@ -38,10 +38,8 @@ describe("ProductQuickView evidence-backed compatibility", () => {
       "href",
       `/products/${accessory.slug}`,
     );
-    expect(within(compatibility).getByRole("link", { name: "مشاهده مدرک سازگاری ↗" })).toHaveAttribute(
-      "href",
-      expect.stringMatching(/^https:\/\//),
-    );
+    expect(within(compatibility).getByRole("link", { name: "مشاهده مدرک سازگاری ↗" }).getAttribute("href"))
+      .toMatch(/^https:\/\//);
     expect(compatibility).toContainElement(
       within(compatibility).getByText("لوازم ورودی اختصاصی"),
     );
