@@ -12,7 +12,7 @@ export function StoreMobileNavigation() {
   const currentPath = BASE_PATH && pathname.startsWith(BASE_PATH)
     ? pathname.slice(BASE_PATH.length) || "/"
     : pathname;
-  const { cart, favoriteIds } = useStore();
+  const { cart, favoriteIds, compareIds } = useStore();
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
   const items = [
@@ -21,7 +21,7 @@ export function StoreMobileNavigation() {
     { href: "/search", label: "جست‌وجو", icon: "⌕" },
     { href: "/favorites", label: "علاقه‌مندی", icon: "♡", count: favoriteIds.length },
     { href: "/cart", label: "سبد خرید", icon: "▱", count: cartCount },
-    { href: "/account", label: "حساب", icon: "◯" },
+    { href: "/compare", label: "مقایسه", icon: "⇄", count: compareIds.length },
   ];
 
   return (
