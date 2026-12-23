@@ -306,10 +306,6 @@ export default function SearchPage() {
         )}
       </section>
 
-      <footer className={styles.footer}>
-        <Link href="/">NOVA®</Link>
-        <span>LOCAL SEARCH / NO THIRD-PARTY SERVICE</span>
-      </footer>
     </main>
   );
 }
