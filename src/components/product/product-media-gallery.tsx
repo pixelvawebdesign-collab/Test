@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import type { Product } from "@/types/product";
+import { getDisplayableProductImages } from "@/lib/product-media";
 import { ProductVisual } from "./product-visual";
 import styles from "./product-media-gallery.module.css";
 
@@ -16,24 +17,23 @@ export function ProductMediaGallery({ product }: { product: Product }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const thumbnailsContainerRef = useRef<HTMLDivElement>(null);
   const zoomTriggerRef = useRef<HTMLButtonElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [selection, setSelection] = useState({ productId: product.id, index: 0 });
   const [zoomOpen, setZoomOpen] = useState(false);
   const [imageLoading, setImageLoading] = useState(false);
   const [imageError, setImageError] = useState(false);
   const lastFocusedElement = useRef<HTMLElement | null>(null);
 
-  const displayableImages = useMemo(() => {
-    const manufacturerUrl = product.research?.manufacturerUrl;
-    return (product.imageMetadata ?? []).filter(
-      (image) =>
-        image.verified ||
-        Boolean(manufacturerUrl && image.sourceUrl === manufacturerUrl),
-    );
-  }, [product.imageMetadata, product.research?.manufacturerUrl]);
+  const displayableImages = useMemo(
+    () => getDisplayableProductImages(product),
+    [product.imageMetadata, product.research?.manufacturerUrl],
+  );
   const images = useMemo(
-    () => [...new Set(displayableImages.map((image) => image.url))],
+    () => displayableImages.map((image) => image.url),
     [displayableImages],
   );
+  const activeIndex = selection.productId === product.id
+    ? Math.min(selection.index, Math.max(images.length - 1, 0))
+    : 0;
   const activeImage = images[activeIndex];
   const activeImageMetadata = displayableImages.find((image) => image.url === activeImage);
   const resolvedImage = activeImage ? resolveImageUrl(activeImage) : null;
@@ -43,15 +43,22 @@ export function ProductMediaGallery({ product }: { product: Product }) {
     (index: number) => {
       if (images.length === 0) return;
       const nextIndex = ((index % images.length) + images.length) % images.length;
-      setActiveIndex(nextIndex);
+      setSelection({ productId: product.id, index: nextIndex });
       setImageLoading(true);
       setImageError(false);
     },
-    [images.length],
+    [images.length, product.id],
   );
 
   const goNext = useCallback(() => goToImage(activeIndex + 1), [activeIndex, goToImage]);
   const goPrev = useCallback(() => goToImage(activeIndex - 1), [activeIndex, goToImage]);
+
+  // A reused gallery must not carry image, loading or zoom state into another product.
+  useEffect(() => {
+    setZoomOpen(false);
+    setImageLoading(false);
+    setImageError(false);
+  }, [product.id]);
 
   // Prevent background scrolling while the zoom dialog is open.
   useEffect(() => {
@@ -96,7 +103,7 @@ export function ProductMediaGallery({ product }: { product: Product }) {
       closeButton.focus({ preventScroll: true });
     }
     return () => {
-      if (lastFocusedElement.current) {
+      if (lastFocusedElement.current?.isConnected) {
         lastFocusedElement.current.focus({ preventScroll: true });
       }
     };
@@ -123,8 +130,11 @@ export function ProductMediaGallery({ product }: { product: Product }) {
   useEffect(() => {
     if (images.length <= 1) return;
     function handleDocumentKeyDown(event: KeyboardEvent) {
-      const target = event.target as HTMLElement | null;
-      if (target?.tagName === "BUTTON") return;
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      if (
+        zoomOpen ||
+        target?.closest("button, a, input, textarea, select, [contenteditable='true'], [role='textbox']")
+      ) return;
       if (event.key === "ArrowRight") {
         event.preventDefault();
         goToImage(activeIndex + 1);
@@ -143,25 +153,34 @@ export function ProductMediaGallery({ product }: { product: Product }) {
     return () => {
       document.removeEventListener("keydown", handleDocumentKeyDown);
     };
-  }, [activeIndex, images.length, goToImage]);
+  }, [activeIndex, images.length, goToImage, zoomOpen]);
 
   // Thumbnail keyboard navigation (roving tabindex via individual buttons).
+  function focusThumbnail(index: number) {
+    if (images.length === 0) return;
+    const nextIndex = ((index % images.length) + images.length) % images.length;
+    goToImage(nextIndex);
+    thumbnailsContainerRef.current
+      ?.querySelectorAll<HTMLButtonElement>("button")[nextIndex]
+      ?.focus();
+  }
+
   function handleThumbnailKeyDown(
     event: React.KeyboardEvent<HTMLButtonElement>,
     index: number,
   ) {
     if (event.key === "ArrowRight") {
       event.preventDefault();
-      goToImage(index + 1);
+      focusThumbnail(index + 1);
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
-      goToImage(index - 1);
+      focusThumbnail(index - 1);
     } else if (event.key === "Home") {
       event.preventDefault();
-      goToImage(0);
+      focusThumbnail(0);
     } else if (event.key === "End") {
       event.preventDefault();
-      goToImage(images.length - 1);
+      focusThumbnail(images.length - 1);
     }
   }
 
@@ -276,11 +295,8 @@ export function ProductMediaGallery({ product }: { product: Product }) {
               className={activeIndex === index ? styles.thumbnailActive : styles.thumbnail}
               aria-pressed={activeIndex === index}
               aria-label={`نمایش تصویر شماره ${index + 1}`}
-              onClick={() => {
-                setActiveIndex(index);
-                setImageLoading(true);
-                setImageError(false);
-              }}
+              tabIndex={activeIndex === index ? 0 : -1}
+              onClick={() => goToImage(index)}
               onKeyDown={(event) => handleThumbnailKeyDown(event, index)}
             >
               <Image src={resolveImageUrl(image)} alt="" width={150} height={150} sizes="68px" unoptimized loading="lazy" decoding="async" />
