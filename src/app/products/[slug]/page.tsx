@@ -49,7 +49,27 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
     notFound();
   }
 
-  const hasVerifiedPhotos = (product.imageMetadata ?? []).some((image) => image.verified);
+  const imageRecords = product.imageMetadata ?? [];
+  const manufacturerUrl = product.research?.manufacturerUrl;
+  const galleryImageRecords = imageRecords.filter(
+    (image) => image.verified || Boolean(manufacturerUrl && image.sourceUrl === manufacturerUrl),
+  );
+  const verifiedPhotoCount = galleryImageRecords.filter((image) => image.verified).length;
+  const pendingPhotoCount = galleryImageRecords.length - verifiedPhotoCount;
+  const specificationSourceCount = (
+    product.research?.specificationSources ??
+    product.specificationSources ??
+    [product.source.url]
+  ).length;
+  const pricingSourceCount = product.pricing?.sourceUrls.length ?? 0;
+  const hasVerifiedPhotos = verifiedPhotoCount > 0;
+  const researchDate = product.research?.researchedAt ?? product.source.checkedAt;
+  const priceConfidenceLabel = {
+    high: "اطمینان بالا",
+    medium: "اطمینان متوسط",
+    low: "اطمینان پایین",
+    unverified: "تأییدنشده",
+  }[product.pricing?.confidence ?? "unverified"];
 
   return (
     <main className={styles.page}>
@@ -82,6 +102,46 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
           <p className={styles.kicker}>{product.brand.toUpperCase()} / {categoryLabels[product.category]}</p>
           <h1 id="product-title">{product.name}</h1>
           <p className={styles.summary}>{product.summary}</p>
+
+          <section className={styles.integrityPanel} aria-labelledby="product-integrity-title">
+            <div className={styles.integrityHeading}>
+              <h2 id="product-integrity-title">شفافیت اطلاعات محصول</h2>
+              <span>وضعیت داده‌های کاتالوگ</span>
+            </div>
+            <div className={styles.integrityGrid}>
+              <div className={styles.integrityItem}>
+                <span>عکس تأییدشده</span>
+                <strong>{verifiedPhotoCount.toLocaleString("fa-IR")} تصویر</strong>
+                <small>
+                  {pendingPhotoCount > 0
+                    ? `${pendingPhotoCount.toLocaleString("fa-IR")} تصویر دیگر در انتظار بازبینی`
+                    : "تصویر نامزدِ در انتظار بازبینی ندارد"}
+                </small>
+              </div>
+              <div className={styles.integrityItem}>
+                <span>منابع مشخصات</span>
+                <strong>{specificationSourceCount.toLocaleString("fa-IR")} منبع</strong>
+                <small>پیوند منابع در پایین مشخصات قرار دارد</small>
+              </div>
+              <div className={styles.integrityItem}>
+                <span>وضعیت قیمت</span>
+                <strong>{getProductPriceAmount(product) === null ? "قیمت ثبت نشده" : priceConfidenceLabel}</strong>
+                <small>
+                  {pricingSourceCount > 0
+                    ? `${pricingSourceCount.toLocaleString("fa-IR")} منبع قیمت؛ نیازمند توجه به تاریخ بررسی`
+                    : "منبع قیمت قابل استناد ثبت نشده"}
+                </small>
+              </div>
+              <div className={styles.integrityItem}>
+                <span>آخرین بررسی داده</span>
+                <strong>{researchDate}</strong>
+                <small>تاریخ ثبت‌شده در کاتالوگ</small>
+              </div>
+            </div>
+            <p className={styles.integrityFootnote}>
+              موجودی کالا هنوز تأیید نشده است. وضعیت‌های بالا فقط کیفیت و منشأ داده‌های ثبت‌شده را نشان می‌دهند و تضمین فروش یا موجودی نیستند.
+            </p>
+          </section>
 
           <div className={styles.notice}>
             <span>قیمت</span>
