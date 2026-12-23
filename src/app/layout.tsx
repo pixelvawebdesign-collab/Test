@@ -26,9 +26,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "NOVA — Premium Digital Store",
+    title: "NOVA — Mobile Accessories",
     description:
-      "کشف محصولات دیجیتال با تجربه‌ای متمایز، طراحی دقیق و ارائه‌ای شفاف.",
+      "کشف و انتخاب لوازم جانبی موبایل با تجربه‌ای دقیق و شفاف.",
   },
 };
 
