@@ -531,9 +531,9 @@ test("the shared layout renders one global header and footer on every sampled ro
 
   for (const route of routes) {
     await page.goto(route);
-    await expect(page.locator("header")).toHaveCount(1);
-    await expect(page.locator("footer")).toHaveCount(1);
-    await expect(page.locator("main header")).toHaveCount(0);
+    await expect(page.getByRole("banner")).toHaveCount(1);
+    await expect(page.getByRole("contentinfo")).toHaveCount(1);
+    await expect(page.locator("main header, main footer")).toHaveCount(0);
   }
 });
 
