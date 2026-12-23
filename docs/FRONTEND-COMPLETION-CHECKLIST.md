@@ -25,7 +25,7 @@ This checklist tracks the existing implementation against the approved Persian R
 - [x] Search suggestions, keyboard navigation, recent-session searches, and empty results.
 - [x] Product detail routes, variants, colors, technical specs, source links, related products, and explicit media fallbacks.
 - [x] Browser-local cart with variant/color identity, quantity controls, remove/clear actions, and localStorage persistence.
-- [x] Product comparison with a three-item limit and aligned specifications.
+- [x] Product comparison with a four-item limit and aligned specifications.
 - [x] Product quick actions for cart, comparison, and favorites.
 - [x] Brand and category archive routes.
 - [x] Editorial routes for about, contact, FAQ, privacy, terms, new arrivals, best-sellers notice, and accessories.
