@@ -30,6 +30,9 @@ const brands = [
   { name: "ASUS", slug: "asus" },
   { name: "PlayStation", slug: "playstation" },
   { name: "TP-Link", slug: "tp-link" },
+  { name: "UGREEN", slug: "ugreen" },
+  { name: "Spigen", slug: "spigen" },
+  { name: "Belkin", slug: "belkin" },
 ];
 
 const featuredProducts = [
