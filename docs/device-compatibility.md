@@ -23,10 +23,13 @@ This registry connects an exact accessory product/SKU to an exact device model u
 | Apple Pencil Pro | iPad Pro 11-inch (M5) | [Apple Pencil compatibility](https://support.apple.com/en-us/108937) and [iPad Pro 11-inch (M5) specs](https://support.apple.com/en-us/125406) |
 | Apple Pencil Pro | iPad Pro 13-inch (M5) | [Apple Pencil compatibility](https://support.apple.com/en-us/108937) and [iPad Pro 13-inch (M5) specs](https://support.apple.com/en-us/125407) |
 | OnePlus Pad 3 Smart Keyboard | OnePlus Pad 3 | [OnePlus Pad 3 Smart Keyboard product page](https://www.oneplus.com/cy_tr/product/oneplus-pad-3-smart-keyboard) and [OnePlus Pad 3 official product page](https://www.oneplus.com/global/oneplus-pad-3) |
+| Belkin BoostCharge Pro 3-in-1 Qi2 Stand, SKU WIZ023ttWH | Apple Watch Series 9 | [Belkin exact SKU compatibility](https://www.belkin.com/p/3-in-1-magnetic-wireless-charging-stand-with-qi2-15w/WIZ023ttWH.html) and [Apple Series 9 specs](https://support.apple.com/en-us/111833) |
+| Belkin BoostCharge Pro 3-in-1 Qi2 Stand, SKU WIZ023ttWH | Apple Watch Series 10 | [Belkin exact SKU compatibility](https://www.belkin.com/p/3-in-1-magnetic-wireless-charging-stand-with-qi2-15w/WIZ023ttWH.html) and [Apple Series 10 specs](https://support.apple.com/en-us/121202) |
+| Belkin BoostCharge Pro 3-in-1 Qi2 Stand, SKU WIZ023ttWH | Apple Watch Ultra 2 | [Belkin exact SKU compatibility](https://www.belkin.com/p/3-in-1-magnetic-wireless-charging-stand-with-qi2-15w/WIZ023ttWH.html) and [Apple Ultra 2 specs](https://support.apple.com/en-us/111832) |
 
 ## Current limitations
 
-- The registry currently contains seven exact device models (two iPhone models, two AirPods Pro 2 charging-case variants, two iPad Pro M5 sizes and OnePlus Pad 3) and seven verified accessory/model relationships. This is intentionally small; it is not a claim that the wider NOVA accessory catalog is fully compatibility-audited.
+- The registry currently contains ten exact device models (two iPhone models, two AirPods Pro 2 charging-case variants, two iPad Pro M5 sizes, OnePlus Pad 3 and three Apple Watch models) and ten verified accessory/model relationships. This is intentionally small; it is not a claim that the wider NOVA accessory catalog is fully compatibility-audited.
 - USB-C, Qi2, MagSafe, Bluetooth and charging-power support are protocol/capability evidence, not proof that a particular accessory physically fits or fully supports every device. Do not convert protocol support into exact model compatibility without manufacturer evidence.
 - The current finder displays only verified relationships when a device is selected. Unknown and unverified pairs are excluded.
 - Add new phones, tablets and watches only after checking the exact manufacturer model and a matching accessory SKU against primary sources.
