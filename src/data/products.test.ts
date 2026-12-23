@@ -7,7 +7,7 @@ import { getProductPriceAmount } from "@/lib/product-pricing";
 
 describe("published NOVA catalog integrity", () => {
   it("publishes only named products with a product image and source record", () => {
-    expect(products.length).toBe(38);
+    expect(products.length).toBe(41);
     expect(products.every((product) => product.brand !== "Generic")).toBe(true);
     expect(
       products.every(
@@ -120,6 +120,30 @@ describe("published NOVA catalog integrity", () => {
     }
   });
 
+  it("publishes the three exact Anker accessories with official source-linked photo galleries and no mismatched 3D model", () => {
+    const expected = [
+      ["anker-prime-67w-gan", "Anker Prime 67W GaN Wall Charger (3 Ports)"],
+      ["anker-prime-power-bank-96k", "Anker Prime Power Bank (9.6K, 65W, Fusion)"],
+      ["anker-maggo-power-bank-10k", "Anker MagGo Power Bank (10K)"],
+    ] as const;
+
+    for (const [id, name] of expected) {
+      const product = products.find((item) => item.id === id);
+      expect(product?.name).toBe(name);
+      expect(product?.brand).toBe("Anker");
+      expect(product?.image).toMatch(/^https:\/\/cdn\.shopify\.com\//);
+      expect(product?.gallery).toHaveLength(3);
+      expect(product?.imageMetadata).toHaveLength(3);
+      expect(product?.imageMetadata?.every(
+        (image) =>
+          image.sourceName === "Anker official product page" &&
+          image.sourceUrl === product?.source.url &&
+          image.verified === false,
+      )).toBe(true);
+      expect(product?.model3d).toBeNull();
+    }
+  });
+
   it("keeps every image marked verified tied to an official manufacturer's domain", () => {
     const officialHosts = [
       "apple.com",
@@ -140,6 +164,7 @@ describe("published NOVA catalog integrity", () => {
       "samsungmobilepress.com",
       "oneplus.com",
       "nothing.tech",
+      "anker.com",
     ];
     for (const product of products) {
       for (const image of product.imageMetadata ?? []) {

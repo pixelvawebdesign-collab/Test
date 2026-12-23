@@ -384,3 +384,28 @@ Ten formerly generic category examples have now been represented by exact brande
 | Networking — router | TP-Link Archer BE550 Wi-Fi 7 | [TP-Link Archer BE550](https://shop.tp-link.com/collections/router/products/archer-be550) |
 
 The camera products are deliberately distinguished by type: EOS 90D is a DSLR, EOS R50 is mirrorless, HERO13 Black is an action camera, and Mini 4 Pro is a camera drone. Their product records do not reuse the generic 3D category models. Iranian prices and stock remain unknown rather than invented.
+
+## 13. Catalog expansion delta (2026-12-23)
+
+The public catalog now contains **41 named products** (previous snapshot: 38). Three previously withheld Anker accessories were promoted only after their exact product pages and matching manufacturer-hosted image galleries were identified:
+
+| Product | Exact model | Official product page | Media |
+|---|---|---|---|
+| Anker Prime 67W GaN Wall Charger (3 Ports) | A2669 | https://www.anker.com/products/a2669-3-port-wall-charger | Three images from Anker's official Shopify CDN, including the primary product image and two exact-model gallery views |
+| Anker Prime Power Bank (9.6K, 65W, Fusion) | A1339 | https://www.anker.com/products/a1339-anker-prime-power-bank-9600mah-65w-fusion | Three images from Anker's official Shopify CDN |
+| Anker MagGo Power Bank (10K) | A1654 | https://www.anker.com/products/a1654-maggo-10000mah-qi2-power-bank-magsafe-compatible | Three images from Anker's official Shopify CDN, including a transparent-background primary cutout |
+
+The Anker records now include exact product identity, manufacturer source URLs, three-image galleries, per-image source attribution and the project owner's previously recorded media-permission basis. Their image metadata deliberately remains `verified: false` until manual byte/integrity and source-rights checks are completed. They are therefore not counted among the 30 fully verified galleries / 102 verified images.
+
+No numeric price, stock status or exact-product 3D model was added. The three Anker records are explicitly excluded from illustrative generic 3D assignment so that a charger or power bank is not shown with an unrelated keyboard model.
+
+The 16 generic accessory placeholders remain excluded from the public catalog. They must be replaced with individually identified retail SKUs and exact-model manufacturer photography before publication. The 49 generic 3D references remain internal illustrative assets and are not represented as retail products.
+
+### Updated counts
+
+- Public named products: **41**.
+- Galleries with at least three image records already marked verified: **30** (unchanged).
+- Verified gallery images: **102** (unchanged).
+- Newly published Anker products with three official source-page images each, pending manual image verification: **3 products / 9 source images**.
+- Remaining products needing expanded galleries: **8**.
+- Numeric Iranian Toman prices: **0**.

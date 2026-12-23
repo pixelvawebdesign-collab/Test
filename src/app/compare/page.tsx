@@ -1,5 +1,6 @@
 "use client";
 
+import { SpecValue } from "@/components/product/spec-value";
 import Link from "next/link";
 import { useMemo } from "react";
 import { categoryLabels, products } from "@/data/products";
@@ -133,7 +134,7 @@ export default function ComparePage() {
 
                         return (
                           <td key={product.id} className={showDifference ? styles.different : undefined}>
-                            {value ?? "اطلاعات ثبت نشده"}{renderDifference(showDifference)}
+                            {value ? <SpecValue value={value} /> : "اطلاعات ثبت نشده"}{renderDifference(showDifference)}
                           </td>
                         );
                       })}

@@ -137,6 +137,8 @@ export type Product = {
   colors: readonly string[];
   variants: readonly ProductVariant[];
   specifications: readonly ProductSpecification[];
+  /** Every page the specifications were taken from, primary first. */
+  specificationSources?: readonly string[];
   /** Legacy placeholder retained while existing UI integrations migrate. */
   price: {
     state: "placeholder";
