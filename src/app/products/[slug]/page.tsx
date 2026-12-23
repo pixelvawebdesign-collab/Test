@@ -240,10 +240,6 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
 
       <ProductRecommendations product={product} />
 
-      <footer className={styles.footer}>
-        <Link href="/">NOVA®</Link>
-        <span>PRODUCT INFORMATION / SOURCE-LINKED</span>
-      </footer>
     </main>
   );
 }
