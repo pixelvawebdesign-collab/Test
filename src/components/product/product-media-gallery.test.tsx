@@ -97,6 +97,74 @@ describe("ProductMediaGallery", () => {
     );
   });
 
+
+  it("resets the selected image when the same gallery component receives another product", async () => {
+    const user = userEvent.setup();
+    const firstImage = product.imageMetadata?.[0];
+    if (!firstImage) throw new Error("Missing first image fixture.");
+
+    const nextProduct = {
+      ...product,
+      id: "gallery-product-switch-fixture",
+      name: "Gallery Switch Fixture",
+      imageMetadata: [{ ...firstImage, url: "/images/gallery-switch-fixture.png", alt: "Gallery switch fixture image" }],
+      gallery: ["/images/gallery-switch-fixture.png"],
+    };
+
+    const { rerender } = render(<ProductMediaGallery product={product} />);
+    await user.keyboard("{End}");
+    expect(screen.getByRole("button", { name: "نمایش تصویر شماره 5" })).toHaveAttribute("aria-pressed", "true");
+
+    rerender(<ProductMediaGallery product={nextProduct} />);
+
+    expect(screen.queryByRole("button", { name: /نمایش تصویر شماره/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Gallery switch fixture image" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /بزرگ‌نمایی تصویر Gallery Switch Fixture/ })).toBeInTheDocument();
+  });
+
+  it("does not use global arrow keys while the user is typing in an input", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <input aria-label="Search field" />
+        <ProductMediaGallery product={product} />
+      </>,
+    );
+
+    await user.click(screen.getByRole("textbox", { name: "Search field" }));
+    await user.keyboard("{ArrowRight}");
+
+    expect(screen.getByRole("button", { name: "نمایش تصویر شماره 1" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("uses a single roving tab stop and moves focus with thumbnail arrow keys", async () => {
+    const user = userEvent.setup();
+    render(<ProductMediaGallery product={product} />);
+
+    const first = screen.getByRole("button", { name: "نمایش تصویر شماره 1" });
+    const second = screen.getByRole("button", { name: "نمایش تصویر شماره 2" });
+    expect(first).toHaveAttribute("tabindex", "0");
+    expect(second).toHaveAttribute("tabindex", "-1");
+
+    await user.click(first);
+    await user.keyboard("{ArrowRight}");
+
+    expect(second).toHaveFocus();
+    expect(second).toHaveAttribute("aria-pressed", "true");
+    expect(second).toHaveAttribute("tabindex", "0");
+  });
+
+  it("does not change the selected image while the zoom dialog is open", async () => {
+    const user = userEvent.setup();
+    render(<ProductMediaGallery product={product} />);
+
+    await user.click(screen.getByRole("button", { name: /بزرگ‌نمایی تصویر/ }));
+    await user.keyboard("{ArrowRight}");
+
+    expect(screen.getByRole("button", { name: "نمایش تصویر شماره 1" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("dialog", { name: /نمایش بزرگ تصویر/ })).toBeVisible();
+  });
+
   it("focuses the zoom close button when the zoom dialog opens", async () => {
     const user = userEvent.setup();
     render(<ProductMediaGallery product={product} />);
