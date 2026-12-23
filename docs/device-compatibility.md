@@ -12,16 +12,18 @@ This registry connects an exact accessory product/SKU to an exact device model u
 - Allowed statuses are `verified`, `unverified` and `incompatible`. Only `verified` records may appear as compatible results.
 - A missing relationship means unknown. It must never be inferred from connector type, brand, family, marketing imagery or a similar model name.
 
-## Initial verified coverage
+## Verified coverage
 
 | Accessory | Exact device | Manufacturer evidence |
 | --- | --- | --- |
 | Spigen GLAS.tR EZ Fit Sensor Protected, SKU AGL07928 | Apple iPhone 16 Pro | [Spigen selected variant](https://www.spigen.com/products/iphone-16-series-glas-tr-ez-fit-sensor-protected?variant=43188634419247) and [Apple model reference](https://support.apple.com/en-us/121031) |
 | Spigen Ultra Hybrid Pack (Mag Fit), SKU ACS08141 | Apple iPhone 16 Pro Max | [Spigen product page](https://www.spigen.com/products/iphone-16-series-ultra-hybrid-pack-magfit) and [Apple model reference](https://support.apple.com/en-us/121032) |
+| Spigen Rugged Armor, SKU ACS05482 | AirPods Pro 2 with Lightning case (A2931/A2699/A2698) | [Spigen compatibility page](https://www.spigen.com/products/airpods-series-case-rugged-armor) and [Apple model identification](https://support.apple.com/en-us/109525) |
+| Spigen Rugged Armor, SKU ACS05482 | AirPods Pro 2 with USB-C case (A3047/A3048/A3049) | [Spigen compatibility page](https://www.spigen.com/products/airpods-series-case-rugged-armor) and [Apple USB-C specifications](https://support.apple.com/en-us/111834) |
 
 ## Current limitations
 
-- The registry currently contains two exact Apple phone models and two verified accessory/model relationships. This is intentionally small; it is not a claim that the wider NOVA accessory catalog is fully compatibility-audited.
+- The registry currently contains four exact Apple device variants (two iPhone models and two AirPods Pro 2 charging-case variants) and four verified accessory/model relationships. This is intentionally small; it is not a claim that the wider NOVA accessory catalog is fully compatibility-audited.
 - USB-C, Qi2, MagSafe, Bluetooth and charging-power support are protocol/capability evidence, not proof that a particular accessory physically fits or fully supports every device. Do not convert protocol support into exact model compatibility without manufacturer evidence.
 - The current finder displays only verified relationships when a device is selected. Unknown and unverified pairs are excluded.
 - Add new phones, tablets and watches only after checking the exact manufacturer model and a matching accessory SKU against primary sources.
