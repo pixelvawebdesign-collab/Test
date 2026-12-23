@@ -123,6 +123,15 @@ export function ProductFinder() {
             </select>
           </label>
           <label>
+            <span>مدل دقیق دستگاه</span>
+            <select value={deviceId} onChange={(event) => setDeviceId(event.target.value)}>
+              <option value="all">همه دستگاه‌ها</option>
+              {deviceModels.map((device) => (
+                <option key={device.id} value={device.id}>{device.manufacturer} {device.model}</option>
+              ))}
+            </select>
+          </label>
+          <label>
             <span>جست‌وجوی دقیق‌تر</span>
             <input
               type="search"
@@ -142,8 +151,10 @@ export function ProductFinder() {
         </div>
 
         <p className={styles.note}>
-          فیلتر قیمت فعال نیست، چون قیمت معتبر برای محصولات در کاتالوگ ثبت نشده است.
-          وضعیت موجودی نیز تا زمان دریافت داده واقعی نامشخص باقی می‌ماند.
+          {deviceId === "all"
+            ? "با انتخاب مدل دقیق دستگاه، فقط لوازمی نمایش داده می‌شوند که سازگاری آن‌ها در منبع سازنده تأیید شده است."
+            : "نتایج این فیلتر فقط شامل ارتباط‌های سازگاری تأییدشده با مدل انتخابی است؛ موارد نامشخص یا حدسی نمایش داده نمی‌شوند."}
+          {" "}فیلتر قیمت فعال نیست، چون قیمت معتبر برای محصولات در کاتالوگ ثبت نشده است. موجودی نیز نامشخص است.
         </p>
       </section>
 
