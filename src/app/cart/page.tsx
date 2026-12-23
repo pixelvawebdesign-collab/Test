@@ -71,12 +71,14 @@ export default function CartPage() {
                       <button
                         type="button"
                         aria-label={`کاهش تعداد ${product.name}`}
+                        disabled={entry.quantity <= 1}
                         onClick={() => setQuantity(entry.productId, entry.quantity - 1, entry.variantId, entry.color)}
                       >−</button>
-                      <output>{entry.quantity}</output>
+                      <output aria-live="polite">{entry.quantity.toLocaleString("fa-IR")}</output>
                       <button
                         type="button"
                         aria-label={`افزایش تعداد ${product.name}`}
+                        disabled={entry.quantity >= 99}
                         onClick={() => setQuantity(entry.productId, entry.quantity + 1, entry.variantId, entry.color)}
                       >+</button>
                     </div>
@@ -89,7 +91,16 @@ export default function CartPage() {
                     </button>
                   </div>
                 </div>
-                <div className={styles.price}>{formatProductPrice(product)}</div>
+                <div className={styles.price}>
+                  <span>{formatProductPrice(product)}</span>
+                  <strong>
+                    {formatToman(
+                      getProductPriceAmount(product) === null
+                        ? null
+                        : (getProductPriceAmount(product) ?? 0) * entry.quantity,
+                    ) ?? "جمع این قلم نامشخص"}
+                  </strong>
+                </div>
               </article>
             ))}
           </div>
