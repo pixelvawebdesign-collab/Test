@@ -6,6 +6,6 @@
   left: 0;
   height: 2px;
   pointer-events: none;
-  background: linear-gradient(90deg, #7dd3fc 0%, var(--color-accent-primary) 52%, #a8e8d8 100%);
-  box-shadow: 0 0 12px rgb(37 99 235 / 35%);
+  background: linear-gradient(90deg, var(--color-brand-signal) 0%, var(--color-brand-electric) 52%, #dffbfc 100%);
+  box-shadow: 0 0 12px rgb(67 217 232 / 35%);
 }
