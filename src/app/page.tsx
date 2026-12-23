@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { products } from "@/data/products";
+import { getBrandSlug } from "@/lib/brand-routing";
 import type { Product, ProductCategory } from "@/types/product";
 import { ProductCard } from "@/components/product/product-card";
 import { HeroSceneSlot } from "@/components/three/HeroSceneSlot";
@@ -18,10 +19,10 @@ const storefrontProducts = products.filter(
 
 const brands = Array.from(new Set(storefrontProducts.map((product) => product.brand)))
   .sort((left, right) => left.localeCompare(right, "en"))
-  .map((name) => ({
-    name,
-    slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
-  }));
+  .flatMap((name) => {
+    const slug = getBrandSlug(name);
+    return slug ? [{ name, slug }] : [];
+  });
 
 const featuredProductIds = [
   "anker-prime-67w-gan",
