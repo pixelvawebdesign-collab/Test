@@ -74,9 +74,9 @@
   --z-index-header: 30;
   --z-index-overlay: 50;
   --z-index-modal: 100;
-  --scene-background: #0b1020;
-  --scene-accent: #087e8b;
-  --scene-highlight: #93c5fd;
+  --scene-background: #090d12;
+  --scene-accent: #43d9e8;
+  --scene-highlight: #a7f06b;
   --scene-camera-hero-z: 6.4;
   --scene-camera-hero-fov: 38;
   --scene-camera-category-z: 5.2;
@@ -104,6 +104,13 @@
   --color-action-primary: #075b65;
   --color-action-primary-hover: #064b54;
   --color-action-focus: #087e8b;
+  --color-background-canvas: #f7f9fa;
+  --color-background-hero: #090d12;
+  --color-surface-default: #ffffff;
+  --color-surface-inverse: #111923;
+  --color-text-on-dark: #f7f9fa;
+  --color-focus-ring: #087e8b;
+  --color-status-info: #087e8b;
   --motion-duration-cinematic: 560ms;
   --motion-duration-interaction: 180ms;
   --motion-easing-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
