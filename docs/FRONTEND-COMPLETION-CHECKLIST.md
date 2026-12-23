@@ -9,7 +9,7 @@ This checklist tracks the existing implementation against the approved Persian R
 - [x] Active delivery branch is `main`; current implementation changes are committed directly to `main`.
 - [x] Confirm stack: Next.js 16 App Router, React 19, TypeScript strict, CSS Modules, Style Dictionary tokens, Storybook 9.
 - [x] Confirm frontend-only scope; no backend, database, authentication service, payments, or real order processing.
-- [x] Confirm no lockfile is committed.
+- [x] Confirm a committed npm lockfile (lockfileVersion 3) is used by `npm ci`.
 - [x] Confirm the repository has a static-export GitHub Pages workflow.
 - [x] Implement persistent browser-local favorites to match the existing product-action components.
 - [x] Add the completion branch to the CI push trigger.
@@ -82,7 +82,7 @@ This checklist tracks the existing implementation against the approved Persian R
 - [ ] Run Lighthouse/Core Web Vitals measurements on representative desktop and mobile routes.
 - [ ] Review actual responsive rendering at small mobile, standard mobile, tablet, laptop, and desktop sizes.
 - [ ] Expand Storybook coverage for component states and interactions.
-- [ ] Pin dependencies and commit a reproducible npm lockfile after a clean install.
+- [x] Pin direct dependencies and commit a reproducible npm lockfile; CI uses `npm ci`.
 - [ ] Review image/font loading, layout stability, and unnecessary client-side JavaScript.
 
 ## Verification record
@@ -100,11 +100,11 @@ This checklist tracks the existing implementation against the approved Persian R
 | Static production build | Passed | Run #80, job `quality` |
 | Static route smoke tests | Passed | Run #80, job `quality` |
 | Storybook build | Passed | Run #80, job `quality` |
-| Browser interaction QA | Not run | No browser automation session used |
-| Accessibility audit | Not run | No axe/runtime report yet |
-| Performance audit | Not run | No Lighthouse/Core Web Vitals report yet |
+| Browser interaction QA | Partially covered | Playwright E2E runs in CI; full route/state/manual device coverage remains outstanding |
+| Accessibility audit | Partially covered | Playwright + axe smoke checks run in CI; manual WCAG 2.2 AA/screen-reader review remains outstanding |
+| Performance audit | Not run | Lighthouse/Core Web Vitals and real-device profiling remain outstanding |
 
-CI evidence: https://github.com/pixelvawebdesign-collab/Test/actions/runs/49826715203
+CI evidence (latest main after Stage 11 hardening, 2026-12-23): https://github.com/pixelvawebdesign-collab/Test/actions/runs/51428126079
 
 ## Scope guardrails
 
@@ -112,3 +112,15 @@ CI evidence: https://github.com/pixelvawebdesign-collab/Test/actions/runs/498267
 - Keep the separate Pixelva repository and unrelated projects untouched.
 - Keep this phase frontend-only. Mock UI must never imply real authentication, order submission, payment, stock, or server-side processing.
 - Do not claim completion for any item without observable implementation and test evidence.
+
+
+## Superseding cross-stage audit snapshot — 2026-12-23
+
+This dated section supersedes older checkboxes and historical CI links above where they conflict with the current repository.
+
+- Public catalog count: 53 named products, enforced by `src/data/products.test.ts`.
+- Product photography: 38 local manifest-backed PNG files pass the technical file checks; technical validity is not visual model/finish verification. Thirty products currently have at least three source-linked image records marked verified (102 images); recently added accessory galleries remain incomplete or pending review.
+- CI on current main: lint, TypeScript, token generation, static build, route smoke, unit/component tests, Playwright + axe, Storybook, Python image-pipeline checks, CodeQL, secret scanning and GitHub Pages deployment all passed in run 51428126079 and associated security runs.
+- Manual verification still required: all route/link destinations and unknown-route behavior, browser persistence across tabs/reloads for all stores, complete keyboard/screen-reader checks, WCAG 2.2 AA manual audit, small-device/tablet visual review, Lighthouse/Core Web Vitals, and per-image model/finish/license review.
+- Stage 8 search is expected to share the same Persian normalizer across catalog, search and product finder. The product finder and autocomplete keyboard regressions are being addressed in the current cross-stage audit PR.
+- Public brand archive routes must exist for every published catalog brand; the canonical route map is tested against the catalog and reused by the sitemap.
