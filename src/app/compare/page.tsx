@@ -38,16 +38,6 @@ export default function ComparePage() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/"><span>N</span> NOVA</Link>
-        <nav className={styles.nav} aria-label="ناوبری">
-          <Link href="/products">کاتالوگ</Link>
-          <Link href="/search">جست‌وجو</Link>
-          <Link href="/cart">سبد خرید</Link>
-          <Link href="/account">حساب کاربری</Link>
-        </nav>
-      </header>
-
       <section className={styles.intro}>
         <p className={styles.kicker}>05 / PRODUCT COMPARISON</p>
         <h1>تصمیم بهتر، <span>با مقایسه.</span></h1>
