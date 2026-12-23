@@ -2671,6 +2671,7 @@ const manufacturerDomains = [
   "asus.com",
   "playstation.com",
   "tp-link.com",
+  "anker.com",
 ];
 
 function getManufacturerUrl(sourceUrl: string | null | undefined): string | null {
