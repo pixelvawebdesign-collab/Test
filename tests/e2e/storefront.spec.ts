@@ -10,9 +10,17 @@ test("homepage renders the Persian RTL storefront", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "ناوبری اصلی" })).toBeVisible();
 });
 
+test("the shared storefront shell is available across shopping routes", async ({ page }) => {
+  for (const route of ["./", "./products/", "./cart/", "./compare/", "./favorites/", "./search/", "./finder/"]) {
+    await page.goto(route);
+    await expect(page.getByRole("link", { name: "NOVA، صفحه اصلی" })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "ناوبری اصلی" })).toBeVisible();
+  }
+});
+
 test("visitors can open the catalog from the homepage", async ({ page }) => {
   await page.goto("./");
-  await page.getByRole("link", { name: "همه محصولات" }).first().click();
+  await page.getByRole("link", { name: "فروشگاه", exact: true }).click();
 
   await expect(page.getByRole("heading", { level: 1 })).toContainText("محصولات");
   await expect(page.getByRole("searchbox", { name: "جست‌وجو" })).toBeVisible();
