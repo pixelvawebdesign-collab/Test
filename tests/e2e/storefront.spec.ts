@@ -6,7 +6,7 @@ test("homepage renders the Persian RTL storefront", async ({ page }) => {
 
   await expect(page.locator("html")).toHaveAttribute("lang", "fa");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("فناوری");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("جزئیات هوشمند");
   await expect(page.getByRole("navigation", { name: "ناوبری اصلی" })).toBeVisible();
 });
 
