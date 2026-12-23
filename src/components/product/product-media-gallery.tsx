@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import type { Product } from "@/types/product";
+import { getDisplayableProductImages } from "@/lib/product-media";
 import { ProductVisual } from "./product-visual";
 import styles from "./product-media-gallery.module.css";
 
@@ -16,24 +17,46 @@ export function ProductMediaGallery({ product }: { product: Product }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const thumbnailsContainerRef = useRef<HTMLDivElement>(null);
   const zoomTriggerRef = useRef<HTMLButtonElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [zoomOpen, setZoomOpen] = useState(false);
-  const [imageLoading, setImageLoading] = useState(false);
-  const [imageError, setImageError] = useState(false);
+  const [interaction, setInteraction] = useState({
+    productId: product.id,
+    activeIndex: 0,
+    zoomOpen: false,
+    imageLoading: false,
+    imageError: false,
+  });
+  const isCurrentProduct = interaction.productId === product.id;
   const lastFocusedElement = useRef<HTMLElement | null>(null);
 
-  const displayableImages = useMemo(() => {
-    const manufacturerUrl = product.research?.manufacturerUrl;
-    return (product.imageMetadata ?? []).filter(
-      (image) =>
-        image.verified ||
-        Boolean(manufacturerUrl && image.sourceUrl === manufacturerUrl),
-    );
-  }, [product.imageMetadata, product.research?.manufacturerUrl]);
+  const displayableImages = useMemo(
+    () => getDisplayableProductImages(product),
+    [product],
+  );
   const images = useMemo(
-    () => [...new Set(displayableImages.map((image) => image.url))],
+    () => displayableImages.map((image) => image.url),
     [displayableImages],
   );
+  const activeIndex = isCurrentProduct
+    ? Math.min(interaction.activeIndex, Math.max(images.length - 1, 0))
+    : 0;
+  const zoomOpen = isCurrentProduct && interaction.zoomOpen;
+  const imageLoading = isCurrentProduct && interaction.imageLoading;
+  const imageError = isCurrentProduct && interaction.imageError;
+
+  const updateInteraction = useCallback((updates: Partial<Omit<typeof interaction, "productId">>) => {
+    setInteraction((current) => ({
+      ...(current.productId === product.id
+        ? current
+        : {
+            productId: product.id,
+            activeIndex: 0,
+            zoomOpen: false,
+            imageLoading: false,
+            imageError: false,
+          }),
+      ...updates,
+      productId: product.id,
+    }));
+  }, [product.id]);
   const activeImage = images[activeIndex];
   const activeImageMetadata = displayableImages.find((image) => image.url === activeImage);
   const resolvedImage = activeImage ? resolveImageUrl(activeImage) : null;
@@ -43,11 +66,14 @@ export function ProductMediaGallery({ product }: { product: Product }) {
     (index: number) => {
       if (images.length === 0) return;
       const nextIndex = ((index % images.length) + images.length) % images.length;
-      setActiveIndex(nextIndex);
-      setImageLoading(true);
-      setImageError(false);
+      if (nextIndex === activeIndex) return;
+      updateInteraction({
+        activeIndex: nextIndex,
+        imageLoading: true,
+        imageError: false,
+      });
     },
-    [images.length],
+    [activeIndex, images.length, updateInteraction],
   );
 
   const goNext = useCallback(() => goToImage(activeIndex + 1), [activeIndex, goToImage]);
@@ -96,7 +122,7 @@ export function ProductMediaGallery({ product }: { product: Product }) {
       closeButton.focus({ preventScroll: true });
     }
     return () => {
-      if (lastFocusedElement.current) {
+      if (lastFocusedElement.current?.isConnected) {
         lastFocusedElement.current.focus({ preventScroll: true });
       }
     };
@@ -109,22 +135,25 @@ export function ProductMediaGallery({ product }: { product: Product }) {
     function handleDocumentClick(event: MouseEvent) {
       const dialog = dialogRef.current;
       if (dialog && event.target === dialog) {
-        setZoomOpen(false);
+        updateInteraction({ zoomOpen: false });
       }
     }
     document.addEventListener("click", handleDocumentClick);
     return () => {
       document.removeEventListener("click", handleDocumentClick);
     };
-  }, [zoomOpen]);
+  }, [updateInteraction, zoomOpen]);
 
   // Document-level thumbnail keyboard navigation (captures global key presses
   // when no button is focused, e.g. from userEvent.keyboard in tests).
   useEffect(() => {
     if (images.length <= 1) return;
     function handleDocumentKeyDown(event: KeyboardEvent) {
-      const target = event.target as HTMLElement | null;
-      if (target?.tagName === "BUTTON") return;
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      if (
+        zoomOpen ||
+        target?.closest("button, a, input, textarea, select, [contenteditable='true'], [role='textbox']")
+      ) return;
       if (event.key === "ArrowRight") {
         event.preventDefault();
         goToImage(activeIndex + 1);
@@ -143,25 +172,34 @@ export function ProductMediaGallery({ product }: { product: Product }) {
     return () => {
       document.removeEventListener("keydown", handleDocumentKeyDown);
     };
-  }, [activeIndex, images.length, goToImage]);
+  }, [activeIndex, images.length, goToImage, zoomOpen]);
 
   // Thumbnail keyboard navigation (roving tabindex via individual buttons).
+  function focusThumbnail(index: number) {
+    if (images.length === 0) return;
+    const nextIndex = ((index % images.length) + images.length) % images.length;
+    goToImage(nextIndex);
+    thumbnailsContainerRef.current
+      ?.querySelectorAll<HTMLButtonElement>("button")[nextIndex]
+      ?.focus();
+  }
+
   function handleThumbnailKeyDown(
     event: React.KeyboardEvent<HTMLButtonElement>,
     index: number,
   ) {
     if (event.key === "ArrowRight") {
       event.preventDefault();
-      goToImage(index + 1);
+      focusThumbnail(index + 1);
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
-      goToImage(index - 1);
+      focusThumbnail(index - 1);
     } else if (event.key === "Home") {
       event.preventDefault();
-      goToImage(0);
+      focusThumbnail(0);
     } else if (event.key === "End") {
       event.preventDefault();
-      goToImage(images.length - 1);
+      focusThumbnail(images.length - 1);
     }
   }
 
@@ -184,11 +222,8 @@ export function ProductMediaGallery({ product }: { product: Product }) {
               unoptimized
               loading={activeIndex === 0 ? "eager" : "lazy"}
               decoding="async"
-              onLoad={() => setImageLoading(false)}
-              onError={() => {
-                setImageLoading(false);
-                setImageError(true);
-              }}
+              onLoad={() => updateInteraction({ imageLoading: false })}
+              onError={() => updateInteraction({ imageLoading: false, imageError: true })}
             />
             {imageLoading ? (
               <div className={styles.loadingOverlay} aria-hidden="true" />
@@ -209,7 +244,7 @@ export function ProductMediaGallery({ product }: { product: Product }) {
             type="button"
             onClick={() => {
               lastFocusedElement.current = zoomTriggerRef.current;
-              setZoomOpen(true);
+              updateInteraction({ zoomOpen: true });
             }}
             aria-label={`بزرگ‌نمایی تصویر ${product.name}`}
           >
@@ -276,11 +311,8 @@ export function ProductMediaGallery({ product }: { product: Product }) {
               className={activeIndex === index ? styles.thumbnailActive : styles.thumbnail}
               aria-pressed={activeIndex === index}
               aria-label={`نمایش تصویر شماره ${index + 1}`}
-              onClick={() => {
-                setActiveIndex(index);
-                setImageLoading(true);
-                setImageError(false);
-              }}
+              tabIndex={activeIndex === index ? 0 : -1}
+              onClick={() => goToImage(index)}
               onKeyDown={(event) => handleThumbnailKeyDown(event, index)}
             >
               <Image src={resolveImageUrl(image)} alt="" width={150} height={150} sizes="68px" unoptimized loading="lazy" decoding="async" />
@@ -293,12 +325,12 @@ export function ProductMediaGallery({ product }: { product: Product }) {
         ref={dialogRef}
         className={styles.zoomDialog}
         aria-label={`نمایش بزرگ تصویر ${product.name}`}
-        onCancel={() => setZoomOpen(false)}
+        onCancel={() => updateInteraction({ zoomOpen: false })}
       >
         <div className={styles.zoomContent}>
           <div className={styles.zoomHeader}>
             <span>{product.name}</span>
-            <button type="button" onClick={() => setZoomOpen(false)} aria-label="بستن بزرگ‌نمایی">×</button>
+            <button type="button" onClick={() => updateInteraction({ zoomOpen: false })} aria-label="بستن بزرگ‌نمایی">×</button>
           </div>
           {resolvedImage ? <Image className={styles.zoomImage} src={resolvedImage} alt={activeImageMetadata?.alt ?? product.name} width={1600} height={1600} sizes="94vw" unoptimized /> : null}
         </div>

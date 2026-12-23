@@ -8,6 +8,7 @@ import { ProductMediaGallery } from "@/components/product/product-media-gallery"
 import { ProductActions } from "@/components/store/product-actions";
 import { formatProductPrice, getProductPriceAmount } from "@/lib/product-pricing";
 import { ProductRecommendations } from "@/components/product/product-recommendations";
+import { getDisplayableProductImages } from "@/lib/product-media";
 import styles from "./page.module.css";
 
 export const dynamicParams = false;
@@ -49,11 +50,7 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
     notFound();
   }
 
-  const imageRecords = product.imageMetadata ?? [];
-  const manufacturerUrl = product.research?.manufacturerUrl;
-  const galleryImageRecords = imageRecords.filter(
-    (image) => image.verified || Boolean(manufacturerUrl && image.sourceUrl === manufacturerUrl),
-  );
+  const galleryImageRecords = getDisplayableProductImages(product);
   const verifiedPhotoCount = galleryImageRecords.filter((image) => image.verified).length;
   const pendingPhotoCount = galleryImageRecords.length - verifiedPhotoCount;
   const specificationSourceCount = (
@@ -75,7 +72,7 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
     <main className={styles.page}>
       <section className={styles.product} aria-labelledby="product-title">
         <div className={styles.media}>
-          <ProductMediaGallery product={product} />
+          <ProductMediaGallery key={product.id} product={product} />
           {product.model3d ? (
             <section className={styles.viewerPanel} aria-label="پیش‌نمایش سه‌بعدی محصول">
               <div className={styles.viewerHeading}>

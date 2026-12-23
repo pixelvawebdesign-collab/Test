@@ -88,7 +88,7 @@ export function ProductRecommendations({ product }: { product: Product }) {
           </div>
           <div className={styles.grid}>
             {verifiedAccessories.map(({ record, product: accessory }) => (
-              <article className={styles.compatibilityItem} key={record.productId}>
+              <article className={styles.compatibilityItem} key={`${record.productId}:${record.deviceId}`}>
                 <ProductCard product={accessory} />
                 <p className={styles.compatibilityMeta}>{compatibilityRelationLabels[record.relationType]}</p>
                 {record.evidence[0] ? <a className={styles.evidenceLink} href={record.evidence[0].sourceUrl} target="_blank" rel="noreferrer">منبع رسمی تأیید سازگاری ↗</a> : null}
@@ -108,7 +108,7 @@ export function ProductRecommendations({ product }: { product: Product }) {
           </div>
           <ul className={styles.compatibleDeviceList}>
             {verifiedDeviceMatches.map(({ record, device }) => (
-              <li key={record.deviceId}>
+              <li key={`${record.productId}:${record.deviceId}`}>
                 <div><strong>{device.manufacturer} {device.model}</strong><span>{compatibilityRelationLabels[record.relationType]}</span></div>
                 <a href={record.evidence[0]?.sourceUrl ?? device.sourceUrl} target="_blank" rel="noreferrer">مشاهده مدرک سازگاری ↗</a>
               </li>

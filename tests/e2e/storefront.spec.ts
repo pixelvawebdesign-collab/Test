@@ -443,3 +443,31 @@ test("favorites list can be cleared only after an explicit confirmation", async 
   await page.getByRole("button", { name: "بله، پاک کن" }).click();
   await expect(page.getByRole("heading", { name: "هنوز محصولی ذخیره نکرده‌اید." })).toBeVisible();
 });
+
+
+test("device product detail shows only evidence-backed exact-model accessory recommendations", async ({ page }) => {
+  await page.goto("./products/oneplus-pad-3/");
+
+  const compatibleAccessories = page.getByRole("region", {
+    name: "لوازم جانبی تأییدشده برای OnePlus Pad 3",
+  });
+  await expect(compatibleAccessories).toBeVisible();
+  await expect(compatibleAccessories.getByRole("link", { name: /OnePlus Pad 3 Smart Keyboard/ })).toBeVisible();
+  await expect(compatibleAccessories.getByRole("link", { name: "منبع رسمی تأیید سازگاری ↗" })).toHaveAttribute(
+    "href",
+    "https://www.oneplus.com/cy_tr/product/oneplus-pad-3-smart-keyboard",
+  );
+});
+
+test("accessory product detail lists exact compatible device models with manufacturer evidence", async ({ page }) => {
+  await page.goto("./products/apple-pencil-pro/");
+
+  const compatibleDevices = page.getByRole("region", { name: "دستگاه‌های سازگار تأییدشده" });
+  await expect(compatibleDevices).toBeVisible();
+  await expect(compatibleDevices).toContainText("Apple iPad Pro 11-inch (M5)");
+  await expect(compatibleDevices).toContainText("Apple iPad Pro 13-inch (M5)");
+  await expect(compatibleDevices.getByRole("link", { name: "مشاهده مدرک سازگاری ↗" }).first()).toHaveAttribute(
+    "href",
+    "https://support.apple.com/en-us/108937",
+  );
+});

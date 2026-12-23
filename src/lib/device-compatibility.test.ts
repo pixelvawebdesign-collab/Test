@@ -77,11 +77,18 @@ describe("compatibility registry integrity", () => {
     const productIds = new Set(products.map((product) => product.id));
     const deviceIds = new Set(deviceModels.map((device) => device.id));
 
+    const pairKeys = compatibilityRecords.map((record) => `${record.productId}::${record.deviceId}`);
+    expect(new Set(pairKeys).size).toBe(pairKeys.length);
+
     for (const record of compatibilityRecords) {
       expect(productIds.has(record.productId)).toBe(true);
       expect(deviceIds.has(record.deviceId)).toBe(true);
       expect(record.evidence.length).toBeGreaterThanOrEqual(2);
+      expect(record.evidence.some((item) => item.evidenceType === "manufacturer-compatibility")).toBe(true);
+      expect(record.evidence.some((item) => item.evidenceType === "manufacturer-device-reference")).toBe(true);
       expect(record.evidence.every((item) => item.sourceUrl.startsWith("https://"))).toBe(true);
+      expect(record.evidence.every((item) => item.sourceName.trim().length > 0 && item.statement.trim().length > 20)).toBe(true);
+      expect(record.evidence.every((item) => /^\d{4}-\d{2}-\d{2}$/.test(item.checkedAt))).toBe(true);
     }
   });
 
