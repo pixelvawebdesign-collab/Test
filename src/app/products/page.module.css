@@ -451,3 +451,49 @@
     font-size: 9px;
   }
 }
+
+
+/* Stage 3 — quick category discovery */
+.categoryRail {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  margin: -10px 0 28px;
+  padding: 4px 1px 12px;
+  scrollbar-width: thin;
+}
+.categoryRail button {
+  display: inline-flex;
+  min-height: 39px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--color-background-raised);
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+  transition: border-color var(--motion-duration-fast) var(--motion-easing-standard), background var(--motion-duration-fast) var(--motion-easing-standard), color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.categoryRail button span {
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+.categoryRail button:hover,
+.categoryRail button.categoryActive {
+  border-color: var(--color-accent-primary);
+  background: var(--color-surface-base);
+  color: var(--color-accent-primary);
+}
+.categoryRail button:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .categoryRail button { transition: none; }
+}

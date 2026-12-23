@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { brandLabels, categoryLabels, products } from "@/data/products";
+import { normalizeSearchText } from "@/lib/search-normalization";
+import { getProductPriceAmount } from "@/lib/product-pricing";
+import { sortProducts, type ProductSortMode } from "@/lib/product-catalog";
 import type { ProductBrand, ProductCategory } from "@/types/product";
 import { ProductCard } from "@/components/product/product-card";
 import styles from "./page.module.css";
 
-type SortMode = "featured" | "name-asc" | "newest";
 type ActiveFilter = { id: "query" | "brand" | "category" | "color" | "sort"; label: string };
 
 const availableCategoryOptions = Object.entries(categoryLabels).filter(([value]) =>
@@ -16,34 +18,42 @@ const availableCategoryOptions = Object.entries(categoryLabels).filter(([value])
 const availableBrandOptions = Object.entries(brandLabels).filter(([value]) =>
   products.some((product) => product.brand === value),
 );
+const verifiedPriceCount = products.filter((product) => getProductPriceAmount(product) !== null).length;
+const quickCategories: ProductCategory[] = ["accessories", "audio"];
 
 export default function ProductsPage() {
   const [query, setQuery] = useState("");
   const [brand, setBrand] = useState<ProductBrand | "all">("all");
   const [category, setCategory] = useState<ProductCategory | "all">("all");
   const [color, setColor] = useState("all");
-  const [sort, setSort] = useState<SortMode>("featured");
+  const [sort, setSort] = useState<ProductSortMode>("featured");
   const [visibleCount, setVisibleCount] = useState(12);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const availableColors = useMemo(
-    () => [...new Set(products.flatMap((product) => product.colors))].sort(),
+    () => [...new Set(products.flatMap((product) => product.colors))].sort((a, b) => a.localeCompare(b, "fa")),
+    [],
+  );
+
+  const categoryCounts = useMemo(
+    () => Object.fromEntries(availableCategoryOptions.map(([value]) => [
+      value,
+      products.filter((product) => product.category === value).length,
+    ])) as Partial<Record<ProductCategory, number>>,
     [],
   );
 
   const filteredProducts = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase();
-
+    const normalizedQuery = normalizeSearchText(query);
     const filtered = products.filter((product) => {
-      const searchable = [
+      const searchable = normalizeSearchText([
         product.name,
         product.model,
         product.brand,
         product.summary,
+        categoryLabels[product.category],
         ...product.specifications.map((spec) => `${spec.label} ${spec.value}`),
-      ]
-        .join(" ")
-        .toLocaleLowerCase();
+      ].join(" "));
 
       return (
         (!normalizedQuery || searchable.includes(normalizedQuery)) &&
@@ -53,13 +63,7 @@ export default function ProductsPage() {
       );
     });
 
-    if (sort === "name-asc") {
-      filtered.sort((a, b) => a.name.localeCompare(b.name, "fa"));
-    } else if (sort === "newest") {
-      filtered.sort((a, b) => (b.releaseYear ?? 0) - (a.releaseYear ?? 0));
-    }
-
-    return filtered;
+    return sortProducts(filtered, sort);
   }, [brand, category, color, query, sort]);
 
   const activeFilters: ActiveFilter[] = [
@@ -68,10 +72,14 @@ export default function ProductsPage() {
     ...(category !== "all" ? [{ id: "category" as const, label: `دسته‌بندی: ${categoryLabels[category]}` }] : []),
     ...(color !== "all" ? [{ id: "color" as const, label: `رنگ: ${color}` }] : []),
     ...(sort !== "featured"
-      ? [{ id: "sort" as const, label: `مرتب‌سازی: ${sort === "newest" ? "جدیدترین سال معرفی" : "نام محصول"}` }]
+      ? [{ id: "sort" as const, label: `مرتب‌سازی: ${sort === "newest" ? "جدیدترین سال معرفی" : sort === "name-asc" ? "نام محصول" : sort === "price-asc" ? "ارزان‌ترین قیمت معتبر" : "گران‌ترین قیمت معتبر"}` }]
       : []),
   ];
   const hasFilters = activeFilters.length > 0;
+
+  function resetPagination() {
+    setVisibleCount(12);
+  }
 
   function clearActiveFilter(id: ActiveFilter["id"]) {
     if (id === "query") setQuery("");
@@ -79,7 +87,7 @@ export default function ProductsPage() {
     if (id === "category") setCategory("all");
     if (id === "color") setColor("all");
     if (id === "sort") setSort("featured");
-    setVisibleCount(12);
+    resetPagination();
   }
 
   function clearFilters() {
@@ -88,7 +96,12 @@ export default function ProductsPage() {
     setCategory("all");
     setColor("all");
     setSort("featured");
-    setVisibleCount(12);
+    resetPagination();
+  }
+
+  function selectCategory(next: ProductCategory | "all") {
+    setCategory(next);
+    resetPagination();
   }
 
   return (
@@ -98,14 +111,25 @@ export default function ProductsPage() {
         <div className={styles.headingRow}>
           <div>
             <h1>محصولات، <span>با جزئیات.</span></h1>
-            <p>محصولات دارای هویت مدل و منبع تصویر ثبت‌شده؛ موارد فاقد عکس یا SKU مشخص تا تکمیل بررسی منتشر نمی‌شوند.</p>
+            <p>کاتالوگ NOVA با تمرکز بر لوازم جانبی موبایل و تجهیزات صوتی؛ اطلاعات ناقص یا تأییدنشده شفاف نمایش داده می‌شوند.</p>
           </div>
-          <div className={styles.count}>
+          <div className={styles.count} aria-live="polite">
             <strong>{filteredProducts.length.toString().padStart(2, "0")}</strong>
-            <span>محصول قابل نمایش</span>
+            <span>محصول مطابق فیلترها</span>
           </div>
         </div>
       </section>
+
+      <nav className={styles.categoryRail} aria-label="دسته‌بندی‌های اصلی فروشگاه">
+        <button type="button" className={category === "all" ? styles.categoryActive : ""} aria-pressed={category === "all"} onClick={() => selectCategory("all")}>
+          همه محصولات <span>{products.length}</span>
+        </button>
+        {quickCategories.filter((item) => categoryCounts[item]).map((item) => (
+          <button type="button" key={item} className={category === item ? styles.categoryActive : ""} aria-pressed={category === item} onClick={() => selectCategory(item)}>
+            {categoryLabels[item]} <span>{categoryCounts[item]}</span>
+          </button>
+        ))}
+      </nav>
 
       <div className={styles.mobileFilterBar}>
         <button
@@ -128,84 +152,55 @@ export default function ProductsPage() {
         >
           <div className={styles.filterHeading}>
             <h2>فیلترها</h2>
-            <button type="button" onClick={clearFilters} disabled={!hasFilters}>
-              پاک‌کردن
-            </button>
+            <button type="button" onClick={clearFilters} disabled={!hasFilters}>پاک‌کردن</button>
           </div>
 
           <label className={styles.field}>
             <span>جست‌وجو</span>
-            <input
-              type="search"
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setVisibleCount(12);
-              }}
-              placeholder="نام محصول یا برند..."
-            />
+            <input type="search" value={query} onChange={(event) => { setQuery(event.target.value); resetPagination(); }} placeholder="نام مدل، برند یا ویژگی..." />
           </label>
 
           <label className={styles.field}>
             <span>دسته‌بندی</span>
-            <select
-              value={category}
-              onChange={(event) => {
-                setCategory(event.target.value as ProductCategory | "all");
-                setVisibleCount(12);
-              }}
-            >
+            <select value={category} onChange={(event) => selectCategory(event.target.value as ProductCategory | "all")}>
               <option value="all">همه دسته‌بندی‌ها</option>
-              {availableCategoryOptions.map(([value, label]) => (
-                <option key={value} value={value}>{label}</option>
-              ))}
+              {availableCategoryOptions.map(([value, label]) => <option key={value} value={value}>{label} ({categoryCounts[value as ProductCategory]})</option>)}
             </select>
           </label>
 
           <label className={styles.field}>
             <span>برند</span>
-            <select
-              value={brand}
-              onChange={(event) => {
-                setBrand(event.target.value as ProductBrand | "all");
-                setVisibleCount(12);
-              }}
-            >
+            <select value={brand} onChange={(event) => { setBrand(event.target.value as ProductBrand | "all"); resetPagination(); }}>
               <option value="all">همه برندها</option>
-              {availableBrandOptions.map(([value, label]) => (
-                <option key={value} value={value}>{label}</option>
-              ))}
+              {availableBrandOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
             </select>
           </label>
 
           <label className={styles.field}>
-            <span>رنگ تأییدشده</span>
-            <select
-              value={color}
-              onChange={(event) => {
-                setColor(event.target.value);
-                setVisibleCount(12);
-              }}
-            >
+            <span>رنگ ثبت‌شده</span>
+            <select value={color} onChange={(event) => { setColor(event.target.value); resetPagination(); }}>
               <option value="all">همه رنگ‌ها</option>
-              {availableColors.map((item) => (
-                <option key={item} value={item}>{item}</option>
-              ))}
+              {availableColors.map((item) => <option key={item} value={item}>{item}</option>)}
             </select>
           </label>
 
           <div className={styles.disabledPrice}>
-            <span>محدوده قیمت</span>
-            <p>فیلتر قیمت تا زمانی که قیمت‌های قابل استناد برای تنوع بیشتری از محصولات ثبت نشوند غیرفعال است.</p>
-            <input type="range" min="0" max="100" disabled aria-label="محدوده قیمت؛ غیرفعال تا ثبت قیمت‌ها" />
+            <span>فیلتر قیمت</span>
+            <p>{verifiedPriceCount >= 2
+              ? `${verifiedPriceCount} محصول دارای قیمت قابل استناد است؛ برای جلوگیری از مقایسه ناقص، فیلتر بازه تا تکمیل داده‌ها ارائه نمی‌شود.`
+              : "قیمت معتبر و قابل‌مقایسه برای تعداد کافی از محصولات ثبت نشده است؛ قیمت ساختگی وارد نمی‌کنیم."}</p>
           </div>
 
           <label className={styles.field}>
             <span>مرتب‌سازی</span>
-            <select value={sort} onChange={(event) => setSort(event.target.value as SortMode)}>
-              <option value="featured">ترتیب پیش‌فرض</option>
+            <select value={sort} onChange={(event) => { setSort(event.target.value as ProductSortMode); resetPagination(); }}>
+              <option value="featured">ترتیب پیش‌فرض کاتالوگ</option>
               <option value="newest">جدیدترین سال معرفی</option>
               <option value="name-asc">نام محصول</option>
+              {verifiedPriceCount >= 2 ? <>
+                <option value="price-asc">ارزان‌ترین قیمت معتبر</option>
+                <option value="price-desc">گران‌ترین قیمت معتبر</option>
+              </> : null}
             </select>
           </label>
         </aside>
@@ -213,7 +208,7 @@ export default function ProductsPage() {
         <div className={styles.results}>
           <div className={styles.resultsBar}>
             <span>{filteredProducts.length} نتیجه</span>
-            <span>اطلاعات تأییدشده؛ بدون قیمت یا موجودی ساختگی</span>
+            <span>قیمت و موجودی فقط در صورت تأیید نمایش داده می‌شوند</span>
           </div>
 
           {activeFilters.length > 0 ? (
@@ -221,11 +216,7 @@ export default function ProductsPage() {
               {activeFilters.map((filter) => (
                 <li className={styles.filterChip} key={filter.id}>
                   <span>{filter.label}</span>
-                  <button
-                    type="button"
-                    aria-label={`حذف فیلتر ${filter.label}`}
-                    onClick={() => clearActiveFilter(filter.id)}
-                  >
+                  <button type="button" aria-label={`حذف فیلتر ${filter.label}`} onClick={() => clearActiveFilter(filter.id)}>
                     <span aria-hidden="true">×</span>
                   </button>
                 </li>
@@ -236,17 +227,11 @@ export default function ProductsPage() {
           {filteredProducts.length > 0 ? (
             <>
               <div className={styles.grid}>
-                {filteredProducts.slice(0, visibleCount).map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
+                {filteredProducts.slice(0, visibleCount).map((product) => <ProductCard key={product.id} product={product} />)}
               </div>
               {visibleCount < filteredProducts.length ? (
-                <button
-                  className={styles.loadMore}
-                  type="button"
-                  onClick={() => setVisibleCount((count) => count + 12)}
-                >
-                  نمایش محصولات بیشتر
+                <button className={styles.loadMore} type="button" onClick={() => setVisibleCount((count) => count + 12)}>
+                  نمایش {Math.min(12, filteredProducts.length - visibleCount)} محصول دیگر
                 </button>
               ) : null}
             </>
@@ -263,7 +248,7 @@ export default function ProductsPage() {
 
       <footer className={styles.footer}>
         <Link href="/">NOVA®</Link>
-        <span>INDEPENDENT DIGITAL STORE</span>
+        <span>ACCESSORIES FIRST / VERIFIED PRODUCT DATA</span>
       </footer>
     </main>
   );

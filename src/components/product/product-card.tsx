@@ -52,7 +52,7 @@ export function ProductCard({ product }: { product: Product }) {
           <div className={styles.eyebrow}>
             <span>{product.brand}</span>
             <span>{categoryLabels[product.category]}</span>
-            {product.model3d ? <span className={styles.threeDBadge}>3D قابل‌چرخش</span> : null}
+            {product.model3d ? <span className={styles.threeDBadge}>{product.model3d.accuracy === "illustrative" ? "مدل سه‌بعدی مفهومی" : "مدل سه‌بعدی موجود"}</span> : null}
           </div>
           <h2>{product.name}</h2>
           <p>{product.summary}</p>

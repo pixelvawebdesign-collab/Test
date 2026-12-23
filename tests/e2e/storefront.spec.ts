@@ -319,5 +319,5 @@ test("catalog cards identify products with an interactive 3D model", async ({ pa
   await page.goto("./products/");
   await page.getByRole("searchbox", { name: "جست‌وجو" }).fill("Apple Watch Series 12");
 
-  await expect(page.getByText("3D قابل‌چرخش").first()).toBeVisible();
+  await expect(page.getByText("مدل سه‌بعدی مفهومی").first()).toBeVisible();
 });
