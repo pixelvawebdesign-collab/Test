@@ -26,9 +26,8 @@ function isCurrentPath(pathname: string, href: string) {
 
 export function StoreHeader() {
   const rawPathname = usePathname() ?? "/";
-  const pathname = BASE_PATH && rawPathname.startsWith(BASE_PATH)
-    ? rawPathname.slice(BASE_PATH.length) || "/"
-    : rawPathname;
+  const hasBasePath = BASE_PATH && (rawPathname === BASE_PATH || rawPathname.startsWith(`${BASE_PATH}/`));
+  const pathname = hasBasePath ? rawPathname.slice(BASE_PATH.length) || "/" : rawPathname;
   const { cart, favoriteIds, compareIds } = useStore();
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
