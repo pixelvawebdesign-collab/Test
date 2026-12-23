@@ -10,9 +10,8 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export function StoreMobileNavigation() {
   const pathname = usePathname() ?? "/";
-  const currentPath = BASE_PATH && pathname.startsWith(BASE_PATH)
-    ? pathname.slice(BASE_PATH.length) || "/"
-    : pathname;
+  const hasBasePath = BASE_PATH && (pathname === BASE_PATH || pathname.startsWith(`${BASE_PATH}/`));
+  const currentPath = hasBasePath ? pathname.slice(BASE_PATH.length) || "/" : pathname;
   const { cart, favoriteIds, compareIds } = useStore();
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
