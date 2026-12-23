@@ -44,7 +44,7 @@ describe("published NOVA catalog integrity", () => {
       createHash("sha256").update(readFileSync(join(localDirectory, file))).digest("hex"),
     );
 
-    expect(localImages.length).toBe(27);
+    expect(localImages.length).toBe(38);
     expect(new Set(hashes).size).toBe(hashes.length);
 
     for (const product of products) {
