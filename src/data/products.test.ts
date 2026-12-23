@@ -7,7 +7,7 @@ import { getProductPriceAmount } from "@/lib/product-pricing";
 
 describe("published NOVA catalog integrity", () => {
   it("publishes only named products with a product image and source record", () => {
-    expect(products.length).toBe(41);
+    expect(products.length).toBe(49);
     expect(products.every((product) => product.brand !== "Generic")).toBe(true);
     expect(
       products.every(
@@ -144,6 +144,32 @@ describe("published NOVA catalog integrity", () => {
     }
   });
 
+  it("publishes the new exact accessory SKUs with manufacturer-hosted photos and no mismatched 3D models", () => {
+    const expected = [
+      ["anker-nano-car-charger-75w", "Anker Nano Car Charger 75W with Retractable USB-C Cable (A2738)", "accessories", 3],
+      ["ugreen-nexode-65w-3-port-charger", "UGREEN Nexode 65W 3-Port GaN Charger", "accessories", 3],
+      ["ugreen-nexode-car-charger-90w", "UGREEN Nexode Car Charger 90W with Retractable USB-C Cable", "accessories", 3],
+      ["ugreen-nexode-power-bank-20k-100w", "UGREEN Nexode Power Bank 20000mAh 100W (SKU 25188)", "accessories", 3],
+      ["spigen-airpods-pro-2-rugged-armor", "Spigen Rugged Armor Case for Apple AirPods Pro 2 (ACS05482)", "audio", 3],
+      ["spigen-glas-tr-ez-fit-iphone-16-pro", "Spigen GLAS.tR EZ Fit Sensor Protected for iPhone 16 Pro (AGL07928)", "accessories", 3],
+      ["spigen-ultra-hybrid-magfit-pack-iphone-16-pro-max", "Spigen Ultra Hybrid MagFit Pack for iPhone 16 Pro Max (ACS08141)", "accessories", 1],
+      ["belkin-boostcharge-pro-3in1-qi2-15w", "Belkin BoostCharge Pro 3-in-1 Magnetic Wireless Charging Stand with Qi2 15W (WIZ023ttWH)", "accessories", 3],
+    ] as const;
+
+    for (const [id, name, category, imageCount] of expected) {
+      const product = products.find((item) => item.id === id);
+      expect(product?.name).toBe(name);
+      expect(product?.category).toBe(category);
+      expect(product?.gallery).toHaveLength(imageCount);
+      expect(product?.imageMetadata).toHaveLength(imageCount);
+      expect(product?.imageMetadata?.every((image) => image.verified === false)).toBe(true);
+      expect(product?.source.url).toMatch(/^https:\\/\\//);
+      expect(product?.imageSource?.url).toBe(product?.source.url);
+      expect(product?.model3d).toBeNull();
+      expect(getProductPriceAmount(product!)).toBeNull();
+    }
+  });
+
   it("keeps every image marked verified tied to an official manufacturer's domain", () => {
     const officialHosts = [
       "apple.com",
@@ -165,6 +191,9 @@ describe("published NOVA catalog integrity", () => {
       "oneplus.com",
       "nothing.tech",
       "anker.com",
+      "ugreen.com",
+      "spigen.com",
+      "belkin.com",
     ];
     for (const product of products) {
       for (const image of product.imageMetadata ?? []) {
