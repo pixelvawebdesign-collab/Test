@@ -157,3 +157,17 @@
     transition: none;
   }
 }
+
+
+.threeDBadge {
+  max-width: 100%;
+  border-color: var(--color-border-strong);
+  color: var(--color-text-muted);
+  white-space: normal;
+  text-align: center;
+}
+@media (max-width: 520px) {
+  .eyebrow { flex-wrap: wrap; justify-content: flex-start; }
+  .meta h2 { font-size: 16px; }
+  .productLink { padding: 8px; }
+}
