@@ -518,6 +518,7 @@ test("the shared layout renders one global header and footer on every sampled ro
     "./",
     "./products/",
     "./search/",
+    "./brands/",
     "./finder/",
     "./cart/",
     "./compare/",
@@ -543,5 +544,15 @@ test("sitemap includes every published accessory brand archive", async ({ page }
 
   for (const slug of ["anker", "ugreen", "spigen", "belkin"]) {
     expect(sitemap).toContain(`/brands/${slug}/`);
+  }
+});
+
+
+test("the brand directory lists all published brands and links to their archives", async ({ page }) => {
+  await page.goto("./brands/");
+
+  await expect(page.getByRole("heading", { level: 1, name: /برندهای NOVA/ })).toBeVisible();
+  for (const brand of ["Anker", "UGREEN", "Spigen", "Belkin"]) {
+    await expect(page.getByRole("link", { name: new RegExp(brand) })).toBeVisible();
   }
 });
