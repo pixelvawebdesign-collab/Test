@@ -18,13 +18,13 @@
 }
 
 .actions button:first-child {
-  border-color: rgb(37 99 235 / 35%);
+  border-color: rgb(67 217 232 / 35%);
   color: var(--color-accent-primary);
 }
 
 .actions button[aria-pressed="true"] {
   border-color: var(--color-accent-primary);
-  background: rgb(37 99 235 / 8%);
+  background: rgb(67 217 232 / 8%);
 }
 
 .actions button:hover {
