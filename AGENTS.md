@@ -9,9 +9,9 @@ These instructions apply to every AI coding agent working in this repository.
 - Never assign generic 3D renders to named manufacturer product records. Preserve the existing product-media provenance and licensing workflow.
 
 ## Existing stack — preserve it
-- Next.js 16.5.1, React 19.2.4, TypeScript 5.9.3
+- Next.js 16.5.3, React 19.3.1, TypeScript 5.9.3
 - CSS Modules and centralized design tokens / Style Dictionary
-- Three.js 0.182, React Three Fiber 9.8, Drei 10.7, Motion 15
+- Three.js 0.187.0, React Three Fiber 9.8.2, Drei 10.7.9, Motion 15.0.3
 - Storybook 9.1, Vitest 5.1, Playwright 1.66, axe-core 4.14
 - GitHub Pages static export under the `/Test` base path
 

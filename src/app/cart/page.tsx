@@ -149,10 +149,6 @@ export default function CartPage() {
         </section>
       )}
 
-      <footer className={styles.footer}>
-        <Link href="/">NOVA®</Link>
-        <span>LOCAL BROWSER CART / NO CHECKOUT</span>
-      </footer>
     </main>
   );
 }

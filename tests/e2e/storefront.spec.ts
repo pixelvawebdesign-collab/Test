@@ -297,6 +297,22 @@ test("admin preview exposes read-only catalog sections", async ({ page }) => {
   await expect(page.getByText("محصول در کاتالوگ محلی").first()).toBeVisible();
 });
 
+test("admin catalog search normalizes Persian and Arabic characters", async ({ page }) => {
+  await page.goto("./admin/");
+  await page.getByRole("tab", { name: "محصولات" }).click();
+
+  const search = page.getByLabel("جست‌وجوی کاتالوگ");
+  await search.fill("٧٥");
+  await expect(page.getByRole("link", {
+    name: "Anker Nano Car Charger 75W with Retractable USB-C Cable (A2738)",
+  })).toBeVisible();
+
+  await search.fill("لوازم جانبى");
+  await expect(page.getByRole("link", {
+    name: "Anker Nano Car Charger 75W with Retractable USB-C Cable (A2738)",
+  })).toBeVisible();
+});
+
 test("address book allows a local default address and persists it", async ({ page }) => {
   await page.goto("./addresses/");
   await page.getByLabel("عنوان نشانی").fill("خانه نمایشی");
@@ -470,4 +486,89 @@ test("accessory product detail lists exact compatible device models with manufac
     "href",
     "https://support.apple.com/en-us/108937",
   );
+});
+
+
+test("Persian and Arabic-script digits are normalized in the exact product finder", async ({ page }) => {
+  await page.goto("./finder/");
+
+  await page.getByLabel("جست‌وجوی دقیق‌تر").fill("٦٥");
+  await expect(page.getByRole("heading", {
+    name: "UGREEN Nexode 65W 3-Port GaN Charger",
+  })).toBeVisible();
+});
+
+test("search suggestions do not preselect or skip the first result", async ({ page }) => {
+  await page.goto("./search/");
+
+  const input = page.getByRole("combobox", { name: "جست‌وجوی محصولات" });
+  await input.fill("iPhone 18 Pro");
+
+  const firstOption = page.getByRole("option").first();
+  await expect(firstOption).toBeVisible();
+  await expect(firstOption).toHaveAttribute("aria-selected", "false");
+
+  await input.press("ArrowDown");
+  await expect(firstOption).toHaveAttribute("aria-selected", "true");
+  await expect(input).toHaveAttribute("aria-activedescendant", await firstOption.getAttribute("id") ?? "");
+});
+
+test("every published accessory brand has a static brand archive", async ({ page }) => {
+  const brands = [
+    { slug: "anker", name: "Anker", product: "Anker Prime" },
+    { slug: "ugreen", name: "UGREEN", product: "UGREEN Nexode" },
+    { slug: "spigen", name: "Spigen", product: "Spigen" },
+    { slug: "belkin", name: "Belkin", product: "Belkin" },
+  ];
+
+  for (const brand of brands) {
+    await page.goto(`./brands/${brand.slug}/`);
+    await expect(page.getByRole("heading", { level: 1, name: brand.name })).toBeVisible();
+    await expect(page.locator("main")).toContainText(brand.product);
+  }
+});
+
+
+test("the shared layout renders one global header and footer on every sampled route", async ({ page }) => {
+  const routes = [
+    "./",
+    "./products/",
+    "./search/",
+    "./brands/",
+    "./finder/",
+    "./cart/",
+    "./compare/",
+    "./favorites/",
+    "./brands/ugreen/",
+    "./categories/accessories/",
+    "./products/apple-watch-series-12/",
+    "./about/",
+  ];
+
+  for (const route of routes) {
+    await page.goto(route);
+    await expect(page.getByRole("banner")).toHaveCount(1);
+    await expect(page.getByRole("contentinfo")).toHaveCount(1);
+    await expect(page.locator("main header, main footer")).toHaveCount(0);
+  }
+});
+
+test("sitemap includes every published accessory brand archive", async ({ page }) => {
+  const response = await page.goto("./sitemap.xml");
+  expect(response?.ok()).toBe(true);
+  const sitemap = await page.locator("body").innerText();
+
+  for (const slug of ["anker", "ugreen", "spigen", "belkin"]) {
+    expect(sitemap).toContain(`/brands/${slug}/`);
+  }
+});
+
+
+test("the brand directory lists all published brands and links to their archives", async ({ page }) => {
+  await page.goto("./brands/");
+
+  await expect(page.getByRole("heading", { level: 1, name: /برندهای NOVA/ })).toBeVisible();
+  for (const brand of ["Anker", "UGREEN", "Spigen", "Belkin"]) {
+    await expect(page.getByRole("link", { name: new RegExp(brand) })).toBeVisible();
+  }
 });

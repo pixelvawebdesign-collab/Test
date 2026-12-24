@@ -4,8 +4,8 @@ This document describes the tools selected for the existing NOVA repository. The
 
 ## Already installed — do not install a second copy
 
-- Next.js 16.5.1, React 19.2.4, and TypeScript 5.9.3
-- Three.js 0.182.0, React Three Fiber 9.8.2, Drei 10.7.9, and Postprocessing 3.2.2
+- Next.js 16.5.3, React 19.3.1, and TypeScript 5.9.3
+- Three.js 0.187.0, React Three Fiber 9.8.2, Drei 10.7.9, and Postprocessing 3.2.2
 - Style Dictionary 4.4.0
 - Storybook 9.1.21, the Next.js/Vite framework, Docs, and Accessibility addons
 - ESLint 9, eslint-config-next, eslint-plugin-jsx-a11y, and axe-core

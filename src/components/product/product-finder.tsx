@@ -1,12 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import { brandLabels, categoryLabels, products } from "@/data/products";
 import type { ProductBrand, ProductCategory } from "@/types/product";
 import { deviceModels, compatibilityRecords } from "@/data/device-compatibility";
 import { compatibilityRelationLabels, getVerifiedCompatibilityRecords } from "@/lib/device-compatibility";
 import { groupDeviceModels } from "@/lib/device-model-groups";
+import { normalizeSearchText } from "@/lib/search-normalization";
 import { ProductCard } from "@/components/product/product-card";
 import styles from "./product-finder.module.css";
 
@@ -30,19 +30,21 @@ export function ProductFinder() {
     [],
   );
 
+  const normalizedQuery = normalizeSearchText(query);
+
   const results = useMemo(() => {
-    const normalized = query.trim().toLocaleLowerCase();
     const matching = products.filter((product) => {
-      const searchable = [
+      const searchable = normalizeSearchText([
         product.name,
         product.model,
         product.brand,
         product.summary,
+        categoryLabels[product.category],
         ...product.specifications.map((spec) => spec.label + " " + spec.value),
-      ].join(" ").toLocaleLowerCase();
+      ].join(" "));
 
       return (
-        (!normalized || searchable.includes(normalized)) &&
+        (!normalizedQuery || searchable.includes(normalizedQuery)) &&
         (brand === "all" || product.brand === brand) &&
         (category === "all" || product.category === category) &&
         (color === "all" || product.colors.includes(color)) &&
@@ -57,7 +59,7 @@ export function ProductFinder() {
     }
 
     return matching;
-  }, [brand, category, color, compatibilityByProductId, query, sort]);
+  }, [brand, category, color, compatibilityByProductId, normalizedQuery, sort]);
 
   function reset() {
     setQuery("");
@@ -70,15 +72,6 @@ export function ProductFinder() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/" aria-label="NOVA، صفحه اصلی"><span>N</span> NOVA</Link>
-        <nav className={styles.nav} aria-label="راهنمای انتخاب">
-          <Link href="/products">کاتالوگ</Link>
-          <Link href="/search">جست‌وجو</Link>
-          <Link href="/compare">مقایسه</Link>
-        </nav>
-        <span className={styles.headerNote}>PRODUCT FINDER / LOCAL</span>
-      </header>
 
       <section className={styles.intro}>
         <p className={styles.kicker}>DISCOVERY / PRODUCT FINDER</p>
@@ -202,10 +195,6 @@ export function ProductFinder() {
         )}
       </section>
 
-      <footer className={styles.footer}>
-        <Link href="/">NOVA®</Link>
-        <span>LOCAL PRODUCT DISCOVERY / NO PERSONAL DATA SENT</span>
-      </footer>
     </main>
   );
 }

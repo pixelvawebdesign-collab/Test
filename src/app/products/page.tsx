@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { brandLabels, categoryLabels, products } from "@/data/products";
 import { normalizeSearchText } from "@/lib/search-normalization";
@@ -246,10 +245,6 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <footer className={styles.footer}>
-        <Link href="/">NOVA®</Link>
-        <span>ACCESSORIES FIRST / VERIFIED PRODUCT DATA</span>
-      </footer>
     </main>
   );
 }

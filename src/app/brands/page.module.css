@@ -1,0 +1,155 @@
+.page {
+  width: min(var(--layout-width), calc(100% - var(--layout-gutter) * 2));
+  margin: 0 auto;
+  padding-bottom: 56px;
+}
+
+.intro {
+  padding: clamp(42px, 7vw, 82px) 0 34px;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--color-accent-primary);
+  direction: ltr;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.intro h1 {
+  margin: 15px 0 9px;
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 650;
+  letter-spacing: -0.05em;
+}
+
+.intro h1 span {
+  color: var(--color-accent-primary);
+  direction: ltr;
+}
+
+.intro > p:not(.kicker) {
+  max-width: 700px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 2;
+}
+
+.count {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.brandCard {
+  display: flex;
+  min-width: 0;
+  min-height: 90px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-background-raised);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
+}
+
+.brandCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-raised);
+}
+
+.brandCard:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 3px;
+}
+
+.mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 12px;
+  color: var(--color-accent-primary);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  direction: ltr;
+}
+
+.details {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.details strong {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.details small {
+  color: var(--color-text-muted);
+  font-size: 9px;
+}
+
+.arrow {
+  margin-inline-start: auto;
+  color: var(--color-accent-primary);
+  font-size: 16px;
+}
+
+@media (max-width: 920px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brandCard {
+    min-height: 82px;
+    gap: 9px;
+    padding: 11px;
+  }
+
+  .mark {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 380px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brandCard {
+    transition: none;
+  }
+
+  .brandCard:hover {
+    transform: none;
+  }
+}

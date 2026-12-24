@@ -129,12 +129,19 @@ function isCartEntry(value: unknown): value is CartEntry {
   const entry = value as Record<string, unknown>;
   return (
     typeof entry.productId === "string" &&
+    entry.productId.trim().length > 0 &&
     typeof entry.quantity === "number" &&
     Number.isInteger(entry.quantity) &&
     entry.quantity > 0 &&
+    entry.quantity <= 99 &&
     (entry.variantId === undefined || typeof entry.variantId === "string") &&
     (entry.color === undefined || typeof entry.color === "string")
   );
+}
+
+/** Parse persisted cart JSON defensively using the same quantity bounds as cart actions. */
+export function parseCartSnapshot(snapshot: string): CartEntry[] {
+  return readArray(snapshot).filter(isCartEntry);
 }
 
 function writeSnapshot(key: string, value: unknown) {
@@ -177,10 +184,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     () => false,
   );
 
-  const cart = useMemo(
-    () => readArray(cartSnapshot).filter(isCartEntry),
-    [cartSnapshot],
-  );
+  const cart = useMemo(() => parseCartSnapshot(cartSnapshot), [cartSnapshot]);
   const compareIds = useMemo(
     () => readStringIds(compareSnapshot).slice(0, MAX_COMPARE_ITEMS),
     [compareSnapshot],

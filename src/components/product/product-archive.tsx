@@ -16,17 +16,6 @@ export function ProductArchive({
 }) {
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/" aria-label="NOVA، صفحه اصلی">
-          <span>N</span> NOVA
-        </Link>
-        <nav className={styles.nav} aria-label="ناوبری">
-          <Link href="/products">همه محصولات</Link>
-          <Link href="/search">جست‌وجو</Link>
-          <Link href="/cart">سبد خرید</Link>
-          <Link href="/compare">مقایسه</Link>
-        </nav>
-      </header>
 
       <section className={styles.intro}>
         <p className={styles.eyebrow}>{eyebrow}</p>
@@ -50,10 +39,6 @@ export function ProductArchive({
         </section>
       )}
 
-      <footer className={styles.footer}>
-        <Link href="/">NOVA®</Link>
-        <span>INDEPENDENT DIGITAL STORE</span>
-      </footer>
     </main>
   );
 }
