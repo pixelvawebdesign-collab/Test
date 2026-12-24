@@ -73,14 +73,14 @@ cp .env.example .env
 docker compose --env-file .env -f infra/compose.yaml up -d --wait db
 ```
 
-Apply the versioned SQL migrations in order:
+The plain local PostgreSQL container applies the portable catalogue schema only:
 
 ```sh
-for migration in infra/migrations/*.sql; do
-  docker compose --env-file .env -f infra/compose.yaml exec -T db \
-    sh -lc 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < "$migration"
-done
+docker compose --env-file .env -f infra/compose.yaml exec -T db \
+  sh -lc 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < infra/migrations/0001_catalog_core.sql
 ```
+
+Migrations `0002` and `0003` are Supabase-hosted security migrations: they rely on Supabase roles and the platform's RLS event-trigger function, so do not apply them to the plain PostgreSQL container. For local RLS testing, use the Supabase local development stack.
 
 Check readiness:
 
