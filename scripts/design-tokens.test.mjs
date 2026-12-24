@@ -23,13 +23,13 @@ function value(path) {
 }
 
 test("hybrid semantic color roles are defined", () => {
-  assert.equal(value("color.background.canvas"), "#F7F9FA");
+  assert.equal(value("color.background.canvas"), "#090D12");
   assert.equal(value("color.background.hero"), "#090D12");
-  assert.equal(value("color.surface.default"), "#FFFFFF");
+  assert.equal(value("color.surface.default"), "#111923");
   assert.equal(value("color.surface.inverse"), "#111923");
   assert.equal(value("color.text.onDark"), "#F7F9FA");
-  assert.equal(value("color.focus.ring"), "#087E8B");
-  assert.equal(value("color.status.info"), "#087E8B");
+  assert.equal(value("color.focus.ring"), "#43D9E8");
+  assert.equal(value("color.status.info"), "#43D9E8");
 });
 
 test("approved NOVA brand palette remains stable", () => {
@@ -45,13 +45,13 @@ test("approved NOVA brand palette remains stable", () => {
 
 test("semantic tokens are present in generated CSS", () => {
   for (const [name, expected] of [
-    ["--color-background-canvas", "#f7f9fa"],
+    ["--color-background-canvas", "#090d12"],
     ["--color-background-hero", "#090d12"],
-    ["--color-surface-default", "#ffffff"],
+    ["--color-surface-default", "#111923"],
     ["--color-surface-inverse", "#111923"],
     ["--color-text-on-dark", "#f7f9fa"],
-    ["--color-focus-ring", "#087e8b"],
-    ["--color-status-info", "#087e8b"],
+    ["--color-focus-ring", "#43d9e8"],
+    ["--color-status-info", "#43d9e8"],
   ]) {
     assert.ok(css.includes(`${name}: ${expected};`), `Missing or incorrect generated token: ${name}`);
   }
