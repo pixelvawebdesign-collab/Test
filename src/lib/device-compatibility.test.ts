@@ -171,5 +171,54 @@ describe("getExactDeviceForProduct", () => {
       { brand: "Apple", model: "iPhone 16 Pro" },
       deviceModels,
     )?.id).toBe("apple-iphone-16-pro");
+
+    const publishedPhones = [
+      { brand: "Apple", model: "iPhone 18 Pro", id: "apple-iphone-18-pro" },
+      { brand: "Apple", model: "iPhone 18 Pro Max", id: "apple-iphone-18-pro-max" },
+      { brand: "Apple", model: "iPhone 11 Pro Max", id: "apple-iphone-11-pro-max" },
+      { brand: "Samsung", model: "Galaxy S26 Ultra", id: "samsung-galaxy-s26-ultra" },
+      { brand: "Samsung", model: "Galaxy Z Fold8", id: "samsung-galaxy-z-fold8" },
+      { brand: "Samsung", model: "Galaxy S26", id: "samsung-galaxy-s26" },
+      { brand: "Samsung", model: "Galaxy S26+", id: "samsung-galaxy-s26-plus" },
+      { brand: "Xiaomi", model: "Xiaomi 18 Pro", id: "xiaomi-18-pro" },
+      { brand: "Google", model: "Pixel 11 Pro", id: "google-pixel-11-pro" },
+      { brand: "Google", model: "Pixel 11", id: "google-pixel-11" },
+      { brand: "OnePlus", model: "OnePlus 15", id: "oneplus-15" },
+      { brand: "Nothing", model: "Phone (4a)", id: "nothing-phone-4a" },
+      { brand: "Nothing", model: "Phone (3)", id: "nothing-phone-3" },
+    ] as const;
+
+    for (const phone of publishedPhones) {
+      expect(getExactDeviceForProduct(phone, deviceModels)?.id).toBe(phone.id);
+    }
   });
+
+  it("registers every published smartphone as an exact selectable device without inferring accessory matches", () => {
+    const expected = [
+      ["apple-iphone-18-pro", "Apple", "iPhone 18 Pro"],
+      ["apple-iphone-18-pro-max", "Apple", "iPhone 18 Pro Max"],
+      ["apple-iphone-11-pro-max", "Apple", "iPhone 11 Pro Max"],
+      ["samsung-galaxy-s26-ultra", "Samsung", "Galaxy S26 Ultra"],
+      ["samsung-galaxy-z-fold8", "Samsung", "Galaxy Z Fold8"],
+      ["samsung-galaxy-s26", "Samsung", "Galaxy S26"],
+      ["samsung-galaxy-s26-plus", "Samsung", "Galaxy S26+"],
+      ["xiaomi-18-pro", "Xiaomi", "Xiaomi 18 Pro"],
+      ["google-pixel-11-pro", "Google", "Pixel 11 Pro"],
+      ["google-pixel-11", "Google", "Pixel 11"],
+      ["oneplus-15", "OnePlus", "OnePlus 15"],
+      ["nothing-phone-4a", "Nothing", "Phone (4a)"],
+      ["nothing-phone-3", "Nothing", "Phone (3)"],
+    ] as const;
+
+    for (const [id, manufacturer, model] of expected) {
+      const device = deviceModels.find((item) => item.id === id);
+      expect(device?.manufacturer).toBe(manufacturer);
+      expect(device?.model).toBe(model);
+      expect(device?.deviceType).toBe("smartphone");
+      expect(device?.sourceUrl.startsWith("https://")).toBe(true);
+      expect(device?.sourceName.trim().length).toBeGreaterThan(0);
+      expect([...getVerifiedCompatibleProductIds(id, compatibilityRecords)]).toEqual([]);
+    }
+  });
+
 });

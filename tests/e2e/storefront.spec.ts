@@ -198,6 +198,36 @@ test("all verified manufacturer product gallery images load", async ({ page }) =
   }
 });
 
+test("expanded smartphone official-source galleries load and disclose pending visual review", async ({ page }) => {
+  const phones = [
+    { slug: "galaxy-s26", count: 3 },
+    { slug: "galaxy-s26-plus", count: 4 },
+    { slug: "pixel-11", count: 2 },
+    { slug: "nothing-phone-3", count: 2 },
+  ];
+
+  for (const phone of phones) {
+    await test.step(`verify official product photos: ${phone.slug}`, async () => {
+      await page.goto(`./products/${phone.slug}/`);
+      const productGallery = page.getByRole("group", { name: /^گالری تصاویر/ }).first();
+      const thumbnails = productGallery
+        .getByRole("group", { name: "انتخاب تصویر محصول", exact: true })
+        .getByRole("button", { name: /^نمایش تصویر شماره/ });
+
+      await expect.poll(() => thumbnails.count(), { timeout: 15_000 }).toBe(phone.count);
+      for (let index = 0; index < phone.count; index += 1) {
+        await thumbnails.nth(index).click();
+        const primaryImage = page.locator("main img").first();
+        await expect.poll(() => primaryImage.evaluate((image) => {
+          const element = image as HTMLImageElement;
+          return element.complete && element.naturalWidth > 0;
+        }), { timeout: 15_000 }).toBe(true);
+      }
+      await expect(productGallery).toContainText("در انتظار بازبینی نهایی");
+    });
+  }
+});
+
 test("homepage has no critical automated WCAG violations", async ({ page }) => {
   await page.goto("./");
 
@@ -235,6 +265,25 @@ test("product finder returns locally filtered catalog results", async ({ page })
   await page.getByLabel("دسته‌بندی").selectOption("smartphones");
   await expect(page.getByRole("heading", { name: "گزینه‌های منطبق" })).toBeVisible();
   await expect(page.locator("main")).toContainText("محصول");
+});
+
+test("device finder exposes new exact phone models without inventing accessory matches", async ({ page }) => {
+  await page.goto("./finder/");
+  const deviceSelect = page.getByLabel("مدل دقیق دستگاه");
+  for (const [id, label] of [
+    ["apple-iphone-18-pro", "iPhone 18 Pro"],
+    ["samsung-galaxy-s26", "Galaxy S26"],
+    ["samsung-galaxy-s26-plus", "Galaxy S26+"],
+    ["google-pixel-11", "Pixel 11"],
+    ["nothing-phone-3", "Phone (3)"],
+  ]) {
+    const option = deviceSelect.locator(`option[value="${id}"]`);
+    await expect(option).toHaveCount(1);
+    await expect(option).toHaveText(label);
+  }
+  await deviceSelect.selectOption("samsung-galaxy-s26");
+  await expect(page.getByRole("heading", { name: "با این ترکیب، محصولی پیدا نشد." })).toBeVisible();
+  await expect(page.locator("main")).toContainText("موارد نامشخص یا حدسی نمایش داده نمی‌شوند");
 });
 
 test("mobile navigation is available at a narrow viewport", async ({ page }) => {
