@@ -38,7 +38,7 @@
 
 .choices button[aria-pressed="true"] {
   border-color: var(--color-accent-primary);
-  background: rgb(37 99 235 / 8%);
+  background: rgb(67 217 232 / 8%);
   color: var(--color-accent-primary);
 }
 
