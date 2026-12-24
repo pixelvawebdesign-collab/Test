@@ -1,4 +1,4 @@
-import { products } from "@/data/products";
+import { categoryLabels, products } from "@/data/products";
 import { compatibilityRecords, deviceModels } from "@/data/device-compatibility";
 import { normalizeSearchText } from "@/lib/search-normalization";
 import { getVerifiedCompatibilityRecords } from "@/lib/device-compatibility";
@@ -24,6 +24,7 @@ export const mockCatalogRepository: CatalogRepository = {
         product.model,
         product.brand,
         product.summary,
+        categoryLabels[product.category],
         ...product.specifications.map((spec) => `${spec.label} ${spec.value}`),
       ].join(" "));
 
