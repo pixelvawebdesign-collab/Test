@@ -176,15 +176,13 @@ def register_product(product_text: str, asset: dict[str, Any], filename: str) ->
     if product_is_registered(product_text, asset, filename):
         return product_text
 
-    image_fields = re.compile(r'\bimage:\s*(?:null|"[^"]+"),\s*gallery:\s*\[[^\]]*\],')
-    if image_fields.search(segment) is None:
-        raise ValueError(f"product image/gallery fields could not be safely updated: {product_id}")
+    image_field = re.compile(r'(\bimage:\s*)(?:null|"[^"]+")')
+    if image_field.search(segment) is None:
+        raise ValueError(f"product image field could not be safely updated: {product_id}")
 
-    segment = image_fields.sub(
-        f'image: "{local_path}",\n    gallery: ["{local_path}"],',
-        segment,
-        count=1,
-    )
+    # Keep the manufacturer-sourced gallery intact. Only the card/hero image is
+    # replaced by the locally validated transparent cutout.
+    segment = image_field.sub(lambda match: f'{match.group(1)}"{local_path}"', segment, count=1)
     model3d_pattern = re.compile(r"(\n\s*)model3d:\s*null,")
     if model3d_pattern.search(segment) is None:
         raise ValueError(f"model3d anchor not found: {product_id}")
