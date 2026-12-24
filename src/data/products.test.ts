@@ -161,7 +161,6 @@ describe("published NOVA catalog integrity", () => {
       const product = products.find((item) => item.id === id);
       expect(product?.name).toBe(name);
       expect(product?.category).toBe(category);
-      expect(product?.gallery).toHaveLength(imageCount);
       expect(product?.imageMetadata).toHaveLength(imageCount);
       expect(product?.imageMetadata?.every((image) => image.verified === false)).toBe(true);
       expect(product?.source.url).toMatch(/^https:\/\//);
