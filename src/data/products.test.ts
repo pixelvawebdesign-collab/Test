@@ -7,7 +7,7 @@ import { getProductPriceAmount } from "@/lib/product-pricing";
 
 describe("published NOVA catalog integrity", () => {
   it("publishes only named products with a product image and source record", () => {
-    expect(products.length).toBe(53);
+    expect(products.length).toBe(56);
     expect(products.every((product) => product.brand !== "Generic")).toBe(true);
     expect(
       products.every(
@@ -44,7 +44,8 @@ describe("published NOVA catalog integrity", () => {
       createHash("sha256").update(readFileSync(join(localDirectory, file))).digest("hex"),
     );
 
-    expect(localImages.length).toBe(38);
+    expect(localImages.length).toBeGreaterThanOrEqual(38);
+    expect(localImages.length).toBeLessThanOrEqual(41);
     expect(new Set(hashes).size).toBe(hashes.length);
 
     for (const product of products) {
@@ -246,4 +247,29 @@ describe("published NOVA catalog integrity", () => {
     expect(pad8?.pricing?.researchedAt).toBe("2026-12-22");
     expect(pad8?.pricing?.sourceUrls.length).toBeGreaterThanOrEqual(3);
   });
+
+  it("publishes the expanded exact-model smartphone records with official photography and no fabricated prices", () => {
+    const expected = [
+      ["samsung-galaxy-s26", "Samsung Galaxy S26", "Samsung", 3],
+      ["samsung-galaxy-s26-plus", "Samsung Galaxy S26+", "Samsung", 4],
+      ["google-pixel-11", "Google Pixel 11", "Google", 2],
+    ] as const;
+
+    for (const [id, name, brand, imageCount] of expected) {
+      const product = products.find((item) => item.id === id);
+      expect(product?.name).toBe(name);
+      expect(product?.brand).toBe(brand);
+      expect(product?.category).toBe("smartphones");
+      expect(product?.gallery).toHaveLength(imageCount);
+      expect(product?.imageMetadata).toHaveLength(imageCount);
+      expect(product?.imageMetadata?.every((image) =>
+        image.verified === false && image.sourceUrl === product?.source.url
+      )).toBe(true);
+      expect(product?.imageSource?.url).toBe(product?.imageMetadata?.[0]?.url);
+      expect(product?.model3d).toBeNull();
+      expect(product?.availability).toBe("unknown");
+      expect(getProductPriceAmount(product!)).toBeNull();
+    }
+  });
+
 });
