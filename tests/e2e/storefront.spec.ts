@@ -198,6 +198,35 @@ test("all verified manufacturer product gallery images load", async ({ page }) =
   }
 });
 
+test("expanded smartphone official-source galleries load and disclose pending visual review", async ({ page }) => {
+  const phones = [
+    { slug: "galaxy-s26", count: 3 },
+    { slug: "galaxy-s26-plus", count: 4 },
+    { slug: "pixel-11", count: 2 },
+  ];
+
+  for (const phone of phones) {
+    await test.step(`verify official product photos: ${phone.slug}`, async () => {
+      await page.goto(`./products/${phone.slug}/`);
+      const productGallery = page.getByRole("group", { name: /^گالری تصاویر/ }).first();
+      const thumbnails = productGallery
+        .getByRole("group", { name: "انتخاب تصویر محصول", exact: true })
+        .getByRole("button", { name: /^نمایش تصویر شماره/ });
+
+      await expect.poll(() => thumbnails.count(), { timeout: 15_000 }).toBe(phone.count);
+      for (let index = 0; index < phone.count; index += 1) {
+        await thumbnails.nth(index).click();
+        const primaryImage = page.locator("main img").first();
+        await expect.poll(() => primaryImage.evaluate((image) => {
+          const element = image as HTMLImageElement;
+          return element.complete && element.naturalWidth > 0;
+        }), { timeout: 15_000 }).toBe(true);
+      }
+      await expect(productGallery).toContainText("در انتظار بازبینی نهایی");
+    });
+  }
+});
+
 test("homepage has no critical automated WCAG violations", async ({ page }) => {
   await page.goto("./");
 
