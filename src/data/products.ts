@@ -2331,7 +2331,6 @@ const productRecords: readonly Product[] = [
     image: "/images/products/nothing-phone-3.png",
     gallery: ["/images/products/nothing-phone-3.png"],
     imageKind: "brand-product-cutout",
-    imageKind: "brand-product-cutout",
     imageSource: {
       label: "Nothing Phone (3) — product image",
       url: "https://cdn.sanity.io/images/gtd4w1cq/production/8d438081c4ad66735af15465df99655cefe143c4-864x864.jpg?auto=format",
@@ -2580,7 +2579,6 @@ const productRecords: readonly Product[] = [
     image: "/images/products/samsung-galaxy-s26.png",
     gallery: ["/images/products/samsung-galaxy-s26.png"],
     imageKind: "brand-product-cutout",
-    imageKind: "brand-product-cutout",
     imageSource: {
       label: "Samsung Galaxy S26 — product image",
       url: "https://api.samsungmobilepress.com/file/C795681BABCE11504609915AA7D1D287D7FCF7C7ABA5825DA1DC3A9E54EFA5908293CCCD1C5A1B6DD7BF698EFF3D9E88E0E17E1BA70EC47C5ECFFBE27951CE8578294EE7F404B012885C3A534120FBECD8D5EB98E18EE0B75A596BE55A81F866B9596FDA163DC89A5420C408EDAC4745E29FD977105A72580F40B43340B3606E",
@@ -2661,7 +2659,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/samsung-galaxy-s26-plus.png",
     gallery: ["/images/products/samsung-galaxy-s26-plus.png"],
-    imageKind: "brand-product-cutout",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Samsung Galaxy S26+ — product image",
@@ -2755,7 +2752,6 @@ const productRecords: readonly Product[] = [
     availability: "unknown",
     image: "/images/products/google-pixel-11.png",
     gallery: ["/images/products/google-pixel-11.png"],
-    imageKind: "brand-product-cutout",
     imageKind: "brand-product-cutout",
     imageSource: {
       label: "Google Pixel 11 — product image",
