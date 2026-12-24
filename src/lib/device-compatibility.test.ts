@@ -195,7 +195,7 @@ describe("getExactDeviceForProduct", () => {
       expect(device?.manufacturer).toBe(manufacturer);
       expect(device?.model).toBe(model);
       expect(device?.deviceType).toBe("smartphone");
-      expect(device?.sourceUrl).toMatch(/^https:\\/\\//);
+      expect(device?.sourceUrl.startsWith("https://")).toBe(true);
       expect(device?.sourceName.trim().length).toBeGreaterThan(0);
       expect([...getVerifiedCompatibleProductIds(id, compatibilityRecords)]).toEqual([]);
     }
