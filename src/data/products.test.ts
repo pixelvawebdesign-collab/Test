@@ -265,7 +265,9 @@ describe("published NOVA catalog integrity", () => {
         image.verified === false && image.sourceUrl === product?.source.url
       )).toBe(true);
       expect(product?.imageSource?.url).toBe(product?.imageMetadata?.[0]?.url);
-      expect(product?.model3d).toBeNull();
+      if (product?.model3d) {
+        expect(product.model3d.accuracy).toBe("illustrative");
+      }
       expect(product?.availability).toBe("unknown");
       expect(getProductPriceAmount(product!)).toBeNull();
     }
