@@ -2663,7 +2663,7 @@ const productRecords: readonly Product[] = [
         sourceName: "Samsung Mobile Press — Galaxy S26+ product media",
         license: "Project owner-confirmed Samsung media reuse permission; source attribution retained.",
         verified: false,
-      },,
+      },
 {
         url: "https://api.samsungmobilepress.com/file/DE1A375157BBF87658F4EFA0D68BC88EACAF9213081419FBC52E43CFD203DE8079A179C21D5D5898A42C6F35ABAC83AE4C66EEA4437A2A12266B69691E2423134DDA459205BC688DA1947D6BFA80E6D6A51CECDD057BF9D7BBC09F17C3A3DBA7BE2527AC87BFB14EA093DF52C5A6C00461277BB6B1B3968E8B040AC1EDF5DFE1969DAF0673E58FB2E296362F77284559",
         alt: "Samsung Galaxy S26+ front display, straight-on official product view",
