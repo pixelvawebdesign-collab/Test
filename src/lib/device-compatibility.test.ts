@@ -171,6 +171,26 @@ describe("getExactDeviceForProduct", () => {
       { brand: "Apple", model: "iPhone 16 Pro" },
       deviceModels,
     )?.id).toBe("apple-iphone-16-pro");
+
+    const publishedPhones = [
+      { brand: "Apple", model: "iPhone 18 Pro", id: "apple-iphone-18-pro" },
+      { brand: "Apple", model: "iPhone 18 Pro Max", id: "apple-iphone-18-pro-max" },
+      { brand: "Apple", model: "iPhone 11 Pro Max", id: "apple-iphone-11-pro-max" },
+      { brand: "Samsung", model: "Galaxy S26 Ultra", id: "samsung-galaxy-s26-ultra" },
+      { brand: "Samsung", model: "Galaxy Z Fold8", id: "samsung-galaxy-z-fold8" },
+      { brand: "Samsung", model: "Galaxy S26", id: "samsung-galaxy-s26" },
+      { brand: "Samsung", model: "Galaxy S26+", id: "samsung-galaxy-s26-plus" },
+      { brand: "Xiaomi", model: "Xiaomi 18 Pro", id: "xiaomi-18-pro" },
+      { brand: "Google", model: "Pixel 11 Pro", id: "google-pixel-11-pro" },
+      { brand: "Google", model: "Pixel 11", id: "google-pixel-11" },
+      { brand: "OnePlus", model: "OnePlus 15", id: "oneplus-15" },
+      { brand: "Nothing", model: "Phone (4a)", id: "nothing-phone-4a" },
+      { brand: "Nothing", model: "Phone (3)", id: "nothing-phone-3" },
+    ];
+
+    for (const phone of publishedPhones) {
+      expect(getExactDeviceForProduct(phone, deviceModels)?.id).toBe(phone.id);
+    }
   });
 
   it("registers every published smartphone as an exact selectable device without inferring accessory matches", () => {
