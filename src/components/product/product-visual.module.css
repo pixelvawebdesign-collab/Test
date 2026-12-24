@@ -1,11 +1,11 @@
 .visual {
   position: relative; display: flex; min-width: 0; aspect-ratio: 1 / 1; flex-direction: column; justify-content: space-between;
   overflow: hidden; padding: clamp(.85rem, 2vw, 1.25rem); border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-lg); background: radial-gradient(circle at 50% 46%, rgb(37 99 235 / 14%), transparent 58%), linear-gradient(145deg, #FFFFFF 0%, #F2F6FF 100%);
+  border-radius: var(--radius-lg); background: radial-gradient(ellipse at 50% 42%, rgb(67 217 232 / 13%), transparent 58%), radial-gradient(ellipse at 80% 85%, rgb(167 240 107 / 5%), transparent 52%), linear-gradient(145deg, #17232e 0%, #0d141c 58%, #090d12 100%);
   color: var(--color-text-primary); isolation: isolate;
 }
-.visual::before { position: absolute; z-index: -1; inset: 14%; border: 1px solid rgb(37 99 235 / 12%); border-radius: 50%; content: ""; box-shadow: 0 24px 60px rgb(37 99 235 / 10%); }
-.visual::after { position: absolute; z-index: -1; inset: 0; background-image: linear-gradient(rgb(37 99 235 / 4%) 1px, transparent 1px), linear-gradient(90deg, rgb(37 99 235 / 4%) 1px, transparent 1px); background-size: 26px 26px; content: ""; mask-image: linear-gradient(to bottom, transparent, black 35%, transparent); }
+.visual::before { position: absolute; z-index: -1; inset: 14%; border: 1px solid rgb(67 217 232 / 16%); border-radius: 50%; content: ""; box-shadow: 0 24px 60px rgb(67 217 232 / 8%); }
+.visual::after { position: absolute; z-index: -1; inset: 0; background-image: linear-gradient(rgb(233 238 242 / 4%) 1px, transparent 1px), linear-gradient(90deg, rgb(37 99 235 / 4%) 1px, transparent 1px); background-size: 26px 26px; content: ""; mask-image: linear-gradient(to bottom, transparent, black 35%, transparent); }
 .detail { aspect-ratio: 1 / .92; min-height: 390px; padding: clamp(1.1rem, 3vw, 1.8rem); }
 .topline, .caption { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: .75rem; }
 .topline { color: var(--color-text-muted); font-size: .67rem; font-weight: 800; letter-spacing: .08em; }
