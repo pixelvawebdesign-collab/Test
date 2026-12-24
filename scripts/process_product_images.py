@@ -197,7 +197,6 @@ def register_product(product_text: str, asset: dict[str, Any], filename: str) ->
         segment = image_kind_pattern.sub('imageKind: "brand-product-cutout",', segment, count=1)
 
     image_source = (
-        '\n    imageKind: "brand-product-cutout",'
         '\n    imageSource: {'
         f'\n      label: "{asset["brand"]} {asset["model"]} — product image",'
         f'\n      url: "{asset["source_image_url"]}",'
@@ -209,6 +208,8 @@ def register_product(product_text: str, asset: dict[str, Any], filename: str) ->
         segment = re.sub(r'\bimageSource:\s*\{[\s\S]*?\n\s*\},', image_source.strip(), segment, count=1)
     else:
         segment = model3d_pattern.sub(lambda match: image_source + match.group(0), segment, count=1)
+    if not re.search(r'\bimageKind:\s*"[^"]+",', segment):
+        segment = re.sub(r'(\n\s*)model3d:\s*null,', r'\1imageKind: "brand-product-cutout",\1model3d: null,', segment, count=1)
     return product_text[:object_start] + segment + product_text[object_end:]
 
 
