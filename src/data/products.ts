@@ -2712,6 +2712,7 @@ const productRecords: readonly Product[] = [
       { label: "تراشه", value: "Google Tensor G6 با پردازنده امنیتی Titan M3" },
       { label: "دوربین اصلی", value: "48 MP wide با Macro Focus، f/1.70" },
       { label: "دوربین فوق‌عریض", value: "13 MP، f/2.2، زاویه دید 120 درجه" },
+      { label: "دوربین سلفی", value: "10.5 MP Dual PD با فوکوس خودکار، f/2.2" },
       { label: "دوربین تله‌فوتو", value: "10.8 MP، زوم اپتیکال 5×، لرزش‌گیر اپتیکال" },
       { label: "زوم", value: "Super Zoom تا 30×" },
       { label: "حافظه رم", value: "12 GB" },
@@ -2722,7 +2723,7 @@ const productRecords: readonly Product[] = [
       { label: "ابعاد", value: "152.8 × 72.0 × 8.6 mm" },
       { label: "وزن", value: "197 g" },
       { label: "مقاومت", value: "IP68؛ مطابق شرایط آزمایشگاهی سازنده" },
-      { label: "سیستم‌عامل", value: "Android 17؛ هفت سال به‌روزرسانی سیستم، امنیت و Pixel Drop" },
+      { label: "سیستم‌عامل", value: "Android 16 در زمان عرضه؛ هفت سال به‌روزرسانی سیستم، امنیت و Pixel Drop" },
     ],
     specificationSources: [
       "https://support.google.com/pixelphone/answer/7158570?hl=en",
