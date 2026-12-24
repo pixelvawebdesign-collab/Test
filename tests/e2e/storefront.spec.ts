@@ -266,6 +266,25 @@ test("product finder returns locally filtered catalog results", async ({ page })
   await expect(page.locator("main")).toContainText("محصول");
 });
 
+test("device finder exposes new exact phone models without inventing accessory matches", async ({ page }) => {
+  await page.goto("./finder/");
+  const deviceSelect = page.getByLabel("مدل دقیق دستگاه");
+  for (const [id, label] of [
+    ["apple-iphone-18-pro", "iPhone 18 Pro"],
+    ["samsung-galaxy-s26", "Galaxy S26"],
+    ["samsung-galaxy-s26-plus", "Galaxy S26+"],
+    ["google-pixel-11", "Pixel 11"],
+    ["nothing-phone-3", "Phone (3)"],
+  ]) {
+    const option = deviceSelect.locator(`option[value="${id}"]`);
+    await expect(option).toHaveCount(1);
+    await expect(option).toHaveText(label);
+  }
+  await deviceSelect.selectOption("samsung-galaxy-s26");
+  await expect(page.getByRole("heading", { name: "با این ترکیب، محصولی پیدا نشد." })).toBeVisible();
+  await expect(page.locator("main")).toContainText("موارد نامشخص یا حدسی نمایش داده نمی‌شوند");
+});
+
 test("mobile navigation is available at a narrow viewport", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("./");
