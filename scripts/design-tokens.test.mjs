@@ -26,7 +26,7 @@ test("hybrid semantic color roles are defined", () => {
   assert.equal(value("color.background.canvas"), "#090D12");
   assert.equal(value("color.background.hero"), "#090D12");
   assert.equal(value("color.surface.default"), "#111923");
-  assert.equal(value("color.surface.inverse"), "#111923");
+  assert.equal(value("color.surface.inverse"), "#202C38");
   assert.equal(value("color.text.onDark"), "#F7F9FA");
   assert.equal(value("color.focus.ring"), "#43D9E8");
   assert.equal(value("color.status.info"), "#43D9E8");
@@ -48,7 +48,7 @@ test("semantic tokens are present in generated CSS", () => {
     ["--color-background-canvas", "#090d12"],
     ["--color-background-hero", "#090d12"],
     ["--color-surface-default", "#111923"],
-    ["--color-surface-inverse", "#111923"],
+    ["--color-surface-inverse", "#202c38"],
     ["--color-text-on-dark", "#f7f9fa"],
     ["--color-focus-ring", "#43d9e8"],
     ["--color-status-info", "#43d9e8"],
