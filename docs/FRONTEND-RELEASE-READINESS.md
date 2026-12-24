@@ -48,3 +48,8 @@ The existing API contracts and service ports remain the handoff boundary. The ne
 ## Important distinction
 
 A green frontend CI and a successful GitHub Pages deployment mean the static site can be built and published. They do not mean the storefront is commercially operational or that prices, stock, compatibility, legal terms or payment flows are live.
+
+
+## Post-merge image pipeline trigger
+
+The catalog expansion PR has been merged. This documentation commit intentionally triggers the protected main-branch `[process-product-images]` job so the three pending smartphone cutouts and the official Nothing Phone (3) refresh are generated and audited before release sign-off.
