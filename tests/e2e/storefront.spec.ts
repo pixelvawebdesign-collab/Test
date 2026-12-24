@@ -203,6 +203,7 @@ test("expanded smartphone official-source galleries load and disclose pending vi
     { slug: "galaxy-s26", count: 3 },
     { slug: "galaxy-s26-plus", count: 4 },
     { slug: "pixel-11", count: 2 },
+    { slug: "nothing-phone-3", count: 2 },
   ];
 
   for (const phone of phones) {
