@@ -1,6 +1,8 @@
 -- NOVA catalog foundation. Apply manually after reviewing the migration.
 -- This migration intentionally excludes customers, sessions, carts, orders and payments.
 
+BEGIN;
+
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 CREATE TABLE IF NOT EXISTS products (
@@ -30,13 +32,16 @@ CREATE TABLE IF NOT EXISTS product_media (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   product_id UUID NOT NULL REFERENCES products(id) ON DELETE CASCADE,
   storage_key TEXT,
-  source_url TEXT NOT NULL,
+  source_url TEXT,
   alt_text TEXT NOT NULL,
   verification_status TEXT NOT NULL DEFAULT 'pending'
     CHECK (verification_status IN ('pending', 'verified', 'rejected')),
   sort_order INTEGER NOT NULL DEFAULT 0 CHECK (sort_order >= 0),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  CHECK (storage_key IS NOT NULL OR source_url <> '')
+  CHECK (
+    (storage_key IS NOT NULL AND storage_key <> '')
+    OR (source_url IS NOT NULL AND source_url <> '')
+  )
 );
 
 CREATE INDEX IF NOT EXISTS product_media_product_order_idx
@@ -74,6 +79,8 @@ CREATE TABLE IF NOT EXISTS accessory_compatibility (
     OR (
       evidence_url IS NOT NULL
       AND evidence_url <> ''
+      AND evidence_type IS NOT NULL
+      AND evidence_type <> ''
       AND evidence_checked_at IS NOT NULL
     )
   )
@@ -81,3 +88,5 @@ CREATE TABLE IF NOT EXISTS accessory_compatibility (
 
 CREATE INDEX IF NOT EXISTS accessory_compatibility_device_status_idx
   ON accessory_compatibility (device_model_id, status);
+
+COMMIT;
