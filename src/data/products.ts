@@ -2523,8 +2523,7 @@ const productRecords: readonly Product[] = [
       title: "OnePlus Pad 3 Smart Keyboard",
       description: "اطلاعات رسمی کیبورد OnePlus Pad 3.",
     },
-  },,
-
+  },
   {
     id: "samsung-galaxy-s26",
     slug: "galaxy-s26",
