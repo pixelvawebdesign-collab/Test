@@ -62,7 +62,7 @@ export interface ApiRequestOptions {
 
 export interface ApiTransport {
   request<T>(
-    path: `/v1/${string}`,
+    path: `/api/v1/${string}`,
     init?: {
       method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
       body?: unknown;
