@@ -18,9 +18,21 @@ describe("groupDeviceModels", () => {
     const appleTabletGroup = groups.find((group) => group.id === "tablet:Apple");
     const samsungPhoneGroup = groups.find((group) => group.id === "smartphone:Samsung");
 
-    expect(applePhoneGroup?.models.map((model) => model.id)).toEqual(["apple-iphone-16-pro", "apple-iphone-16-pro-max"]);
+    expect(applePhoneGroup?.models.map((model) => model.id).sort()).toEqual([
+      "apple-iphone-11-pro-max",
+      "apple-iphone-16-pro",
+      "apple-iphone-16-pro-max",
+      "apple-iphone-18-pro",
+      "apple-iphone-18-pro-max",
+    ].sort());
     expect(appleTabletGroup?.models.map((model) => model.id)).toEqual(["apple-ipad-pro-11-m5", "apple-ipad-pro-13-m5"]);
-    expect(samsungPhoneGroup?.models.map((model) => model.id)).toEqual(["samsung-galaxy-s25-ultra"]);
+    expect(samsungPhoneGroup?.models.map((model) => model.id).sort()).toEqual([
+      "samsung-galaxy-s25-ultra",
+      "samsung-galaxy-s26",
+      "samsung-galaxy-s26-plus",
+      "samsung-galaxy-s26-ultra",
+      "samsung-galaxy-z-fold8",
+    ].sort());
   });
 
   it("does not create empty groups", () => {
