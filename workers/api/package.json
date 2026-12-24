@@ -1,0 +1,12 @@
+{
+  "name": "test-api-worker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node --check src/index.js",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}
