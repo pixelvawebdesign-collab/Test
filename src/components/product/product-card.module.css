@@ -16,7 +16,7 @@
 
 .card:hover {
   transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-4px);
-  border-color: rgb(37 99 235 / 45%);
+  border-color: rgb(67 217 232 / 45%);
   border-top-color: var(--color-accent-primary);
   box-shadow: var(--shadow-elevated);
 }
@@ -67,7 +67,7 @@
   min-height: 20px;
   align-items: center;
   padding: 2px 8px;
-  border: 1px solid rgb(37 99 235 / 28%);
+  border: 1px solid rgb(67 217 232 / 28%);
   border-radius: var(--radius-pill);
   color: var(--color-accent-primary);
   font-size: 8px;

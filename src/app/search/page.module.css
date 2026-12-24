@@ -28,7 +28,7 @@
   width: 32px;
   height: 32px;
   place-items: center;
-  border: 1px solid rgb(37 99 235 / 45%);
+  border: 1px solid rgb(67 217 232 / 45%);
   border-radius: 10px;
   color: var(--color-accent-primary);
 }
@@ -139,7 +139,7 @@
 
 .suggestions li[aria-selected="true"] button,
 .suggestions button:hover {
-  background: rgb(37 99 235 / 8%);
+  background: rgb(67 217 232 / 8%);
 }
 
 .suggestions small {
