@@ -1,38 +1,21 @@
 .card {
+  display: grid;
+  grid-template-rows: auto 1fr;
   min-width: 0;
+  min-height: 0;
   border: 1px solid var(--color-border-subtle);
-  border-top: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-md);
   background: var(--color-background-raised);
-  box-shadow: var(--shadow-card);
-  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transform-style: preserve-3d;
   transition:
-    transform var(--motion-duration-normal) var(--motion-easing-standard),
     border-color var(--motion-duration-normal) var(--motion-easing-standard),
-    border-top-color var(--motion-duration-normal) var(--motion-easing-standard),
     box-shadow var(--motion-duration-normal) var(--motion-easing-standard);
-}
-
-.card:hover {
-  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-4px);
-  border-color: rgb(67 217 232 / 45%);
-  border-top-color: var(--color-accent-primary);
-  box-shadow: var(--shadow-elevated);
-}
-
-.card:active {
-  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(0.97);
-  border-color: var(--color-border-subtle);
-  border-top-color: var(--color-border-subtle);
-  box-shadow: var(--shadow-pressed);
-  transition-duration: var(--motion-duration-pressed);
+  overflow: hidden;
 }
 
 .card:focus-visible {
-  outline: 2px solid var(--color-accent-primary);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
-  box-shadow: var(--shadow-elevated), 0 0 0 2px var(--color-accent-primary);
+  box-shadow: 0 0 0 2px var(--color-focus-ring);
 }
 
 .productLink {
@@ -40,134 +23,180 @@
   padding: 10px;
 }
 
+.card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+/* Product image stage — product imagery extends beyond card bounds at the top. */
+.productStage {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--color-surface-base);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.productStage::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.04), transparent 60%);
+  content: "";
+  pointer-events: none;
+}
+
+/* ProductVisual renders its own internal image; the card stage wraps it.
+   Apply the lift through the ProductVisual root instead of a non-existent class. */
+.productStage > div {
+  transition:
+    transform var(--motion-duration-normal) var(--motion-easing-standard),
+    filter var(--motion-duration-normal) var(--motion-easing-standard);
+}
+
+.card:hover .productStage > div {
+  transform: scale(1.02);
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.4));
+}
+
+.imagePlaceholder {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 18vw, 8rem);
+  line-height: 1;
+  background: var(--color-surface-base);
+}
+
 .meta {
-  padding: 17px 9px 10px;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  gap: 0;
+  padding: 14px 12px 12px;
+  min-height: 0;
 }
 
 .eyebrow {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   color: var(--color-text-muted);
-  font-size: 9px;
+  font-size: 8px;
+  line-height: 1;
 }
 
 .eyebrow span:first-child {
   color: var(--color-accent-primary);
   direction: ltr;
   font-family: var(--font-display);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.07em;
-}
-
-.threeDBadge {
-  display: inline-flex;
-  min-height: 20px;
-  align-items: center;
-  padding: 2px 8px;
-  border: 1px solid rgb(67 217 232 / 28%);
-  border-radius: var(--radius-pill);
-  color: var(--color-accent-primary);
-  font-size: 8px;
-  line-height: 1.4;
-  white-space: nowrap;
+  letter-spacing: 0.08em;
 }
 
 .meta h2 {
-  margin: 11px 0 8px;
+  margin: 8px 0 0;
   color: var(--color-text-primary);
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.5;
 }
 
 .meta > p {
+  margin: 6px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 9.5px;
+  line-height: 1.7;
   display: -webkit-box;
-  min-height: 45px;
   overflow: hidden;
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: 10px;
-  line-height: 1.9;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
 
 .highlights {
   display: grid;
-  gap: 7px;
-  margin: 14px 0 0;
-  padding: 12px 0 0;
-  border-top: 1px solid var(--color-border-subtle);
+  gap: 5px;
+  margin: 0;
+  padding: 0;
   list-style: none;
+  margin-top: 10px;
 }
 
 .highlights li {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   color: var(--color-text-muted);
-  font-size: 9px;
+  font-size: 8.5px;
 }
 
 .highlights strong {
-  overflow: hidden;
   color: var(--color-text-secondary);
   font-weight: 500;
   text-align: left;
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .pending {
   display: inline-block;
-  margin-top: 14px;
+  margin-top: 8px;
   color: var(--color-text-muted);
-  font-size: 9px;
+  font-size: 8.5px;
 }
 
 .bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 17px;
-  padding-top: 13px;
+  margin-top: 10px;
+  padding-top: 9px;
   border-top: 1px solid var(--color-border-subtle);
   color: var(--color-text-secondary);
-  font-size: 10px;
+  font-size: 9.5px;
 }
 
 .arrow {
   color: var(--color-accent-primary);
-  font-size: 17px;
+  font-size: 16px;
+  line-height: 1;
   transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
 .card:hover .arrow {
-  transform: translate(-3px, -3px);
+  transform: translateX(-3px);
 }
 
-@media (hover: none), (prefers-reduced-motion: reduce) {
+@media (max-width: 520px) {
+  .eyebrow { gap: 6px; }
+  .meta h2 { font-size: 14px; }
+  .meta { padding: 12px 10px 10px; }
+  .productStage { padding: 12px; }
+}
+
+/* Respect reduced motion — disable hover transforms and transitions. */
+@media (prefers-reduced-motion: reduce) {
   .card,
   .card:hover,
-  .arrow {
+  .arrow,
+  .card:hover .arrow {
     transform: none;
     transition: none;
+    filter: none;
   }
-}
 
+  .productStage > div {
+    transition: none;
+    transform: none;
+    filter: none;
+  }
 
-.threeDBadge {
-  max-width: 100%;
-  border-color: var(--color-border-strong);
-  color: var(--color-text-muted);
-  white-space: normal;
-  text-align: center;
-}
-@media (max-width: 520px) {
-  .eyebrow { flex-wrap: wrap; justify-content: flex-start; }
-  .meta h2 { font-size: 16px; }
-  .productLink { padding: 8px; }
+  .card:hover {
+    box-shadow: none;
+    border-color: var(--color-border-subtle);
+  }
 }
