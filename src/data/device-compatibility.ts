@@ -159,7 +159,7 @@ export const deviceModels: readonly DeviceModel[] = [
     sourceUrl: "https://support.google.com/pixelphone/answer/7158570?hl=en",
     sourceName: "Google Support — Pixel phone hardware tech specs",
     checkedAt: "2026-12-23",
-  },,
+  },
 
   {
     id: "apple-iphone-18-pro",
