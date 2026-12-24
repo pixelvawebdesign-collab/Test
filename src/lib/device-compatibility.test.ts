@@ -186,7 +186,7 @@ describe("getExactDeviceForProduct", () => {
       { brand: "OnePlus", model: "OnePlus 15", id: "oneplus-15" },
       { brand: "Nothing", model: "Phone (4a)", id: "nothing-phone-4a" },
       { brand: "Nothing", model: "Phone (3)", id: "nothing-phone-3" },
-    ];
+    ] as const;
 
     for (const phone of publishedPhones) {
       expect(getExactDeviceForProduct(phone, deviceModels)?.id).toBe(phone.id);
