@@ -8,7 +8,7 @@ const INTRO_KEY = "nova-cinematic-intro-seen-v1";
 
 export function CinematicIntro() {
   const [visible, setVisible] = useState(false);
-  const skipIsActive = useRef(false);
+  const autoDismissTimeout = useRef<number | null>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -21,14 +21,25 @@ export function CinematicIntro() {
     }
 
     const frame = window.requestAnimationFrame(() => setVisible(true));
-    const timeout = window.setTimeout(() => {
-      if (!skipIsActive.current) setVisible(false);
+    autoDismissTimeout.current = window.setTimeout(() => {
+      setVisible(false);
+      autoDismissTimeout.current = null;
     }, 5200);
+
     return () => {
       window.cancelAnimationFrame(frame);
-      window.clearTimeout(timeout);
+      if (autoDismissTimeout.current !== null) {
+        window.clearTimeout(autoDismissTimeout.current);
+        autoDismissTimeout.current = null;
+      }
     };
   }, []);
+
+  const pauseAutoDismiss = () => {
+    if (autoDismissTimeout.current === null) return;
+    window.clearTimeout(autoDismissTimeout.current);
+    autoDismissTimeout.current = null;
+  };
 
   return (
     <AnimatePresence>
@@ -58,10 +69,8 @@ export function CinematicIntro() {
           <button
             className={styles.skip}
             type="button"
-            onPointerEnter={() => { skipIsActive.current = true; }}
-            onPointerLeave={() => { skipIsActive.current = false; }}
-            onFocus={() => { skipIsActive.current = true; }}
-            onBlur={() => { skipIsActive.current = false; }}
+            onPointerEnter={pauseAutoDismiss}
+            onFocus={pauseAutoDismiss}
             onClick={() => setVisible(false)}
           >
             رد شدن <span aria-hidden="true">↗</span>
