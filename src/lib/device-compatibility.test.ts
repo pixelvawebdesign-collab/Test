@@ -172,4 +172,33 @@ describe("getExactDeviceForProduct", () => {
       deviceModels,
     )?.id).toBe("apple-iphone-16-pro");
   });
+
+  it("registers every published smartphone as an exact selectable device without inferring accessory matches", () => {
+    const expected = [
+      ["apple-iphone-18-pro", "Apple", "iPhone 18 Pro"],
+      ["apple-iphone-18-pro-max", "Apple", "iPhone 18 Pro Max"],
+      ["apple-iphone-11-pro-max", "Apple", "iPhone 11 Pro Max"],
+      ["samsung-galaxy-s26-ultra", "Samsung", "Galaxy S26 Ultra"],
+      ["samsung-galaxy-z-fold8", "Samsung", "Galaxy Z Fold8"],
+      ["samsung-galaxy-s26", "Samsung", "Galaxy S26"],
+      ["samsung-galaxy-s26-plus", "Samsung", "Galaxy S26+"],
+      ["xiaomi-18-pro", "Xiaomi", "Xiaomi 18 Pro"],
+      ["google-pixel-11-pro", "Google", "Pixel 11 Pro"],
+      ["google-pixel-11", "Google", "Pixel 11"],
+      ["oneplus-15", "OnePlus", "OnePlus 15"],
+      ["nothing-phone-4a", "Nothing", "Phone (4a)"],
+      ["nothing-phone-3", "Nothing", "Phone (3)"],
+    ] as const;
+
+    for (const [id, manufacturer, model] of expected) {
+      const device = deviceModels.find((item) => item.id === id);
+      expect(device?.manufacturer).toBe(manufacturer);
+      expect(device?.model).toBe(model);
+      expect(device?.deviceType).toBe("smartphone");
+      expect(device?.sourceUrl).toMatch(/^https:\\/\\//);
+      expect(device?.sourceName.trim().length).toBeGreaterThan(0);
+      expect([...getVerifiedCompatibleProductIds(id, compatibilityRecords)]).toEqual([]);
+    }
+  });
+
 });
