@@ -7,7 +7,7 @@
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-xl);
   background:
-    radial-gradient(ellipse at 50% 42%, rgb(37 99 235 / 8%), transparent 59%),
+    radial-gradient(ellipse at 50% 42%, rgb(67 217 232 / 12%), transparent 59%),
     var(--color-background-raised);
 }
 
@@ -71,10 +71,10 @@
   align-items: center;
   justify-content: center;
   padding: 0 11px;
-  border: 1px solid rgb(15 23 42 / 14%);
+  border: 1px solid var(--color-border-strong);
   border-radius: 999px;
-  background: rgb(255 255 255 / 90%);
-  color: #1f2937;
+  background: rgb(17 25 35 / 92%);
+  color: var(--color-text-primary);
   font-size: 10px;
   line-height: 1.2;
   cursor: pointer;
@@ -89,14 +89,14 @@
 
 .controlButton:hover:not(:disabled) {
   transform: translateY(-1px);
-  border-color: rgb(37 99 235 / 45%);
-  background: #fff;
+  border-color: var(--color-accent-primary);
+  background: var(--color-surface-raised);
 }
 
 .controlButton[aria-pressed="true"] {
-  border-color: rgb(37 99 235 / 50%);
-  background: rgb(37 99 235 / 9%);
-  color: #1d4ed8;
+  border-color: var(--color-accent-primary);
+  background: rgb(67 217 232 / 14%);
+  color: var(--color-accent-primary);
 }
 
 .controlButton:focus-visible,
@@ -109,8 +109,8 @@
 
 .controlButton:disabled {
   transform: none;
-  border-color: rgb(15 23 42 / 10%);
-  color: #6b7280;
+  border-color: var(--color-border-subtle);
+  color: var(--color-text-muted);
   cursor: not-allowed;
   opacity: 0.72;
 }
@@ -126,15 +126,15 @@
   align-items: center;
   gap: 7px;
   padding: 8px 10px;
-  border: 1px solid rgb(15 23 42 / 9%);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 14px;
-  background: rgb(255 255 255 / 86%);
+  background: rgb(17 25 35 / 94%);
   backdrop-filter: blur(14px);
 }
 
 .trayLabel {
   margin-left: 4px;
-  color: #6b7280;
+  color: var(--color-text-muted);
   font-size: 9px;
 }
 
@@ -147,15 +147,15 @@
   border: 1px solid transparent;
   border-radius: 999px;
   background: transparent;
-  color: #374151;
+  color: var(--color-text-secondary);
   font-size: 9px;
   cursor: pointer;
 }
 
 .variantButton[aria-pressed="true"] {
-  border-color: rgb(37 99 235 / 35%);
-  background: rgb(37 99 235 / 7%);
-  color: #1d4ed8;
+  border-color: var(--color-accent-primary);
+  background: rgb(67 217 232 / 12%);
+  color: var(--color-accent-primary);
 }
 
 .variantSwatch {
@@ -163,9 +163,9 @@
   width: 13px;
   height: 13px;
   flex: 0 0 13px;
-  border: 1px solid rgb(15 23 42 / 20%);
+  border: 1px solid var(--color-border-strong);
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 30%);
+  box-shadow: inset 0 0 0 1px rgb(233 238 242 / 18%);
 }
 
 .hotspotMarker {
@@ -173,11 +173,11 @@
   width: 30px;
   height: 30px;
   place-items: center;
-  border: 1px solid rgb(255 255 255 / 90%);
+  border: 1px solid rgb(67 217 232 / 60%);
   border-radius: 50%;
-  background: rgb(37 99 235 / 92%);
-  box-shadow: 0 3px 16px rgb(15 23 42 / 28%);
-  color: #fff;
+  background: var(--color-accent-primary);
+  box-shadow: 0 3px 16px rgb(0 0 0 / 38%);
+  color: var(--color-text-inverse);
   font-size: 19px;
   line-height: 1;
   cursor: pointer;
@@ -187,7 +187,7 @@
 .hotspotMarker:hover,
 .hotspotMarker[aria-pressed="true"] {
   transform: scale(1.12);
-  background: #0f172a;
+  background: var(--color-surface-raised);
 }
 
 .hotspotInfo {
@@ -201,23 +201,23 @@
   justify-content: space-between;
   gap: 14px;
   padding: 12px 14px;
-  border: 1px solid rgb(15 23 42 / 9%);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 14px;
-  background: rgb(255 255 255 / 93%);
-  box-shadow: 0 8px 30px rgb(15 23 42 / 10%);
+  background: rgb(17 25 35 / 96%);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 34%);
   backdrop-filter: blur(14px);
 }
 
 .hotspotInfo strong {
   display: block;
   margin-bottom: 4px;
-  color: #111827;
+  color: var(--color-text-primary);
   font-size: 11px;
 }
 
 .hotspotInfo p {
   margin: 0;
-  color: #4b5563;
+  color: var(--color-text-secondary);
   font-size: 10px;
   line-height: 1.7;
 }
@@ -231,7 +231,7 @@
   border: 1px solid rgb(15 23 42 / 10%);
   border-radius: 50%;
   background: transparent;
-  color: #374151;
+  color: var(--color-text-secondary);
   font-size: 17px;
   cursor: pointer;
 }
@@ -243,7 +243,7 @@
   bottom: 9px;
   left: 12px;
   margin: 0;
-  color: #64748b;
+  color: var(--color-text-muted);
   font-size: 9px;
   line-height: 1.5;
   text-align: center;
