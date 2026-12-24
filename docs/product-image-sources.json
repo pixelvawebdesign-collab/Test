@@ -351,9 +351,14 @@
       "id": "nothing-phone-3",
       "brand": "Nothing",
       "model": "Phone (3)",
-      "source_page": "https://www.jbhifi.com.au/products/nothing-phone-3-5g-512gb-white",
-      "source_image_url": "https://www.jbhifi.com.au/cdn/shop/files/814348-Product-0-I-638862335403740173.jpg?v=1750636809",
-      "source_description": "JB Hi-Fi high-resolution Nothing Phone (3) front-and-rear product image."
+      "source_page": "https://nothing.tech/products/phone-3",
+      "source_image_url": "https://cdn.sanity.io/images/gtd4w1cq/production/8d438081c4ad66735af15465df99655cefe143c4-864x864.jpg?auto=format",
+      "source_description": "Nothing official Phone (3) front-and-rear product image from the manufacturer's product page.",
+      "gallery_image_urls": [
+        "https://cdn.sanity.io/images/gtd4w1cq/production/57689f7251e41056355e23e353f8f7ed7e5cd1ae-4096x2305.jpg?auto=format"
+      ],
+      "gallery_image_count": 1,
+      "checked_at": "2026-12-24"
     },
     {
       "id": "nothing-ear-3",
