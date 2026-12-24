@@ -223,8 +223,8 @@ export const deviceModels: readonly DeviceModel[] = [
     model: "Galaxy S26",
     deviceType: "smartphone",
     releaseYear: 2026,
-    sourceUrl: "https://api.samsungmobilepress.com/media-assets/galaxy-s26",
-    sourceName: "Samsung Mobile Press — Galaxy S26 exact-model product media",
+    sourceUrl: "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet",
+    sourceName: "Samsung Global Newsroom — Galaxy S26 official launch and specifications",
     checkedAt: "2026-12-24",
   },
   {
@@ -234,8 +234,8 @@ export const deviceModels: readonly DeviceModel[] = [
     model: "Galaxy S26+",
     deviceType: "smartphone",
     releaseYear: 2026,
-    sourceUrl: "https://api.samsungmobilepress.com/media-assets/galaxy-s26-plus",
-    sourceName: "Samsung Mobile Press — Galaxy S26+ exact-model product media",
+    sourceUrl: "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet",
+    sourceName: "Samsung Global Newsroom — Galaxy S26+ official launch and specifications",
     checkedAt: "2026-12-24",
   },
   {
