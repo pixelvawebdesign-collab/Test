@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "test-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-24",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  }
+}
