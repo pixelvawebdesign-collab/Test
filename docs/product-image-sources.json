@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedOn": "2026-12-22",
+  "generatedOn": "2026-12-24",
   "output": {
     "directory": "public/images/products",
     "format": "PNG",
@@ -545,6 +545,46 @@
       ],
       "gallery_image_count": 3,
       "checked_at": "2026-12-22"
+    },
+    {
+      "id": "samsung-galaxy-s26",
+      "brand": "Samsung",
+      "model": "Galaxy S26",
+      "source_page": "https://api.samsungmobilepress.com/media-assets/galaxy-s26",
+      "source_image_url": "https://api.samsungmobilepress.com/file/C795681BABCE11504609915AA7D1D287D7FCF7C7ABA5825DA1DC3A9E54EFA5908293CCCD1C5A1B6DD7BF698EFF3D9E88E0E17E1BA70EC47C5ECFFBE27951CE8578294EE7F404B012885C3A534120FBECD8D5EB98E18EE0B75A596BE55A81F866B9596FDA163DC89A5420C408EDAC4745E29FD977105A72580F40B43340B3606E",
+      "source_description": "Samsung Mobile Press official Galaxy S26 Cobalt Violet front-and-rear product image; exact model.",
+      "gallery_image_urls": [
+        "https://api.samsungmobilepress.com/file/C98EF3D5F15E3C16965B4E10A9745AF27029AA681AC9A527FF229085EE5ED620309A4BAA971141AD3ACFC65FBDF34561D8A86D1D93417F3BF54DA878333C476B655A3054F3F1C2E01ABA14AA289C0F5C3678DD7FFB132C987B52824EB8B0B323AE5C898FADF8C0DF0FDB250490B435F3421CDE4B10122C1F863E109B33845F6F7BAD066DB078B39D22E5AF2B79CAD8EA",
+        "https://api.samsungmobilepress.com/file/C6CCAA069AB844B2E23BAB57C17ABAB848568D14BEE0B59441198CC3A975AF82F39A3A843F54B8294FCB39577B8227A42B1A4DC9F6F3DC6DF1F4852BF7C70677F688A6BAC5711243BA81A03B2A6E742E12DA60FF1AB8A4FFDADA3D09EACAD52ED4023D31BB9BA1BD5AA5223C05FBC26F3C175A8AA6044C842FC1A121FCA05134"
+      ],
+      "gallery_image_count": 2,
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "samsung-galaxy-s26-plus",
+      "brand": "Samsung",
+      "model": "Galaxy S26+",
+      "source_page": "https://api.samsungmobilepress.com/media-assets/galaxy-s26-plus",
+      "source_image_url": "https://api.samsungmobilepress.com/file/CB3B2C887D5C8C090B4407382454DCF8999A6D8620E0C83DCCFAA2F7073D45666EC5B824705EE09AECAD8149931C8B04CC9B0AFC39D3FDFFC2F851DB6D0ADE1FE0EA3CB3CDB40634D5C421D596035AB854CD7DA69B6E049648ECFEAC168B39F65FFAF1CC8F1A8C5A60A9BB7157044F19A41B8E15B91FB1D430949AAB7C8FD5A2E43528FB4DD8BDA8DE861F83C1E3176A",
+      "source_description": "Samsung Mobile Press official Galaxy S26+ Cobalt Violet front-and-rear product image; exact model.",
+      "gallery_image_urls": [
+        "https://api.samsungmobilepress.com/file/98B58CDD574C63C962765B63CA3257DDF01C022741C6A32308DB14084A427D1ACA2FB8321CAFB4B07DFE60FBF33B08B62C0873BF7D64A2005C486FCBE290EF5961ABB261141E8000494E38EA182A4588FE13A83BA6B5E0E2C61FBCC627BF8C89578937EA89F052FF2FE9697867D97B95D16EF763E8BF2B1BA03E57A64AB05CFFC28658DFC08A547F152F4181FB8934E2"
+      ],
+      "gallery_image_count": 1,
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "google-pixel-11",
+      "brand": "Google",
+      "model": "Pixel 11",
+      "source_page": "https://blog.google/products-and-platforms/devices/pixel/google-pixel-11-pro-xl/",
+      "source_image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/NFG_Cubs_Frost.width-1200.format-webp.webp",
+      "source_description": "Google official Pixel 11 front-and-rear product photograph in Frost finish; exact base model.",
+      "gallery_image_urls": [
+        "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Pixel_11_Family_Shot.width-1200.format-webp.webp"
+      ],
+      "gallery_image_count": 1,
+      "checked_at": "2026-12-24"
     }
   ]
 }
