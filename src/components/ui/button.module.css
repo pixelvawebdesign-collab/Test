@@ -65,7 +65,7 @@
 
 .destructive {
   background: var(--color-status-error);
-  color: #ffffff;
+  color: var(--color-text-inverse);
 }
 
 .destructive:hover:not(:disabled) {
