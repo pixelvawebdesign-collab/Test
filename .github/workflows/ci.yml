@@ -72,6 +72,7 @@ jobs:
     needs: process-product-images
     if: always() && (needs.process-product-images.result == 'success' || needs.process-product-images.result == 'skipped')
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
       - name: Checkout latest branch state
         uses: actions/checkout@v7
