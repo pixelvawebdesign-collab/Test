@@ -7,7 +7,7 @@ This document supersedes the earlier dated catalog snapshots for the current rel
 ## Current catalog delta
 
 - Public branded catalog before this update: 53 products.
-- New verified-identity smartphone records added in this update: 3.
+- New exact-model smartphone records added in this update: 3.
 - Public branded catalog after this update: 56 products.
 - Smartphone product records after this update: 13.
 - Exact smartphone device models available in the compatibility selector: 19 (including the 13 catalog phones); no compatibility is inferred for newly registered devices.
@@ -34,7 +34,7 @@ The audit intentionally keeps a human visual-review warning for every image. Tec
 ## Required release gates
 
 - [ ] Pull-request CI: lint, TypeScript, token build, static build, route smoke, unit/component, Playwright + axe and Storybook all pass.
-- [ ] Main-branch image-processing workflow creates all three new local PNG cutouts.
+- [ ] Main-branch image-processing workflow creates the three new local PNG cutouts and refreshes the Nothing Phone (3) asset from its official source.
 - [ ] Image audit reports zero errors, zero pending local PNGs and zero invalid PNGs.
 - [ ] Post-processing main-branch CI and GitHub Pages deployment pass.
 - [ ] Smoke-check the deployed home, catalog, search, product detail, compare, cart, wishlist and account routes.
