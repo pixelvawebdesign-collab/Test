@@ -8,6 +8,7 @@ import { getProductPriceAmount } from "@/lib/product-pricing";
 describe("published NOVA catalog integrity", () => {
   it("publishes only named products with a product image and source record", () => {
     expect(products.length).toBe(56);
+    expect(products.filter((product) => product.category === "smartphones")).toHaveLength(13);
     expect(products.every((product) => product.brand !== "Generic")).toBe(true);
     expect(
       products.every(
