@@ -37,7 +37,7 @@ jobs:
       - name: Prepare local Supabase role and auth shims
         run: |
           docker compose --env-file .env.example -f infra/compose.yaml exec -T db \
-            sh -lc 'psql -v ON_ERROR_STOP=1 -U postgres -d "$POSTGRES_DB"' \
+            sh -lc 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' \
             < infra/tests/bootstrap.sql
 
       - name: Apply the complete version-controlled migration chain
