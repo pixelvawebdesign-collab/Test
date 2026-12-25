@@ -19,7 +19,7 @@ The database is exposed only on 127.0.0.1 (default port 55432). Its data is kept
 
 Apply the initial catalog migration:
 
-    docker compose --env-file .env -f infra/compose.yaml exec -T db sh -lc 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < infra/migrations/0001_catalog_core.sql
+    docker compose --env-file .env -f infra/compose.yaml exec -T db sh -lc 'psql -v ON_ERROR_STOP=1 -U postgres -d "$POSTGRES_DB"' < infra/migrations/0001_catalog_core.sql
 
 Check readiness:
 
@@ -58,11 +58,11 @@ For isolated local verification, run:
 
 ```sh
 docker compose --env-file .env.example -f infra/compose.yaml up -d --wait db
-docker compose --env-file .env.example -f infra/compose.yaml exec -T db sh -lc 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < infra/tests/bootstrap.sql
+docker compose --env-file .env.example -f infra/compose.yaml exec -T db sh -lc 'psql -v ON_ERROR_STOP=1 -U postgres -d "$POSTGRES_DB"' < infra/tests/bootstrap.sql
 for migration in infra/migrations/*.sql; do
-  docker compose --env-file .env.example -f infra/compose.yaml exec -T db sh -lc 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < "$migration"
+  docker compose --env-file .env.example -f infra/compose.yaml exec -T db sh -lc 'psql -v ON_ERROR_STOP=1 -U postgres -d "$POSTGRES_DB"' < "$migration"
 done
-docker compose --env-file .env.example -f infra/compose.yaml exec -T db sh -lc 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < infra/tests/phase1.sql
+docker compose --env-file .env.example -f infra/compose.yaml exec -T db sh -lc 'psql -v ON_ERROR_STOP=1 -U postgres -d "$POSTGRES_DB"' < infra/tests/phase1.sql
 docker compose --env-file .env.example -f infra/compose.yaml down -v
 ```
 
