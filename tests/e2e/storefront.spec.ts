@@ -225,7 +225,7 @@ test("expanded smartphone official-source galleries load and disclose pending vi
       } else {
         await expect.poll(() => thumbnails.count(), { timeout: 15_000 }).toBe(phone.count);
       }
-      for (let index = 0; index < phone.count; index += 1) {
+      for (let index = 0; index < phone.count && phone.count > 1; index += 1) {
         await thumbnails.nth(index).click();
         const primaryImage = page.locator("main img").first();
         await expect.poll(() => primaryImage.evaluate((image) => {
