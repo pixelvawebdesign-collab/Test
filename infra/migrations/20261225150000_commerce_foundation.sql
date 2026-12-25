@@ -590,8 +590,8 @@ DO $$
 DECLARE t text;
 BEGIN
   FOREACH t IN ARRAY ARRAY[
-    'inventory_movements','order_items','order_status_history','payment_events',
-    'shipment_events','audit_logs','notification_events','notification_delivery_attempts'
+    'inventory_movements','order_items','order_status_history',
+    'shipment_events','audit_logs','notification_events'
   ] LOOP
     EXECUTE format('DROP TRIGGER IF EXISTS reject_immutable_mutation ON public.%I', t);
     EXECUTE format('CREATE TRIGGER reject_immutable_mutation BEFORE UPDATE OR DELETE ON public.%I FOR EACH ROW EXECUTE FUNCTION app_private.reject_immutable_mutation()', t);
@@ -668,18 +668,28 @@ CREATE POLICY preferences_update_own ON public.customer_preferences FOR UPDATE T
   USING (user_id = (SELECT auth.uid())) WITH CHECK (user_id = (SELECT auth.uid()));
 
 CREATE POLICY carts_select_own ON public.carts FOR SELECT TO authenticated USING (user_id = (SELECT auth.uid()));
-CREATE POLICY carts_insert_own ON public.carts FOR INSERT TO authenticated WITH CHECK (user_id = (SELECT auth.uid()) AND guest_token_hash IS NULL);
+CREATE POLICY carts_insert_own ON public.carts FOR INSERT TO authenticated
+  WITH CHECK (user_id = (SELECT auth.uid()) AND guest_token_hash IS NULL AND status = 'active');
 CREATE POLICY carts_update_own ON public.carts FOR UPDATE TO authenticated
-  USING (user_id = (SELECT auth.uid())) WITH CHECK (user_id = (SELECT auth.uid()) AND guest_token_hash IS NULL);
+  USING (user_id = (SELECT auth.uid()))
+  WITH CHECK (user_id = (SELECT auth.uid()) AND guest_token_hash IS NULL AND status = 'active');
 CREATE POLICY carts_delete_own ON public.carts FOR DELETE TO authenticated USING (user_id = (SELECT auth.uid()));
 
 CREATE POLICY cart_items_select_own ON public.cart_items FOR SELECT TO authenticated
   USING (EXISTS (SELECT 1 FROM public.carts c WHERE c.id = cart_id AND c.user_id = (SELECT auth.uid())));
 CREATE POLICY cart_items_insert_own ON public.cart_items FOR INSERT TO authenticated
-  WITH CHECK (EXISTS (SELECT 1 FROM public.carts c WHERE c.id = cart_id AND c.user_id = (SELECT auth.uid())));
+  WITH CHECK (
+    EXISTS (SELECT 1 FROM public.carts c WHERE c.id = cart_id AND c.user_id = (SELECT auth.uid()) AND c.status = 'active')
+    AND EXISTS (SELECT 1 FROM public.products p WHERE p.id = product_id AND p.publication_status = 'published')
+    AND EXISTS (SELECT 1 FROM public.product_variants v WHERE v.id = variant_id AND v.product_id = product_id AND v.is_active)
+  );
 CREATE POLICY cart_items_update_own ON public.cart_items FOR UPDATE TO authenticated
   USING (EXISTS (SELECT 1 FROM public.carts c WHERE c.id = cart_id AND c.user_id = (SELECT auth.uid())))
-  WITH CHECK (EXISTS (SELECT 1 FROM public.carts c WHERE c.id = cart_id AND c.user_id = (SELECT auth.uid())));
+  WITH CHECK (
+    EXISTS (SELECT 1 FROM public.carts c WHERE c.id = cart_id AND c.user_id = (SELECT auth.uid()) AND c.status = 'active')
+    AND EXISTS (SELECT 1 FROM public.products p WHERE p.id = product_id AND p.publication_status = 'published')
+    AND EXISTS (SELECT 1 FROM public.product_variants v WHERE v.id = variant_id AND v.product_id = product_id AND v.is_active)
+  );
 CREATE POLICY cart_items_delete_own ON public.cart_items FOR DELETE TO authenticated
   USING (EXISTS (SELECT 1 FROM public.carts c WHERE c.id = cart_id AND c.user_id = (SELECT auth.uid())));
 
@@ -701,7 +711,9 @@ CREATE POLICY shipment_events_select_own ON public.shipment_events FOR SELECT TO
 CREATE POLICY notifications_select_own ON public.notification_events FOR SELECT TO authenticated
   USING (user_id = (SELECT auth.uid()));
 
--- No browser grants or policies for inventory, prices, discounts, payments events,
+-- Payment-event processing metadata and notification delivery attempts are mutable
+-- server-only operational state. Their payload/destination fields have no browser grants.
+-- No browser grants or policies for inventory, prices, discounts, payment events,
 -- stock reservations, admin RBAC, audit records, templates or delivery attempts.
 
 COMMIT;
