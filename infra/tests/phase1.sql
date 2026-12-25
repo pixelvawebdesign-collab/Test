@@ -36,8 +36,13 @@ BEGIN
     RAISE EXCEPTION 'RLS disabled on public tables: %', unprotected_tables;
   END IF;
 
-  IF to_regclass('public.products_search_trgm_idx') IS NULL THEN
+  IF to_regclass('public.products_search_trgm_idx') IS NULL
+     OR to_regclass('public.device_models_search_trgm_idx') IS NULL THEN
     RAISE EXCEPTION 'Persian partial-search trigram index missing';
+  END IF;
+
+  IF has_table_privilege('anon', 'public.product_prices', 'SELECT') THEN
+    RAISE EXCEPTION 'Anonymous role must not read price-management tables directly';
   END IF;
 END $$;
 
