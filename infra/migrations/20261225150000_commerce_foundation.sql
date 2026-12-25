@@ -92,6 +92,9 @@ ALTER TABLE public.products ADD COLUMN IF NOT EXISTS category_id uuid REFERENCES
 ALTER TABLE public.products ADD COLUMN IF NOT EXISTS search_normalized text
   GENERATED ALWAYS AS (app_private.normalize_persian_search(lower(coalesce(name, '') || ' ' || coalesce(brand, '') || ' ' || coalesce(category, '') || ' ' || coalesce(sku, '') || ' ' || coalesce(model_name, '') || ' ' || coalesce(description, '')))) STORED;
 
+ALTER TABLE public.device_models ADD COLUMN IF NOT EXISTS search_normalized text
+  GENERATED ALWAYS AS (app_private.normalize_persian_search(lower(manufacturer || ' ' || family || ' ' || marketing_name || ' ' || model_number || ' ' || coalesce(region, '')))) STORED;
+
 CREATE TABLE IF NOT EXISTS public.product_variants (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   product_id uuid NOT NULL REFERENCES public.products(id) ON DELETE RESTRICT,
