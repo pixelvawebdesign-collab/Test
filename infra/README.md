@@ -19,7 +19,7 @@ The database is exposed only on 127.0.0.1 (default port 55432). Its data is kept
 
 Apply the initial catalog migration:
 
-    docker compose --env-file .env -f infra/compose.yaml exec -T db sh -lc 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < infra/migrations/0001_catalog_core.sql
+    docker compose --env-file .env -f infra/compose.yaml exec -T db sh -lc 'psql -v ON_ERROR_STOP=1 -U postgres -d "$POSTGRES_DB"' < infra/migrations/0001_catalog_core.sql
 
 Check readiness:
 
@@ -48,3 +48,24 @@ There are deliberately no customer, credential, session, cart, order, inventory,
 - Do not use the example password outside disposable local development.
 - The frontend remains a static Next.js export and does not connect to this database.
 - Production hosting, API runtime, object storage, backups, TLS, monitoring and secrets management remain provider-neutral decisions. They must be configured and reviewed before any public deployment.
+
+
+## Backend foundation migration workflow
+
+The version-controlled migration chain is in `infra/migrations/`. The initial catalog migration and the two security/visibility migrations were already recorded by the connected Supabase project; their exact SQL was recovered into Git so local CI can reproduce the deployed history. The commerce foundation migration is additive and is not applied to the connected Supabase project by this PR.
+
+For isolated local verification, run:
+
+```sh
+docker compose --env-file .env.example -f infra/compose.yaml up -d --wait db
+docker compose --env-file .env.example -f infra/compose.yaml exec -T db sh -lc 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < infra/tests/bootstrap.sql
+for migration in infra/migrations/*.sql; do
+  docker compose --env-file .env.example -f infra/compose.yaml exec -T db sh -lc 'psql -v ON_ERROR_STOP=1 -U postgres -d "$POSTGRES_DB"' < "$migration"
+done
+docker compose --env-file .env.example -f infra/compose.yaml exec -T db sh -lc 'psql -v ON_ERROR_STOP=1 -U postgres -d "$POSTGRES_DB"' < infra/tests/phase1.sql
+docker compose --env-file .env.example -f infra/compose.yaml down -v
+```
+
+The local bootstrap file creates only disposable Supabase-compatible roles/auth shims for testing. Test fixtures run inside a transaction and are rolled back. Never run the test bootstrap against a shared or production database.
+
+The current Supabase project is treated as development/integration only. Do not apply the new commerce migration remotely until an isolated staging target, backup/restore plan and migration approval are available.
