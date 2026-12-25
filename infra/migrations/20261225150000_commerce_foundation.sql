@@ -69,7 +69,8 @@ CREATE TABLE IF NOT EXISTS public.brands (
   is_active boolean NOT NULL DEFAULT true,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
-  CHECK (length(btrim(name)) > 0)
+  CHECK (length(btrim(name)) > 0),
+  search_normalized text GENERATED ALWAYS AS (app_private.normalize_persian_search(lower(name || ' ' || coalesce(description, '')))) STORED
 );
 
 CREATE TABLE IF NOT EXISTS public.categories (
@@ -82,13 +83,14 @@ CREATE TABLE IF NOT EXISTS public.categories (
   is_active boolean NOT NULL DEFAULT true,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
-  CHECK (length(btrim(name)) > 0)
+  CHECK (length(btrim(name)) > 0),
+  search_normalized text GENERATED ALWAYS AS (app_private.normalize_persian_search(lower(name || ' ' || coalesce(description, '')))) STORED
 );
 
 ALTER TABLE public.products ADD COLUMN IF NOT EXISTS brand_id uuid REFERENCES public.brands(id) ON DELETE RESTRICT;
 ALTER TABLE public.products ADD COLUMN IF NOT EXISTS category_id uuid REFERENCES public.categories(id) ON DELETE RESTRICT;
 ALTER TABLE public.products ADD COLUMN IF NOT EXISTS search_normalized text
-  GENERATED ALWAYS AS (app_private.normalize_persian_search((coalesce(name, '') || ' ' || coalesce(brand, '') || ' ' || coalesce(category, '') || ' ' || coalesce(sku, '') || ' ' || coalesce(model_name, '') || ' ' || coalesce(description, '')))) STORED;
+  GENERATED ALWAYS AS (app_private.normalize_persian_search(lower(coalesce(name, '') || ' ' || coalesce(brand, '') || ' ' || coalesce(category, '') || ' ' || coalesce(sku, '') || ' ' || coalesce(model_name, '') || ' ' || coalesce(description, '')))) STORED;
 
 CREATE TABLE IF NOT EXISTS public.product_variants (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -113,7 +115,7 @@ CREATE TABLE IF NOT EXISTS public.product_attributes (
   sort_order integer NOT NULL DEFAULT 0 CHECK (sort_order >= 0),
   created_at timestamptz NOT NULL DEFAULT now(),
   CHECK (length(btrim(name)) > 0),
-  FOREIGN KEY (variant_id, product_id) REFERENCES public.product_variants(id, product_id) ON DELETE RESTRICT
+  FOREIGN KEY (variant_id, product_id) REFERENCES public.product_variants(id, product_id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS public.product_specifications (
@@ -541,6 +543,9 @@ CREATE TABLE IF NOT EXISTS public.notification_delivery_attempts (
 
 -- Operational indexes.
 CREATE INDEX IF NOT EXISTS products_search_trgm_idx ON public.products USING gin (search_normalized extensions.gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS brands_search_trgm_idx ON public.brands USING gin (search_normalized extensions.gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS categories_search_trgm_idx ON public.categories USING gin (search_normalized extensions.gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS device_models_search_trgm_idx ON public.device_models USING gin (search_normalized extensions.gin_trgm_ops);
 CREATE INDEX IF NOT EXISTS products_brand_category_idx ON public.products(brand_id, category_id);
 CREATE INDEX IF NOT EXISTS variants_product_active_idx ON public.product_variants(product_id) WHERE is_active;
 CREATE INDEX IF NOT EXISTS product_attributes_product_order_idx ON public.product_attributes(product_id, sort_order);
