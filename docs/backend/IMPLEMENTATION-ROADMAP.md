@@ -27,7 +27,7 @@ Addresses, authoritative carts, SKU inventory and reservations, integer-Toman pr
 
 ## Stage 4 — Administration and operations
 
-Role-based admin services, dashboard APIs, catalog/inventory/order management, audit logs, notifications, monitoring, alerts, backups, restore drills and incident procedures.
+Role-based admin services, dashboard endpoints, catalog/inventory/order management, audit logs, notifications, monitoring, alerts, backups, restore drills and incident procedures.
 
 ## Stage 5 — Frontend integration and launch
 
