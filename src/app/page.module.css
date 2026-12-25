@@ -312,6 +312,13 @@
   line-height: 1.85;
 }
 
+.categoryCount {
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  direction: ltr;
+}
+
 .categoryArrow {
   margin-top: auto;
   display: inline-flex;

@@ -6,7 +6,7 @@ test("homepage renders the Persian RTL storefront", async ({ page }) => {
 
   await expect(page.locator("html")).toHaveAttribute("lang", "fa");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("جزئیات هوشمند");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("دقت در هر جزئیات");
   await expect(page.getByRole("navigation", { name: "ناوبری اصلی" })).toBeVisible();
 });
 
@@ -410,7 +410,7 @@ test("motion system renders page transitions and the global scroll indicator", a
   await expect(page.getByTestId("nova-page-transition")).toBeVisible();
   await expect(page.getByTestId("nova-scroll-progress")).toBeAttached();
 
-  await page.getByRole("link", { name: /مشاهده کاتالوگ/ }).click();
+  await page.getByRole("link", { name: /مشاهده کل کاتالوگ/ }).click();
   await expect(page.getByTestId("nova-page-transition")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("محصولات");
 });

@@ -42,6 +42,7 @@ const categories: {
   detail: string;
   imageUrl: string;
   imageAlt: string;
+  productCount: number;
 }[] = [
   {
     number: "01",
@@ -51,6 +52,7 @@ const categories: {
     detail: "شارژر، پاوربانک، قاب و ابزارهای کاربردی",
     imageUrl: "/images/products/spigen-airpods-pro-2-rugged-armor.png",
     imageAlt: "Mobile accessories collection — cases, chargers and power banks",
+    productCount: storefrontProducts.filter((product) => product.category === "accessories").length,
   },
   {
     number: "02",
@@ -60,6 +62,7 @@ const categories: {
     detail: "تجهیزات شنیداری و لوازم جانبی صوتی",
     imageUrl: "/images/products/sony-wh-1000xm6.png",
     imageAlt: "Audio collection — wireless headphones and earbuds",
+    productCount: storefrontProducts.filter((product) => product.category === "audio").length,
   },
 ];
 
@@ -161,6 +164,9 @@ export default function Home() {
                       <p className={styles.categoryEnglish}>{category.english}</p>
                       <h3>{category.name}</h3>
                       <p className={styles.categoryDetail}>{category.detail}</p>
+                      <span className={styles.categoryCount}>
+                        {category.productCount} مدل در کاتالوگ
+                      </span>
                       <span className={styles.categoryArrow}>
                         <span>مشاهده دسته</span>
                         <span aria-hidden="true">↗</span>
