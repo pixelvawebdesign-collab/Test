@@ -86,7 +86,7 @@ CREATE TABLE IF NOT EXISTS public.categories (
 ALTER TABLE public.products ADD COLUMN IF NOT EXISTS brand_id uuid REFERENCES public.brands(id) ON DELETE RESTRICT;
 ALTER TABLE public.products ADD COLUMN IF NOT EXISTS category_id uuid REFERENCES public.categories(id) ON DELETE RESTRICT;
 ALTER TABLE public.products ADD COLUMN IF NOT EXISTS search_normalized text
-  GENERATED ALWAYS AS (app_private.normalize_persian_search(concat_ws(' ', name, brand, category, sku, model_name, description))) STORED;
+  GENERATED ALWAYS AS (app_private.normalize_persian_search((coalesce(name, '') || ' ' || coalesce(brand, '') || ' ' || coalesce(category, '') || ' ' || coalesce(sku, '') || ' ' || coalesce(model_name, '') || ' ' || coalesce(description, '')))) STORED;
 
 CREATE TABLE IF NOT EXISTS public.product_variants (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -353,6 +353,7 @@ CREATE TABLE IF NOT EXISTS public.orders (
   idempotency_key text NOT NULL UNIQUE,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
+  CHECK (discount_toman <= subtotal_toman),
   CHECK (total_toman = subtotal_toman - discount_toman + shipping_toman),
   CHECK ((customer_id IS NOT NULL) OR (guest_email IS NOT NULL OR guest_phone IS NOT NULL))
 );
@@ -377,6 +378,7 @@ CREATE TABLE IF NOT EXISTS public.order_items (
   line_total_toman bigint NOT NULL CHECK (line_total_toman >= 0),
   currency text NOT NULL DEFAULT 'IRR_TOMAN' CHECK (currency = 'IRR_TOMAN'),
   created_at timestamptz NOT NULL DEFAULT now(),
+  CHECK (discount_toman <= unit_price_toman * quantity),
   CHECK (line_total_toman = (unit_price_toman * quantity) - discount_toman)
 );
 
@@ -604,6 +606,9 @@ END $$;
 -- Revoke browser access first; then explicitly grant only intended operations.
 GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
 REVOKE ALL ON ALL TABLES IN SCHEMA public FROM anon, authenticated, service_role;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO service_role;
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT ALL ON TABLES TO service_role;
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT ALL ON SEQUENCES TO service_role;
 
 GRANT SELECT ON public.brands, public.categories, public.products, public.product_variants,
   public.product_attributes, public.product_specifications, public.product_media,
