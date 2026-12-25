@@ -71,10 +71,14 @@ The connected project metadata confirms PostgreSQL 17 and region, but does not e
 
 Only variable and binding names may appear in documentation. Secret values, access tokens, database passwords, signing keys and merchant credentials were not requested, copied or printed. Do not commit any secret to GitHub or expose privileged values through `NEXT_PUBLIC_*`.
 
+## Plan and quota findings
+
+The connected Supabase organization reports the **Free** plan. The published Free-plan limits currently include two projects per organization, 500 MB database size per project, 1 GB Storage, 5 GB uncached and 5 GB cached egress, and 500,000 Edge Function invocations. These are plan ceilings, not measured current usage. Supabase Preview Branches incur variable usage charges (including compute) and are not covered by the Spend Cap; no branch was created. Keep CI validation on disposable PostgreSQL and do not create a persistent staging project/branch until the owner reviews current usage and explicitly approves any additional resource or potential charge. References: [Supabase billing and quotas](https://supabase.com/docs/guides/platform/billing-on-supabase), [Branching usage](https://supabase.com/docs/guides/platform/manage-your-usage/branching).
+
 ## Audit limitations
 
 - R2 inventory could not be queried because R2 is not enabled for the account.
-- Billing/quota and backup-retention details were not available from the connected project metadata.
+- Actual current quota consumption and backup-retention settings were not available from the connected project metadata.
 - No production database restore test was performed.
 - No live data was modified.
 - A deployed Worker architecture diagram was inspected; configuration visibility is not proof of request traffic or application correctness.
