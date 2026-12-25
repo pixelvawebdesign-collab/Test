@@ -97,7 +97,8 @@ SELECT 1 / CASE WHEN count(*) = 1 THEN 1 ELSE 0 END
 FROM public.addresses
 WHERE user_id IN ('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000002');
 
-DO $
+DO $$
+DECLARE affected integer;
 BEGIN
   BEGIN
     INSERT INTO public.cart_items(cart_id, product_id, variant_id, quantity)
@@ -122,7 +123,7 @@ BEGIN
   EXCEPTION WHEN insufficient_privilege THEN
     NULL;
   END;
-END $;
+END $$;
 
 INSERT INTO public.cart_items(cart_id, product_id, variant_id, quantity)
 SELECT c.id, p.id, v.id, 1
