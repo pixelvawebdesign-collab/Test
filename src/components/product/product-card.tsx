@@ -24,8 +24,8 @@ export function ProductCard({ product }: { product: Product }) {
     const bounds = element.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width - 0.5;
     const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    element.style.setProperty("--tilt-x", String(-y * 5) + "deg");
-    element.style.setProperty("--tilt-y", String(x * 5) + "deg");
+    element.style.setProperty("--tilt-x", String(-y * 4) + "deg");
+    element.style.setProperty("--tilt-y", String(x * 4) + "deg");
   }
 
   function resetTilt() {
@@ -47,12 +47,18 @@ export function ProductCard({ product }: { product: Product }) {
         href={"/products/" + product.slug}
         aria-label={"مشاهده جزئیات " + product.name}
       >
-        <ProductVisual product={product} />
+        <div className={styles.productStage}>
+          <ProductVisual product={product} />
+        </div>
         <div className={styles.meta}>
           <div className={styles.eyebrow}>
             <span>{product.brand}</span>
             <span>{categoryLabels[product.category]}</span>
-            {product.model3d ? <span className={styles.threeDBadge}>{product.model3d.accuracy === "illustrative" ? "مدل سه‌بعدی مفهومی" : "مدل سه‌بعدی موجود"}</span> : null}
+            {product.model3d ? (
+              <span className={styles.threeDBadge}>
+                {product.model3d.accuracy === "illustrative" ? "مدل سه‌بعدی مفهومی" : "مدل سه‌بعدی موجود"}
+              </span>
+            ) : null}
           </div>
           <h2>{product.name}</h2>
           <p>{product.summary}</p>
@@ -69,7 +75,9 @@ export function ProductCard({ product }: { product: Product }) {
             <span className={styles.pending}>مشخصات تأییدشده در حال تکمیل</span>
           )}
           <div className={styles.bottom}>
-            <span>{formatProductPrice(product)}</span>
+            <span>
+              {formatProductPrice(product)}
+            </span>
             <span className={styles.arrow} aria-hidden="true">↗</span>
           </div>
         </div>

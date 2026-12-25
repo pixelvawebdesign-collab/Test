@@ -6,7 +6,7 @@ test("homepage renders the Persian RTL storefront", async ({ page }) => {
 
   await expect(page.locator("html")).toHaveAttribute("lang", "fa");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("جزئیات هوشمند");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("دقت در هر جزئیات");
   await expect(page.getByRole("navigation", { name: "ناوبری اصلی" })).toBeVisible();
 });
 
@@ -203,7 +203,8 @@ test("expanded smartphone official-source galleries load and disclose pending vi
     { slug: "galaxy-s26", count: 3 },
     { slug: "galaxy-s26-plus", count: 4 },
     { slug: "pixel-11", count: 2 },
-    { slug: "nothing-phone-3", count: 2 },
+    // The source currently provides one unique image; duplicate URLs are intentionally deduplicated.
+    { slug: "nothing-phone-3", count: 1 },
   ];
 
   for (const phone of phones) {
@@ -214,8 +215,17 @@ test("expanded smartphone official-source galleries load and disclose pending vi
         .getByRole("group", { name: "انتخاب تصویر محصول", exact: true })
         .getByRole("button", { name: /^نمایش تصویر شماره/ });
 
-      await expect.poll(() => thumbnails.count(), { timeout: 15_000 }).toBe(phone.count);
-      for (let index = 0; index < phone.count; index += 1) {
+      if (phone.count === 1) {
+        // A single unique source image is rendered as the primary image without a redundant thumbnail.
+        const primaryImage = page.locator("main img").first();
+        await expect.poll(() => primaryImage.evaluate((image) => {
+          const element = image as HTMLImageElement;
+          return element.complete && element.naturalWidth > 0;
+        }), { timeout: 15_000 }).toBe(true);
+      } else {
+        await expect.poll(() => thumbnails.count(), { timeout: 15_000 }).toBe(phone.count);
+      }
+      for (let index = 0; index < phone.count && phone.count > 1; index += 1) {
         await thumbnails.nth(index).click();
         const primaryImage = page.locator("main img").first();
         await expect.poll(() => primaryImage.evaluate((image) => {
@@ -410,7 +420,7 @@ test("motion system renders page transitions and the global scroll indicator", a
   await expect(page.getByTestId("nova-page-transition")).toBeVisible();
   await expect(page.getByTestId("nova-scroll-progress")).toBeAttached();
 
-  await page.getByRole("link", { name: /مشاهده کاتالوگ/ }).click();
+  await page.getByRole("link", { name: /مشاهده کل کاتالوگ/ }).click();
   await expect(page.getByTestId("nova-page-transition")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("محصولات");
 });

@@ -24,7 +24,7 @@ export function CinematicIntro() {
     autoDismissTimeout.current = window.setTimeout(() => {
       setVisible(false);
       autoDismissTimeout.current = null;
-    }, 5200);
+    }, 10000);
 
     return () => {
       window.cancelAnimationFrame(frame);
