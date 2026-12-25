@@ -1,0 +1,61 @@
+name: NOVA backend database foundation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "infra/migrations/**"
+      - "infra/tests/**"
+      - ".github/workflows/backend-database.yml"
+  push:
+    branches: [main]
+    paths:
+      - "infra/migrations/**"
+      - "infra/tests/**"
+      - ".github/workflows/backend-database.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nova-backend-db-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  postgres-migrations:
+    name: PostgreSQL 17 migration and RLS verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate Compose configuration
+        run: docker compose --env-file .env.example -f infra/compose.yaml config --quiet
+
+      - name: Start isolated PostgreSQL 17
+        run: docker compose --env-file .env.example -f infra/compose.yaml up -d --wait --wait-timeout 90 db
+
+      - name: Prepare local Supabase role and auth shims
+        run: |
+          docker compose --env-file .env.example -f infra/compose.yaml exec -T db \
+            sh -lc 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' \
+            < infra/tests/bootstrap.sql
+
+      - name: Apply the complete version-controlled migration chain
+        run: |
+          set -euo pipefail
+          for migration in infra/migrations/*.sql; do
+            echo "Applying $migration"
+            docker compose --env-file .env.example -f infra/compose.yaml exec -T db \
+              sh -lc 'psql -v ON_ERROR_STOP=1 -U postgres -d "$POSTGRES_DB"' \
+              < "$migration"
+          done
+
+      - name: Verify schema, Persian search, RLS and customer isolation
+        run: |
+          docker compose --env-file .env.example -f infra/compose.yaml exec -T db \
+            sh -lc 'psql -v ON_ERROR_STOP=1 -U postgres -d "$POSTGRES_DB"' \
+            < infra/tests/phase1.sql
+
+      - name: Stop isolated database
+        if: always()
+        run: docker compose --env-file .env.example -f infra/compose.yaml down -v
