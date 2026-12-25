@@ -69,6 +69,15 @@ VALUES
   ('phase1-published-test', 'Published test fixture', 'Phase 1 Test Brand', 'Phase 1 Test Category', 'published'),
   ('phase1-draft-test', 'Draft test fixture', 'Phase 1 Test Brand', 'Phase 1 Test Category', 'draft');
 
+INSERT INTO public.product_variants(product_id, sku, title)
+SELECT id, 'phase1-published-sku', 'Default' FROM public.products WHERE slug = 'phase1-published-test';
+INSERT INTO public.product_variants(product_id, sku, title)
+SELECT id, 'phase1-draft-sku', 'Default' FROM public.products WHERE slug = 'phase1-draft-test';
+
+INSERT INTO public.carts(user_id, status) VALUES
+  ('00000000-0000-4000-8000-000000000001', 'active'),
+  ('00000000-0000-4000-8000-000000000002', 'active');
+
 INSERT INTO public.addresses(user_id, recipient_name, phone, province, city, street_address, postal_code)
 VALUES
   ('00000000-0000-4000-8000-000000000001', 'Test owner', '09120000001', 'Test', 'Test', 'Test street', '1234567890'),
@@ -87,6 +96,46 @@ WHERE id IN ('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-00
 SELECT 1 / CASE WHEN count(*) = 1 THEN 1 ELSE 0 END
 FROM public.addresses
 WHERE user_id IN ('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000002');
+
+DO $
+BEGIN
+  BEGIN
+    INSERT INTO public.cart_items(cart_id, product_id, variant_id, quantity)
+    SELECT c.id, p.id, v.id, 1
+    FROM public.carts c
+    JOIN public.products p ON p.slug = 'phase1-draft-test'
+    JOIN public.product_variants v ON v.product_id = p.id
+    WHERE c.user_id = '00000000-0000-4000-8000-000000000001';
+    RAISE EXCEPTION 'Draft products must not be added to customer carts';
+  EXCEPTION WHEN insufficient_privilege THEN
+    NULL;
+  END;
+
+  BEGIN
+    INSERT INTO public.cart_items(cart_id, product_id, variant_id, quantity)
+    SELECT c.id, p.id, v.id, 1
+    FROM public.carts c
+    JOIN public.products p ON p.slug = 'phase1-published-test'
+    JOIN public.product_variants v ON v.product_id = p.id
+    WHERE c.user_id = '00000000-0000-4000-8000-000000000002';
+    RAISE EXCEPTION 'Customers must not write into another customer cart';
+  EXCEPTION WHEN insufficient_privilege THEN
+    NULL;
+  END;
+END $;
+
+INSERT INTO public.cart_items(cart_id, product_id, variant_id, quantity)
+SELECT c.id, p.id, v.id, 1
+FROM public.carts c
+JOIN public.products p ON p.slug = 'phase1-published-test'
+JOIN public.product_variants v ON v.product_id = p.id
+WHERE c.user_id = '00000000-0000-4000-8000-000000000001';
+
+SELECT 1 / CASE WHEN count(*) = 1 THEN 1 ELSE 0 END
+FROM public.cart_items ci
+JOIN public.carts c ON c.id = ci.cart_id
+WHERE c.user_id = '00000000-0000-4000-8000-000000000001';
+
 RESET ROLE;
 
 ROLLBACK;
