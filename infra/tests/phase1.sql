@@ -107,7 +107,10 @@ BEGIN
     JOIN public.products p ON p.slug = 'phase1-draft-test'
     JOIN public.product_variants v ON v.product_id = p.id
     WHERE c.user_id = '00000000-0000-4000-8000-000000000001';
-    RAISE EXCEPTION 'Draft products must not be added to customer carts';
+    GET DIAGNOSTICS affected = ROW_COUNT;
+    IF affected > 0 THEN
+      RAISE EXCEPTION 'Draft products must not be added to customer carts';
+    END IF;
   EXCEPTION WHEN insufficient_privilege THEN
     NULL;
   END;
@@ -119,7 +122,10 @@ BEGIN
     JOIN public.products p ON p.slug = 'phase1-published-test'
     JOIN public.product_variants v ON v.product_id = p.id
     WHERE c.user_id = '00000000-0000-4000-8000-000000000002';
-    RAISE EXCEPTION 'Customers must not write into another customer cart';
+    GET DIAGNOSTICS affected = ROW_COUNT;
+    IF affected > 0 THEN
+      RAISE EXCEPTION 'Customers must not write into another customer cart';
+    END IF;
   EXCEPTION WHEN insufficient_privilege THEN
     NULL;
   END;
