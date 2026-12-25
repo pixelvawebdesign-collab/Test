@@ -157,8 +157,7 @@ CREATE TABLE IF NOT EXISTS public.compatibility_evidence (
 CREATE TABLE IF NOT EXISTS public.profiles (
   id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   display_name text,
-  phone_e164 text UNIQUE CHECK (phone_e164 IS NULL OR phone_e164 ~ '^\\+989[0-9]{9}
-  email text,
+  phone_e164 text UNIQUE CHECK (phone_e164 IS NULL OR phone_e164 ~ '^\\+989[0-9]{9}$'),
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()
 );
