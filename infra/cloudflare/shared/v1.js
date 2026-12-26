@@ -135,7 +135,12 @@ async function rateAllowed(request, env) {
 
 async function routeApi(request, env, url, id) {
   if (url.pathname.startsWith(`${PREFIX}/auth/`) || url.pathname.startsWith(`${PREFIX}/account/`)) {
-    if (!(await rateAllowed(request, env))) return responseJson({ error: { code: "RATE_LIMITED", message: "تعداد درخواست‌ها بیش از حد مجاز است.", requestId: id } }, 429, { "retry-after": "60" });
+    const isAuth = url.pathname.startsWith(`${PREFIX}/auth/`);
+    const limiter = isAuth ? env.AUTH_RATE_LIMITER : env.API_RATE_LIMITER;
+    if (limiter?.limit) {
+      const result = await limiter.limit({ key: request.headers.get("cf-connecting-ip") || "unknown" });
+      if (!result.success) return responseJson({ error: { code: "RATE_LIMITED", message: "تعداد درخواست‌ها بیش از حد مجاز است.", requestId: id } }, 429, { "retry-after": "60" });
+    }
     return handleAccountRequest(request, env, url, id);
   }
   if (request.method !== "GET") return responseJson({ error: { code: "BAD_REQUEST", message: "روش درخواست پشتیبانی نمی‌شود.", requestId: id } }, 405, { allow: "GET, OPTIONS" });
