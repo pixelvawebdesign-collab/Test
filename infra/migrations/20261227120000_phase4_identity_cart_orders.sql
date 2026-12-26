@@ -53,6 +53,7 @@ DECLARE
   v_order_number text;
   v_subtotal bigint := 0;
   v_shipping bigint;
+  v_free_shipping_threshold bigint;
   v_total bigint;
   v_price bigint;
   v_available integer;
@@ -158,15 +159,15 @@ BEGIN
     v_subtotal := v_subtotal + (v_price * v_item.quantity);
   END LOOP;
 
-  SELECT z.id, r.base_cost_toman
-    INTO v_zone_id, v_shipping
+  SELECT z.id, r.base_cost_toman, r.free_shipping_threshold_toman
+    INTO v_zone_id, v_shipping, v_free_shipping_threshold
   FROM public.shipping_zones z
   JOIN public.shipping_rates r ON r.zone_id = z.id
   JOIN public.shipping_methods m ON m.id = r.method_id AND m.is_active
   WHERE z.is_active
     AND (z.province IS NULL OR z.province = v_address.province)
     AND (z.city IS NULL OR z.city = v_address.city)
-  ORDER BY (z.city IS NOT NULL) DESC, (z.province IS NOT NULL) DESC
+  ORDER BY (z.city IS NOT NULL) DESC, (z.province IS NOT NULL) DESC, r.base_cost_toman ASC
   LIMIT 1;
 
   IF v_shipping IS NULL THEN
@@ -250,4 +251,6 @@ $$;
 REVOKE ALL ON FUNCTION public.checkout_cart(uuid, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.checkout_cart(uuid, text) TO authenticated;
 
-COMMIT;
+COMMIT;  IF v_free_shipping_threshold IS NOT NULL AND v_subtotal >= v_free_shipping_threshold THEN
+    v_shipping := 0;
+  END IF;
