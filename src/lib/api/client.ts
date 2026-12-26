@@ -9,6 +9,21 @@ import type {
 import { NOVA_API_BASE_URL } from "./config";
 
 const REQUEST_TIMEOUT_MS = 10_000;
+
+function isSafeApiOrigin(value: string | null): value is string {
+  if (!value) return false;
+  try {
+    const url = new URL(value);
+    const isLocalDevelopment =
+      process.env.NODE_ENV === "development" &&
+      (url.hostname === "localhost" || url.hostname === "127.0.0.1");
+    return (url.protocol === "https:" || isLocalDevelopment) &&
+      !url.username && !url.password && (url.pathname === "/" || url.pathname === "") &&
+      !url.search && !url.hash;
+  } catch {
+    return false;
+  }
+}
 const ERROR_CODES = new Set<ApiErrorCode>([
   "BAD_REQUEST",
   "UNAUTHENTICATED",
@@ -79,13 +94,20 @@ export function createApiTransport(
   baseUrl: string | null = NOVA_API_BASE_URL,
   timeoutMs = REQUEST_TIMEOUT_MS,
 ): ApiTransport {
+  const safeBaseUrl = isSafeApiOrigin(baseUrl) ? new URL(baseUrl).origin : null;
+
   return {
     async request<T>(path, init = {}): Promise<ApiResponse<T>> {
-      if (!baseUrl) {
+      if (!safeBaseUrl) {
         return failure({
           code: "DEPENDENCY_UNAVAILABLE",
           message: "نشانی سرویس NOVA تنظیم نشده است.",
         });
+      }
+
+      const target = new URL(path, safeBaseUrl);
+      if (!path.startsWith("/api/v1/") || target.origin !== safeBaseUrl || !target.pathname.startsWith("/api/v1/")) {
+        return failure({ code: "BAD_REQUEST", message: "مسیر درخواست API معتبر نیست." });
       }
 
       const controller = new AbortController();
@@ -107,7 +129,7 @@ export function createApiTransport(
         if (init.body !== undefined) headers.set("content-type", "application/json");
         if (init.idempotencyKey) headers.set("idempotency-key", init.idempotencyKey);
 
-        const response = await fetch(new URL(path, baseUrl), {
+        const response = await fetch(target, {
           method: init.method ?? "GET",
           headers,
           ...(init.body !== undefined ? { body: JSON.stringify(init.body) } : {}),
