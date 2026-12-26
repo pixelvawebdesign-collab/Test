@@ -1,7 +1,7 @@
 import type { ApiResponse, ApiTransport } from "@/contracts/api";
 import { novaApi } from "./client";
 
-export interface AuthSession { access_token: string; refresh_token: string; user: { id: string; email?: string }; }
+export interface AuthSession { access_token: string; refresh_token: string; expires_at?: number; expires_in?: number; user: { id: string; email?: string }; }
 export interface AccountProfile { id: string; display_name: string | null; phone_e164: string | null; }
 export interface AccountAddress { id: string; recipient_name: string; phone: string; province: string; city: string; street_address: string; postal_code: string; delivery_instructions: string | null; is_default: boolean; }
 export interface AccountOrder { id: string; order_number: string; status: string; subtotal_toman: number; discount_toman: number; shipping_toman: number; total_toman: number; currency: "IRR_TOMAN"; created_at: string; }
