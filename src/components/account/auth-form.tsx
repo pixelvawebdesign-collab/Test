@@ -53,7 +53,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
             <input type="email" autoComplete="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} />
           </label>}
           {(mode !== "recover" || updating) && <label className={styles.field}>گذرواژه
-            <input type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} required minLength={10} maxLength={128} value={password} onChange={(e) => setPassword(e.target.value)} />
+            <input type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} required minLength={mode === "login" && !updating ? 1 : 10} maxLength={128} value={password} onChange={(e) => setPassword(e.target.value)} />
           </label>}
           <button className={styles.button} disabled={busy || !auth.isEnabled} type="submit">{busy ? "در حال انجام…" : updating ? "ذخیره گذرواژه" : mode === "login" ? "ورود امن" : mode === "register" ? "ایجاد حساب" : "ارسال لینک بازیابی"}</button>
         </form>
