@@ -38,7 +38,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<AuthSession | null>(null);
   const [isReady, setIsReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const acceptSession = useCallback((next: AuthSession) => { setSession(next); writeSession(next); setError(null); }, []);
+  const acceptSession = useCallback((next: AuthSession) => {\n    const normalized = { ...next, expires_at: next.expires_at ?? Math.floor(Date.now() / 1000) + (next.expires_in ?? 3600) };\n    setSession(normalized); writeSession(normalized); setError(null);\n  }, []);
 
   useEffect(() => {
     let active = true;
@@ -48,7 +48,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!saved) { setIsReady(true); return; }
       try {
         const user = await accountApi.currentUser(saved.access_token);
-        if (active) { const next = { ...saved, user }; setSession(next); writeSession(next); }
+        if (active) acceptSession({ ...saved, user });
       } catch {
         try { const next = await accountApi.refresh(saved.refresh_token); if (active) acceptSession(next); }
         catch { if (active) { setSession(null); writeSession(null); } }
@@ -57,6 +57,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void restore();
     return () => { active = false; };
   }, [acceptSession]);
+
+  useEffect(() => {
+    if (!session) return;
+    const expiresAt = session.expires_at ?? Math.floor(Date.now() / 1000) + 3600;
+    const delay = Math.max(10_000, (expiresAt - Math.floor(Date.now() / 1000) - 60) * 1000);
+    const timer = window.setTimeout(() => {
+      void accountApi.refresh(session.refresh_token).then(acceptSession).catch(() => {
+        setSession(null);
+        writeSession(null);
+      });
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [session, acceptSession]);
 
   const signIn = useCallback(async (email: string, password: string) => {
     try { acceptSession(await accountApi.login(email, password)); }
