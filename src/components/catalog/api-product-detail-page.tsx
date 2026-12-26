@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { useAuth } from "@/components/account/auth-provider";
+import { accountApi } from "@/lib/api/account";
 import { apiCatalogRepository, CatalogApiError, type CatalogApiProduct } from "@/lib/api/catalog";
 import styles from "./api-product-detail-page.module.css";
 
@@ -22,11 +24,30 @@ function getSlugFromLocation(): string | null {
 
 export function ApiProductDetailPage() {
   const slug = useSyncExternalStore(subscribeToLocation, getSlugFromLocation, () => null);
+  const auth = useAuth();
+  const [selectedVariantId, setSelectedVariantId] = useState("");
+  const [quantity, setQuantity] = useState(1);
+  const [cartBusy, setCartBusy] = useState(false);
+  const [cartMessage, setCartMessage] = useState<string | null>(null);
+  const [cartError, setCartError] = useState<string | null>(null);
   const [result, setResult] = useState<DetailResult | null>(null);
   const current = slug && result?.slug === slug ? result : null;
   const loading = slug === null || (Boolean(slug) && current === null);
   const error = slug === "" ? "شناسه محصول معتبر نیست." : current?.error ?? null;
   const product = current && "product" in current ? current.product : null;
+  const variants = product?.variants ?? [];
+  const selectedVariant = variants.find((variant) => variant.id === selectedVariantId) ?? variants[0] ?? null;
+
+  async function addToCart() {
+    if (!auth.accessToken || !product || !selectedVariant) return;
+    setCartBusy(true); setCartError(null); setCartMessage(null);
+    try {
+      await accountApi.addCartItem(auth.accessToken, product.id, selectedVariant.id, quantity);
+      setCartMessage("محصول به سبد حساب شما اضافه شد.");
+    } catch (cause) {
+      setCartError(cause instanceof Error ? cause.message : "افزودن محصول به سبد انجام نشد.");
+    } finally { setCartBusy(false); }
+  }
 
   useEffect(() => {
     if (!slug) return;
@@ -81,8 +102,31 @@ export function ApiProductDetailPage() {
             {product.modelName ? <p className={styles.model}>{product.modelName}</p> : null}
             {product.description ? <p className={styles.description}>{product.description}</p> : null}
             {product.sku ? <p className={styles.sku}>SKU: {product.sku}</p> : null}
+            {variants.length ? (
+              <section className={styles.cartPanel} aria-label="افزودن به سبد خرید">
+                <label className={styles.variantField}>انتخاب گونه محصول
+                  <select value={selectedVariant?.id ?? ""} onChange={(event) => setSelectedVariantId(event.target.value)}>
+                    {variants.map((variant) => <option value={variant.id} key={variant.id}>{variant.title} · {variant.sku}</option>)}
+                  </select>
+                </label>
+                <label className={styles.variantField}>تعداد
+                  <input type="number" min={1} max={99} value={quantity} onChange={(event) => setQuantity(Math.min(99, Math.max(1, Number(event.target.value) || 1)))} />
+                </label>
+                {auth.user ? (
+                  <button className={styles.addButton} type="button" disabled={cartBusy || !auth.isReady || !selectedVariant} onClick={() => void addToCart()}>
+                    {cartBusy ? "در حال افزودن…" : "افزودن به سبد حساب"}
+                  </button>
+                ) : (
+                  <Link className={styles.addButton} href="/account/login">برای افزودن به سبد وارد شوید</Link>
+                )}
+                {cartError ? <p className={styles.cartError} role="alert">{cartError}</p> : null}
+                {cartMessage ? <p className={styles.cartSuccess} role="status">{cartMessage} <Link href="/account/cart">مشاهده سبد</Link></p> : null}
+              </section>
+            ) : (
+              <div className={styles.notice}>برای این محصول هنوز گونه فعال و قابل سفارش ثبت نشده است.</div>
+            )}
             <div className={styles.notice}>
-              قیمت، موجودی و مشخصات تکمیلی فقط پس از ثبت و تأیید داده معتبر نمایش داده می‌شوند.
+              قیمت نهایی و موجودی هنگام ثبت سفارش از داده‌های معتبر سمت سرور محاسبه می‌شوند.
             </div>
           </div>
         </article>
