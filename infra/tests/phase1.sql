@@ -46,6 +46,46 @@ BEGIN
   END IF;
 END $$;
 
+-- Cart policy must correlate the selected variant with the outer cart item.
+DO $
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public'
+      AND tablename = 'cart_items'
+      AND policyname = 'cart_items_insert_own'
+      AND with_check LIKE '%v.product_id = cart_items.product_id%'
+  ) THEN
+    RAISE EXCEPTION 'Cart insert policy does not correlate variant to outer product';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public'
+      AND tablename = 'cart_items'
+      AND policyname = 'cart_items_update_own'
+      AND with_check LIKE '%v.product_id = cart_items.product_id%'
+  ) THEN
+    RAISE EXCEPTION 'Cart update policy does not correlate variant to outer product';
+  END IF;
+
+  IF (SELECT count(*) FROM pg_indexes
+      WHERE schemaname = 'public'
+        AND indexname IN (
+          'admin_role_permissions_permission_idx','cart_items_product_idx','cart_items_variant_idx',
+          'cart_items_variant_product_idx','categories_parent_idx','discount_redemptions_discount_idx',
+          'discount_redemptions_order_idx','discount_redemptions_user_idx','notification_delivery_template_idx',
+          'order_items_product_idx','order_items_variant_idx','order_items_variant_product_idx',
+          'order_status_history_order_idx','product_attributes_variant_idx',
+          'product_attributes_variant_product_idx','product_prices_product_idx','product_prices_variant_idx',
+          'products_category_idx','refunds_payment_idx','shipments_method_idx','shipping_rates_method_idx',
+          'stock_reservations_cart_idx','stock_reservations_order_idx','stock_reservations_variant_idx',
+          'user_admin_roles_granted_by_idx','user_admin_roles_role_idx'
+        )) <> 26 THEN
+    RAISE EXCEPTION 'Expected phase-1 foreign-key support indexes are incomplete';
+  END IF;
+END $;
+
 -- Persian/Arabic character and digit normalization.
 SELECT 1 / CASE
   WHEN app_private.normalize_persian_search('كیف‌ ١٢٣') = 'کیف 123' THEN 1
