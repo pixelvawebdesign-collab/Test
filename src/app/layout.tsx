@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { StoreProvider } from "@/components/store/store-provider";
+import { AuthProvider } from "@/components/account/auth-provider";
 import { StoreMobileNavigation } from "@/components/layout/store-mobile-navigation";
 import { StoreHeader } from "@/components/layout/store-header";
 import { StoreFooter } from "@/components/layout/store-footer";
@@ -44,6 +45,7 @@ export default function RootLayout({
         <CinematicIntro />
         <ScrollProgress />
         <StoreProvider>
+          <AuthProvider>
           <a className="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
           <StoreHeader />
           <div id="main-content" className="main-content" tabIndex={-1}>
@@ -53,6 +55,7 @@ export default function RootLayout({
           <StoreMobileNavigation />
           <CartDrawer />
           <CompareTray />
+          </AuthProvider>
         </StoreProvider>
       </body>
     </html>
