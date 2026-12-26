@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { handleRequest } from "./index.js";
+import { resolveSupabaseUser } from "./auth.js";
+import { createMediaStorageAdapter } from "./storage.js";
 
 const env = {
   SUPABASE_URL: "https://staging-project.supabase.co",
@@ -65,4 +67,16 @@ test("enforces Cloudflare rate-limit binding when configured", async () => {
   const response = await handleRequest(new Request("https://api.example/api/v1/catalog/brands"), limited);
   assert.equal(response.status, 429);
   assert.equal((await response.json()).error.code, "RATE_LIMITED");
+});
+
+test("media adapter rejects insecure URLs and unsafe storage keys", () => {
+  const storage = createMediaStorageAdapter({ MEDIA_PUBLIC_BASE_URL: "https://media.example/products" });
+  assert.equal(storage.publicUrl({ source_url: "http://bad.example/x" }), null);
+  assert.equal(storage.publicUrl({ storage_key: "../secret.webp" }), null);
+  assert.equal(storage.publicUrl({ storage_key: "phones/case.webp" }), "https://media.example/products/phones/case.webp");
+});
+
+test("auth helper rejects missing bearer tokens without contacting Supabase", async () => {
+  const user = await resolveSupabaseUser(new Request("https://api.example/private"), env);
+  assert.equal(user, null);
 });
