@@ -139,6 +139,52 @@ BEGIN
   END;
 END $$;
 
+UPDATE public.stock_reservations
+SET expires_at = now() - interval '1 minute'
+WHERE order_id = (SELECT id FROM public.orders WHERE idempotency_key = 'phase4-idempotency-key-0001');
+
+INSERT INTO public.carts(user_id, status)
+VALUES ('00000000-0000-4000-8000-000000000102', 'active');
+
+INSERT INTO public.cart_items(cart_id, product_id, variant_id, quantity)
+SELECT c.id, p.id, v.id, 1
+FROM public.carts c
+JOIN public.products p ON p.slug = 'phase4-checkout-product'
+JOIN public.product_variants v ON v.product_id = p.id AND v.sku = 'PHASE4-VARIANT'
+WHERE c.user_id = '00000000-0000-4000-8000-000000000102';
+
+SET LOCAL ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000102', true);
+
+DO $$
+DECLARE
+  selected_address uuid;
+  result record;
+BEGIN
+  SELECT id INTO selected_address
+  FROM public.addresses
+  WHERE user_id = auth.uid();
+
+  SELECT * INTO result
+  FROM public.checkout_cart(selected_address, 'phase4-idempotency-key-0002');
+
+  IF result.status <> 'pending_payment' OR result.total_toman <> 135000 THEN
+    RAISE EXCEPTION 'Second checkout returned incorrect result: %', row_to_json(result);
+  END IF;
+END $$;
+
+RESET ROLE;
+
+DO $$
+BEGIN
+  IF (SELECT count(*) FROM public.stock_reservations WHERE order_id = (SELECT id FROM public.orders WHERE idempotency_key = 'phase4-idempotency-key-0001') AND status = 'expired') <> 1 THEN
+    RAISE EXCEPTION 'Expired reservation was not released';
+  END IF;
+  IF (SELECT quantity_reserved FROM public.inventory WHERE variant_id = (SELECT id FROM public.product_variants WHERE sku = 'PHASE4-VARIANT')) <> 1 THEN
+    RAISE EXCEPTION 'Expired stock was not returned before the next reservation';
+  END IF;
+END $$;
+
 RESET ROLE;
 
 DO $$
