@@ -187,3 +187,98 @@ test("upstream failures return a generic 502 without exposing provider details",
     assert.doesNotMatch(JSON.stringify(body), /sensitive provider detail/);
   });
 });
+
+
+test("auth signup validates credentials and forwards only to Supabase Auth", async () => {
+  await withFetch(async (url, options) => {
+    const target = new URL(url);
+    assert.equal(target.pathname, "/auth/v1/signup");
+    assert.equal(target.searchParams.get("redirect_to"), "https://pixelvawebdesign-collab.github.io/Test/auth/callback");
+    assert.equal(options.headers.apikey, "test-publishable-anon-key");
+    assert.equal(JSON.parse(options.body).email, "buyer@example.test");
+    return jsonResponse({ user: { id: "33333333-3333-4333-8333-333333333333" } });
+  }, async () => {
+    const response = await handleRequest(makeRequest("/api/v1/auth/signup", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: "buyer@example.test", password: "a-secure-password" }),
+    }), makeEnv({ AUTH_REDIRECT_URL: "https://pixelvawebdesign-collab.github.io/Test/auth/callback" }));
+    assert.equal(response.status, 200);
+    assert.ok((await response.json()).data.user.id);
+  });
+});
+
+test("auth signup rejects weak passwords before calling Supabase", async () => {
+  await withFetch(async () => { throw new Error("upstream must not be called"); }, async () => {
+    const response = await handleRequest(makeRequest("/api/v1/auth/signup", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: "buyer@example.test", password: "short" }),
+    }), makeEnv());
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).error.code, "VALIDATION_FAILED");
+  });
+});
+
+test("private account routes require a valid Supabase access token", async () => {
+  await withFetch(async () => { throw new Error("upstream must not be called"); }, async () => {
+    const response = await handleRequest(makeRequest("/api/v1/account/profile"), makeEnv());
+    assert.equal(response.status, 401);
+    assert.equal((await response.json()).error.code, "UNAUTHENTICATED");
+  });
+});
+
+test("profile reads verify the user token and forward it to PostgREST for RLS", async () => {
+  const userId = "33333333-3333-4333-8333-333333333333";
+  let calls = 0;
+  await withFetch(async (url, options) => {
+    calls += 1;
+    if (calls === 1) {
+      assert.match(String(url), /\/auth\/v1\/user$/);
+      assert.equal(options.headers.authorization, "Bearer user-access-token");
+      return jsonResponse({ id: userId, email: "buyer@example.test" });
+    }
+    assert.match(String(url), /\/rest\/v1\/profiles\?/);
+    assert.equal(options.headers.authorization, "Bearer user-access-token");
+    return jsonResponse([{ id: userId, display_name: "Buyer", phone_e164: null }]);
+  }, async () => {
+    const response = await handleRequest(makeRequest("/api/v1/account/profile", {
+      headers: { authorization: "Bearer user-access-token" },
+    }), makeEnv());
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).data.display_name, "Buyer");
+  });
+});
+
+test("auth requests use the dedicated limiter", async () => {
+  await withFetch(async () => { throw new Error("upstream must not be called"); }, async () => {
+    const response = await handleRequest(makeRequest("/api/v1/auth/login", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: "buyer@example.test", password: "a-secure-password" }),
+    }), makeEnv({ AUTH_RATE_LIMITER: { limit: async () => ({ success: false }) } }));
+    assert.equal(response.status, 429);
+    assert.equal((await response.json()).error.code, "RATE_LIMITED");
+  });
+});
+
+test("checkout forwards idempotency key and authenticated JWT to the database RPC", async () => {
+  let calls = 0;
+  await withFetch(async (url, options) => {
+    calls += 1;
+    if (calls === 1) return jsonResponse({ id: "33333333-3333-4333-8333-333333333333", email: "buyer@example.test" });
+    assert.match(String(url), /\/rest\/v1\/rpc\/checkout_cart$/);
+    assert.equal(options.headers.authorization, "Bearer user-access-token");
+    assert.deepEqual(JSON.parse(options.body), {
+      p_address_id: "44444444-4444-4444-8444-444444444444",
+      p_idempotency_key: "nova-checkout-test-000001",
+    });
+    return jsonResponse([{ order_id: "55555555-5555-4555-8555-555555555555", order_number: "NOVA-20261227-ABC12345", status: "pending_payment", total_toman: 125000 }]);
+  }, async () => {
+    const response = await handleRequest(makeRequest("/api/v1/account/checkout", {
+      method: "POST",
+      headers: { authorization: "Bearer user-access-token", "content-type": "application/json", "idempotency-key": "nova-checkout-test-000001" },
+      body: JSON.stringify({ address_id: "44444444-4444-4444-8444-444444444444" }),
+    }), makeEnv());
+    assert.equal(response.status, 201);
+    assert.equal((await response.json()).data.status, "pending_payment");
+  });
+});
