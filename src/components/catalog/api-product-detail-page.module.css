@@ -17,6 +17,15 @@
 .copy h1 { margin: 14px 0; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.3; }
 .model, .description, .sku { color: #aab7c4; line-height: 1.9; }
 .sku { direction: ltr; text-align: right; font-size: .8rem; }
+.cartPanel { display: grid; gap: 14px; margin-top: 26px; padding: 18px; border: 1px solid #344454; border-radius: 16px; background: #111923; }
+.variantField { display: grid; gap: 8px; color: #aab7c4; font-size: .82rem; }
+.variantField select, .variantField input { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid #344454; border-radius: 10px; background: #090d12; color: #e9eef2; font: inherit; }
+.addButton { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 0 18px; border: 0; border-radius: 999px; background: #43d9e8; color: #090d12; font: inherit; font-size: .82rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+.addButton:disabled { opacity: .55; cursor: wait; }
+.cartError, .cartSuccess { margin: 0; font-size: .8rem; line-height: 1.8; }
+.cartError { color: #ff8f8f; }
+.cartSuccess { color: #a7f06b; }
+.cartSuccess a { color: #43d9e8; }
 .notice { margin-top: 30px; padding: 18px; border-right: 2px solid #43d9e8; background: #111923; color: #aab7c4; line-height: 1.9; font-size: .9rem; }
 @media (max-width: 760px) {
   .page { width: min(100% - 32px, 1320px); padding-top: 32px; }
