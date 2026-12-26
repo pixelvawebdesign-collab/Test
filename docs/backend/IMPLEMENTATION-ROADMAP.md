@@ -22,8 +22,12 @@ Exit gate:
 Cloudflare Worker API v1, request validation, CORS, rate limiting, health/readiness and public catalog read routes.
 
 - [x] `nova-staging-api` deployed and smoke-tested against NOVA-Staging.
-- [ ] `nova-test-api` deployed and smoke-tested against primary Test.
-- [ ] Primary Worker configuration and environment documentation merged to `main`.
+- [x] `nova-test-api` deployed against primary Test and its deployed modules matched the source files on `main`.
+- [x] Live smoke tests: `/health`, `/ready`, products, brands, categories and devices all returned HTTP 200.
+- [x] CORS verified: approved preflight returned 204 and unapproved Origin returned 403.
+- [x] Negative behavior verified: unknown route 404, unsupported method 405 and invalid pagination 400.
+- [x] Rate limiter verified with a bounded sequential burst; HTTP 429 observed at the configured threshold.
+- [x] Primary Worker configuration and environment documentation merged to `main` (PR #66).
 - [ ] Frontend API adapter switched to primary Test only after contract and E2E checks.
 - [ ] Storage uploads, Auth-protected routes and admin write APIs remain later work; the current media adapter is read-only.
 
