@@ -1,25 +1,31 @@
 # NOVA backend implementation roadmap
 
-This roadmap groups the backend into five delivery stages. Stage 1 implementation is on its final verification gate; Stage 2 has not started.
+The NOVA backend uses two complementary Supabase projects: `Test` is the primary development/integration project connected to the GitHub repository; `NOVA-Staging` is the isolated pre-release validation environment. Both have the five-migration, 42-table foundation.
 
 ## Stage 1 — Secure infrastructure and data foundation
 
-Includes audit, architecture, PostgreSQL domain model, migration reconciliation, constraints/indexes, RLS, Persian search normalization, and development/staging/production separation.
+Includes audit, architecture, PostgreSQL domain model, migration reconciliation, constraints/indexes, RLS, Persian search normalization, and development/staging separation.
 
 Exit gate:
-- [x] Audit and architecture documents updated with the verified Staging topology.
-- [x] Existing Supabase migration history is represented in Git.
-- [x] Full schema migration applied to isolated Supabase PostgreSQL 17 Staging; disposable PostgreSQL 17 CI rerun is pending.
-- [x] Staging RLS and least-privilege grants verified; owner-context behavioral tests run against disposable PostgreSQL CI fixtures.
-- [x] Persian/Arabic character and digit normalization verified on Staging; search indexes present.
+- [x] Architecture and environment topology documented.
+- [x] Existing Supabase migration history represented in Git.
+- [x] Full schema applied to both Test and NOVA-Staging.
+- [x] Both projects have 42 public tables and RLS enabled on all 42.
+- [x] Five migration records verified on both projects.
+- [x] Persian/Arabic character and digit normalization and search indexes included.
 - [x] No fake catalog, price or inventory data seeded.
-- [x] Development/Staging/Production boundaries and Free-plan project limit documented.
-- [ ] All PR checks pass and owner approves merge.
-- [x] Staging database provisioned before migrations; only the isolated Staging project was changed.
+- [x] Development, Staging and Production boundaries documented.
+- [ ] Backup and restore tested in an isolated environment.
 
 ## Stage 2 — API runtime and catalog
 
-Cloudflare Worker API v1, request validation, CORS, rate limiting, health/readiness, catalog read/admin APIs, compatibility evidence workflows, storage adapter and Supabase Auth integration.
+Cloudflare Worker API v1, request validation, CORS, rate limiting, health/readiness and public catalog read routes.
+
+- [x] `nova-staging-api` deployed and smoke-tested against NOVA-Staging.
+- [ ] `nova-test-api` deployed and smoke-tested against primary Test.
+- [ ] Primary Worker configuration and environment documentation merged to `main`.
+- [ ] Frontend API adapter switched to primary Test only after contract and E2E checks.
+- [ ] Storage uploads, Auth-protected routes and admin write APIs remain later work; the current media adapter is read-only.
 
 ## Stage 3 — Commerce engine
 
@@ -35,4 +41,4 @@ Incremental frontend API adapters, demo fallback, contract/integration/E2E/secur
 
 ## Delivery discipline
 
-Every stage uses a dedicated feature branch and pull request. Never merge with failed required checks. A successful build alone is not proof of functional or security correctness. No live payment credentials or customer checkout before the production launch gate is satisfied.
+Every repository change uses a dedicated feature branch and pull request. Never merge with failed required checks. A successful build alone is not proof of functional or security correctness. No live payment credentials or customer checkout before the production launch gate is satisfied.
