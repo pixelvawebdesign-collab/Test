@@ -38,7 +38,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<AuthSession | null>(null);
   const [isReady, setIsReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const acceptSession = useCallback((next: AuthSession) => {\n    const normalized = { ...next, expires_at: next.expires_at ?? Math.floor(Date.now() / 1000) + (next.expires_in ?? 3600) };\n    setSession(normalized); writeSession(normalized); setError(null);\n  }, []);
+  const acceptSession = useCallback((next: AuthSession) => {
+    const normalized = { ...next, expires_at: next.expires_at ?? Math.floor(Date.now() / 1000) + (next.expires_in ?? 3600) };
+    setSession(normalized); writeSession(normalized); setError(null);
+  }, []);
 
   useEffect(() => {
     let active = true;
