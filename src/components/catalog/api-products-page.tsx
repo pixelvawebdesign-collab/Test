@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   apiCatalogRepository,
@@ -175,7 +176,7 @@ export function ApiProductsPage() {
                     </div>
                     <div className={styles.details}>
                       <p className={styles.meta}>{product.brand} <span>·</span> {product.category}</p>
-                      <h2>{product.name}</h2>
+                      <h2><Link href={`/products/view?slug=${encodeURIComponent(product.slug)}`}>{product.name}</Link></h2>
                       {product.modelName ? <p className={styles.model}>{product.modelName}</p> : null}
                       {product.description ? <p className={styles.description}>{product.description}</p> : null}
                       {product.sku ? <p className={styles.sku}>SKU: {product.sku}</p> : null}
