@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "./auth-provider";
 import styles from "./account-form.module.css";
@@ -16,10 +16,9 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const [notice, setNotice] = useState<string | null>(null);
   const [localError, setLocalError] = useState<string | null>(null);
   const [updating, setUpdating] = useState(false);
-  useState(() => {
-    if (typeof window !== "undefined" && mode === "recover" && new URLSearchParams(window.location.search).get("mode") === "update") setUpdating(true);
-    return null;
-  });
+  useEffect(() => {
+    if (mode === "recover" && new URLSearchParams(window.location.search).get("mode") === "update") setUpdating(true);
+  }, [mode]);
   const title = updating ? "تغییر گذرواژه" : mode === "login" ? "ورود به حساب" : mode === "register" ? "ساخت حساب NOVA" : "بازیابی گذرواژه";
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setLocalError(null); setNotice(null);
