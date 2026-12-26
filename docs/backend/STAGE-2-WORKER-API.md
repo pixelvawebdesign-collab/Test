@@ -1,12 +1,12 @@
 # NOVA Stage 2 — Worker API runtime
 
-Status: implementation in review; staging deployment is gated on CI and Worker secret provisioning.
+Status: Worker deployed to isolated Staging and live smoke-tested. PR #65 remains open until the complete repository CI run passes; this is not a production deployment.
 
 ## Staging target
 
 - Worker: `nova-staging-api`
 - Supabase project: `NOVA-Staging` (`gdmhqcwbhgvakerbjfvi`, `eu-west-1`)
-- Public API base: `https://nova-staging-api.<account-subdomain>.workers.dev/api/v1`
+- Public API base: `https://nova-staging-api.pixelva-web-design.workers.dev/api/v1`
 - Allowed browser origin: `https://pixelvawebdesign-collab.github.io`
 - The existing `test-api` Worker is a separate legacy/development deployment and must not be overwritten.
 
@@ -42,7 +42,7 @@ The API phase establishes a Supabase Auth token-verification helper for future p
 
 The media adapter exposes only verified HTTPS source URLs. The existing public Supabase Storage bucket has an irregular name and was not reviewed for contents; it is deliberately not used. Cloudflare R2 is not enabled. Upload, delete, signed URL and object proxy operations remain disabled until a separate Staging bucket and its policies are reviewed. No bucket was created, renamed, or modified.
 
-## Required Staging bindings
+## Live Staging verification (2026-12-26)\n\n- Worker deployment created and active; worker-specific CI passed before deployment.\n- `GET /health`: HTTP 200.\n- `GET /api/v1/ready`: HTTP 200; Supabase Data API connectivity verified.\n- Products, brands, categories and device lookups: HTTP 200 with empty arrays; no fake catalog records exist.\n- Approved storefront origin receives the exact CORS allow-origin header; an unapproved origin receives HTTP 403 with no allow-origin header.\n- Approved preflight receives HTTP 204 and `GET, OPTIONS` methods.\n- The existing `test-api` Worker and development Supabase project were not modified.\n\n## Required Staging bindings
 
 - `SUPABASE_URL`: non-secret project URL in Wrangler vars.
 - `ALLOWED_ORIGINS`: exact comma-separated origins in Wrangler vars.
