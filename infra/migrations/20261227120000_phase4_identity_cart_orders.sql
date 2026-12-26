@@ -174,13 +174,7 @@ BEGIN
     RAISE EXCEPTION 'SHIPPING_UNAVAILABLE' USING ERRCODE = 'P0001';
   END IF;
 
-  IF EXISTS (
-    SELECT 1
-    FROM public.shipping_rates r
-    WHERE r.zone_id = v_zone_id
-      AND r.free_shipping_threshold_toman IS NOT NULL
-      AND v_subtotal >= r.free_shipping_threshold_toman
-  ) THEN
+  IF v_free_shipping_threshold IS NOT NULL AND v_subtotal >= v_free_shipping_threshold THEN
     v_shipping := 0;
   END IF;
 
@@ -251,6 +245,4 @@ $$;
 REVOKE ALL ON FUNCTION public.checkout_cart(uuid, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.checkout_cart(uuid, text) TO authenticated;
 
-COMMIT;  IF v_free_shipping_threshold IS NOT NULL AND v_subtotal >= v_free_shipping_threshold THEN
-    v_shipping := 0;
-  END IF;
+COMMIT;
