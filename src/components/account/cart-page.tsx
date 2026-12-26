@@ -1,0 +1,47 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useAuth } from "./auth-provider";
+import { accountApi, type AccountCart } from "@/lib/api/account";
+import styles from "./account-form.module.css";
+
+export function AccountCartPage() {
+  const auth = useAuth();
+  const [cart, setCart] = useState<AccountCart | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    if (!auth.accessToken) return;
+    let active = true;
+    void accountApi.cart(auth.accessToken).then((value) => { if (active) setCart(value); }).catch((e: unknown) => { if (active) setError(e instanceof Error ? e.message : "دریافت سبد ناموفق بود."); });
+    return () => { active = false; };
+  }, [auth.accessToken]);
+  if (!auth.isReady) return <main className={styles.page}><p className={styles.muted}>در حال بررسی نشست…</p></main>;
+  if (!auth.user) return <main className={styles.page}><Link href="/account/login">برای مشاهده سبد حساب وارد شوید.</Link></main>;
+  return <main className={styles.page}>
+    <header className={styles.heading}><p className={styles.kicker}>NOVA / ACCOUNT CART</p><h1>سبد خرید حساب</h1><p><Link href="/account">بازگشت به حساب</Link></p></header>
+    {error ? <p className={styles.error} role="alert">{error}</p> : null}
+    {!cart ? <p className={styles.muted}>در حال دریافت سبد…</p> : cart.items.length ? <>
+      <section className={styles.cards}>{cart.items.map((item) => <article className={styles.card} key={item.id}>
+        <h2>{item.products?.name || "محصول"}</h2>
+        <p>{item.products?.brand} · {item.product_variants?.title}<br />تعداد: {item.quantity.toLocaleString("fa-IR")}</p>
+        <div className={styles.cardActions}>
+          <button type="button" disabled={item.quantity >= 99} onClick={() => {
+            if (!auth.accessToken || item.quantity >= 99) return;
+            void accountApi.updateCartItem(auth.accessToken, item.id, item.quantity + 1).then(() => setCart((current) => current ? { ...current, items: current.items.map((x) => x.id === item.id ? { ...x, quantity: item.quantity + 1 } : x) } : current)).catch((e: unknown) => setError(e instanceof Error ? e.message : "به‌روزرسانی تعداد ناموفق بود."));
+          }}>افزایش تعداد +</button>
+          <button type="button" disabled={item.quantity <= 1} onClick={() => {
+            if (!auth.accessToken || item.quantity <= 1) return;
+            void accountApi.updateCartItem(auth.accessToken, item.id, item.quantity - 1).then(() => setCart((current) => current ? { ...current, items: current.items.map((x) => x.id === item.id ? { ...x, quantity: item.quantity - 1 } : x) } : current)).catch((e: unknown) => setError(e instanceof Error ? e.message : "به‌روزرسانی تعداد ناموفق بود."));
+          }}>کاهش تعداد −</button>
+          <button type="button" onClick={() => {
+            if (!auth.accessToken) return;
+            void accountApi.removeCartItem(auth.accessToken, item.id).then(() => setCart((current) => current ? { ...current, items: current.items.filter((x) => x.id !== item.id) } : current)).catch((e: unknown) => setError(e instanceof Error ? e.message : "حذف قلم ناموفق بود."));
+          }}>حذف از سبد</button>
+        </div>
+      </article>)}</section>
+      <div className={styles.links}><Link href="/checkout">ادامه برای ثبت سفارش ←</Link></div>
+      <p className={styles.muted}>قیمت نهایی هنگام ثبت سفارش از پایگاه داده و فهرست قیمت معتبر محاسبه می‌شود.</p>
+    </> : <section className={styles.panel}><h2>سبد حساب خالی است.</h2><p className={styles.muted}>برای افزودن اقلام باید محصول و گونه معتبر از کاتالوگ فعال انتخاب شود.</p><Link href="/products">مشاهده کاتالوگ</Link></section>}
+  </main>;
+}

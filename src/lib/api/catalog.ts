@@ -9,6 +9,12 @@ export interface CatalogApiMedia {
   sortOrder: number;
 }
 
+export interface CatalogApiVariant {
+  id: string;
+  sku: string;
+  title: string;
+}
+
 export interface CatalogApiProduct {
   id: string;
   slug: string;
@@ -20,6 +26,7 @@ export interface CatalogApiProduct {
   description: string | null;
   createdAt: string | null;
   media: readonly CatalogApiMedia[];
+  variants?: readonly CatalogApiVariant[];
 }
 
 export interface CatalogApiBrand {
@@ -100,6 +107,11 @@ function isSafeMedia(value: unknown): value is CatalogApiMedia {
   } catch {
     return false;
   }
+}
+
+function isCatalogVariant(value: unknown): value is CatalogApiVariant {
+  return isRecord(value) && typeof value.id === "string" &&
+    typeof value.sku === "string" && typeof value.title === "string";
 }
 
 function isCatalogProduct(value: unknown): value is CatalogApiProduct {

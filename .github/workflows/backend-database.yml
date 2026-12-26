@@ -56,6 +56,12 @@ jobs:
             sh -lc 'psql -v ON_ERROR_STOP=1 -U postgres -d "$POSTGRES_DB"' \
             < infra/tests/phase1.sql
 
+      - name: Verify phase-4 account isolation, idempotent checkout and stock reservations
+        run: |
+          docker compose --env-file .env.example -f infra/compose.yaml exec -T db \
+            sh -lc 'psql -v ON_ERROR_STOP=1 -U postgres -d "$POSTGRES_DB"' \
+            < infra/tests/phase4.sql
+
       - name: Stop isolated database
         if: always()
         run: docker compose --env-file .env.example -f infra/compose.yaml down -v

@@ -1,4 +1,5 @@
 import { createMediaStorageAdapter } from "./storage.js";
+import { handleAccountRequest } from "./account.js";
 const PREFIX = "/api/v1";
 const PRODUCT_FIELDS = "id,slug,sku,name,brand,category,model_name,description,created_at";
 const MEDIA_FIELDS = "id,product_id,source_url,alt_text,sort_order";
@@ -21,8 +22,8 @@ function cors(origin, allowed) {
   const headers = { vary: "Origin" };
   if (origin && allowed.has(origin)) Object.assign(headers, {
     "access-control-allow-origin": origin,
-    "access-control-allow-methods": "GET, OPTIONS",
-    "access-control-allow-headers": "content-type, x-request-id",
+    "access-control-allow-methods": "GET, POST, PATCH, DELETE, OPTIONS",
+    "access-control-allow-headers": "content-type, authorization, x-request-id, idempotency-key",
     "access-control-expose-headers": "x-request-id",
     "access-control-max-age": "600",
   });
@@ -90,9 +91,10 @@ async function productMedia(config, products, signal, storage) {
   return grouped;
 }
 
-function mapProduct(row, media = []) {
+function mapProduct(row, media = [], variants) {
   return { id: row.id, slug: row.slug, sku: row.sku, name: row.name, brand: row.brand, category: row.category,
-    modelName: row.model_name, description: row.description, createdAt: row.created_at, media };
+    modelName: row.model_name, description: row.description, createdAt: row.created_at, media,
+    ...(Array.isArray(variants) ? { variants } : {}) };
 }
 
 async function catalogProducts(url, config, signal, storage) {
@@ -123,7 +125,10 @@ async function catalogProduct(slug, config, signal, storage) {
   const result = await selectRows(config, "products", { select: PRODUCT_FIELDS, slug: `eq.${slug}`, publication_status: "eq.published", limit: "1" }, signal);
   if (!result.rows[0]) return { status: 404, code: "NOT_FOUND", message: "محصول پیدا نشد." };
   const media = await productMedia(config, result.rows, signal, storage);
-  return { data: mapProduct(result.rows[0], media.get(result.rows[0].id) ?? []) };
+  const variants = await selectRows(config, "product_variants", {
+    select: "id,sku,title", product_id: `eq.${result.rows[0].id}`, is_active: "eq.true", order: "created_at.asc", limit: "50",
+  }, signal);
+  return { data: mapProduct(result.rows[0], media.get(result.rows[0].id) ?? [], variants.rows) };
 }
 
 async function rateAllowed(request, env) {
@@ -133,6 +138,15 @@ async function rateAllowed(request, env) {
 }
 
 async function routeApi(request, env, url, id) {
+  if (url.pathname.startsWith(`${PREFIX}/auth/`) || url.pathname.startsWith(`${PREFIX}/account/`)) {
+    const isAuth = url.pathname.startsWith(`${PREFIX}/auth/`);
+    const limiter = isAuth ? env.AUTH_RATE_LIMITER : env.API_RATE_LIMITER;
+    if (limiter?.limit) {
+      const result = await limiter.limit({ key: request.headers.get("cf-connecting-ip") || "unknown" });
+      if (!result.success) return responseJson({ error: { code: "RATE_LIMITED", message: "تعداد درخواست‌ها بیش از حد مجاز است.", requestId: id } }, 429, { "retry-after": "60" });
+    }
+    return handleAccountRequest(request, env, url, id);
+  }
   if (request.method !== "GET") return responseJson({ error: { code: "BAD_REQUEST", message: "روش درخواست پشتیبانی نمی‌شود.", requestId: id } }, 405, { allow: "GET, OPTIONS" });
   if (url.pathname === `${PREFIX}/health`) return responseJson({ data: { status: "ok" }, meta: { version: "v1", requestId: id } });
   if (url.pathname === `${PREFIX}/ready`) {
