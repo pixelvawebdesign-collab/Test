@@ -5,7 +5,8 @@
   "workers_dev": true,
   "vars": {
     "SUPABASE_URL": "https://kxkjgmbcgwszhsbkalrj.supabase.co",
-    "ALLOWED_ORIGINS": "https://pixelvawebdesign-collab.github.io"
+    "ALLOWED_ORIGINS": "https://pixelvawebdesign-collab.github.io",
+    "AUTH_REDIRECT_URL": "https://pixelvawebdesign-collab.github.io/Test/auth/callback"
   },
   "ratelimits": [
     {
