@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "./auth-provider";
@@ -32,6 +33,6 @@ export function AuthCallback() {
     }).catch(() => setError("تأیید نشست انجام نشد. لینک را دوباره از ایمیل باز کنید."));
   }, [acceptSession, router]);
   return <main className={styles.page}><section className={styles.panel}>
-    {error ? <><p className={styles.error} role="alert">{error}</p><a href="/Test/account/recover">درخواست لینک جدید</a></> : <p className={styles.muted} role="status">در حال تأیید نشست امن…</p>}
+    {error ? <><p className={styles.error} role="alert">{error}</p><Link href="/account/recover">درخواست لینک جدید</Link></> : <p className={styles.muted} role="status">در حال تأیید نشست امن…</p>}
   </section></main>;
 }
