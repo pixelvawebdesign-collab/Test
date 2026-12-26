@@ -1,26 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "./auth-provider";
 import styles from "./account-form.module.css";
 
+function subscribe() { return () => undefined; }
+function getHash() { return window.location.hash; }
 export function AuthCallback() {
   const router = useRouter();
   const { acceptSession } = useAuth();
-  const [error, setError] = useState<string | null>(null);
+  const hashValue = useSyncExternalStore(subscribe, getHash, () => "");
+  const params = new URLSearchParams(hashValue.replace(/^#/, ""));
+  const accessToken = params.get("access_token");
+  const refreshToken = params.get("refresh_token");
+  const type = params.get("type");
+  const [asyncError, setAsyncError] = useState<string | null>(null);
+  const base = process.env.NEXT_PUBLIC_NOVA_API_BASE_URL;
+  const error = asyncError || (!hashValue ? null : !accessToken || !refreshToken ? "لینک تأیید یا بازیابی معتبر نیست یا منقضی شده است." : !base ? "سرویس حساب کاربری در دسترس نیست." : null);
+
   useEffect(() => {
-    const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
-    const accessToken = hash.get("access_token");
-    const refreshToken = hash.get("refresh_token");
-    const type = hash.get("type");
-    if (!accessToken || !refreshToken) {
-      setError("لینک تأیید یا بازیابی معتبر نیست یا منقضی شده است. دوباره درخواست ارسال کنید.");
-      return;
-    }
-    const base = process.env.NEXT_PUBLIC_NOVA_API_BASE_URL;
-    if (!base) { setError("سرویس حساب کاربری در دسترس نیست."); return; }
+    if (!accessToken || !refreshToken || !base) return;
     void fetch(base + "/api/v1/auth/user", {
       headers: { authorization: "Bearer " + accessToken, accept: "application/json" },
       credentials: "omit",
@@ -30,8 +31,9 @@ export function AuthCallback() {
       if (!envelope.data?.id) throw new Error("اطلاعات حساب دریافت نشد.");
       acceptSession({ access_token: accessToken, refresh_token: refreshToken, user: envelope.data as { id: string; email?: string } });
       router.replace(type === "recovery" ? "/account/recover?mode=update" : "/account");
-    }).catch(() => setError("تأیید نشست انجام نشد. لینک را دوباره از ایمیل باز کنید."));
-  }, [acceptSession, router]);
+    }).catch(() => setAsyncError("تأیید نشست انجام نشد. لینک را دوباره از ایمیل باز کنید."));
+  }, [accessToken, refreshToken, type, base, acceptSession, router]);
+
   return <main className={styles.page}><section className={styles.panel}>
     {error ? <><p className={styles.error} role="alert">{error}</p><Link href="/account/recover">درخواست لینک جدید</Link></> : <p className={styles.muted} role="status">در حال تأیید نشست امن…</p>}
   </section></main>;
