@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { NOVA_API_ENABLED } from "@/lib/api/config";
+import { ApiProductsPage } from "@/components/catalog/api-products-page";
 import { brandLabels, categoryLabels, products } from "@/data/products";
 import { normalizeSearchText } from "@/lib/search-normalization";
 import { getProductPriceAmount } from "@/lib/product-pricing";
@@ -20,7 +22,7 @@ const availableBrandOptions = Object.entries(brandLabels).filter(([value]) =>
 const verifiedPriceCount = products.filter((product) => getProductPriceAmount(product) !== null).length;
 const quickCategories: ProductCategory[] = ["accessories", "audio"];
 
-export default function ProductsPage() {
+function LocalProductsPage() {
   const [query, setQuery] = useState("");
   const [brand, setBrand] = useState<ProductBrand | "all">("all");
   const [category, setCategory] = useState<ProductCategory | "all">("all");
@@ -247,4 +249,9 @@ export default function ProductsPage() {
 
     </main>
   );
+}
+
+
+export default function ProductsPage() {
+  return NOVA_API_ENABLED ? <ApiProductsPage /> : <LocalProductsPage />;
 }

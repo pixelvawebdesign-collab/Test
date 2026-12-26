@@ -94,6 +94,7 @@ jobs:
         run: npm run build
         env:
           GITHUB_ACTIONS: "true"
+          NEXT_PUBLIC_NOVA_API_BASE_URL: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'https://nova-test-api.pixelva-web-design.workers.dev' || '' }}
       - name: Run static route smoke tests
         run: npm test
       - name: Run unit and component tests

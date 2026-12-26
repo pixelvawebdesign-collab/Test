@@ -11,7 +11,10 @@ export type ApiErrorCode =
   | "CONFLICT"
   | "RATE_LIMITED"
   | "VALIDATION_FAILED"
-  | "INTERNAL";
+  | "INTERNAL"
+  | "DEPENDENCY_UNAVAILABLE"
+  | "REQUEST_ABORTED"
+  | "REQUEST_TIMEOUT";
 
 export interface ApiFieldError {
   field: string;
