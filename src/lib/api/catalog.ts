@@ -87,6 +87,21 @@ function isPageResult<T>(value: unknown): value is PageResult<T> {
   );
 }
 
+function isNullableString(value: unknown): value is string | null {
+  return value === null || typeof value === "string";
+}
+
+function isSafeMedia(value: unknown): value is CatalogApiMedia {
+  if (!isRecord(value) || typeof value.id !== "string" || typeof value.url !== "string") return false;
+  try {
+    const url = new URL(value.url);
+    return url.protocol === "https:" && !url.username && !url.password &&
+      typeof value.alt === "string" && Number.isFinite(value.sortOrder);
+  } catch {
+    return false;
+  }
+}
+
 function isCatalogProduct(value: unknown): value is CatalogApiProduct {
   return (
     isRecord(value) &&
@@ -95,8 +110,34 @@ function isCatalogProduct(value: unknown): value is CatalogApiProduct {
     typeof value.name === "string" &&
     typeof value.brand === "string" &&
     typeof value.category === "string" &&
-    Array.isArray(value.media)
+    isNullableString(value.sku) &&
+    isNullableString(value.modelName) &&
+    isNullableString(value.description) &&
+    isNullableString(value.createdAt) &&
+    Array.isArray(value.media) &&
+    value.media.every(isSafeMedia)
   );
+}
+
+function isCatalogBrand(value: unknown): value is CatalogApiBrand {
+  return isRecord(value) && typeof value.id === "string" &&
+    typeof value.slug === "string" && typeof value.name === "string" &&
+    isNullableString(value.description) && isNullableString(value.website_url);
+}
+
+function isCatalogCategory(value: unknown): value is CatalogApiCategory {
+  return isRecord(value) && typeof value.id === "string" &&
+    isNullableString(value.parent_id) && typeof value.slug === "string" &&
+    typeof value.name === "string" && isNullableString(value.description) &&
+    Number.isFinite(value.sort_order);
+}
+
+function isCatalogDevice(value: unknown): value is CatalogApiDevice {
+  return isRecord(value) && typeof value.id === "string" &&
+    typeof value.manufacturer === "string" && typeof value.family === "string" &&
+    typeof value.marketing_name === "string" && isNullableString(value.model_number) &&
+    isNullableString(value.region) &&
+    (value.release_year === null || Number.isInteger(value.release_year));
 }
 
 export class ApiCatalogRepository {
@@ -137,7 +178,7 @@ export class ApiCatalogRepository {
       "/api/v1/catalog/brands",
       { signal },
     ));
-    if (!isRecord(data) || !Array.isArray(data.items)) {
+    if (!isRecord(data) || !Array.isArray(data.items) || !data.items.every(isCatalogBrand)) {
       throw new CatalogApiError({ code: "INTERNAL", message: "ساختار برندها معتبر نیست." });
     }
     return data.items;
@@ -148,7 +189,7 @@ export class ApiCatalogRepository {
       "/api/v1/catalog/categories",
       { signal },
     ));
-    if (!isRecord(data) || !Array.isArray(data.items)) {
+    if (!isRecord(data) || !Array.isArray(data.items) || !data.items.every(isCatalogCategory)) {
       throw new CatalogApiError({ code: "INTERNAL", message: "ساختار دسته‌بندی‌ها معتبر نیست." });
     }
     return data.items;
@@ -159,7 +200,7 @@ export class ApiCatalogRepository {
       "/api/v1/catalog/devices",
       { signal },
     ));
-    if (!isRecord(data) || !Array.isArray(data.items)) {
+    if (!isRecord(data) || !Array.isArray(data.items) || !data.items.every(isCatalogDevice)) {
       throw new CatalogApiError({ code: "INTERNAL", message: "ساختار مدل دستگاه‌ها معتبر نیست." });
     }
     return data.items;
