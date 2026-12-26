@@ -1,13 +1,16 @@
 {
-  "name": "test-api-worker",
+  "name": "nova-api-worker",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.19.0" },
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "scripts": {
     "build": "node --check src/index.js && node --check src/index.test.js",
     "test": "node --test src/index.test.js",
     "deploy": "npx --yes wrangler@4.177.0 deploy",
-    "deploy:staging": "npx --yes wrangler@4.177.0 deploy --config wrangler.staging.jsonc"
+    "deploy:staging": "npx --yes wrangler@4.177.0 deploy --config wrangler.staging.jsonc",
+    "deploy:test": "npx --yes wrangler@4.177.0 deploy --config wrangler.test.jsonc"
   }
 }
