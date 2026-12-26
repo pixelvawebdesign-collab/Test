@@ -99,7 +99,7 @@ INSERT INTO auth.users(id) VALUES
 
 INSERT INTO public.profiles(id, display_name) VALUES
   ('00000000-0000-4000-8000-000000000001', 'RLS test owner'),
-  ('00000000-0000-4000-8000-000000000002', 'RLS test other');
+  ('00000000-0000-4000-8000-000000000002', 'RLS test other')\nON CONFLICT (id) DO UPDATE SET display_name = EXCLUDED.display_name;
 
 INSERT INTO public.brands(slug, name) VALUES ('phase1-test-brand', 'Phase 1 Test Brand');
 INSERT INTO public.categories(slug, name) VALUES ('phase1-test-category', 'Phase 1 Test Category');
