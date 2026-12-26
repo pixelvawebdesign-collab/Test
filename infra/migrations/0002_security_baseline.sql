@@ -12,7 +12,15 @@ ALTER DEFAULT PRIVILEGES FOR ROLE postgres
 
 -- Keep the platform's RLS auto-enable event trigger, but never expose its
 -- SECURITY DEFINER event-trigger function as a callable Data API RPC.
-REVOKE ALL ON FUNCTION public.rls_auto_enable() FROM PUBLIC, anon, authenticated, service_role;
+-- This platform-managed event-trigger helper exists on some Supabase projects,
+-- but not on fresh projects. Revoke browser execution only when present.
+DO $migration$
+BEGIN
+  IF to_regprocedure('public.rls_auto_enable()') IS NOT NULL THEN
+    EXECUTE 'REVOKE ALL ON FUNCTION public.rls_auto_enable() FROM PUBLIC, anon, authenticated, service_role';
+  END IF;
+END
+$migration$;
 
 ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.product_media ENABLE ROW LEVEL SECURITY;
