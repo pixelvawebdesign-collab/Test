@@ -115,14 +115,14 @@ BEGIN
   WHERE user_id = auth.uid() AND street_address = 'Test Address 2';
 
   SELECT * INTO result
-  FROM public.checkout_cart(selected_address, 'phase4-idempotency-key-0001');
+  FROM public.checkout_cart(selected_address, 'phase4-test-000001');
 
   IF result.status <> 'pending_payment' OR result.total_toman <> 255000 THEN
     RAISE EXCEPTION 'Checkout returned incorrect status or authoritative total: %', row_to_json(result);
   END IF;
 
   SELECT * INTO repeated
-  FROM public.checkout_cart(selected_address, 'phase4-idempotency-key-0001');
+  FROM public.checkout_cart(selected_address, 'phase4-test-000001');
 
   IF repeated.order_id <> result.order_id THEN
     RAISE EXCEPTION 'Checkout idempotency did not return the original order';
@@ -143,7 +143,7 @@ RESET ROLE;
 
 UPDATE public.stock_reservations
 SET expires_at = now() - interval '1 minute'
-WHERE order_id = (SELECT id FROM public.orders WHERE idempotency_key = 'phase4-idempotency-key-0001');
+WHERE order_id = (SELECT id FROM public.orders WHERE idempotency_key = 'phase4-test-000001');
 
 INSERT INTO public.carts(user_id, status)
 VALUES ('00000000-0000-4000-8000-000000000102', 'active');
@@ -168,7 +168,7 @@ BEGIN
   WHERE user_id = auth.uid();
 
   SELECT * INTO result
-  FROM public.checkout_cart(selected_address, 'phase4-idempotency-key-0002');
+  FROM public.checkout_cart(selected_address, 'phase4-test-000002');
 
   IF result.status <> 'pending_payment' OR result.total_toman <> 135000 THEN
     RAISE EXCEPTION 'Second checkout returned incorrect result: %', row_to_json(result);
@@ -179,7 +179,7 @@ RESET ROLE;
 
 DO $$
 BEGIN
-  IF (SELECT count(*) FROM public.stock_reservations WHERE order_id = (SELECT id FROM public.orders WHERE idempotency_key = 'phase4-idempotency-key-0001') AND status = 'expired') <> 1 THEN
+  IF (SELECT count(*) FROM public.stock_reservations WHERE order_id = (SELECT id FROM public.orders WHERE idempotency_key = 'phase4-test-000001') AND status = 'expired') <> 1 THEN
     RAISE EXCEPTION 'Expired reservation was not released';
   END IF;
   IF (SELECT quantity_reserved FROM public.inventory WHERE variant_id = (SELECT id FROM public.product_variants WHERE sku = 'PHASE4-VARIANT')) <> 1 THEN
@@ -195,7 +195,7 @@ DECLARE
 BEGIN
   SELECT id INTO v_order_id
   FROM public.orders
-  WHERE idempotency_key = 'phase4-idempotency-key-0001'
+  WHERE idempotency_key = 'phase4-test-000001'
     AND customer_id = '00000000-0000-4000-8000-000000000101';
 
   IF v_order_id IS NULL THEN RAISE EXCEPTION 'Order was not persisted'; END IF;
