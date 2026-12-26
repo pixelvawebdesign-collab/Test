@@ -1,3 +1,4 @@
+import { createMediaStorageAdapter } from "./storage.js";
 const PREFIX = "/api/v1";
 const PRODUCT_FIELDS = "id,slug,sku,name,brand,category,model_name,description,created_at";
 const MEDIA_FIELDS = "id,product_id,source_url,alt_text,sort_order";
@@ -72,15 +73,7 @@ async function selectRows(config, table, params, signal) {
   return { rows, total: match && match[1] !== "*" ? Number(match[1]) : 0 };
 }
 
-function safeMediaUrl(value) {
-  if (typeof value !== "string") return null;
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" && !url.username && !url.password ? url.toString() : null;
-  } catch { return null; }
-}
-
-async function productMedia(config, products, signal) {
+async function productMedia(config, products, signal, storage) {
   const ids = products.map((p) => p.id).filter((id) => /^[0-9a-f-]{36}$/i.test(id));
   if (!ids.length) return new Map();
   const { rows } = await selectRows(config, "product_media", {
@@ -88,7 +81,7 @@ async function productMedia(config, products, signal) {
   }, signal);
   const grouped = new Map();
   for (const row of rows) {
-    const url = safeMediaUrl(row.source_url);
+    const url = storage.publicUrl(row);
     if (!url) continue;
     const items = grouped.get(row.product_id) ?? [];
     items.push({ id: row.id, url, alt: typeof row.alt_text === "string" ? row.alt_text : "", sortOrder: Number(row.sort_order) || 0 });
@@ -102,7 +95,7 @@ function mapProduct(row, media = []) {
     modelName: row.model_name, description: row.description, createdAt: row.created_at, media };
 }
 
-async function catalogProducts(url, config, signal) {
+async function catalogProducts(url, config, signal, storage) {
   const page = pagination(url);
   if (!page) return { status: 400, code: "VALIDATION_FAILED", message: "پارامترهای صفحه‌بندی معتبر نیستند." };
   const params = { select: PRODUCT_FIELDS, publication_status: "eq.published", order: "created_at.desc", limit: String(page.pageSize), offset: String(page.offset) };
@@ -120,16 +113,16 @@ async function catalogProducts(url, config, signal) {
     }
   }
   const result = await selectRows(config, "products", params, signal);
-  const media = await productMedia(config, result.rows, signal);
+  const media = await productMedia(config, result.rows, signal, storage);
   return { data: { items: result.rows.map((row) => mapProduct(row, media.get(row.id) ?? [])), page: page.page,
     pageSize: page.pageSize, totalItems: result.total, totalPages: result.total ? Math.ceil(result.total / page.pageSize) : 0 } };
 }
 
-async function catalogProduct(slug, config, signal) {
+async function catalogProduct(slug, config, signal, storage) {
   if (!/^[a-z0-9](?:[a-z0-9-]{0,118}[a-z0-9])?$/.test(slug)) return { status: 404, code: "NOT_FOUND", message: "محصول پیدا نشد." };
   const result = await selectRows(config, "products", { select: PRODUCT_FIELDS, slug: `eq.${slug}`, publication_status: "eq.published", limit: "1" }, signal);
   if (!result.rows[0]) return { status: 404, code: "NOT_FOUND", message: "محصول پیدا نشد." };
-  const media = await productMedia(config, result.rows, signal);
+  const media = await productMedia(config, result.rows, signal, storage);
   return { data: mapProduct(result.rows[0], media.get(result.rows[0].id) ?? []) };
 }
 
@@ -157,14 +150,15 @@ async function routeApi(request, env, url, id) {
   if (!config) return responseJson({ error: { code: "DEPENDENCY_UNAVAILABLE", message: "سرویس موقتاً در دسترس نیست.", requestId: id } }, 503);
   try {
     const signal = AbortSignal.timeout(8000);
+    const storage = createMediaStorageAdapter(env);
     let result;
     const path = url.pathname;
-    if (path === `${PREFIX}/catalog/products`) result = await catalogProducts(url, config, signal);
+    if (path === `${PREFIX}/catalog/products`) result = await catalogProducts(url, config, signal, storage);
     else if (path.startsWith(`${PREFIX}/catalog/products/`)) {
       let slug;
       try { slug = decodeURIComponent(path.slice(`${PREFIX}/catalog/products/`.length)); }
       catch { return responseJson({ error: { code: "NOT_FOUND", message: "محصول پیدا نشد.", requestId: id } }, 404); }
-      result = await catalogProduct(slug, config, signal);
+      result = await catalogProduct(slug, config, signal, storage);
     } else if (path === `${PREFIX}/catalog/brands`) {
       const data = await selectRows(config, "brands", { select: "id,slug,name,description,website_url", is_active: "eq.true", order: "name.asc", limit: "100" }, signal);
       result = { data: { items: data.rows } };
