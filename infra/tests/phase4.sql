@@ -200,11 +200,11 @@ BEGIN
   IF (SELECT count(*) FROM public.order_items WHERE order_id = v_order_id) <> 1 THEN
     RAISE EXCEPTION 'Order item snapshot missing';
   END IF;
-  IF (SELECT count(*) FROM public.stock_reservations WHERE order_id = v_order_id AND status = 'active' AND quantity = 2) <> 1 THEN
+  IF (SELECT count(*) FROM public.stock_reservations WHERE order_id = v_order_id AND status = 'expired' AND quantity = 2) <> 1 THEN
     RAISE EXCEPTION 'Inventory reservation was not created';
   END IF;
-  IF (SELECT quantity_reserved FROM public.inventory WHERE variant_id = (SELECT id FROM public.product_variants WHERE sku = 'PHASE4-VARIANT')) <> 2 THEN
-    RAISE EXCEPTION 'Reserved inventory was not updated';
+  IF (SELECT quantity_reserved FROM public.inventory WHERE variant_id = (SELECT id FROM public.product_variants WHERE sku = 'PHASE4-VARIANT')) <> 1 THEN
+    RAISE EXCEPTION 'Expired reservation was not released before the second checkout';
   END IF;
   IF (SELECT status FROM public.carts WHERE user_id = '00000000-0000-4000-8000-000000000101') <> 'converted' THEN
     RAISE EXCEPTION 'Cart was not converted after checkout';
