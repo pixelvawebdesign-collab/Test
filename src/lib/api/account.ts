@@ -9,7 +9,8 @@ export interface AccountCartItem { id: string; product_id: string; variant_id: s
 export interface AccountCart { cart: { id: string; status: string; updated_at: string } | null; items: AccountCartItem[]; }
 export class AccountApiError extends Error { constructor(message: string, readonly code = "INTERNAL") { super(message); this.name = "AccountApiError"; } }
 function unwrap<T>(result: ApiResponse<T>): T { if ("error" in result) throw new AccountApiError(result.error.message, result.error.code); return result.data; }
-function auth(token?: string) { return token ? { authorization: "Bearer " + token } : undefined; }\nfunction apiPath(value: string): ApiRequestPath { return value as ApiRequestPath; }
+function auth(token?: string) { return token ? { authorization: "Bearer " + token } : undefined; }
+function apiPath(value: string): ApiRequestPath { return value as ApiRequestPath; }
 
 export class AccountRepository {
   constructor(private readonly transport: ApiTransport = novaApi) {}
