@@ -49,9 +49,9 @@ BEGIN
   END IF;
 
   FOR v_reservation IN
-    SELECT id, variant_id, quantity
-    FROM public.stock_reservations
-    WHERE status = 'active' AND expires_at <= now()
+    SELECT sr.id, sr.variant_id, sr.quantity
+    FROM public.stock_reservations sr
+    WHERE sr.status = 'active' AND sr.expires_at <= now()
     FOR UPDATE
   LOOP
     UPDATE public.inventory
