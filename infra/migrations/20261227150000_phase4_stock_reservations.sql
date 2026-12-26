@@ -72,9 +72,9 @@ BEGIN
   END IF;
 
   SELECT * INTO v_cart
-  FROM public.carts
-  WHERE user_id = v_user_id AND status = 'active'
-  FOR UPDATE;
+  FROM public.carts c
+  WHERE c.user_id = v_user_id AND c.status = 'active'
+  FOR UPDATE OF c;
   IF NOT FOUND THEN
     RAISE EXCEPTION 'CART_EMPTY' USING ERRCODE = 'P0002';
   END IF;
