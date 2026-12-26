@@ -2,48 +2,49 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { apiCatalogRepository, CatalogApiError, type CatalogApiProduct } from "@/lib/api/catalog";
 import styles from "./api-product-detail-page.module.css";
 
+type DetailResult =
+  | { slug: string; product: CatalogApiProduct; error?: never }
+  | { slug: string; product?: never; error: string };
+
+function subscribeToLocation(callback: () => void) {
+  window.addEventListener("popstate", callback);
+  return () => window.removeEventListener("popstate", callback);
+}
+
+function getSlugFromLocation(): string {
+  const value = new URLSearchParams(window.location.search).get("slug");
+  return value && /^[a-z0-9](?:[a-z0-9-]{0,118}[a-z0-9])?$/.test(value) ? value : "";
+}
+
 export function ApiProductDetailPage() {
-  const [slug, setSlug] = useState<string | null>(null);
-  const [product, setProduct] = useState<CatalogApiProduct | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const slug = useSyncExternalStore(subscribeToLocation, getSlugFromLocation, () => null);
+  const [result, setResult] = useState<DetailResult | null>(null);
+  const current = slug && result?.slug === slug ? result : null;
+  const loading = slug === null || (Boolean(slug) && current === null);
+  const error = slug === "" ? "شناسه محصول معتبر نیست." : current?.error ?? null;
+  const product = current && "product" in current ? current.product : null;
 
   useEffect(() => {
-    const value = new URLSearchParams(window.location.search).get("slug");
-    setSlug(value && /^[a-z0-9](?:[a-z0-9-]{0,118}[a-z0-9])?$/.test(value) ? value : "");
-  }, []);
-
-  useEffect(() => {
-    if (slug === null) return;
-    if (!slug) {
-      setLoading(false);
-      setError("شناسه محصول معتبر نیست.");
-      return;
-    }
+    if (!slug) return;
 
     const controller = new AbortController();
-    setLoading(true);
-    setError(null);
     void apiCatalogRepository
       .getBySlug(slug, controller.signal)
-      .then((result) => {
-        if (!controller.signal.aborted) setProduct(result);
+      .then((value) => {
+        if (!controller.signal.aborted) setResult({ slug, product: value });
       })
       .catch((cause: unknown) => {
         if (controller.signal.aborted) return;
-        setProduct(null);
-        setError(
-          cause instanceof CatalogApiError
+        setResult({
+          slug,
+          error: cause instanceof CatalogApiError
             ? cause.message
             : "دریافت جزئیات محصول با خطا مواجه شد.",
-        );
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
+        });
       });
 
     return () => controller.abort();
