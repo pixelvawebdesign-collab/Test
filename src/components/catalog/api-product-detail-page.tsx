@@ -112,8 +112,10 @@ export function ApiProductDetailPage() {
                 <label className={styles.variantField}>تعداد
                   <input type="number" min={1} max={99} value={quantity} onChange={(event) => setQuantity(Math.min(99, Math.max(1, Number(event.target.value) || 1)))} />
                 </label>
-                {auth.user ? (
-                  <button className={styles.addButton} type="button" disabled={cartBusy || !auth.isReady || !selectedVariant} onClick={() => void addToCart()}>
+                {!auth.isReady ? (
+                  <p className={styles.status} role="status">در حال بررسی نشست حساب…</p>
+                ) : auth.user ? (
+                  <button className={styles.addButton} type="button" disabled={cartBusy || !selectedVariant} onClick={() => void addToCart()}>
                     {cartBusy ? "در حال افزودن…" : "افزودن به سبد حساب"}
                   </button>
                 ) : (
