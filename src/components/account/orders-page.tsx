@@ -30,7 +30,7 @@ export function OrdersPage() {
     <section className={styles.cards}>{orders.length ? orders.map((order) => <article className={styles.card} key={order.id}>
       <h2>{order.order_number}</h2>
       <p>وضعیت: {statusLabels[order.status] || order.status}<br />مبلغ: {Number(order.total_toman).toLocaleString("fa-IR")} تومان<br />تاریخ: {new Date(order.created_at).toLocaleDateString("fa-IR")}</p>
-      <Link href={"/account/orders/" + order.id}>جزئیات سفارش ←</Link>
+      <Link href={"/account/orders/view?id=" + order.id}>جزئیات سفارش ←</Link>
     </article>) : <p className={styles.muted}>هنوز سفارشی برای این حساب ثبت نشده است.</p>}</section>
   </main>;
 }
