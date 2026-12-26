@@ -15,7 +15,7 @@ function subscribeToLocation(callback: () => void) {
   return () => window.removeEventListener("popstate", callback);
 }
 
-function getSlugFromLocation(): string {
+function getSlugFromLocation(): string | null {
   const value = new URLSearchParams(window.location.search).get("slug");
   return value && /^[a-z0-9](?:[a-z0-9-]{0,118}[a-z0-9])?$/.test(value) ? value : "";
 }
