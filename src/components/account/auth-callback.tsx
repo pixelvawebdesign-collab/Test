@@ -7,18 +7,18 @@ import { useAuth } from "./auth-provider";
 import styles from "./account-form.module.css";
 
 function subscribe() { return () => undefined; }
-function getHash() { return window.location.hash; }
+function getHash() { return window.location.hash || "__missing_hash__"; }
 export function AuthCallback() {
   const router = useRouter();
   const { acceptSession } = useAuth();
   const hashValue = useSyncExternalStore(subscribe, getHash, () => "");
-  const params = new URLSearchParams(hashValue.replace(/^#/, ""));
+  const params = new URLSearchParams(hashValue === "__missing_hash__" ? "" : hashValue.replace(/^#/, ""));
   const accessToken = params.get("access_token");
   const refreshToken = params.get("refresh_token");
   const type = params.get("type");
   const [asyncError, setAsyncError] = useState<string | null>(null);
   const base = process.env.NEXT_PUBLIC_NOVA_API_BASE_URL;
-  const error = asyncError || (!hashValue ? null : !accessToken || !refreshToken ? "لینک تأیید یا بازیابی معتبر نیست یا منقضی شده است." : !base ? "سرویس حساب کاربری در دسترس نیست." : null);
+  const error = asyncError || (hashValue === "__missing_hash__" ? "لینک تأیید یا بازیابی فاقد توکن است." : !accessToken || !refreshToken ? "لینک تأیید یا بازیابی معتبر نیست یا منقضی شده است." : !base ? "سرویس حساب کاربری در دسترس نیست." : null);
 
   useEffect(() => {
     if (!accessToken || !refreshToken || !base) return;
