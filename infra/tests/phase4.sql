@@ -139,6 +139,8 @@ BEGIN
   END;
 END $$;
 
+RESET ROLE;
+
 UPDATE public.stock_reservations
 SET expires_at = now() - interval '1 minute'
 WHERE order_id = (SELECT id FROM public.orders WHERE idempotency_key = 'phase4-idempotency-key-0001');
