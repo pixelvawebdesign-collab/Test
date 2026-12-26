@@ -7,7 +7,7 @@ export interface AccountAddress { id: string; recipient_name: string; phone: str
 export interface AccountOrder { id: string; order_number: string; status: string; subtotal_toman: number; discount_toman: number; shipping_toman: number; total_toman: number; currency: "IRR_TOMAN"; created_at: string; }
 export interface AccountCartItem { id: string; product_id: string; variant_id: string; quantity: number; products: { name: string; slug: string; brand: string; category: string }; product_variants: { title: string; sku: string }; }
 export interface AccountCart { cart: { id: string; status: string; updated_at: string } | null; items: AccountCartItem[]; }
-export class AccountApiError extends Error { constructor(message: string, readonly code = "INTERNAL") { super(message); this.name = "AccountApiError"; } }
+export class AccountApiError extends Error { constructor(message: string, readonly code: string = "INTERNAL") { super(message); this.name = "AccountApiError"; } }
 function unwrap<T>(result: ApiResponse<T>): T { if ("error" in result) throw new AccountApiError(result.error.message, result.error.code); return result.data; }
 function auth(token?: string) { return token ? { authorization: "Bearer " + token } : undefined; }
 function apiPath(value: string): ApiRequestPath { return value as ApiRequestPath; }
@@ -33,7 +33,7 @@ export class AccountRepository {
   async updateCartItem(token: string, id: string, quantity: number) { return unwrap(await this.transport.request<AccountCartItem>(apiPath("/api/v1/account/cart/items/" + id), { method: "PATCH", body: { quantity }, headers: auth(token) })); }
   async removeCartItem(token: string, id: string) { return unwrap(await this.transport.request<{ deleted: boolean }>(apiPath("/api/v1/account/cart/items/" + id), { method: "DELETE", headers: auth(token) })); }
   async orders(token: string) { return unwrap(await this.transport.request<{ items: AccountOrder[] }>("/api/v1/account/orders", { headers: auth(token) })); }
-  async order(token: string, id: string) { return unwrap(await this.transport.request<AccountOrder & { order_items: unknown[]; address_snapshot: Record<string, unknown> }>(apiPath("/api/v1/account/orders/" + id), { headers: auth(token) })); }
+  async order(token: string, id: string) { return unwrap(await this.transport.request<AccountOrder & { order_items: Array<{ sku_snapshot: string; product_snapshot: Record<string, unknown>; quantity: number; line_total_toman: number }>; address_snapshot: Record<string, unknown> }>(apiPath("/api/v1/account/orders/" + id), { headers: auth(token) })); }
   async checkout(token: string, address_id: string, idempotencyKey: string) { return unwrap(await this.transport.request<{ order_id: string; order_number: string; status: string; total_toman: number }>("/api/v1/account/checkout", { method: "POST", body: { address_id }, headers: auth(token), idempotencyKey })); }
 }
 export const accountApi = new AccountRepository();
