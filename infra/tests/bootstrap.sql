@@ -8,7 +8,7 @@ BEGIN
 END $$;
 
 CREATE SCHEMA IF NOT EXISTS auth;
-CREATE TABLE IF NOT EXISTS auth.users (id uuid PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS auth.users (id uuid PRIMARY KEY, email text);
 
 CREATE OR REPLACE FUNCTION auth.uid()
 RETURNS uuid
