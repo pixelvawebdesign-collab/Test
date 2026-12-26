@@ -48,7 +48,7 @@ export function AccountDashboard() {
         {message ? <p className={styles.success} role="status">{message}</p> : null}
         <form className={styles.form} onSubmit={save}>
           <label className={styles.field}>نام نمایشی<input value={name} onChange={(e) => setName(e.target.value)} minLength={2} maxLength={120} required /></label>
-          <label className={styles.field}>شماره همراه با کد کشور<input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+989123456789" pattern="\\+989[0-9]{9}" /></label>
+          <label className={styles.field}>شماره همراه با کد کشور<input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+989123456789" pattern="[+]989[0-9]{9}" /></label>
           <button className={styles.button} disabled={busy || !profile} type="submit">{busy ? "در حال ذخیره…" : "ذخیره تغییرات"}</button>
         </form>
       </section>
