@@ -2,7 +2,13 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { apiCatalogRepository, CatalogApiError, type CatalogApiProduct } from "@/lib/api/catalog";
+import {
+  apiCatalogRepository,
+  CatalogApiError,
+  type CatalogApiBrand,
+  type CatalogApiCategory,
+  type CatalogApiProduct,
+} from "@/lib/api/catalog";
 import styles from "./api-products-page.module.css";
 
 const PAGE_SIZE = 24;
@@ -11,6 +17,10 @@ export function ApiProductsPage() {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
   const [products, setProducts] = useState<readonly CatalogApiProduct[]>([]);
+  const [brands, setBrands] = useState<readonly CatalogApiBrand[]>([]);
+  const [categories, setCategories] = useState<readonly CatalogApiCategory[]>([]);
+  const [brand, setBrand] = useState("");
+  const [category, setCategory] = useState("");
   const [totalItems, setTotalItems] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -19,12 +29,27 @@ export function ApiProductsPage() {
 
   useEffect(() => {
     const controller = new AbortController();
+    void Promise.all([
+      apiCatalogRepository.listBrands(controller.signal),
+      apiCatalogRepository.listCategories(controller.signal),
+    ]).then(([nextBrands, nextCategories]) => {
+      if (controller.signal.aborted) return;
+      setBrands(nextBrands);
+      setCategories(nextCategories);
+    }).catch(() => {
+      // The product list remains usable if optional filter metadata is unavailable.
+    });
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
     const timer = window.setTimeout(() => {
       setLoading(true);
       setError(null);
 
       void apiCatalogRepository
-        .list({ page, pageSize: PAGE_SIZE, search: query }, controller.signal)
+        .list({ page, pageSize: PAGE_SIZE, search: query, brand: brand || undefined, category: category || undefined }, controller.signal)
         .then((result) => {
           if (controller.signal.aborted) return;
           setProducts(result.items);
@@ -51,10 +76,20 @@ export function ApiProductsPage() {
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [page, query, retry]);
+  }, [brand, category, page, query, retry]);
 
   function updateSearch(value: string) {
     setQuery(value);
+    setPage(0);
+  }
+
+  function updateBrand(value: string) {
+    setBrand(value);
+    setPage(0);
+  }
+
+  function updateCategory(value: string) {
+    setCategory(value);
     setPage(0);
   }
 
@@ -82,6 +117,22 @@ export function ApiProductsPage() {
             maxLength={100}
           />
         </label>
+        <div className={styles.filters}>
+          <label>
+            <span>برند</span>
+            <select value={brand} onChange={(event) => updateBrand(event.target.value)}>
+              <option value="">همه برندها</option>
+              {brands.map((item) => <option value={item.name} key={item.id}>{item.name}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>دسته‌بندی</span>
+            <select value={category} onChange={(event) => updateCategory(event.target.value)}>
+              <option value="">همه دسته‌بندی‌ها</option>
+              {categories.map((item) => <option value={item.slug} key={item.id}>{item.name}</option>)}
+            </select>
+          </label>
+        </div>
       </section>
 
       <section className={styles.results} aria-label="نتایج کاتالوگ زنده" aria-busy={loading}>
