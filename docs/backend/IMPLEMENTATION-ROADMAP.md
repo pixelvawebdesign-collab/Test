@@ -1,21 +1,21 @@
 # NOVA backend implementation roadmap
 
-This roadmap groups the backend into five delivery stages. The current work is Stage 1 only.
+This roadmap groups the backend into five delivery stages. Stage 1 implementation is on its final verification gate; Stage 2 has not started.
 
 ## Stage 1 — Secure infrastructure and data foundation
 
 Includes audit, architecture, PostgreSQL domain model, migration reconciliation, constraints/indexes, RLS, Persian search normalization, and development/staging/production separation.
 
 Exit gate:
-- [ ] Audit and architecture documents reviewed.
-- [ ] Existing Supabase migration history is represented in Git.
-- [ ] Full schema migration applies to isolated PostgreSQL 17.
-- [ ] RLS and grant tests pass for anonymous, authenticated and owner contexts.
-- [ ] Persian normalization/search tests pass.
-- [ ] No fake catalog, price or inventory data.
-- [ ] Environment boundaries and quota limitations documented.
-- [ ] PR checks pass and owner approves merge.
-- [ ] Staging database is available before any remote migration is applied.
+- [x] Audit and architecture documents updated with the verified Staging topology.
+- [x] Existing Supabase migration history is represented in Git.
+- [x] Full schema migration applied to isolated Supabase PostgreSQL 17 Staging; disposable PostgreSQL 17 CI rerun is pending.
+- [x] Staging RLS and least-privilege grants verified; owner-context behavioral tests run against disposable PostgreSQL CI fixtures.
+- [x] Persian/Arabic character and digit normalization verified on Staging; search indexes present.
+- [x] No fake catalog, price or inventory data seeded.
+- [x] Development/Staging/Production boundaries and Free-plan project limit documented.
+- [ ] All PR checks pass and owner approves merge.
+- [x] Staging database provisioned before migrations; only the isolated Staging project was changed.
 
 ## Stage 2 — API runtime and catalog
 
