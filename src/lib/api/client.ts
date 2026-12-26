@@ -101,7 +101,9 @@ export function createApiTransport(
 
       try {
         const headers = new Headers({ accept: "application/json" });
-        new Headers(init.headers).forEach((value, key) => headers.set(key, value));
+        if (init.headers) {
+          for (const [key, value] of Object.entries(init.headers)) headers.set(key, value);
+        }
         if (init.body !== undefined) headers.set("content-type", "application/json");
         if (init.idempotencyKey) headers.set("idempotency-key", init.idempotencyKey);
 
