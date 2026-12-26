@@ -1,0 +1,33 @@
+{
+  "name": "nova-test-api",
+  "main": "../shared/index.js",
+  "compatibility_date": "2026-12-26",
+  "workers_dev": true,
+  "vars": {
+    "SUPABASE_URL": "https://kxkjgmbcgwszhsbkalrj.supabase.co",
+    "ALLOWED_ORIGINS": "https://pixelvawebdesign-collab.github.io"
+  },
+  "ratelimits": [
+    {
+      "name": "API_RATE_LIMITER",
+      "namespace_id": "2026122602",
+      "simple": { "limit": 120, "period": 60 }
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1,
+    "redact_query_string": false,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true,
+      "persist": true,
+      "head_sampling_rate": 0.1
+    }
+  }
+}
