@@ -43,7 +43,17 @@ async function upstream(url, init) {
   return { response, body };
 }
 function mapUpstreamError(status, body, requestId) {
-  const message = status === 401 ? "نشست معتبر نیست؛ دوباره وارد شوید."
+  const upstreamMessage = typeof body?.message === "string" ? body.message : "";
+  const businessMessages = {
+    CART_EMPTY: "سبد خرید خالی است.",
+    ADDRESS_NOT_FOUND: "نشانی انتخاب‌شده پیدا نشد.",
+    PRICE_UNAVAILABLE: "برای یکی از محصولات قیمت معتبر ثبت نشده است.",
+    INSUFFICIENT_STOCK: "موجودی کافی برای یکی از محصولات وجود ندارد.",
+    SHIPPING_UNAVAILABLE: "روش ارسال برای این نشانی هنوز پیکربندی نشده است.",
+    INVALID_IDEMPOTENCY_KEY: "شناسه یکتای سفارش معتبر نیست.",
+  };
+  const businessCode = Object.keys(businessMessages).find((code) => upstreamMessage.includes(code));
+  const message = businessCode ? businessMessages[businessCode] : status === 401 ? "نشست معتبر نیست؛ دوباره وارد شوید."
     : status === 403 ? "اجازه انجام این عملیات را ندارید."
     : status === 404 ? "اطلاعات موردنظر پیدا نشد."
     : status === 409 ? "این عملیات با اطلاعات فعلی تداخل دارد."
@@ -190,10 +200,16 @@ async function handleAccount(request, env, url, requestId, cfg) {
     if (parsed.error || !validAddress(b)) return fail("VALIDATION_FAILED", "اطلاعات نشانی، تلفن یا کد پستی معتبر نیست.", 400, requestId);
     const payload = Object.fromEntries(addressFields.filter((k) => Object.hasOwn(b, k)).map((k) => [k, b[k]]));
     payload.user_id = user.id;
-    payload.is_default = b.is_default === true;
+    payload.is_default = false;
     const result = await dbCall(cfg, "addresses", "POST", token, payload, "return=representation");
     if (!result.response.ok) return mapUpstreamError(result.response.status, result.body, requestId);
-    return json({ data: result.body?.[0] ?? null, meta: { requestId, version: "v1" } }, 201);
+    const created = result.body?.[0] ?? null;
+    if (created && b.is_default === true) {
+      const selected = await dbCall(cfg, "rpc/set_default_address", "POST", token, { p_address_id: created.id }, "return=minimal");
+      if (!selected.response.ok) return mapUpstreamError(selected.response.status, selected.body, requestId);
+      created.is_default = true;
+    }
+    return json({ data: created, meta: { requestId, version: "v1" } }, 201);
   }
   const addressMatch = path.match(/^addresses\/([0-9a-f-]{36})(?:\/(default))?$/i);
   if (addressMatch && UUID.test(addressMatch[1])) {
