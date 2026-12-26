@@ -63,9 +63,11 @@ export interface ApiRequestOptions {
   idempotencyKey?: string;
 }
 
+export type ApiRequestPath = `/api/v1/${string}`;
+
 export interface ApiTransport {
   request<T>(
-    path: `/api/v1/${string}`,
+    path: ApiRequestPath,
     init?: {
       method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
       body?: unknown;
