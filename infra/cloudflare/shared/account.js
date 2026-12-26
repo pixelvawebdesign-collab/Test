@@ -94,7 +94,7 @@ async function handleAuth(request, env, url, requestId, cfg) {
       return fail("VALIDATION_FAILED", "ایمیل معتبر و گذرواژه‌ای با حداقل ۱۰ نویسه وارد کنید.", 400, requestId);
     }
     const redirectTo = env.AUTH_REDIRECT_URL || `${DEFAULT_ORIGIN}/Test/auth/callback`;
-    const { response, body } = await authCall(cfg, "signup", "POST", { email: b.email.trim().toLowerCase(), password: b.password });
+    const { response, body } = await authCall(cfg, "signup", "POST", { email: b.email.trim().toLowerCase(), password: b.password }, null, redirectTo);
     if (!response.ok) return mapUpstreamError(response.status, body, requestId);
     // Signup confirmation redirect is configured on the project; the URL is fixed by Worker config.
     return json({ data: body, meta: { requestId, version: "v1" } }, 200);
