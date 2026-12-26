@@ -60,7 +60,7 @@ A storage adapter abstracts Supabase Storage or Cloudflare R2. Current audit fou
 
 ### Environments
 
-Development, staging and production must have separate database/storage/Worker resources and secrets. The existing Supabase project `Test` is treated as development/integration until isolation is established. Production deployments and live payment credentials require owner approval.
+Development, staging and production must have separate database/storage/Worker resources and secrets. Supabase project `Test` remains development/integration. Supabase project `NOVA-Staging` (`gdmhqcwbhgvakerbjfvi`, `eu-west-1`) is the isolated staging database; its 42-table foundation and five migrations have been applied. Staging Worker and object storage are not yet provisioned. Production resources and live payment credentials require owner approval. The Free-plan organization is at its two-project allowance.
 
 ## Data model domains
 
@@ -87,4 +87,4 @@ Operations: admin roles/permissions, audit logs, notification templates/events/d
 
 ## Migration and deployment policy
 
-Migrations are append-only and version-controlled. Restore the already-applied 0002/0003 migration bodies before adding new migrations. Test the complete migration chain against an isolated PostgreSQL 17 instance in CI. Never reset the connected Supabase project to make local history match. Remote application requires a separately reviewed release and an isolated staging target.
+Migrations are append-only and version-controlled. Restore the already-applied 0002/0003 migration bodies before adding new migrations. Test the complete migration chain against disposable PostgreSQL 17 in CI and apply reviewed releases to `NOVA-Staging` before production. Never reset the development project `Test` to make local history match. Staging currently has five applied migration records; production application requires a separate reviewed release and owner approval.
