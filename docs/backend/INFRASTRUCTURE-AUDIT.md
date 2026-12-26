@@ -1,13 +1,13 @@
 # NOVA infrastructure audit
 
-Audit date: 2026-12-25  
+Audit date: 2026-12-26  
 Repository: `pixelvawebdesign-collab/Test`  
-Branch reviewed: `main`  
-Scope: read-only audit of connected GitHub, Supabase and Cloudflare resources. No production resource was created, deleted, renamed or modified during this audit.
+Branch reviewed: `backend/phase-1-foundation-clean`  
+Scope: infrastructure audit and isolated Staging verification. The existing development project and production resources were not modified.
 
 ## Executive summary
 
-The repository and connected Supabase project exist and are accessible. The Supabase project is active and healthy, and the Cloudflare Worker `test-api` is deployed. The backend is not production-ready: the database contains only the initial four-table catalog, the repository did not contain two migrations recorded by Supabase, no isolated staging environment was verified, and Cloudflare R2 is not enabled for the account. The existing Supabase Storage bucket is named `product-media P` and is public; it is not the expected `product_media` name and must not be renamed or deleted without ownership and object-impact review.
+The repository, development Supabase project `Test`, and new isolated Supabase project `NOVA-Staging` are active. The complete version-controlled migration chain was applied to Staging: 42 public tables, RLS on all 42, five migration records, Persian search normalization, and explicit least-privilege grants were verified. The development project `Test` was not modified. The backend is not production-ready: the staging Worker and object-storage separation are not configured, R2 is not enabled, and runtime customer-ownership tests remain covered by disposable PostgreSQL CI fixtures rather than real Auth accounts. The existing Supabase Storage bucket is named `product-media P` and is public; it is not the expected `product_media` name and must not be renamed or deleted without ownership and object-impact review.
 
 ## Verified resource inventory
 
@@ -18,7 +18,7 @@ The repository and connected Supabase project exist and are accessible. The Supa
 | GitHub | `infra/` | Present | Local PostgreSQL Compose and one checked-in migration on main |
 | GitHub | `.github/workflows/` | CI, CodeQL, infrastructure config and secret scan | Existing frontend CI must remain independent |
 | Supabase | Project `Test` | `ACTIVE_HEALTHY` | Project ref `kxkjgmbcgwszhsbkalrj`, region `eu-west-1`, PostgreSQL 17 |
-| Supabase | Public commerce schema | Four tables | products, product_media, device_models, accessory_compatibility |
+| Supabase | Project `NOVA-Staging` | `ACTIVE_HEALTHY` | Project ref `gdmhqcwbhgvakerbjfvi`, region `eu-west-1`, PostgreSQL 17; isolated from `Test` |\n| Supabase | Staging public schema | 42 tables | Full catalog and commerce foundation; no real catalog/customer/order data seeded |\n| Supabase | Staging migration history | Five records | Base catalog, security baseline, catalog visibility, commerce foundation, phase-1 hardening |\n| Supabase | Staging RLS | Enabled on all 42 public tables | 22 tables have explicit policies; 20 internal/privileged tables intentionally have no browser policies (default deny) |
 | Supabase | Migration history | Three entries | 0001_catalog_core, 0002_security_baseline, 0003_catalog_visibility_and_indexes |
 | Supabase | RLS | Enabled on all four public commerce tables | Public read policies are restricted to published products, verified media and verified compatibility |
 | Supabase Storage | Bucket `product-media P` | Exists, public, 5 MiB limit | JPEG, PNG, WebP and AVIF allowlist; no object policies were returned for storage.objects |
@@ -60,10 +60,10 @@ The connected project metadata confirms PostgreSQL 17 and region, but does not e
 | Capability | Development | Staging | Production |
 |---|---|---|---|
 | Git branch | feature branches | protected release candidate | protected `main` |
-| Database | local disposable PostgreSQL 17 | separate isolated Supabase project/branch after quota approval | separate approved Supabase project |
+| Database | local disposable PostgreSQL 17 | Supabase `NOVA-Staging` (synthetic data only) | separate approved Supabase project (not created) |
 | Data | synthetic fixtures only | synthetic/anonymized test data | real customer data only after launch gate |
-| Worker | local Wrangler | separate staging Worker and secrets | production Worker and secrets |
-| Storage | local/test bucket | separate non-production bucket | approved production bucket |
+| Worker | local Wrangler | not yet provisioned | production Worker and secrets (not created) |
+| Storage | local/test bucket | not yet provisioned | approved production bucket (not approved) |
 | Payments | no live credentials | provider sandbox | only explicitly approved merchant credentials |
 | Deploy | CI only | gated automatic/manual deploy | owner approval required |
 
@@ -73,7 +73,7 @@ Only variable and binding names may appear in documentation. Secret values, acce
 
 ## Plan and quota findings
 
-The connected Supabase organization reports the **Free** plan. The published Free-plan limits currently include two projects per organization, 500 MB database size per project, 1 GB Storage, 5 GB uncached and 5 GB cached egress, and 500,000 Edge Function invocations. These are plan ceilings, not measured current usage. Supabase Preview Branches incur variable usage charges (including compute) and are not covered by the Spend Cap; no branch was created. Keep CI validation on disposable PostgreSQL and do not create a persistent staging project/branch until the owner reviews current usage and explicitly approves any additional resource or potential charge. References: [Supabase billing and quotas](https://supabase.com/docs/guides/platform/billing-on-supabase), [Branching usage](https://supabase.com/docs/guides/platform/manage-your-usage/branching).
+The connected Supabase organization reports the **Free** plan. The published Free-plan limits currently include two projects per organization, 500 MB database size per project, 1 GB Storage, 5 GB uncached and 5 GB cached egress, and 500,000 Edge Function invocations. These are plan ceilings, not measured current usage. Supabase Preview Branches incur variable usage charges (including compute) and are not covered by the Spend Cap; none was created. A separate Staging project was created after a $0/month creation quote; the organization now uses its two-project Free-plan allowance. Keep CI validation on disposable PostgreSQL and monitor actual usage; do not create another project or paid branch without explicit approval. References: [Supabase billing and quotas](https://supabase.com/docs/guides/platform/billing-on-supabase), [Branching usage](https://supabase.com/docs/guides/platform/manage-your-usage/branching).
 
 ## Audit limitations
 
@@ -92,5 +92,5 @@ The connected Supabase organization reports the **Free** plan. The published Fre
 - [x] Supabase Storage bucket metadata inspected.
 - [x] Cloudflare Worker deployment inspected.
 - [x] R2 enablement gap identified.
-- [ ] Staging and production resource isolation provisioned after quota/cost review.
+- [x] Staging database provisioned and isolated from development; production resources remain intentionally uncreated.\n- [x] Full migration chain applied to Staging and structural/RLS/grant checks verified.
 - [ ] Backup and restore tested in an isolated environment.
