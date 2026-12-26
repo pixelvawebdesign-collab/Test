@@ -2,11 +2,12 @@
   "name": "test-api-worker",
   "version": "0.1.0",
   "private": true,
-  "engines": {
-    "node": ">=22.19.0"
-  },
+  "type": "module",
+  "engines": { "node": ">=22.19.0" },
   "scripts": {
-    "build": "node --check src/index.js",
-    "deploy": "npx --yes wrangler@4.177.0 deploy"
+    "build": "node --check src/index.js && node --check src/index.test.js",
+    "test": "node --test src/index.test.js",
+    "deploy": "npx --yes wrangler@4.177.0 deploy",
+    "deploy:staging": "npx --yes wrangler@4.177.0 deploy --config wrangler.staging.jsonc"
   }
 }
