@@ -25,10 +25,20 @@ export function AccountCartPage() {
       <section className={styles.cards}>{cart.items.map((item) => <article className={styles.card} key={item.id}>
         <h2>{item.products?.name || "محصول"}</h2>
         <p>{item.products?.brand} · {item.product_variants?.title}<br />تعداد: {item.quantity.toLocaleString("fa-IR")}</p>
-        <button className={styles.secondary} type="button" onClick={() => {
-          if (!auth.accessToken) return;
-          void accountApi.removeCartItem(auth.accessToken, item.id).then(() => setCart((current) => current ? { ...current, items: current.items.filter((x) => x.id !== item.id) } : current)).catch((e: unknown) => setError(e instanceof Error ? e.message : "حذف قلم ناموفق بود."));
-        }}>حذف از سبد</button>
+        <div className={styles.cardActions}>
+          <button type="button" disabled={item.quantity >= 99} onClick={() => {
+            if (!auth.accessToken || item.quantity >= 99) return;
+            void accountApi.updateCartItem(auth.accessToken, item.id, item.quantity + 1).then((updated) => setCart((current) => current ? { ...current, items: current.items.map((x) => x.id === item.id ? updated : x) } : current)).catch((e: unknown) => setError(e instanceof Error ? e.message : "به‌روزرسانی تعداد ناموفق بود."));
+          }}>افزایش تعداد +</button>
+          <button type="button" disabled={item.quantity <= 1} onClick={() => {
+            if (!auth.accessToken || item.quantity <= 1) return;
+            void accountApi.updateCartItem(auth.accessToken, item.id, item.quantity - 1).then((updated) => setCart((current) => current ? { ...current, items: current.items.map((x) => x.id === item.id ? updated : x) } : current)).catch((e: unknown) => setError(e instanceof Error ? e.message : "به‌روزرسانی تعداد ناموفق بود."));
+          }}>کاهش تعداد −</button>
+          <button type="button" onClick={() => {
+            if (!auth.accessToken) return;
+            void accountApi.removeCartItem(auth.accessToken, item.id).then(() => setCart((current) => current ? { ...current, items: current.items.filter((x) => x.id !== item.id) } : current)).catch((e: unknown) => setError(e instanceof Error ? e.message : "حذف قلم ناموفق بود."));
+          }}>حذف از سبد</button>
+        </div>
       </article>)}</section>
       <div className={styles.links}><Link href="/checkout">ادامه برای ثبت سفارش ←</Link></div>
       <p className={styles.muted}>قیمت نهایی هنگام ثبت سفارش از پایگاه داده و فهرست قیمت معتبر محاسبه می‌شود.</p>
