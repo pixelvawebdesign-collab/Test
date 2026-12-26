@@ -91,9 +91,10 @@ async function productMedia(config, products, signal, storage) {
   return grouped;
 }
 
-function mapProduct(row, media = []) {
+function mapProduct(row, media = [], variants) {
   return { id: row.id, slug: row.slug, sku: row.sku, name: row.name, brand: row.brand, category: row.category,
-    modelName: row.model_name, description: row.description, createdAt: row.created_at, media };
+    modelName: row.model_name, description: row.description, createdAt: row.created_at, media,
+    ...(Array.isArray(variants) ? { variants } : {}) };
 }
 
 async function catalogProducts(url, config, signal, storage) {
@@ -124,7 +125,10 @@ async function catalogProduct(slug, config, signal, storage) {
   const result = await selectRows(config, "products", { select: PRODUCT_FIELDS, slug: `eq.${slug}`, publication_status: "eq.published", limit: "1" }, signal);
   if (!result.rows[0]) return { status: 404, code: "NOT_FOUND", message: "محصول پیدا نشد." };
   const media = await productMedia(config, result.rows, signal, storage);
-  return { data: mapProduct(result.rows[0], media.get(result.rows[0].id) ?? []) };
+  const variants = await selectRows(config, "product_variants", {
+    select: "id,sku,title", product_id: `eq.${result.rows[0].id}`, is_active: "eq.true", order: "created_at.asc", limit: "50",
+  }, signal);
+  return { data: mapProduct(result.rows[0], media.get(result.rows[0].id) ?? [], variants.rows) };
 }
 
 async function rateAllowed(request, env) {
