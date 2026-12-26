@@ -38,7 +38,15 @@ const ERROR_CODES = new Set<ApiErrorCode>([
   "REQUEST_TIMEOUT",
 ]);
 
-type ApiEnvelope<T> = ApiSuccess<T> | ApiFailure;
+type ApiRequestPath = `/api/v1/${string}`;
+
+type ApiRequestInit = {
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+  body?: unknown;
+  headers?: Readonly<Record<string, string>>;
+  signal?: AbortSignal;
+  idempotencyKey?: string;
+};
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -97,7 +105,7 @@ export function createApiTransport(
   const safeBaseUrl = isSafeApiOrigin(baseUrl) ? new URL(baseUrl).origin : null;
 
   return {
-    async request<T>(path, init = {}): Promise<ApiResponse<T>> {
+    async request<T>(path: ApiRequestPath, init: ApiRequestInit = {}): Promise<ApiResponse<T>> {
       if (!safeBaseUrl) {
         return failure({
           code: "DEPENDENCY_UNAVAILABLE",
