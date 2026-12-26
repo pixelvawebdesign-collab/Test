@@ -58,6 +58,6 @@ Keep email confirmation enabled. Before public signup, configure a production SM
 
 - The account and checkout pages are statically exported; no Next.js server routes, cookies, SSR, or server actions are introduced.
 - Cart APIs require valid product and variant UUIDs from the database. Existing browser-only demo cart entries are not silently migrated because their local IDs/variants may not match the database.
-- Checkout fails closed unless each cart item has an active server-side price, sufficient inventory, and an active shipping zone/rate/method. No sample prices, stock, shipping fees, or fake order data are seeded.
+- Checkout fails closed unless each cart item has an active server-side price, sufficient inventory, and an active shipping zone/rate/method. It locks the selected price/shipping rows, creates a 15-minute stock reservation, and releases expired reservations lazily on the next checkout. No sample prices, stock, shipping fees, or fake order data are seeded.
 - Orders are created with `pending_payment`. Payment gateway setup, payment intents, provider callbacks/webhooks, refunds, and fulfillment automation are outside Phase 4 and remain for later production-readiness work.
 - Staging database migrations are applied first. Production migration and Worker deployment are performed only after the PR checks pass and the change is merged.
