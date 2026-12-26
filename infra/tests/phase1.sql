@@ -47,7 +47,7 @@ BEGIN
 END $$;
 
 -- Cart policy must correlate the selected variant with the outer cart item.
-DO $
+DO $phase1_hardening$
 BEGIN
   IF NOT EXISTS (
     SELECT 1 FROM pg_policies
@@ -84,7 +84,7 @@ BEGIN
         )) <> 26 THEN
     RAISE EXCEPTION 'Expected phase-1 foreign-key support indexes are incomplete';
   END IF;
-END $;
+END $phase1_hardening$;
 
 -- Persian/Arabic character and digit normalization.
 SELECT 1 / CASE
