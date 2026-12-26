@@ -1,0 +1,182 @@
+\set ON_ERROR_STOP on
+BEGIN;
+
+DO $$
+DECLARE
+  public_wrapper_definer boolean;
+  private_impl_definer boolean;
+BEGIN
+  SELECT prosecdef INTO public_wrapper_definer
+  FROM pg_proc WHERE oid = 'public.checkout_cart(uuid,text)'::regprocedure;
+  SELECT prosecdef INTO private_impl_definer
+  FROM pg_proc WHERE oid = 'app_private.checkout_cart_impl(uuid,text)'::regprocedure;
+
+  IF public_wrapper_definer IS DISTINCT FROM false THEN
+    RAISE EXCEPTION 'Public checkout RPC must be SECURITY INVOKER';
+  END IF;
+  IF private_impl_definer IS DISTINCT FROM true THEN
+    RAISE EXCEPTION 'Private checkout implementation must be SECURITY DEFINER';
+  END IF;
+  IF has_function_privilege('anon', 'public.checkout_cart(uuid,text)', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.set_default_address(uuid)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'Anonymous role must not execute account mutation functions';
+  END IF;
+  IF has_table_privilege('authenticated', 'public.orders', 'INSERT')
+     OR has_table_privilege('authenticated', 'public.order_items', 'INSERT')
+     OR has_table_privilege('authenticated', 'public.stock_reservations', 'INSERT') THEN
+    RAISE EXCEPTION 'Customer role must not write orders or inventory reservations directly';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_trigger t
+    JOIN pg_class c ON c.oid = t.tgrelid
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE n.nspname = 'auth' AND c.relname = 'users'
+      AND t.tgname = 'on_auth_user_created' AND NOT t.tgisinternal
+  ) THEN
+    RAISE EXCEPTION 'Auth user profile provisioning trigger is missing';
+  END IF;
+END $$;
+
+INSERT INTO auth.users(id, email) VALUES
+  ('00000000-0000-4000-8000-000000000101', 'phase4-owner@example.test'),
+  ('00000000-0000-4000-8000-000000000102', 'phase4-other@example.test');
+
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM public.profiles WHERE id = '00000000-0000-4000-8000-000000000101')
+     OR NOT EXISTS (SELECT 1 FROM public.profiles WHERE id = '00000000-0000-4000-8000-000000000102') THEN
+    RAISE EXCEPTION 'Auth signup did not provision customer profiles';
+  END IF;
+END $$;
+
+INSERT INTO public.brands(slug, name) VALUES ('phase4-brand', 'Phase 4 Test Brand');
+INSERT INTO public.categories(slug, name) VALUES ('phase4-category', 'Phase 4 Test Category');
+INSERT INTO public.products(slug, sku, name, brand, category, publication_status)
+VALUES ('phase4-checkout-product', 'PHASE4-SKU', 'Phase 4 Checkout Product', 'Phase 4 Test Brand', 'Phase 4 Test Category', 'published');
+
+INSERT INTO public.product_variants(product_id, sku, title)
+SELECT id, 'PHASE4-VARIANT', 'Default' FROM public.products WHERE slug = 'phase4-checkout-product';
+
+INSERT INTO public.inventory(variant_id, quantity_on_hand, quantity_reserved)
+SELECT id, 5, 0 FROM public.product_variants WHERE sku = 'PHASE4-VARIANT';
+
+INSERT INTO public.price_lists(name, is_active) VALUES ('Phase 4 test prices', true);
+INSERT INTO public.product_prices(price_list_id, product_id, amount_toman)
+SELECT pl.id, p.id, 120000
+FROM public.price_lists pl CROSS JOIN public.products p
+WHERE pl.name = 'Phase 4 test prices' AND p.slug = 'phase4-checkout-product';
+
+INSERT INTO public.shipping_zones(name, province, city, is_active)
+VALUES ('Phase 4 test zone', 'Test Province', 'Test City', true);
+INSERT INTO public.shipping_methods(code, name, is_active)
+VALUES ('phase4-test-shipping', 'Phase 4 Test Shipping', true);
+INSERT INTO public.shipping_rates(zone_id, method_id, base_cost_toman)
+SELECT z.id, m.id, 15000
+FROM public.shipping_zones z CROSS JOIN public.shipping_methods m
+WHERE z.name = 'Phase 4 test zone' AND m.code = 'phase4-test-shipping';
+
+INSERT INTO public.addresses(user_id, recipient_name, phone, province, city, street_address, postal_code, is_default)
+VALUES
+  ('00000000-0000-4000-8000-000000000101', 'Phase Four Owner', '09120000101', 'Test Province', 'Test City', 'Test Address 1', '1234567801', false),
+  ('00000000-0000-4000-8000-000000000101', 'Phase Four Owner', '09120000101', 'Test Province', 'Test City', 'Test Address 2', '1234567802', false),
+  ('00000000-0000-4000-8000-000000000102', 'Phase Four Other', '09120000102', 'Test Province', 'Test City', 'Other Address', '1234567803', false);
+
+INSERT INTO public.carts(user_id, status)
+VALUES ('00000000-0000-4000-8000-000000000101', 'active');
+
+SET LOCAL ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000101', true);
+
+SELECT public.set_default_address(id)
+FROM public.addresses
+WHERE user_id = '00000000-0000-4000-8000-000000000101'
+  AND street_address = 'Test Address 2';
+
+SELECT 1 / CASE
+  WHEN (SELECT count(*) FROM public.addresses WHERE user_id = '00000000-0000-4000-8000-000000000101' AND is_default) = 1
+   AND (SELECT street_address FROM public.addresses WHERE user_id = '00000000-0000-4000-8000-000000000101' AND is_default) = 'Test Address 2'
+  THEN 1 ELSE 0 END;
+
+INSERT INTO public.cart_items(cart_id, product_id, variant_id, quantity)
+SELECT c.id, p.id, v.id, 2
+FROM public.carts c
+JOIN public.products p ON p.slug = 'phase4-checkout-product'
+JOIN public.product_variants v ON v.product_id = p.id AND v.sku = 'PHASE4-VARIANT'
+WHERE c.user_id = '00000000-0000-4000-8000-000000000101';
+
+DO $$
+DECLARE
+  result record;
+  repeated record;
+  selected_address uuid;
+BEGIN
+  SELECT id INTO selected_address
+  FROM public.addresses
+  WHERE user_id = auth.uid() AND street_address = 'Test Address 2';
+
+  SELECT * INTO result
+  FROM public.checkout_cart(selected_address, 'phase4-idempotency-key-0001');
+
+  IF result.status <> 'pending_payment' OR result.total_toman <> 255000 THEN
+    RAISE EXCEPTION 'Checkout returned incorrect status or authoritative total: %', row_to_json(result);
+  END IF;
+
+  SELECT * INTO repeated
+  FROM public.checkout_cart(selected_address, 'phase4-idempotency-key-0001');
+
+  IF repeated.order_id <> result.order_id THEN
+    RAISE EXCEPTION 'Checkout idempotency did not return the original order';
+  END IF;
+
+  BEGIN
+    PERFORM * FROM public.checkout_cart(
+      (SELECT id FROM public.addresses WHERE user_id = '00000000-0000-4000-8000-000000000102' LIMIT 1),
+      'phase4-cross-user-address-0001'
+    );
+    RAISE EXCEPTION 'Checkout must reject another customer address';
+  EXCEPTION WHEN OTHERS THEN
+    IF SQLERRM NOT LIKE '%ADDRESS_NOT_FOUND%' THEN RAISE; END IF;
+  END;
+END $$;
+
+RESET ROLE;
+
+DO $$
+DECLARE
+  v_order_id uuid;
+BEGIN
+  SELECT id INTO v_order_id
+  FROM public.orders
+  WHERE idempotency_key = 'phase4-idempotency-key-0001'
+    AND customer_id = '00000000-0000-4000-8000-000000000101';
+
+  IF v_order_id IS NULL THEN RAISE EXCEPTION 'Order was not persisted'; END IF;
+  IF (SELECT count(*) FROM public.order_items WHERE order_id = v_order_id) <> 1 THEN
+    RAISE EXCEPTION 'Order item snapshot missing';
+  END IF;
+  IF (SELECT count(*) FROM public.stock_reservations WHERE order_id = v_order_id AND status = 'active' AND quantity = 2) <> 1 THEN
+    RAISE EXCEPTION 'Inventory reservation was not created';
+  END IF;
+  IF (SELECT quantity_reserved FROM public.inventory WHERE variant_id = (SELECT id FROM public.product_variants WHERE sku = 'PHASE4-VARIANT')) <> 2 THEN
+    RAISE EXCEPTION 'Reserved inventory was not updated';
+  END IF;
+  IF (SELECT status FROM public.carts WHERE user_id = '00000000-0000-4000-8000-000000000101') <> 'converted' THEN
+    RAISE EXCEPTION 'Cart was not converted after checkout';
+  END IF;
+  IF EXISTS (
+    SELECT 1 FROM public.cart_items ci
+    JOIN public.carts c ON c.id = ci.cart_id
+    WHERE c.user_id = '00000000-0000-4000-8000-000000000101'
+  ) THEN
+    RAISE EXCEPTION 'Converted cart items were not cleared';
+  END IF;
+END $$;
+
+SET LOCAL ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000102', true);
+SELECT 1 / CASE WHEN count(*) = 0 THEN 1 ELSE 0 END
+FROM public.orders
+WHERE customer_id = '00000000-0000-4000-8000-000000000101';
+RESET ROLE;
+
+ROLLBACK;
