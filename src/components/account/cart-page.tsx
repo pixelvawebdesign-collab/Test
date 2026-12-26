@@ -28,11 +28,11 @@ export function AccountCartPage() {
         <div className={styles.cardActions}>
           <button type="button" disabled={item.quantity >= 99} onClick={() => {
             if (!auth.accessToken || item.quantity >= 99) return;
-            void accountApi.updateCartItem(auth.accessToken, item.id, item.quantity + 1).then((updated) => setCart((current) => current ? { ...current, items: current.items.map((x) => x.id === item.id ? updated : x) } : current)).catch((e: unknown) => setError(e instanceof Error ? e.message : "به‌روزرسانی تعداد ناموفق بود."));
+            void accountApi.updateCartItem(auth.accessToken, item.id, item.quantity + 1).then(() => setCart((current) => current ? { ...current, items: current.items.map((x) => x.id === item.id ? { ...x, quantity: item.quantity + 1 } : x) } : current)).catch((e: unknown) => setError(e instanceof Error ? e.message : "به‌روزرسانی تعداد ناموفق بود."));
           }}>افزایش تعداد +</button>
           <button type="button" disabled={item.quantity <= 1} onClick={() => {
             if (!auth.accessToken || item.quantity <= 1) return;
-            void accountApi.updateCartItem(auth.accessToken, item.id, item.quantity - 1).then((updated) => setCart((current) => current ? { ...current, items: current.items.map((x) => x.id === item.id ? updated : x) } : current)).catch((e: unknown) => setError(e instanceof Error ? e.message : "به‌روزرسانی تعداد ناموفق بود."));
+            void accountApi.updateCartItem(auth.accessToken, item.id, item.quantity - 1).then(() => setCart((current) => current ? { ...current, items: current.items.map((x) => x.id === item.id ? { ...x, quantity: item.quantity - 1 } : x) } : current)).catch((e: unknown) => setError(e instanceof Error ? e.message : "به‌روزرسانی تعداد ناموفق بود."));
           }}>کاهش تعداد −</button>
           <button type="button" onClick={() => {
             if (!auth.accessToken) return;
