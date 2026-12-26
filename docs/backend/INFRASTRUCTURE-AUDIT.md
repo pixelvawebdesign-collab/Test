@@ -9,7 +9,7 @@ Scope: Supabase primary/Staging topology, Worker separation and repository state
 
 Both Supabase projects belong to NOVA. `Test` is the primary development/integration database and is connected to the GitHub repository. `NOVA-Staging` is the isolated pre-release validation database. Both are `ACTIVE_HEALTHY`, PostgreSQL 17, region `eu-west-1`, with 42 public tables, RLS enabled on all 42, and five migration records. The same additive commerce and security-hardening migrations have been applied to both projects without resetting either database.
 
-Cloudflare has a dedicated `nova-staging-api` Worker connected to NOVA-Staging. The new primary Worker `nova-test-api` is being provisioned separately against Test. The older `test-api` Worker is a legacy resource and must remain untouched. Public catalog API credentials are publishable/anon keys only; no service-role key belongs in a public Worker. Production resources are not provisioned.
+Cloudflare has dedicated Workers for both NOVA environments: `nova-staging-api` for NOVA-Staging and primary `nova-test-api` for Test. The primary Worker is deployed and live-smoke-tested: health/readiness and all four catalog collection routes returned HTTP 200; approved CORS preflight returned 204; an unapproved Origin returned 403; invalid route/method/pagination returned 404/405/400; and a bounded sequential burst observed HTTP 429 from the configured rate limiter. Catalog responses are correctly empty because the primary database currently contains zero products, active brands, active categories, device models and verified media. The older `test-api` Worker is a legacy resource and remains untouched. Public catalog API credentials are publishable/anon keys only; no service-role key belongs in a public Worker. Production resources are not provisioned.
 
 The existing Supabase Storage bucket is named `product-media P` and is public. It must not be renamed, deleted, duplicated or have its visibility changed until its objects and intended access are reviewed. Cloudflare R2 is not enabled. No real catalog, price, inventory, customer or order data has been seeded.
 
@@ -25,7 +25,7 @@ The existing Supabase Storage bucket is named `product-media P` and is public. I
 | Supabase | Both RLS states | Enabled on all 42 public tables | 22 tables have explicit policies; 20 internal/privileged tables intentionally default-deny |
 | Supabase Storage | Bucket `product-media P` | Exists, public, 5 MiB limit | Legacy bucket; no rename/visibility changes approved |
 | Cloudflare | Worker `nova-staging-api` | Deployed | Bound to NOVA-Staging URL, publishable key secret, exact Pages origin and independent rate limiter |
-| Cloudflare | Worker `nova-test-api` | Separate primary deployment target | Must bind only to Test URL/key and a separate rate-limit namespace |
+| Cloudflare | Worker `nova-test-api` | Deployed and live-smoke-tested | Bound only to Test URL, anon secret, exact Pages origin and independent rate limiter; logs/traces enabled |
 | Cloudflare | Worker `test-api` | Legacy Worker remains deployed | Do not overwrite or use for NOVA primary |
 | Cloudflare | R2 | Not enabled | Storage migration remains blocked pending owner action |
 
@@ -56,5 +56,5 @@ The existing Supabase Storage bucket is named `product-media P` and is public. I
 - Actual current quota consumption and backup-retention settings need dashboard review.
 - No production database restore test was performed.
 - Runtime user-ownership behavior remains to be tested with real Auth users before protected commerce APIs.
-- The primary Worker deployment and smoke tests must be confirmed before Stage 2 primary API exit.
+- Live primary Worker smoke tests completed on 2026-12-26. The API contract is validated, but catalog content remains empty until reviewed real catalog records and verified media are added.
 
