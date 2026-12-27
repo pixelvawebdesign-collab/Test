@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { novaApi } from "@/lib/api/client";
 import { useAuth } from "@/components/account/auth-provider";
@@ -71,9 +71,12 @@ export function DigitalStorefront() {
   </main>;
 }
 
+type ProviderMapping = { provider_product_id: string; stock_count: number | null; stock_unlimited: boolean; wholesale_price_usd: number; eligibility_status: string; };
+type AdminProduct = Product & { resale_approved: boolean; is_published: boolean; is_active: boolean; created_at: string; provider: ProviderMapping | null; };
+
 export function DigitalAdminPanel() {
   const {accessToken,user,isReady}=useAuth();
-  const [items,setItems]=useState<Array<Record<string,any>>>([]);
+  const [items,setItems]=useState<AdminProduct[]>([]);
   const [profile,setProfile]=useState<{name:string;balance:number;totalSpent:number}|null>(null);
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState<string|null>(null);
@@ -81,22 +84,22 @@ export function DigitalAdminPanel() {
   async function request<T>(path:string,method:"GET"|"POST"|"PATCH"="GET",body?:unknown) {
     return novaApi.request<T>(path as "/api/v1/admin/digital/products",{method,...(accessToken?{headers:{authorization:"Bearer "+accessToken}}:{}),...(body!==undefined?{body}:{})});
   }
-  async function load() {
+  const load=useCallback(async () => {
     if(!accessToken)return;
     setBusy(true);setError(null);
-    const [p,b]=await Promise.all([request<{items:Array<Record<string,any>>}>("/api/v1/admin/digital/products"),request<{name:string;balance:number;totalSpent:number}>("/api/v1/admin/digital/profile")]);
+    const [p,b]=await Promise.all([request<{items:AdminProduct[]}>("/api/v1/admin/digital/products"),request<{name:string;balance:number;totalSpent:number}>("/api/v1/admin/digital/profile")]);
     if("error" in p)setError(p.error.message);else setItems(p.data.items);
     if(!("error" in b))setProfile(b.data);
     setBusy(false);
-  }
-  useEffect(()=>{if(isReady&&accessToken)void load();},[isReady,accessToken]);
+  },[accessToken]);
+  useEffect(()=>{if(isReady&&accessToken)void load();},[isReady,accessToken,load]);
   async function sync() {
     setBusy(true);setError(null);setMessage(null);
     const r=await request<{seen:number;created:number;updated:number}>("/api/v1/admin/digital/sync","POST",{});
     if("error" in r)setError(r.error.message);else setMessage(r.data.seen+" محصول بررسی شد؛ "+r.data.created+" محصول جدید و "+r.data.updated+" محصول به‌روزرسانی شد.");
     await load();
   }
-  async function save(item:Record<string,any>,form:HTMLFormElement) {
+  async function save(item:AdminProduct,form:HTMLFormElement) {
     const d=new FormData(form);
     const body={title:String(d.get("title")||""),summary:String(d.get("summary")||""),category:String(d.get("category")||"other"),duration_label:String(d.get("duration_label")||"")||null,display_price_toman:Number(d.get("display_price_toman"))||null,resale_approved:d.get("resale_approved")==="on",is_published:d.get("is_published")==="on",is_active:d.get("is_active")==="on"};
     setBusy(true);setError(null);setMessage(null);
