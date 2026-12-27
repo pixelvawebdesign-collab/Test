@@ -372,8 +372,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
 
+export function useOptionalStore() {
+  return useContext(StoreContext);
+}
+
 export function useStore() {
-  const context = useContext(StoreContext);
+  const context = useOptionalStore();
 
   if (!context) {
     throw new Error("useStore must be used within StoreProvider");
