@@ -207,6 +207,20 @@ BEGIN
 END $phase4_checkout$;
 
 RESET ROLE;
+SET LOCAL ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub', '00000000-0000-4000-8000-000000000102', true);
+
+DO $phase4_cart_rls$
+BEGIN
+  IF (SELECT count(*) FROM public.cart_merge_operations) <> 0 THEN
+    RAISE EXCEPTION 'A second customer can read another customer cart merge operation';
+  END IF;
+  IF (SELECT count(*) FROM public.cart_items) <> 0 THEN
+    RAISE EXCEPTION 'A second customer can read another customer cart item';
+  END IF;
+END $phase4_cart_rls$;
+
+RESET ROLE;
 
 UPDATE public.stock_reservations
 SET expires_at = now() - interval '1 minute'
