@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - "workers/api/**"
+      - "infra/cloudflare/shared/**"
+      - "scripts/nova-worker.test.mjs"
+      - "scripts/nova-bunny.test.mjs"
       - ".github/workflows/backend-worker.yml"
   push:
     branches: [main]
