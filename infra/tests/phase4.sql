@@ -171,7 +171,7 @@ BEGIN
   END IF;
 END $cart_test$;
 
-DO $
+DO $phase4_checkout$
 DECLARE
   result record;
   repeated record;
@@ -204,7 +204,7 @@ BEGIN
   EXCEPTION WHEN OTHERS THEN
     IF SQLERRM NOT LIKE '%ADDRESS_NOT_FOUND%' THEN RAISE; END IF;
   END;
-END $$;
+END $phase4_checkout$;
 
 RESET ROLE;
 
