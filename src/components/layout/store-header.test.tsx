@@ -30,7 +30,7 @@ function AddDemoCartItem() {
 }
 
 describe("StoreHeader", () => {
-  it("renders the shared accessible navigation and active catalog state", () => {
+  it("renders the shared accessible navigation and active catalog state", async () => {
     render(
       <AuthProvider>
         <StoreProvider>
@@ -43,7 +43,8 @@ describe("StoreHeader", () => {
     expect(screen.getByRole("link", { name: "فروشگاه" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: "راهنمای سازگاری" })).toHaveAttribute("href", "/finder");
     expect(screen.getByRole("link", { name: "جست‌وجو در NOVA" })).toHaveAttribute("href", "/search");
-    expect(screen.getByRole("link", { name: "حساب کاربری" })).toHaveAttribute("href", "/account");
+    const accountLink = await screen.findByRole("link", { name: "ورود به حساب کاربری" });
+    expect(accountLink).toHaveAttribute("href", "/account/login?next=%2Fproducts");
   });
 
   it("opens the category menu and closes it with Escape", () => {
