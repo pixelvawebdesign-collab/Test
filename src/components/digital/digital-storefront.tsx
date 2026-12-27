@@ -97,7 +97,7 @@ export function DigitalAdminPanel() {
     void refresh().then(({productsResult,profileResult})=>{
       if(!active)return;
       if("error" in productsResult)setError(productsResult.error.message);else setItems(productsResult.data.items);
-      if(!("error" in profileResult))setProfile(profileResult.data);else if(!error)setError(profileResult.error.message);
+      if(!("error" in profileResult))setProfile(profileResult.data);else setError(profileResult.error.message);
     }).catch(()=>{if(active)setError("دریافت اطلاعات پنل مدیریت ممکن نشد.");});
     return ()=>{active=false;};
   },[isReady,accessToken,refresh]);
