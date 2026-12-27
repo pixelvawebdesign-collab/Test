@@ -538,13 +538,13 @@
   .iconAction,
   .cartLabel,
   .accountLabel {
-    display: none;
+    display: inline;
+    font-size: 10px;
   }
   .accountAction {
-    width: 38px;
     min-height: 38px;
-    padding: 0;
-    border-radius: 50%;
+    padding: 0 10px;
+    border-radius: var(--radius-pill);
   }
   .actions {
     margin-inline-start: 0;
