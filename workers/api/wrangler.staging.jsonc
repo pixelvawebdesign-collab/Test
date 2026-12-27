@@ -12,9 +12,11 @@
   },
   "vars": {
     "SUPABASE_URL": "https://gdmhqcwbhgvakerbjfvi.supabase.co",
-    "ALLOWED_ORIGINS": "https://pixelvawebdesign-collab.github.io"
+    "ALLOWED_ORIGINS": "https://pixelvawebdesign-collab.github.io",
+    "AUTH_REDIRECT_URL": "https://pixelvawebdesign-collab.github.io/Test/auth/callback"
   },
   "ratelimits": [
-    { "name": "API_RATE_LIMITER", "namespace_id": "2026122601", "simple": { "limit": 120, "period": 60 } }
+    { "name": "API_RATE_LIMITER", "namespace_id": "2026122601", "simple": { "limit": 120, "period": 60 } },
+    { "name": "AUTH_RATE_LIMITER", "namespace_id": "2026122702", "simple": { "limit": 10, "period": 60 } }
   ]
 }
