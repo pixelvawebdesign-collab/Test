@@ -37,12 +37,35 @@ function normalizeProduct(row) {
   };
 }
 
-function parseObject(raw) {
-  if (typeof raw !== "string" || new TextEncoder().encode(raw).byteLength > MAX_RESPONSE_BYTES) {
-    throw providerError("BUNNY_INVALID_RESPONSE", "Bunny returned an invalid response.");
+async function readJsonResponse(response) {
+  const declaredLength = Number(response.headers.get("content-length"));
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_RESPONSE_BYTES) {
+    throw providerError("BUNNY_INVALID_RESPONSE", "Bunny returned an oversized response.");
   }
+  if (!response.body) throw providerError("BUNNY_INVALID_RESPONSE", "Bunny returned an empty response.");
+  const reader = response.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_RESPONSE_BYTES) {
+        await reader.cancel();
+        throw providerError("BUNNY_INVALID_RESPONSE", "Bunny returned an oversized response.");
+      }
+      chunks.push(value);
+    }
+  } catch (error) {
+    if (error?.code === "BUNNY_INVALID_RESPONSE") throw error;
+    throw providerError("BUNNY_INVALID_RESPONSE", "Bunny returned an unreadable response.");
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
   let value;
-  try { value = JSON.parse(raw); }
+  try { value = JSON.parse(new TextDecoder().decode(bytes)); }
   catch { throw providerError("BUNNY_INVALID_RESPONSE", "Bunny returned an invalid response."); }
   if (!value || typeof value !== "object" || Array.isArray(value)) {
     throw providerError("BUNNY_INVALID_RESPONSE", "Bunny returned an invalid response.");
@@ -78,8 +101,7 @@ export function createBunnyAdapter(env = {}, options = {}) {
     if (!response.ok) {
       throw providerError("BUNNY_UPSTREAM_ERROR", "Bunny provider rejected the request.", response.status);
     }
-    const raw = await response.text();
-    return parseObject(raw);
+    return readJsonResponse(response);
   }
 
   return {
