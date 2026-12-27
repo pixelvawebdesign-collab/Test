@@ -265,10 +265,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const removeCartEntries = useCallback((entries: readonly CartEntry[]) => {
     const keys = new Set(entries.map((entry) => JSON.stringify([entry.productId, entry.variantId ?? null, entry.color ?? null])));
-    writeSnapshot(CART_STORAGE_KEY, cart.filter((entry) =>
+    const latestCart = parseCartSnapshot(getCartSnapshot());
+    writeSnapshot(CART_STORAGE_KEY, latestCart.filter((entry) =>
       !keys.has(JSON.stringify([entry.productId, entry.variantId ?? null, entry.color ?? null])),
     ));
-  }, [cart]);
+  }, []);
 
   const clearCart = useCallback(() => writeSnapshot(CART_STORAGE_KEY, []), []);
 
