@@ -43,7 +43,7 @@ export function DigitalStorefront() {
         <span className={styles.eyebrow}>NOVA / DIGITAL GOODS</span>
         <h1>دنیای دیجیتال،<br/><em>در دسترس تو.</em></h1>
         <p>اشتراک‌ها، ابزارهای نرم‌افزاری و سرویس‌های دیجیتال؛ با قیمت شفاف، موجودی قابل بررسی و تحویل تعریف‌شده.</p>
-        <div className={styles.heroMeta}><span><i/> تأمین‌کننده متصل</span><span>قیمت‌ها به تومان</span><span>تحویل پس از پرداخت</span></div>
+        <div className={styles.heroMeta}><span><i/> کاتالوگ مدیریت‌شده</span><span>قیمت‌ها به تومان</span><span>تحویل پس از پرداخت</span></div>
       </div>
       <div className={styles.heroVisual} aria-hidden="true"><div className={styles.orbit}/><div className={styles.core}><span>N</span><small>DIGITAL</small></div><b className={styles.floatTag}>ACCESS / 01</b><b className={styles.floatCode}>NOVA DIGITAL SYSTEM</b></div>
     </section>
@@ -97,7 +97,7 @@ export function DigitalAdminPanel() {
     void refresh().then(({productsResult,profileResult})=>{
       if(!active)return;
       if("error" in productsResult)setError(productsResult.error.message);else setItems(productsResult.data.items);
-      if(!("error" in profileResult))setProfile(profileResult.data);
+      if(!("error" in profileResult))setProfile(profileResult.data);else if(!error)setError(profileResult.error.message);
     }).catch(()=>{if(active)setError("دریافت اطلاعات پنل مدیریت ممکن نشد.");});
     return ()=>{active=false;};
   },[isReady,accessToken,refresh]);
@@ -105,7 +105,7 @@ export function DigitalAdminPanel() {
     setBusy(true);setError(null);
     const {productsResult,profileResult}=await refresh();
     if("error" in productsResult)setError(productsResult.error.message);else setItems(productsResult.data.items);
-    if(!("error" in profileResult))setProfile(profileResult.data);
+    if(!("error" in profileResult))setProfile(profileResult.data);else setError(profileResult.error.message);
     setBusy(false);
   }
   async function sync() {
