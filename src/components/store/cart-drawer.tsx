@@ -6,6 +6,7 @@ import { products } from "@/data/products";
 import type { Product } from "@/types/product";
 import type { CartEntry } from "@/components/store/store-provider";
 import { useStore } from "@/components/store/store-provider";
+import { useAuth } from "@/components/account/auth-provider";
 import styles from "./cart-drawer.module.css";
 import { formatProductPrice, formatToman, getProductPriceAmount } from "@/lib/product-pricing";
 
@@ -14,6 +15,7 @@ export function CartDrawer() {
   const titleId = useId();
   const [open, setOpen] = useState(false);
   const { cart, isReady, setQuantity, removeFromCart } = useStore();
+  const auth = useAuth();
 
   const items = useMemo(
     () => cart
@@ -48,7 +50,13 @@ export function CartDrawer() {
 
   return (
     <>
-      {isReady && items.length > 0 ? (
+      {auth.user ? (
+        <Link className={styles.trigger} href="/account/cart" aria-label="بازکردن سبد خرید حساب">
+          <span className={styles.triggerIcon} aria-hidden="true">▱</span>
+          <span>سبد خرید</span>
+          <strong>حساب</strong>
+        </Link>
+      ) : isReady && items.length > 0 ? (
         <button
           type="button"
           className={styles.trigger}
