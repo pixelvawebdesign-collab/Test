@@ -295,7 +295,7 @@ test("guest cart merge forwards only validated catalog keys and a stable idempot
   await withFetch(async (url, options) => {
     calls += 1;
     if (calls === 1) return jsonResponse({ id: "33333333-3333-4333-8333-333333333333", email: "buyer@example.test" });
-    assert.match(String(url), /\\/rest\\/v1\\/rpc\\/merge_guest_cart$/);
+    assert.equal(new URL(String(url)).pathname, "/rest/v1/rpc/merge_guest_cart");
     assert.equal(options.headers.authorization, "Bearer user-access-token");
     assert.deepEqual(JSON.parse(options.body), {
       p_items: [{ slug: "nova-case", variant_sku: "CASE-BLACK", variant_label: "Black", quantity: 2 }],
@@ -336,7 +336,7 @@ test("cart add delegates to the database atomic upsert RPC", async () => {
   await withFetch(async (url, options) => {
     calls += 1;
     if (calls === 1) return jsonResponse({ id: "33333333-3333-4333-8333-333333333333", email: "buyer@example.test" });
-    assert.match(String(url), /\\/rest\\/v1\\/rpc\\/add_cart_item$/);
+    assert.equal(new URL(String(url)).pathname, "/rest/v1/rpc/add_cart_item");
     assert.deepEqual(JSON.parse(options.body), {
       p_product_id: "44444444-4444-4444-8444-444444444444",
       p_variant_id: "55555555-5555-4555-8555-555555555555",
