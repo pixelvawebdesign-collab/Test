@@ -21,7 +21,13 @@ export function AccountCartPage() {
     if (!auth.accessToken) return;
     let active = true;
     void accountApi.cart(auth.accessToken).then((value) => { if (active) setCart(value); }).catch((e: unknown) => { if (active) setError(e instanceof Error ? e.message : "دریافت سبد ناموفق بود."); });
-    return () => { active = false; };
+    const refresh = () => {
+      if (!auth.accessToken) return;
+      void accountApi.cart(auth.accessToken).then((value) => { if (active) setCart(value); })
+        .catch((e: unknown) => { if (active) setError(e instanceof Error ? e.message : "دریافت سبد ناموفق بود."); });
+    };
+    window.addEventListener("nova-account-cart-updated", refresh);
+    return () => { active = false; window.removeEventListener("nova-account-cart-updated", refresh); };
   }, [auth.accessToken]);
   if (!auth.isReady) return <main className={styles.page}><p className={styles.muted}>در حال بررسی نشست…</p></main>;
   if (!auth.user) return <main className={styles.page}>
@@ -36,6 +42,7 @@ export function AccountCartPage() {
   return <main className={styles.page}>
     <header className={styles.heading}><p className={styles.kicker}>NOVA / ACCOUNT CART</p><h1>سبد خرید حساب</h1><p><Link href="/account">بازگشت به حساب</Link></p></header>
     {error ? <p className={styles.error} role="alert">{error}</p> : null}
+    {auth.error ? <p className={styles.error} role="status">{auth.error}</p> : null}
     {!cart ? <p className={styles.muted}>در حال دریافت سبد…</p> : cart.items.length ? <>
       <section className={styles.cards}>{cart.items.map((item) => <article className={styles.card} key={item.id}>
         <h2>{item.products?.name || "محصول"}</h2>
@@ -60,7 +67,8 @@ export function AccountCartPage() {
     </> : <section className={styles.panel}><h2>سبد حساب خالی است.</h2><p className={styles.muted}>برای افزودن اقلام باید محصول و گونه معتبر از کاتالوگ فعال انتخاب شود.</p><Link href="/products">مشاهده کاتالوگ</Link></section>}
     {pendingLocalItems.length > 0 ? <section className={styles.panel} style={{ marginTop: 16 }}>
       <h2>اقلام محلی که هنوز منتقل نشده‌اند</h2>
-      <p className={styles.muted}>این اقلام به دلیل نبود تطبیق قطعی با محصول و گونه فعال پایگاه داده، در مرورگر حفظ شده‌اند و وارد سفارش نمی‌شوند. پس از تکمیل کاتالوگ می‌توانید دوباره وارد حساب شوید تا انتقال مجدد انجام شود.</p>
+      <button type="button" onClick={auth.retryCartSync}>تلاش مجدد برای انتقال امن</button>
+      <p className={styles.muted}>این اقلام هنوز از طرف پایگاه داده تأیید نشده‌اند؛ بنابراین در مرورگر حفظ شده‌اند و وارد سفارش نمی‌شوند. می‌توانید انتقال را دوباره امتحان کنید.</p>
       <div className={styles.cards}>{pendingLocalItems.map(({ entry, product }) => <article className={styles.card} key={`${entry.productId}-${entry.variantId ?? "default"}-${entry.color ?? "default"}`}>
         <h2>{product?.name ?? entry.productId}</h2>
         <p>{entry.variantId ? product?.variants.find((variant) => variant.id === entry.variantId)?.value ?? entry.variantId : entry.color ?? "گونه پیش‌فرض"} · تعداد: {entry.quantity.toLocaleString("fa-IR")}</p>
