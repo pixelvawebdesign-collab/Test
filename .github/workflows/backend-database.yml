@@ -62,6 +62,12 @@ jobs:
             sh -lc 'psql -v ON_ERROR_STOP=1 -U postgres -d "$POSTGRES_DB"' \
             < infra/tests/phase4.sql
 
+      - name: Verify digital catalogue, customer isolation and admin RLS
+        run: |
+          docker compose --env-file .env.example -f infra/compose.yaml exec -T db \
+            sh -lc 'psql -v ON_ERROR_STOP=1 -U postgres -d "$POSTGRES_DB"' \
+            < infra/tests/digital_rls.sql
+
       - name: Stop isolated database
         if: always()
         run: docker compose --env-file .env.example -f infra/compose.yaml down -v
