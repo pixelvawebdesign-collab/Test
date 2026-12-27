@@ -125,6 +125,36 @@
   gap: 7px;
 }
 
+.accountAction {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid rgb(67 217 232 / 25%);
+  border-radius: var(--radius-pill);
+  background: rgb(67 217 232 / 5%);
+  color: var(--color-dark-text-secondary);
+  font-size: 10px;
+  white-space: nowrap;
+  transition:
+    border-color var(--motion-duration-interaction) var(--motion-easing-standard),
+    background var(--motion-duration-interaction) var(--motion-easing-standard),
+    color var(--motion-duration-interaction) var(--motion-easing-standard);
+}
+
+.accountAction:hover {
+  border-color: var(--color-accent-primary);
+  background: rgb(67 217 232 / 10%);
+  color: var(--color-text-primary);
+}
+
+.accountAction:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 3px;
+}
+
 .iconAction {
   position: relative;
   display: grid;
@@ -506,8 +536,15 @@
   }
   .searchLink span,
   .iconAction,
-  .cartLabel {
+  .cartLabel,
+  .accountLabel {
     display: none;
+  }
+  .accountAction {
+    width: 38px;
+    min-height: 38px;
+    padding: 0;
+    border-radius: 50%;
   }
   .actions {
     margin-inline-start: 0;

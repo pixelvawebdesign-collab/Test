@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import type { AnchorHTMLAttributes } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { StoreProvider, useStore } from "@/components/store/store-provider";
+import { AuthProvider } from "@/components/account/auth-provider";
 import { StoreHeader } from "./store-header";
 
 vi.mock("next/navigation", () => ({
@@ -31,22 +32,27 @@ function AddDemoCartItem() {
 describe("StoreHeader", () => {
   it("renders the shared accessible navigation and active catalog state", () => {
     render(
-      <StoreProvider>
-        <StoreHeader />
-      </StoreProvider>,
+      <AuthProvider>
+        <StoreProvider>
+          <StoreHeader />
+        </StoreProvider>
+      </AuthProvider>,
     );
 
     expect(screen.getByRole("navigation", { name: "ناوبری اصلی" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "فروشگاه" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: "راهنمای سازگاری" })).toHaveAttribute("href", "/finder");
     expect(screen.getByRole("link", { name: "جست‌وجو در NOVA" })).toHaveAttribute("href", "/search");
+    expect(screen.getByRole("link", { name: "حساب کاربری" })).toHaveAttribute("href", "/account");
   });
 
   it("opens the category menu and closes it with Escape", () => {
     render(
-      <StoreProvider>
-        <StoreHeader />
-      </StoreProvider>,
+      <AuthProvider>
+        <StoreProvider>
+          <StoreHeader />
+        </StoreProvider>
+      </AuthProvider>,
     );
 
     const trigger = screen.getByRole("button", { name: /دسته‌بندی‌ها/ });
@@ -70,10 +76,12 @@ describe("StoreHeader", () => {
 
   it("reflects browser-local cart quantity without claiming a server cart", () => {
     render(
-      <StoreProvider>
-        <StoreHeader />
-        <AddDemoCartItem />
-      </StoreProvider>,
+      <AuthProvider>
+        <StoreProvider>
+          <StoreHeader />
+          <AddDemoCartItem />
+        </StoreProvider>
+      </AuthProvider>,
     );
 
     fireEvent.click(screen.getByRole("button", { name: "افزودن کالای آزمایشی" }));

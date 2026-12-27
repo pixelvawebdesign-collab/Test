@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "./auth-provider";
+import { getSafeAccountReturnPath } from "@/lib/account-return-path";
 import styles from "./account-form.module.css";
 
 function subscribe() { return () => undefined; }
@@ -32,7 +33,8 @@ export function AuthCallback() {
       const envelope = await response.json() as { data?: { id?: string; email?: string } };
       if (!envelope.data?.id) throw new Error("اطلاعات حساب دریافت نشد.");
       acceptSession({ access_token: accessToken, refresh_token: refreshToken, expires_in: expiresIn, user: envelope.data as { id: string; email?: string } });
-      router.replace(type === "recovery" ? "/account/recover?mode=update" : "/account");
+      const returnPath = getSafeAccountReturnPath(new URLSearchParams(window.location.search).get("next"));
+      router.replace(type === "recovery" ? "/account/recover?mode=update" : returnPath);
     }).catch(() => setAsyncError("تأیید نشست انجام نشد. لینک را دوباره از ایمیل باز کنید."));
   }, [accessToken, refreshToken, type, base, acceptSession, router]);
 

@@ -17,7 +17,15 @@ export function AccountCartPage() {
     return () => { active = false; };
   }, [auth.accessToken]);
   if (!auth.isReady) return <main className={styles.page}><p className={styles.muted}>در حال بررسی نشست…</p></main>;
-  if (!auth.user) return <main className={styles.page}><Link href="/account/login">برای مشاهده سبد حساب وارد شوید.</Link></main>;
+  if (!auth.user) return <main className={styles.page}>
+    <header className={styles.heading}><p className={styles.kicker}>NOVA / ACCOUNT CART</p><h1>ابتدا وارد حساب شوید</h1><p>برای مشاهده سبد سفارش و ادامه فرایند خرید، ورود یا ثبت‌نام کنید.</p></header>
+    <section className={styles.panel}>
+      <div className={styles.links}>
+        <Link href="/account/login?next=%2Faccount%2Fcart">ورود به حساب</Link>
+        <Link href="/account/register?next=%2Faccount%2Fcart">ساخت حساب جدید</Link>
+      </div>
+    </section>
+  </main>;
   return <main className={styles.page}>
     <header className={styles.heading}><p className={styles.kicker}>NOVA / ACCOUNT CART</p><h1>سبد خرید حساب</h1><p><Link href="/account">بازگشت به حساب</Link></p></header>
     {error ? <p className={styles.error} role="alert">{error}</p> : null}
