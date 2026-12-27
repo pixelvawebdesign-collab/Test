@@ -102,3 +102,10 @@ test("order creation validates payload and remains explicitly gated", async () =
   assert.equal(result.order.order_code, "BN-TEST");
   assert.equal(result.order.delivered_item, "redacted");
 });
+
+test("oversized supplier responses are cancelled and rejected", async () => {
+  const adapter = createBunnyAdapter({ BUNNY_API_KEY: "test-secret" }, {
+    fetchImpl: async () => new Response("x".repeat(70 * 1024)),
+  });
+  await assert.rejects(() => adapter.getProfile(), { code: "BUNNY_INVALID_RESPONSE" });
+});
