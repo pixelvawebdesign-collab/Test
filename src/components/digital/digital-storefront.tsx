@@ -8,11 +8,11 @@ import styles from "./digital.module.css";
 type Product = {
   id: string; slug: string; title: string; summary: string | null; description: string | null;
   category: "vpn" | "software" | "subscription" | "gift-card" | "other";
-  duration_label: string | null; delivery_type: string; display_price_toman: number;
+  duration_label: string | null; delivery_type: string; display_price_toman: number | string;
   stock_available: boolean; stock_label: string;
 };
 const categories = [{id:"all",label:"همه محصولات"},{id:"vpn",label:"VPN"},{id:"software",label:"نرم‌افزار"},{id:"subscription",label:"اشتراک‌ها"},{id:"gift-card",label:"گیفت‌کارت"}] as const;
-const price = (n:number) => new Intl.NumberFormat("fa-IR").format(n) + " تومان";
+const price = (n:number|string) => new Intl.NumberFormat("fa-IR").format(Number(n)) + " تومان";
 const categoryName = (s:string) => ({vpn:"شبکه خصوصی",software:"نرم‌افزار",subscription:"اشتراک دیجیتال","gift-card":"گیفت‌کارت",other:"سرویس دیجیتال"}[s] || "سرویس دیجیتال");
 
 export function DigitalStorefront() {
