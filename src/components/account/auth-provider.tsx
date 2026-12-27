@@ -93,7 +93,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           quantity: entry.quantity,
         };
       });
-      const chunks: typeof payload[] = [];
+      const chunks: Array<typeof payload> = [];
       for (let index = 0; index < payload.length; index += chunkSize) {
         chunks.push(payload.slice(index, index + chunkSize));
       }
@@ -109,9 +109,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           const saved = localStorage.getItem(pendingKey);
           if (saved) {
             const parsed = JSON.parse(saved) as { fingerprint?: string; keys?: unknown };
-            if (parsed.fingerprint === fingerprint && Array.isArray(parsed.keys)
-              && parsed.keys.length === chunks.length && parsed.keys.every(validKey)) {
-              keys = parsed.keys;
+            if (parsed.fingerprint === fingerprint && Array.isArray(parsed.keys)) {
+              const savedKeys = parsed.keys.filter(validKey);
+              if (savedKeys.length === chunks.length) keys = savedKeys;
             }
           }
         } catch { /* Fall back to an in-memory idempotency set. */ }
@@ -125,7 +125,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const mergedIndexes: number[] = [];
       let rejectedCount = 0;
       for (let chunkIndex = 0; chunkIndex < chunks.length; chunkIndex += 1) {
-        const result = await accountApi.mergeGuestCart(session.access_token, chunks[chunkIndex], keys[chunkIndex]);
+        const chunk = chunks[chunkIndex] ?? [];
+        const key = keys[chunkIndex] ?? crypto.randomUUID();
+        const result = await accountApi.mergeGuestCart(session.access_token, chunk, key);
         result.results.forEach((item) => {
           if (item.status === "merged") mergedIndexes.push(chunkIndex * chunkSize + item.index);
         });
