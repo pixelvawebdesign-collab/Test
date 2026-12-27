@@ -118,13 +118,9 @@ function validateProductUpdate(body) {
     result.is_active = body.is_active;
   }
   if (!Object.keys(result).length) return null;
-  if (result.is_published === true && body.resale_approved !== true) return null;
-  if (result.is_published === true && !Number.isSafeInteger(body.display_price_toman) && body.display_price_toman === undefined) {
-    // Existing price is checked below against the stored record.
-  }
   return result;
 }
-async function publicProducts(cfg, url, signal) {
+async function publicProducts(cfg, url) {
   const params = {
     select: PUBLIC_FIELDS,
     is_active: "eq.true",
@@ -219,7 +215,7 @@ export async function handleDigitalRequest(request, env, url, requestId) {
   const token = bearer(request);
   try {
     if (path === PREFIX + "/digital/products" && request.method === "GET") {
-      const items = await publicProducts(cfg, url, AbortSignal.timeout(8000));
+      const items = await publicProducts(cfg, url);
       return json({ data: { items }, meta: { requestId } }, 200, { "cache-control": "public, max-age=30, stale-while-revalidate=60" });
     }
     if (path.startsWith(PREFIX + "/digital/products/") && request.method === "GET") {
