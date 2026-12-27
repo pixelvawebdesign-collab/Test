@@ -25,6 +25,7 @@ type StoreContextValue = {
   addToCart: (entry: Omit<CartEntry, "quantity"> & { quantity?: number }) => void;
   setQuantity: (productId: string, quantity: number, variantId?: string, color?: string) => void;
   removeFromCart: (productId: string, variantId?: string, color?: string) => void;
+  removeCartEntries: (entries: readonly CartEntry[]) => void;
   clearCart: () => void;
   toggleCompare: (productId: string) => boolean;
   removeFromCompare: (productId: string) => void;
@@ -262,6 +263,23 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     );
   }, [cart]);
 
+  const removeCartEntries = useCallback((entries: readonly CartEntry[]) => {
+    const imported = new Map(entries.map((entry) => [
+      JSON.stringify([entry.productId, entry.variantId ?? null, entry.color ?? null]),
+      entry.quantity,
+    ]));
+    const latestCart = parseCartSnapshot(getCartSnapshot());
+    const next = latestCart.flatMap((entry) => {
+      const key = JSON.stringify([entry.productId, entry.variantId ?? null, entry.color ?? null]);
+      const importedQuantity = imported.get(key);
+      if (importedQuantity === undefined) return [entry];
+      const remaining = entry.quantity - importedQuantity;
+      imported.delete(key);
+      return remaining > 0 ? [{ ...entry, quantity: remaining }] : [];
+    });
+    writeSnapshot(CART_STORAGE_KEY, next);
+  }, []);
+
   const clearCart = useCallback(() => writeSnapshot(CART_STORAGE_KEY, []), []);
 
   const toggleCompare = useCallback((productId: string) => {
@@ -332,6 +350,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       addToCart,
       setQuantity,
       removeFromCart,
+      removeCartEntries,
       clearCart,
       toggleCompare,
       removeFromCompare,
@@ -349,6 +368,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       addToCart,
       setQuantity,
       removeFromCart,
+      removeCartEntries,
       clearCart,
       toggleCompare,
       removeFromCompare,
@@ -362,8 +382,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
 
+export function useOptionalStore() {
+  return useContext(StoreContext);
+}
+
 export function useStore() {
-  const context = useContext(StoreContext);
+  const context = useOptionalStore();
 
   if (!context) {
     throw new Error("useStore must be used within StoreProvider");

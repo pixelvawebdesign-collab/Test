@@ -29,7 +29,8 @@ This phase adds email/password authentication, tab-scoped session persistence, p
 - `PATCH|DELETE /api/v1/account/addresses/:id`
 - `POST /api/v1/account/addresses/:id/default`
 - `GET /api/v1/account/cart`
-- `POST /api/v1/account/cart/items`
+- `POST /api/v1/account/cart/items` (atomic database upsert)
+- `POST /api/v1/account/cart/merge` (idempotent guest-cart migration)
 - `PATCH|DELETE /api/v1/account/cart/items/:id`
 - `GET /api/v1/account/orders`
 - `GET /api/v1/account/orders/:id`
@@ -57,7 +58,9 @@ Keep email confirmation enabled. Before public signup, configure a production SM
 ## Operational constraints
 
 - The account and checkout pages are statically exported; no Next.js server routes, cookies, SSR, or server actions are introduced.
-- Cart APIs require valid product and variant UUIDs from the database. Existing browser-only demo cart entries are not silently migrated because their local IDs/variants may not match the database.
+- Signed-in sessions automatically attempt to migrate browser-cart entries using exact product slug plus exact variant SKU/title matching. The database returns a per-item result; only confirmed imports are removed from local storage. Unmatched items remain visible in the account cart and are never silently discarded.
+- Guest-cart merge uses a per-user idempotency key and a database transaction; repeated requests do not add quantities twice. Cart add operations use a transaction-scoped per-user lock and a unique (cart, variant) upsert to avoid duplicate rows and lost concurrent increments.
+- The migration deliberately rejects ambiguous variant labels and products/variants that are not published/active. It does not infer a product match from display names, prices, colors, or approximate text.
 - Checkout fails closed unless each cart item has an active server-side price, sufficient inventory, and an active shipping zone/rate/method. It locks the selected price/shipping rows, creates a 15-minute stock reservation, and releases expired reservations lazily on the next checkout. No sample prices, stock, shipping fees, or fake order data are seeded.
 - Orders are created with `pending_payment`. Payment gateway setup, payment intents, provider callbacks/webhooks, refunds, and fulfillment automation are outside Phase 4 and remain for later production-readiness work.
 - Staging database migrations are applied first. Production migration and Worker deployment are performed only after the PR checks pass and the change is merged.

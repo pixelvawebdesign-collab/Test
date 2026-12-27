@@ -13,6 +13,7 @@ function StoreHarness() {
       <output data-testid="recent">{JSON.stringify(store.recentlyViewedIds)}</output>
       <button type="button" onClick={() => store.addToCart({ productId: "product-1", quantity: 2 })}>افزودن دو عدد</button>
       <button type="button" onClick={() => store.addToCart({ productId: "product-1", quantity: 3 })}>افزودن سه عدد</button>
+      <button type="button" onClick={() => store.removeCartEntries([{ productId: "product-1", quantity: 2 }])}>انتقال دو عدد</button>
       <button type="button" onClick={() => store.setQuantity("product-1", 150)}>تنظیم تعداد نامعتبر</button>
       <button type="button" onClick={() => store.setQuantity("product-1", 0)}>حذف تعداد صفر</button>
       <button type="button" onClick={() => store.toggleFavorite("product-1")}>تغییر علاقه‌مندی</button>
@@ -47,6 +48,11 @@ describe("StoreProvider local state", () => {
     fireEvent.click(screen.getByRole("button", { name: "افزودن سه عدد" }));
     expect(JSON.parse(screen.getByTestId("cart").textContent ?? "[]")).toEqual([
       { productId: "product-1", quantity: 5 },
+    ]);
+
+    fireEvent.click(screen.getByRole("button", { name: "انتقال دو عدد" }));
+    expect(JSON.parse(screen.getByTestId("cart").textContent ?? "[]")).toEqual([
+      { productId: "product-1", quantity: 3 },
     ]);
 
     fireEvent.click(screen.getByRole("button", { name: "تنظیم تعداد نامعتبر" }));
