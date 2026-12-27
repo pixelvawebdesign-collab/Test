@@ -289,3 +289,71 @@ test("checkout forwards idempotency key and authenticated JWT to the database RP
     assert.equal((await response.json()).data.status, "pending_payment");
   });
 });
+
+test("guest cart merge forwards only validated catalog keys and a stable idempotency key", async () => {
+  let calls = 0;
+  await withFetch(async (url, options) => {
+    calls += 1;
+    if (calls === 1) return jsonResponse({ id: "33333333-3333-4333-8333-333333333333", email: "buyer@example.test" });
+    assert.match(String(url), /\\/rest\\/v1\\/rpc\\/merge_guest_cart$/);
+    assert.equal(options.headers.authorization, "Bearer user-access-token");
+    assert.deepEqual(JSON.parse(options.body), {
+      p_items: [{ slug: "nova-case", variant_sku: "CASE-BLACK", variant_label: "Black", quantity: 2 }],
+      p_idempotency_key: "nova-guest-cart-merge-0001",
+    });
+    return jsonResponse({ merged_count: 1, rejected_count: 0, results: [{ index: 0, status: "merged" }] });
+  }, async () => {
+    const response = await handleRequest(makeRequest("/api/v1/account/cart/merge", {
+      method: "POST",
+      headers: { authorization: "Bearer user-access-token", "content-type": "application/json", "idempotency-key": "nova-guest-cart-merge-0001" },
+      body: JSON.stringify({ items: [{ slug: "nova-case", variant_sku: "CASE-BLACK", variant_label: "Black", quantity: 2, ignored: "must-not-forward" }] }),
+    }), makeEnv());
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).data.merged_count, 1);
+    assert.equal(calls, 2);
+  });
+});
+
+test("guest cart merge rejects malformed items before calling the merge RPC", async () => {
+  let calls = 0;
+  await withFetch(async () => {
+    calls += 1;
+    return jsonResponse({ id: "33333333-3333-4333-8333-333333333333", email: "buyer@example.test" });
+  }, async () => {
+    const response = await handleRequest(makeRequest("/api/v1/account/cart/merge", {
+      method: "POST",
+      headers: { authorization: "Bearer user-access-token", "content-type": "application/json", "idempotency-key": "nova-guest-cart-merge-0002" },
+      body: JSON.stringify({ items: [{ slug: "nova-case", quantity: 0 }] }),
+    }), makeEnv());
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).error.code, "VALIDATION_FAILED");
+    assert.equal(calls, 1);
+  });
+});
+
+test("cart add delegates to the database atomic upsert RPC", async () => {
+  let calls = 0;
+  await withFetch(async (url, options) => {
+    calls += 1;
+    if (calls === 1) return jsonResponse({ id: "33333333-3333-4333-8333-333333333333", email: "buyer@example.test" });
+    assert.match(String(url), /\\/rest\\/v1\\/rpc\\/add_cart_item$/);
+    assert.deepEqual(JSON.parse(options.body), {
+      p_product_id: "44444444-4444-4444-8444-444444444444",
+      p_variant_id: "55555555-5555-4555-8555-555555555555",
+      p_quantity: 3,
+    });
+    return jsonResponse([{ id: "66666666-6666-4666-8666-666666666666", quantity: 3 }]);
+  }, async () => {
+    const response = await handleRequest(makeRequest("/api/v1/account/cart/items", {
+      method: "POST",
+      headers: { authorization: "Bearer user-access-token", "content-type": "application/json" },
+      body: JSON.stringify({
+        product_id: "44444444-4444-4444-8444-444444444444",
+        variant_id: "55555555-5555-4555-8555-555555555555",
+        quantity: 3,
+      }),
+    }), makeEnv());
+    assert.equal(response.status, 201);
+    assert.equal((await response.json()).data.quantity, 3);
+  });
+});
