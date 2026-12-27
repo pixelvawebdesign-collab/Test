@@ -249,7 +249,7 @@ async function handleAccount(request, env, url, requestId, cfg) {
     return json({ data: { cart, items: items.body || [] }, meta: { requestId, version: "v1" } });
   }
   if (path === "cart/merge" && method === "POST") {
-    const parsed = await readBody(request);
+    const parsed = await readBody(request, 32_768);
     const b = parsed.value;
     const idempotencyKey = request.headers.get("idempotency-key") || b?.idempotency_key;
     if (parsed.error || !Array.isArray(b?.items) || b.items.length < 1 || b.items.length > 100
