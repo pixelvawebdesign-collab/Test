@@ -536,7 +536,9 @@
   }
   .searchLink span,
   .iconAction,
-  .cartLabel,
+  .cartLabel {
+    display: none;
+  }
   .accountLabel {
     display: inline;
     font-size: 10px;
