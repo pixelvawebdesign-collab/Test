@@ -5,13 +5,13 @@ import { useEffect, useState } from "react";
 import { useAuth } from "./auth-provider";
 import { accountApi, type AccountCart } from "@/lib/api/account";
 import { products } from "@/data/products";
-import { useStore } from "@/components/store/store-provider";
+import { useOptionalStore } from "@/components/store/store-provider";
 import styles from "./account-form.module.css";
 
 export function AccountCartPage() {
   const auth = useAuth();
-  const localStore = useStore();
-  const pendingLocalItems = localStore.cart.map((entry) => ({
+  const localStore = useOptionalStore();
+  const pendingLocalItems = (localStore?.cart ?? []).map((entry) => ({
     entry,
     product: products.find((product) => product.id === entry.productId),
   }));
@@ -72,7 +72,7 @@ export function AccountCartPage() {
       <div className={styles.cards}>{pendingLocalItems.map(({ entry, product }) => <article className={styles.card} key={`${entry.productId}-${entry.variantId ?? "default"}-${entry.color ?? "default"}`}>
         <h2>{product?.name ?? entry.productId}</h2>
         <p>{entry.variantId ? product?.variants.find((variant) => variant.id === entry.variantId)?.value ?? entry.variantId : entry.color ?? "گونه پیش‌فرض"} · تعداد: {entry.quantity.toLocaleString("fa-IR")}</p>
-        <button type="button" onClick={() => localStore.removeFromCart(entry.productId, entry.variantId, entry.color)}>حذف از سبد محلی</button>
+        <button type="button" onClick={() => localStore?.removeFromCart(entry.productId, entry.variantId, entry.color)}>حذف از سبد محلی</button>
       </article>)}</div>
     </section> : null}
   </main>;
