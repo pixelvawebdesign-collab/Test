@@ -7,6 +7,8 @@ export interface AccountAddress { id: string; recipient_name: string; phone: str
 export interface AccountOrder { id: string; order_number: string; status: string; subtotal_toman: number; discount_toman: number; shipping_toman: number; total_toman: number; currency: "IRR_TOMAN"; created_at: string; }
 export interface AccountCartItem { id: string; product_id: string; variant_id: string; quantity: number; products: { name: string; slug: string; brand: string; category: string }; product_variants: { title: string; sku: string }; }
 export interface AccountCart { cart: { id: string; status: string; updated_at: string } | null; items: AccountCartItem[]; }
+export interface GuestCartMergeItem { slug: string; variant_sku?: string | null; variant_label?: string | null; quantity: number; }
+export interface GuestCartMergeResult { merged_count: number; rejected_count: number; results: Array<{ index: number; status: "merged" | "rejected"; reason?: string }>; }
 export class AccountApiError extends Error { constructor(message: string, readonly code: string = "INTERNAL") { super(message); this.name = "AccountApiError"; } }
 function unwrap<T>(result: ApiResponse<T>): T { if ("error" in result) throw new AccountApiError(result.error.message, result.error.code); return result.data; }
 function auth(token?: string) { return token ? { authorization: "Bearer " + token } : undefined; }
@@ -29,6 +31,11 @@ export class AccountRepository {
   async deleteAddress(token: string, id: string) { return unwrap(await this.transport.request<{ deleted: boolean }>(apiPath("/api/v1/account/addresses/" + id), { method: "DELETE", headers: auth(token) })); }
   async setDefaultAddress(token: string, id: string) { return unwrap(await this.transport.request<{ id: string; is_default: boolean }>(apiPath("/api/v1/account/addresses/" + id + "/default"), { method: "POST", headers: auth(token) })); }
   async cart(token: string) { return unwrap(await this.transport.request<AccountCart>("/api/v1/account/cart", { headers: auth(token) })); }
+  async mergeGuestCart(token: string, items: GuestCartMergeItem[], idempotencyKey: string) {
+    return unwrap(await this.transport.request<GuestCartMergeResult>("/api/v1/account/cart/merge", {
+      method: "POST", body: { items }, headers: auth(token), idempotencyKey,
+    }));
+  }
   async addCartItem(token: string, product_id: string, variant_id: string, quantity: number) { return unwrap(await this.transport.request<AccountCartItem>("/api/v1/account/cart/items", { method: "POST", body: { product_id, variant_id, quantity }, headers: auth(token) })); }
   async updateCartItem(token: string, id: string, quantity: number) { return unwrap(await this.transport.request<AccountCartItem>(apiPath("/api/v1/account/cart/items/" + id), { method: "PATCH", body: { quantity }, headers: auth(token) })); }
   async removeCartItem(token: string, id: string) { return unwrap(await this.transport.request<{ deleted: boolean }>(apiPath("/api/v1/account/cart/items/" + id), { method: "DELETE", headers: auth(token) })); }
