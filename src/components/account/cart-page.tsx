@@ -4,10 +4,17 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "./auth-provider";
 import { accountApi, type AccountCart } from "@/lib/api/account";
+import { products } from "@/data/products";
+import { useStore } from "@/components/store/store-provider";
 import styles from "./account-form.module.css";
 
 export function AccountCartPage() {
   const auth = useAuth();
+  const localStore = useStore();
+  const pendingLocalItems = localStore.cart.map((entry) => ({
+    entry,
+    product: products.find((product) => product.id === entry.productId),
+  }));
   const [cart, setCart] = useState<AccountCart | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
@@ -51,5 +58,14 @@ export function AccountCartPage() {
       <div className={styles.links}><Link href="/checkout">ادامه برای ثبت سفارش ←</Link></div>
       <p className={styles.muted}>قیمت نهایی هنگام ثبت سفارش از پایگاه داده و فهرست قیمت معتبر محاسبه می‌شود.</p>
     </> : <section className={styles.panel}><h2>سبد حساب خالی است.</h2><p className={styles.muted}>برای افزودن اقلام باید محصول و گونه معتبر از کاتالوگ فعال انتخاب شود.</p><Link href="/products">مشاهده کاتالوگ</Link></section>}
+    {pendingLocalItems.length > 0 ? <section className={styles.panel} style={{ marginTop: 16 }}>
+      <h2>اقلام محلی که هنوز منتقل نشده‌اند</h2>
+      <p className={styles.muted}>این اقلام به دلیل نبود تطبیق قطعی با محصول و گونه فعال پایگاه داده، در مرورگر حفظ شده‌اند و وارد سفارش نمی‌شوند. پس از تکمیل کاتالوگ می‌توانید دوباره وارد حساب شوید تا انتقال مجدد انجام شود.</p>
+      <div className={styles.cards}>{pendingLocalItems.map(({ entry, product }) => <article className={styles.card} key={`${entry.productId}-${entry.variantId ?? "default"}-${entry.color ?? "default"}`}>
+        <h2>{product?.name ?? entry.productId}</h2>
+        <p>{entry.variantId ? product?.variants.find((variant) => variant.id === entry.variantId)?.value ?? entry.variantId : entry.color ?? "گونه پیش‌فرض"} · تعداد: {entry.quantity.toLocaleString("fa-IR")}</p>
+        <button type="button" onClick={() => localStore.removeFromCart(entry.productId, entry.variantId, entry.color)}>حذف از سبد محلی</button>
+      </article>)}</div>
+    </section> : null}
   </main>;
 }
