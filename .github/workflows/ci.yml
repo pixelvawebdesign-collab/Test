@@ -90,11 +90,12 @@ jobs:
         run: npm run typecheck
       - name: Build design tokens
         run: npm run tokens:build
-      - name: Build static website
+      # Keep the test build on deterministic local fixtures. Production data is
+      # loaded from the Worker only in the second build after all E2E tests pass.
+      - name: Build static website for tests
         run: npm run build
         env:
           GITHUB_ACTIONS: "true"
-          NEXT_PUBLIC_NOVA_API_BASE_URL: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'https://nova-test-api.pixelva-web-design.workers.dev' || '' }}
       - name: Run static route smoke tests
         run: npm test
       - name: Run unit and component tests
@@ -105,6 +106,14 @@ jobs:
         run: npm run test:e2e
       - name: Build Storybook
         run: npm run build-storybook
+      # Rebuild the Pages artifact with the production API origin only after
+      # deterministic fixture-backed tests have passed.
+      - name: Build production API-enabled static website
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+        run: npm run build
+        env:
+          GITHUB_ACTIONS: "true"
+          NEXT_PUBLIC_NOVA_API_BASE_URL: https://nova-test-api.pixelva-web-design.workers.dev
       - name: Upload GitHub Pages artifact
         if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
