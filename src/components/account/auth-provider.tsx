@@ -3,6 +3,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { NOVA_API_ENABLED } from "@/lib/api/config";
+import { useRef } from "react";
+import { products } from "@/data/products";
+import { useStore } from "@/components/store/store-provider";
 import { AccountApiError, accountApi, type AuthSession } from "@/lib/api/account";
 
 const SESSION_KEY = "nova-auth-session-v1";
@@ -38,6 +41,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<AuthSession | null>(null);
   const [isReady, setIsReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const store = useStore();
+  const lastCartSyncAttempt = useRef<string | null>(null);
   const acceptSession = useCallback((next: AuthSession) => {
     const normalized = { ...next, expires_at: next.expires_at ?? Math.floor(Date.now() / 1000) + (next.expires_in ?? 3600) };
     setSession(normalized); writeSession(normalized); setError(null);
@@ -60,6 +65,60 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     void restore();
     return () => { active = false; };
   }, [acceptSession]);
+
+  useEffect(() => {
+    if (!session?.access_token || !store.isReady) {
+      if (!session) lastCartSyncAttempt.current = null;
+      return;
+    }
+    const localItems = store.cart;
+    if (!localItems.length) return;
+    const fingerprint = JSON.stringify(localItems);
+    const attempt = `${session.user.id}:${fingerprint}`;
+    if (lastCartSyncAttempt.current === attempt) return;
+    lastCartSyncAttempt.current = attempt;
+    let active = true;
+    void (async () => {
+      const pendingKey = `nova-cart-merge-v1:${session.user.id}`;
+      let idempotencyKey: string | null = null;
+      try {
+        const saved = sessionStorage.getItem(pendingKey);
+        if (saved) {
+          const parsed = JSON.parse(saved) as { fingerprint?: string; key?: string };
+          if (parsed.fingerprint === fingerprint && typeof parsed.key === "string") idempotencyKey = parsed.key;
+        }
+      } catch { /* A fresh idempotency key is safe when no pending operation can be read. */ }
+      if (!idempotencyKey) {
+        idempotencyKey = crypto.randomUUID();
+        try { sessionStorage.setItem(pendingKey, JSON.stringify({ fingerprint, key: idempotencyKey })); } catch { /* API idempotency still protects this attempt in memory. */ }
+      }
+      const payload = localItems.map((entry) => {
+        const product = products.find((candidate) => candidate.id === entry.productId);
+        const variant = product?.variants.find((candidate) => candidate.id === entry.variantId);
+        return {
+          slug: product?.slug ?? entry.productId,
+          variant_sku: entry.variantId ?? null,
+          variant_label: variant?.value ?? entry.color ?? null,
+          quantity: entry.quantity,
+        };
+      });
+      const result = await accountApi.mergeGuestCart(session.access_token, payload, idempotencyKey);
+      if (!active) return;
+      result.results.forEach((item) => {
+        if (item.status === "merged") {
+          const entry = localItems[item.index];
+          if (entry) store.removeFromCart(entry.productId, entry.variantId, entry.color);
+        }
+      });
+      try { sessionStorage.removeItem(pendingKey); } catch { /* No persistent pending marker available. */ }
+      if (result.rejected_count > 0) {
+        setError(`${result.rejected_count.toLocaleString("fa-IR")} قلم از سبد محلی هنوز با کاتالوگ فعال تطبیق ندارد و در مرورگر حفظ شده است.`);
+      }
+    })().catch((cause: unknown) => {
+      if (active) setError(errorMessage(cause));
+    });
+    return () => { active = false; };
+  }, [session?.access_token, session?.user.id, store.isReady, store.cart, store.removeFromCart]);
 
   useEffect(() => {
     if (!session) return;
