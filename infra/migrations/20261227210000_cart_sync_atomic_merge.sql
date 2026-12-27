@@ -15,6 +15,17 @@ CREATE INDEX IF NOT EXISTS cart_merge_operations_created_at_idx
 ALTER TABLE public.cart_merge_operations ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.cart_merge_operations FROM PUBLIC, anon, authenticated;
 GRANT ALL ON public.cart_merge_operations TO service_role;
+GRANT SELECT, INSERT, UPDATE ON public.cart_merge_operations TO authenticated;
+DROP POLICY IF EXISTS cart_merge_operations_select_own ON public.cart_merge_operations;
+CREATE POLICY cart_merge_operations_select_own ON public.cart_merge_operations
+  FOR SELECT TO authenticated USING (user_id = (SELECT auth.uid()));
+DROP POLICY IF EXISTS cart_merge_operations_insert_own ON public.cart_merge_operations;
+CREATE POLICY cart_merge_operations_insert_own ON public.cart_merge_operations
+  FOR INSERT TO authenticated WITH CHECK (user_id = (SELECT auth.uid()));
+DROP POLICY IF EXISTS cart_merge_operations_update_own ON public.cart_merge_operations;
+CREATE POLICY cart_merge_operations_update_own ON public.cart_merge_operations
+  FOR UPDATE TO authenticated USING (user_id = (SELECT auth.uid()))
+  WITH CHECK (user_id = (SELECT auth.uid()));
 
 CREATE OR REPLACE FUNCTION public.add_cart_item(
   p_product_id uuid,
@@ -63,7 +74,7 @@ CREATE OR REPLACE FUNCTION public.merge_guest_cart(
 )
 RETURNS jsonb
 LANGUAGE plpgsql
-SECURITY DEFINER
+SECURITY INVOKER
 SET search_path = ''
 AS $$
 DECLARE
