@@ -11,6 +11,7 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const navigation = [
   { href: "/products", label: "فروشگاه" },
+  { href: "/digital", label: "محصولات دیجیتال" },
   { href: "/finder", label: "راهنمای سازگاری" },
   { href: "/brands", label: "برندها" },
   { href: "/account", label: "حساب کاربری" },
