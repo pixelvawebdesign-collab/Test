@@ -83,7 +83,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const pendingKey = `nova-cart-merge-v1:${session.user.id}`;
       let idempotencyKey: string | null = null;
       try {
-        const saved = sessionStorage.getItem(pendingKey);
+        const saved = localStorage.getItem(pendingKey);
         if (saved) {
           const parsed = JSON.parse(saved) as { fingerprint?: string; key?: string };
           if (parsed.fingerprint === fingerprint && typeof parsed.key === "string") idempotencyKey = parsed.key;
@@ -91,7 +91,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       } catch { /* A fresh idempotency key is safe when no pending operation can be read. */ }
       if (!idempotencyKey) {
         idempotencyKey = crypto.randomUUID();
-        try { sessionStorage.setItem(pendingKey, JSON.stringify({ fingerprint, key: idempotencyKey })); } catch { /* API idempotency still protects this attempt in memory. */ }
+        try { localStorage.setItem(pendingKey, JSON.stringify({ fingerprint, key: idempotencyKey })); } catch { /* API idempotency still protects this attempt in memory. */ }
       }
       const payload = localItems.map((entry) => {
         const product = products.find((candidate) => candidate.id === entry.productId);
@@ -110,7 +110,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .map((item) => localItems[item.index])
         .filter((entry): entry is (typeof localItems)[number] => Boolean(entry));
       if (mergedEntries.length) store?.removeCartEntries(mergedEntries);
-      try { sessionStorage.removeItem(pendingKey); } catch { /* No persistent pending marker available. */ }
+      try { localStorage.removeItem(pendingKey); } catch { /* No persistent pending marker available. */ }
       window.dispatchEvent(new Event("nova-account-cart-updated"));
       if (result.rejected_count > 0) {
         setError(`${result.rejected_count.toLocaleString("fa-IR")} قلم از سبد محلی هنوز با کاتالوگ فعال تطبیق ندارد و در مرورگر حفظ شده است.`);
