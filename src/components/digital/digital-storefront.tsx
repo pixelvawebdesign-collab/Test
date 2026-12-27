@@ -81,30 +81,54 @@ export function DigitalAdminPanel() {
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState<string|null>(null);
   const [error,setError]=useState<string|null>(null);
-  async function request<T>(path:string,method:"GET"|"POST"|"PATCH"="GET",body?:unknown) {
+  const request=useCallback(async <T,>(path:string,method:"GET"|"POST"|"PATCH"="GET",body?:unknown) => {
     return novaApi.request<T>(path as "/api/v1/admin/digital/products",{method,...(accessToken?{headers:{authorization:"Bearer "+accessToken}}:{}),...(body!==undefined?{body}:{})});
-  }
-  const load=useCallback(async () => {
-    if(!accessToken)return;
-    setBusy(true);setError(null);
-    const [p,b]=await Promise.all([request<{items:AdminProduct[]}>("/api/v1/admin/digital/products"),request<{name:string;balance:number;totalSpent:number}>("/api/v1/admin/digital/profile")]);
-    if("error" in p)setError(p.error.message);else setItems(p.data.items);
-    if(!("error" in b))setProfile(b.data);
-    setBusy(false);
   },[accessToken]);
-  useEffect(()=>{if(isReady&&accessToken)void load();},[isReady,accessToken,load]);
+  const refresh=useCallback(async () => {
+    const [productsResult,profileResult]=await Promise.all([
+      request<{items:AdminProduct[]}>("/api/v1/admin/digital/products"),
+      request<{name:string;balance:number;totalSpent:number}>("/api/v1/admin/digital/profile")
+    ]);
+    return {productsResult,profileResult};
+  },[request]);
+  useEffect(()=>{
+    if(!isReady||!accessToken)return;
+    let active=true;
+    void refresh().then(({productsResult,profileResult})=>{
+      if(!active)return;
+      if("error" in productsResult)setError(productsResult.error.message);else setItems(productsResult.data.items);
+      if(!("error" in profileResult))setProfile(profileResult.data);
+    }).catch(()=>{if(active)setError("دریافت اطلاعات پنل مدیریت ممکن نشد.");});
+    return ()=>{active=false;};
+  },[isReady,accessToken,refresh]);
+  async function load() {
+    setBusy(true);setError(null);
+    const {productsResult,profileResult}=await refresh();
+    if("error" in productsResult)setError(productsResult.error.message);else setItems(productsResult.data.items);
+    if(!("error" in profileResult))setProfile(profileResult.data);
+    setBusy(false);
+  }
   async function sync() {
     setBusy(true);setError(null);setMessage(null);
-    const r=await request<{seen:number;created:number;updated:number}>("/api/v1/admin/digital/sync","POST",{});
-    if("error" in r)setError(r.error.message);else setMessage(r.data.seen+" محصول بررسی شد؛ "+r.data.created+" محصول جدید و "+r.data.updated+" محصول به‌روزرسانی شد.");
+    const result=await request<{seen:number;created:number;updated:number}>("/api/v1/admin/digital/sync","POST",{});
+    if("error" in result)setError(result.error.message);else setMessage(result.data.seen+" محصول بررسی شد؛ "+result.data.created+" محصول جدید و "+result.data.updated+" محصول به‌روزرسانی شد.");
     await load();
   }
   async function save(item:AdminProduct,form:HTMLFormElement) {
-    const d=new FormData(form);
-    const body={title:String(d.get("title")||""),summary:String(d.get("summary")||""),category:String(d.get("category")||"other"),duration_label:String(d.get("duration_label")||"")||null,display_price_toman:Number(d.get("display_price_toman"))||null,resale_approved:d.get("resale_approved")==="on",is_published:d.get("is_published")==="on",is_active:d.get("is_active")==="on"};
+    const data=new FormData(form);
+    const body={
+      title:String(data.get("title")||""),
+      summary:String(data.get("summary")||""),
+      category:String(data.get("category")||"other"),
+      duration_label:String(data.get("duration_label")||"")||null,
+      display_price_toman:Number(data.get("display_price_toman"))||null,
+      resale_approved:data.get("resale_approved")==="on",
+      is_published:data.get("is_published")==="on",
+      is_active:data.get("is_active")==="on"
+    };
     setBusy(true);setError(null);setMessage(null);
-    const r=await request("/api/v1/admin/digital/products/"+item.id,"PATCH",body);
-    if("error" in r)setError(r.error.message);else setMessage("تغییرات محصول ذخیره شد.");
+    const result=await request("/api/v1/admin/digital/products/"+item.id,"PATCH",body);
+    if("error" in result)setError(result.error.message);else setMessage("تغییرات محصول ذخیره شد.");
     await load();
   }
   if(!isReady)return <main className={styles.adminPage}>در حال بررسی نشست…</main>;
@@ -112,11 +136,12 @@ export function DigitalAdminPanel() {
   return <main className={styles.adminPage}>
     <div className={styles.adminHeader}><div><span className={styles.eyebrow}>NOVA / OPERATIONS</span><h1>مدیریت محصولات دیجیتال</h1><p>همگام‌سازی Bunny، بررسی مجوز فروش و تعیین قیمت نهایی.</p></div><button type="button" disabled={busy} onClick={()=>void sync()}>{busy?"در حال انجام…":"همگام‌سازی کاتالوگ Bunny"}</button></div>
     {profile?<div className={styles.providerBalance}><span>تأمین‌کننده: {profile.name}</span><strong>موجودی کیف پول: {profile.balance.toFixed(2)} USD</strong><small>هزینه مصرف‌شده: {profile.totalSpent.toFixed(2)} USD</small></div>:null}
-    {message?<p className={styles.adminSuccess} role="status">{message}</p>:null}{error?<p className={styles.adminError} role="alert">{error}</p>:null}
+    {message?<p className={styles.adminSuccess} role="status">{message}</p>:null}
+    {error?<p className={styles.adminError} role="alert">{error}</p>:null}
     <div className={styles.adminNote}>محصولات تازه به‌صورت پیش‌نویس وارد می‌شوند. تا زمان تأیید مجوز بازفروش، تعیین قیمت و انتشار توسط مدیر، در فروشگاه عمومی نمایش داده نمی‌شوند. هیچ سفارشی به Bunny ارسال نمی‌شود.</div>
     {!items.length&&!busy?<div className={styles.empty}>هنوز محصولی همگام‌سازی نشده است.</div>:null}
-    <div className={styles.adminList}>{items.map(item=><form className={styles.adminCard} key={item.id} onSubmit={e=>{e.preventDefault();void save(item,e.currentTarget);}}>
-      <div className={styles.adminCardTop}><div><strong>{item.title}</strong><small>شناسه تأمین‌کننده: {item.provider?.provider_product_id||"—"} · {item.provider?.stock_unlimited?"موجودی نامحدود":"موجودی "+(item.provider?.stock_count??0)}</small></div><span>{item.is_published?"منتشرشده":"پیش‌نویس"}</span></div>
+    <div className={styles.adminList}>{items.map(item=><form className={styles.adminCard} key={item.id} onSubmit={event=>{event.preventDefault();void save(item,event.currentTarget);}}>
+      <div className={styles.adminCardTop}><div><strong>{item.title}</strong><small>شناسه تأمین‌کننده: {item.provider?.provider_product_id||"—"} · بهای تأمین: {item.provider?item.provider.wholesale_price_usd.toFixed(2)+" USD":"—"} · {item.provider?.stock_unlimited?"موجودی نامحدود":"موجودی "+(item.provider?.stock_count??0)}</small></div><span>{item.is_published?"منتشرشده":"پیش‌نویس"}</span></div>
       <div className={styles.adminFields}>
         <label>عنوان<input name="title" defaultValue={item.title} maxLength={180} required/></label>
         <label>خلاصه<input name="summary" defaultValue={item.summary||""} maxLength={300}/></label>
