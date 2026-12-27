@@ -85,6 +85,21 @@ CREATE INDEX IF NOT EXISTS digital_orders_customer_idx
 CREATE INDEX IF NOT EXISTS digital_provider_sync_created_idx
   ON public.digital_provider_sync_runs (created_at DESC);
 
+DROP TRIGGER IF EXISTS digital_products_set_updated_at ON public.digital_products;
+CREATE TRIGGER digital_products_set_updated_at
+  BEFORE UPDATE ON public.digital_products
+  FOR EACH ROW EXECUTE FUNCTION app_private.set_updated_at();
+
+DROP TRIGGER IF EXISTS digital_provider_products_set_updated_at ON public.digital_provider_products;
+CREATE TRIGGER digital_provider_products_set_updated_at
+  BEFORE UPDATE ON public.digital_provider_products
+  FOR EACH ROW EXECUTE FUNCTION app_private.set_updated_at();
+
+DROP TRIGGER IF EXISTS digital_orders_set_updated_at ON public.digital_orders;
+CREATE TRIGGER digital_orders_set_updated_at
+  BEFORE UPDATE ON public.digital_orders
+  FOR EACH ROW EXECUTE FUNCTION app_private.set_updated_at();
+
 ALTER TABLE public.digital_products ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.digital_provider_products ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.digital_orders ENABLE ROW LEVEL SECURITY;
