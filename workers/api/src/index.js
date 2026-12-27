@@ -1,1 +1,1 @@
-export { default, handleRequest } from "./v1.js";
+export { default, handleRequest } from "../../../infra/cloudflare/shared/index.js";
