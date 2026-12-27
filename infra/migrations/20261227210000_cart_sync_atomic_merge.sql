@@ -10,8 +10,6 @@ CREATE TABLE IF NOT EXISTS public.cart_merge_operations (
   created_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (user_id, idempotency_key)
 );
-CREATE INDEX IF NOT EXISTS cart_merge_operations_created_at_idx
-  ON public.cart_merge_operations(created_at);
 ALTER TABLE public.cart_merge_operations ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.cart_merge_operations FROM PUBLIC, anon, authenticated;
 GRANT ALL ON public.cart_merge_operations TO service_role;
