@@ -44,6 +44,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [cartSyncRevision, setCartSyncRevision] = useState(0);
   const store = useOptionalStore();
   const lastCartSyncAttempt = useRef<string | null>(null);
+  const cartSyncInFlight = useRef(false);
+  const pendingCartMerge = useRef<{ fingerprint: string; keys: string[] } | null>(null);
   const acceptSession = useCallback((next: AuthSession) => {
     const normalized = { ...next, expires_at: next.expires_at ?? Math.floor(Date.now() / 1000) + (next.expires_in ?? 3600) };
     setSession(normalized); writeSession(normalized); setError(null);
@@ -72,27 +74,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!session) lastCartSyncAttempt.current = null;
       return;
     }
-    const localItems = store?.cart ?? [];
-    if (!localItems.length) return;
+    const localItems = store.cart;
+    if (!localItems.length || cartSyncInFlight.current) return;
     const fingerprint = JSON.stringify(localItems);
     const attempt = `${session.user.id}:${fingerprint}`;
     if (lastCartSyncAttempt.current === attempt) return;
     lastCartSyncAttempt.current = attempt;
-    let active = true;
+    cartSyncInFlight.current = true;
     void (async () => {
-      const pendingKey = `nova-cart-merge-v1:${session.user.id}`;
-      let idempotencyKey: string | null = null;
-      try {
-        const saved = localStorage.getItem(pendingKey);
-        if (saved) {
-          const parsed = JSON.parse(saved) as { fingerprint?: string; key?: string };
-          if (parsed.fingerprint === fingerprint && typeof parsed.key === "string") idempotencyKey = parsed.key;
-        }
-      } catch { /* A fresh idempotency key is safe when no pending operation can be read. */ }
-      if (!idempotencyKey) {
-        idempotencyKey = crypto.randomUUID();
-        try { localStorage.setItem(pendingKey, JSON.stringify({ fingerprint, key: idempotencyKey })); } catch { /* API idempotency still protects this attempt in memory. */ }
-      }
+      const chunkSize = 50;
       const payload = localItems.map((entry) => {
         const product = products.find((candidate) => candidate.id === entry.productId);
         const variant = product?.variants.find((candidate) => candidate.id === entry.variantId);
@@ -103,22 +93,61 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           quantity: entry.quantity,
         };
       });
-      const result = await accountApi.mergeGuestCart(session.access_token, payload, idempotencyKey);
-      if (!active) return;
-      const mergedEntries = result.results
-        .filter((item) => item.status === "merged")
-        .map((item) => localItems[item.index])
+      const chunks: typeof payload[] = [];
+      for (let index = 0; index < payload.length; index += chunkSize) {
+        chunks.push(payload.slice(index, index + chunkSize));
+      }
+      const pendingKey = `nova-cart-merge-v1:${session.user.id}`;
+      const validKey = (value: unknown): value is string =>
+        typeof value === "string" && /^[A-Za-z0-9._:-]{16,128}$/.test(value);
+      let keys = pendingCartMerge.current?.fingerprint === fingerprint
+        ? pendingCartMerge.current.keys
+        : [];
+      if (keys.length !== chunks.length || !keys.every(validKey)) {
+        keys = [];
+        try {
+          const saved = localStorage.getItem(pendingKey);
+          if (saved) {
+            const parsed = JSON.parse(saved) as { fingerprint?: string; keys?: unknown };
+            if (parsed.fingerprint === fingerprint && Array.isArray(parsed.keys)
+              && parsed.keys.length === chunks.length && parsed.keys.every(validKey)) {
+              keys = parsed.keys;
+            }
+          }
+        } catch { /* Fall back to an in-memory idempotency set. */ }
+      }
+      if (keys.length !== chunks.length) keys = chunks.map(() => crypto.randomUUID());
+      pendingCartMerge.current = { fingerprint, keys };
+      try {
+        localStorage.setItem(pendingKey, JSON.stringify({ fingerprint, keys }));
+      } catch { /* In-memory keys still protect retries in this tab. */ }
+
+      const mergedIndexes: number[] = [];
+      let rejectedCount = 0;
+      for (let chunkIndex = 0; chunkIndex < chunks.length; chunkIndex += 1) {
+        const result = await accountApi.mergeGuestCart(session.access_token, chunks[chunkIndex], keys[chunkIndex]);
+        result.results.forEach((item) => {
+          if (item.status === "merged") mergedIndexes.push(chunkIndex * chunkSize + item.index);
+        });
+        rejectedCount += result.rejected_count;
+      }
+
+      const mergedEntries = mergedIndexes
+        .map((index) => localItems[index])
         .filter((entry): entry is (typeof localItems)[number] => Boolean(entry));
-      if (mergedEntries.length) store?.removeCartEntries(mergedEntries);
-      try { localStorage.removeItem(pendingKey); } catch { /* No persistent pending marker available. */ }
+      if (mergedEntries.length) store.removeCartEntries(mergedEntries);
+      pendingCartMerge.current = null;
+      try { localStorage.removeItem(pendingKey); } catch { /* In-memory sync completed. */ }
       window.dispatchEvent(new Event("nova-account-cart-updated"));
-      if (result.rejected_count > 0) {
-        setError(`${result.rejected_count.toLocaleString("fa-IR")} قلم از سبد محلی هنوز با کاتالوگ فعال تطبیق ندارد و در مرورگر حفظ شده است.`);
+      if (rejectedCount > 0) {
+        setError(`${rejectedCount.toLocaleString("fa-IR")} قلم از سبد محلی هنوز با کاتالوگ فعال تطبیق ندارد و در مرورگر حفظ شده است.`);
       }
     })().catch((cause: unknown) => {
-      if (active) setError(errorMessage(cause));
+      setError(errorMessage(cause));
+    }).finally(() => {
+      cartSyncInFlight.current = false;
+      setCartSyncRevision((value) => value + 1);
     });
-    return () => { active = false; };
   }, [session?.access_token, session?.user.id, store?.isReady, store?.cart, store?.removeCartEntries, cartSyncRevision]);
 
   useEffect(() => {
