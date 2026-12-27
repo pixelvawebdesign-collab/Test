@@ -1,9 +1,8 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { NOVA_API_ENABLED } from "@/lib/api/config";
-import { useRef } from "react";
 import { products } from "@/data/products";
 import { useStore } from "@/components/store/store-provider";
 import { AccountApiError, accountApi, type AuthSession } from "@/lib/api/account";
