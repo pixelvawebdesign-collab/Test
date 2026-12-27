@@ -104,12 +104,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
       const result = await accountApi.mergeGuestCart(session.access_token, payload, idempotencyKey);
       if (!active) return;
-      result.results.forEach((item) => {
-        if (item.status === "merged") {
-          const entry = localItems[item.index];
-          if (entry) store.removeFromCart(entry.productId, entry.variantId, entry.color);
-        }
-      });
+      const mergedEntries = result.results
+        .filter((item) => item.status === "merged")
+        .map((item) => localItems[item.index])
+        .filter((entry): entry is (typeof localItems)[number] => Boolean(entry));
+      if (mergedEntries.length) store.removeCartEntries(mergedEntries);
       try { sessionStorage.removeItem(pendingKey); } catch { /* No persistent pending marker available. */ }
       if (result.rejected_count > 0) {
         setError(`${result.rejected_count.toLocaleString("fa-IR")} قلم از سبد محلی هنوز با کاتالوگ فعال تطبیق ندارد و در مرورگر حفظ شده است.`);
@@ -118,7 +117,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (active) setError(errorMessage(cause));
     });
     return () => { active = false; };
-  }, [session?.access_token, session?.user.id, store.isReady, store.cart, store.removeFromCart]);
+  }, [session?.access_token, session?.user.id, store.isReady, store.cart, store.removeCartEntries]);
 
   useEffect(() => {
     if (!session) return;
