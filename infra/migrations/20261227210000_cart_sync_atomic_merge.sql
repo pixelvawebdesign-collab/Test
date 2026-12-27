@@ -81,6 +81,7 @@ DECLARE
   v_merged integer := 0;
   v_rejected integer := 0;
   v_index integer := 0;
+  v_variant_matches integer := 0;
   v_inserted integer;
   v_result jsonb;
 BEGIN
@@ -129,10 +130,12 @@ BEGIN
           WHERE v.product_id = v_product_id AND v.is_active AND v.sku = v_key LIMIT 1;
       END IF;
       IF v_variant_id IS NULL AND v_label IS NOT NULL THEN
-        SELECT v.id INTO v_variant_id FROM public.product_variants v
+        SELECT count(*), (array_agg(v.id ORDER BY v.created_at ASC))[1]
+          INTO v_variant_matches, v_variant_id
+          FROM public.product_variants v
           WHERE v.product_id = v_product_id AND v.is_active
-            AND lower(btrim(v.title)) = lower(btrim(v_label))
-          ORDER BY v.created_at ASC LIMIT 1;
+            AND lower(btrim(v.title)) = lower(btrim(v_label));
+        IF v_variant_matches <> 1 THEN v_variant_id := NULL; END IF;
       END IF;
       IF v_variant_id IS NULL AND v_key IS NULL AND v_label IS NULL THEN
         SELECT v.id INTO v_variant_id FROM public.product_variants v
