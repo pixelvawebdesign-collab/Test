@@ -264,11 +264,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [cart]);
 
   const removeCartEntries = useCallback((entries: readonly CartEntry[]) => {
-    const keys = new Set(entries.map((entry) => JSON.stringify([entry.productId, entry.variantId ?? null, entry.color ?? null])));
+    const imported = new Map(entries.map((entry) => [
+      JSON.stringify([entry.productId, entry.variantId ?? null, entry.color ?? null]),
+      entry.quantity,
+    ]));
     const latestCart = parseCartSnapshot(getCartSnapshot());
-    writeSnapshot(CART_STORAGE_KEY, latestCart.filter((entry) =>
-      !keys.has(JSON.stringify([entry.productId, entry.variantId ?? null, entry.color ?? null])),
-    ));
+    const next = latestCart.flatMap((entry) => {
+      const key = JSON.stringify([entry.productId, entry.variantId ?? null, entry.color ?? null]);
+      const importedQuantity = imported.get(key);
+      if (importedQuantity === undefined) return [entry];
+      const remaining = entry.quantity - importedQuantity;
+      imported.delete(key);
+      return remaining > 0 ? [{ ...entry, quantity: remaining }] : [];
+    });
+    writeSnapshot(CART_STORAGE_KEY, next);
   }, []);
 
   const clearCart = useCallback(() => writeSnapshot(CART_STORAGE_KEY, []), []);
