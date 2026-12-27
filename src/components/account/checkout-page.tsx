@@ -34,7 +34,15 @@ export function CheckoutPage() {
     finally { setBusy(false); }
   }
   if (!auth.isReady) return <main className={styles.page}><p className={styles.muted}>در حال بررسی نشست…</p></main>;
-  if (!auth.user) return <main className={styles.page}><Link href="/account/login">برای ثبت سفارش وارد شوید.</Link></main>;
+  if (!auth.user) return <main className={styles.page}>
+    <header className={styles.heading}><p className={styles.kicker}>NOVA / SECURE CHECKOUT</p><h1>برای ثبت سفارش وارد شوید</h1><p>پس از ورود یا ساخت حساب، مستقیماً به همین مرحله بازمی‌گردید.</p></header>
+    <section className={styles.panel}>
+      <div className={styles.links}>
+        <Link href="/account/login?next=%2Fcheckout">ورود به حساب</Link>
+        <Link href="/account/register?next=%2Fcheckout">ساخت حساب جدید</Link>
+      </div>
+    </section>
+  </main>;
   return <main className={styles.page}>
     <header className={styles.heading}><p className={styles.kicker}>NOVA / SECURE CHECKOUT</p><h1>ثبت سفارش</h1><p><Link href="/account/cart">بازگشت به سبد</Link></p></header>
     {error ? <p className={styles.error} role="alert">{error}</p> : null}

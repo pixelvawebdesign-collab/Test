@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/components/store/store-provider";
+import { useAuth } from "@/components/account/auth-provider";
 import { StoreIcon } from "./store-icon";
 import styles from "./store-header.module.css";
 
@@ -31,6 +32,12 @@ export function StoreHeader() {
   const hasBasePath = BASE_PATH && (rawPathname === BASE_PATH || rawPathname.startsWith(`${BASE_PATH}/`));
   const pathname = hasBasePath ? rawPathname.slice(BASE_PATH.length) || "/" : rawPathname;
   const { cart, favoriteIds, compareIds } = useStore();
+  const { user, isReady: authReady } = useAuth();
+  const accountHref = user
+    ? "/account"
+    : authReady
+      ? `/account/login?next=${encodeURIComponent(pathname)}`
+      : "/account";
   const [openMenuPath, setOpenMenuPath] = useState<string | null>(null);
   const menuOpen = openMenuPath === pathname;
   const headerRef = useRef<HTMLElement | null>(null);
@@ -87,6 +94,14 @@ export function StoreHeader() {
           </Link>
 
           <div className={styles.actions} aria-label="ابزارهای فروشگاه">
+            <Link
+              className={styles.accountAction}
+              href={accountHref}
+              aria-label={user ? "حساب کاربری" : authReady ? "ورود به حساب کاربری" : "حساب کاربری"}
+            >
+              <StoreIcon name="user" size={18} />
+              <span className={styles.accountLabel}>{user || !authReady ? "حساب کاربری" : "ورود"}</span>
+            </Link>
             <Link className={styles.iconAction} href="/favorites" aria-label={`علاقه‌مندی‌ها، ${favoriteIds.length} مورد`}>
               <StoreIcon name="heart" />
               {favoriteIds.length > 0 ? <span className={styles.count}>{favoriteIds.length > 99 ? "99+" : favoriteIds.length}</span> : null}

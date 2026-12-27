@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/components/account/auth-provider";
 import { products } from "@/data/products";
 import type { Product } from "@/types/product";
 import type { CartEntry } from "@/components/store/store-provider";
@@ -11,8 +13,9 @@ import { formatProductPrice, formatToman, getProductPriceAmount } from "@/lib/pr
 import styles from "./page.module.css";
 
 export default function CartPage() {
+  const router = useRouter();
+  const auth = useAuth();
   const { cart, isReady, setQuantity, removeFromCart, clearCart } = useStore();
-  const [showCheckoutNote, setShowCheckoutNote] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
 
   const items = useMemo(
@@ -123,15 +126,13 @@ export default function CartPage() {
             <button
               className={styles.checkout}
               type="button"
-              onClick={() => setShowCheckoutNote(true)}
+              onClick={() => router.push(auth.user ? "/account/cart" : "/account/login?next=%2Faccount%2Fcart")}
             >
-              مشاهده مرحله پرداخت نمایشی
+              {auth.user ? "ادامه با سبد سفارش حساب" : "ورود و ادامه سفارش"}
             </button>
-            {showCheckoutNote ? (
-              <p className={styles.demoNote} role="status">
-                پرداخت و ثبت سفارش در این نسخه فعال نیست؛ هیچ تراکنش یا سفارشی ایجاد نشد.
-              </p>
-            ) : null}
+            <p className={styles.demoNote} role="note">
+              این سبد در مرورگر ذخیره می‌شود و به سبد حساب منتقل نمی‌شود. برای جلوگیری از ثبت سفارش نادرست، فقط اقلام ثبت‌شده در سبد حساب و کاتالوگ سمت سرور وارد مرحله سفارش می‌شوند.
+            </p>
             <button className={styles.clear} type="button" onClick={() => setConfirmClear(true)}>
               خالی‌کردن سبد
             </button>

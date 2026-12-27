@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSyncExternalStore, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "./auth-provider";
+import { getSafeAccountReturnPath } from "@/lib/account-return-path";
 import styles from "./account-form.module.css";
 
 type Mode = "login" | "register" | "recover";
@@ -24,12 +25,13 @@ export function AuthForm({ mode }: { mode: Mode }) {
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setLocalError(null); setNotice(null);
     try {
+      const returnPath = getSafeAccountReturnPath(new URLSearchParams(window.location.search).get("next"));
       if (updating) { await auth.updatePassword(password); setNotice("گذرواژه با موفقیت تغییر کرد."); router.replace("/account"); }
-      else if (mode === "login") { await auth.signIn(email, password); router.replace("/account"); }
+      else if (mode === "login") { await auth.signIn(email, password); router.replace(returnPath); }
       else if (mode === "register") {
         const signedIn = await auth.signUp(email, password);
         setNotice(signedIn ? "حساب ایجاد شد." : "درخواست ثبت‌نام پذیرفته شد. ایمیل خود را برای تأیید نشانی بررسی کنید.");
-        if (signedIn) router.replace("/account");
+        if (signedIn) router.replace(returnPath);
       } else {
         await auth.recover(email);
         setNotice("اگر این ایمیل در سامانه ثبت شده باشد، پیام بازیابی برای آن ارسال می‌شود.");
