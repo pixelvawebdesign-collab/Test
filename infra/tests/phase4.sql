@@ -119,7 +119,7 @@ SELECT 1 / CASE
    AND (SELECT street_address FROM public.addresses WHERE user_id = '00000000-0000-4000-8000-000000000101' AND is_default) = 'Test Address 2'
   THEN 1 ELSE 0 END;
 
-DO $
+DO $cart_test$
 DECLARE
   first_result jsonb;
   replay_result jsonb;
@@ -169,9 +169,9 @@ BEGIN
   IF final_quantity <> 3 THEN
     RAISE EXCEPTION 'Atomic add + guest merge quantity expected 3, got %', final_quantity;
   END IF;
-END $;
+END $cart_test$;
 
-DO $$
+DO $
 DECLARE
   result record;
   repeated record;
