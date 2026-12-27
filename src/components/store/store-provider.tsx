@@ -25,6 +25,7 @@ type StoreContextValue = {
   addToCart: (entry: Omit<CartEntry, "quantity"> & { quantity?: number }) => void;
   setQuantity: (productId: string, quantity: number, variantId?: string, color?: string) => void;
   removeFromCart: (productId: string, variantId?: string, color?: string) => void;
+  removeCartEntries: (entries: readonly CartEntry[]) => void;
   clearCart: () => void;
   toggleCompare: (productId: string) => boolean;
   removeFromCompare: (productId: string) => void;
@@ -262,6 +263,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     );
   }, [cart]);
 
+  const removeCartEntries = useCallback((entries: readonly CartEntry[]) => {
+    const keys = new Set(entries.map((entry) => JSON.stringify([entry.productId, entry.variantId ?? null, entry.color ?? null])));
+    writeSnapshot(CART_STORAGE_KEY, cart.filter((entry) =>
+      !keys.has(JSON.stringify([entry.productId, entry.variantId ?? null, entry.color ?? null])),
+    ));
+  }, [cart]);
+
   const clearCart = useCallback(() => writeSnapshot(CART_STORAGE_KEY, []), []);
 
   const toggleCompare = useCallback((productId: string) => {
@@ -332,6 +340,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       addToCart,
       setQuantity,
       removeFromCart,
+      removeCartEntries,
       clearCart,
       toggleCompare,
       removeFromCompare,
@@ -349,6 +358,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       addToCart,
       setQuantity,
       removeFromCart,
+      removeCartEntries,
       clearCart,
       toggleCompare,
       removeFromCompare,
