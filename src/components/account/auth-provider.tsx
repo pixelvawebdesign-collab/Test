@@ -18,6 +18,7 @@ type AuthContextValue = {
   updatePassword: (password: string) => Promise<void>;
   acceptSession: (session: AuthSession) => void;
   clearError: () => void;
+  retryCartSync: () => void;
 };
 const AuthContext = createContext<AuthContextValue | null>(null);
 function readSession(): AuthSession | null {
@@ -40,6 +41,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<AuthSession | null>(null);
   const [isReady, setIsReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [cartSyncRevision, setCartSyncRevision] = useState(0);
   const store = useStore();
   const lastCartSyncAttempt = useRef<string | null>(null);
   const acceptSession = useCallback((next: AuthSession) => {
@@ -109,6 +111,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .filter((entry): entry is (typeof localItems)[number] => Boolean(entry));
       if (mergedEntries.length) store.removeCartEntries(mergedEntries);
       try { sessionStorage.removeItem(pendingKey); } catch { /* No persistent pending marker available. */ }
+      window.dispatchEvent(new Event("nova-account-cart-updated"));
       if (result.rejected_count > 0) {
         setError(`${result.rejected_count.toLocaleString("fa-IR")} قلم از سبد محلی هنوز با کاتالوگ فعال تطبیق ندارد و در مرورگر حفظ شده است.`);
       }
@@ -116,7 +119,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (active) setError(errorMessage(cause));
     });
     return () => { active = false; };
-  }, [session?.access_token, session?.user.id, store.isReady, store.cart, store.removeCartEntries]);
+  }, [session?.access_token, session?.user.id, store.isReady, store.cart, store.removeCartEntries, cartSyncRevision]);
 
   useEffect(() => {
     if (!session) return;
@@ -154,10 +157,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try { await accountApi.updatePassword(session.access_token, password); } catch (cause) { setError(errorMessage(cause)); throw cause; }
   }, [session]);
   const clearError = useCallback(() => setError(null), []);
+  const retryCartSync = useCallback(() => {
+    lastCartSyncAttempt.current = null;
+    setError(null);
+    setCartSyncRevision((value) => value + 1);
+  }, []);
   const value = useMemo<AuthContextValue>(() => ({
     user: session?.user ?? null, accessToken: session?.access_token ?? null, isReady, isEnabled: NOVA_API_ENABLED, error,
-    signIn, signUp, signOut, recover, updatePassword, acceptSession, clearError,
-  }), [session, isReady, error, signIn, signUp, signOut, recover, updatePassword, acceptSession, clearError]);
+    signIn, signUp, signOut, recover, updatePassword, acceptSession, clearError, retryCartSync,
+  }), [session, isReady, error, signIn, signUp, signOut, recover, updatePassword, acceptSession, clearError, retryCartSync]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 export function useAuth() {
