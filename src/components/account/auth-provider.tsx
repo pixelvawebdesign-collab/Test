@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from "react";
 import { NOVA_API_ENABLED } from "@/lib/api/config";
 import { products } from "@/data/products";
-import { useStore } from "@/components/store/store-provider";
+import { useOptionalStore } from "@/components/store/store-provider";
 import { AccountApiError, accountApi, type AuthSession } from "@/lib/api/account";
 
 const SESSION_KEY = "nova-auth-session-v1";
@@ -42,7 +42,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isReady, setIsReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [cartSyncRevision, setCartSyncRevision] = useState(0);
-  const store = useStore();
+  const store = useOptionalStore();
   const lastCartSyncAttempt = useRef<string | null>(null);
   const acceptSession = useCallback((next: AuthSession) => {
     const normalized = { ...next, expires_at: next.expires_at ?? Math.floor(Date.now() / 1000) + (next.expires_in ?? 3600) };
@@ -68,11 +68,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [acceptSession]);
 
   useEffect(() => {
-    if (!session?.access_token || !store.isReady) {
+    if (!session?.access_token || !store?.isReady) {
       if (!session) lastCartSyncAttempt.current = null;
       return;
     }
-    const localItems = store.cart;
+    const localItems = store?.cart ?? [];
     if (!localItems.length) return;
     const fingerprint = JSON.stringify(localItems);
     const attempt = `${session.user.id}:${fingerprint}`;
@@ -109,7 +109,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .filter((item) => item.status === "merged")
         .map((item) => localItems[item.index])
         .filter((entry): entry is (typeof localItems)[number] => Boolean(entry));
-      if (mergedEntries.length) store.removeCartEntries(mergedEntries);
+      if (mergedEntries.length) store?.removeCartEntries(mergedEntries);
       try { sessionStorage.removeItem(pendingKey); } catch { /* No persistent pending marker available. */ }
       window.dispatchEvent(new Event("nova-account-cart-updated"));
       if (result.rejected_count > 0) {
@@ -119,7 +119,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (active) setError(errorMessage(cause));
     });
     return () => { active = false; };
-  }, [session?.access_token, session?.user.id, store.isReady, store.cart, store.removeCartEntries, cartSyncRevision]);
+  }, [session?.access_token, session?.user.id, store?.isReady, store?.cart, store?.removeCartEntries, cartSyncRevision]);
 
   useEffect(() => {
     if (!session) return;
