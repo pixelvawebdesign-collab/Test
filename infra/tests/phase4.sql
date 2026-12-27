@@ -5,17 +5,36 @@ DO $$
 DECLARE
   public_wrapper_definer boolean;
   private_impl_definer boolean;
+  add_cart_definer boolean;
+  merge_cart_definer boolean;
 BEGIN
   SELECT prosecdef INTO public_wrapper_definer
   FROM pg_proc WHERE oid = 'public.checkout_cart(uuid,text)'::regprocedure;
   SELECT prosecdef INTO private_impl_definer
   FROM pg_proc WHERE oid = 'app_private.checkout_cart_impl(uuid,text)'::regprocedure;
+  SELECT prosecdef INTO add_cart_definer
+  FROM pg_proc WHERE oid = 'public.add_cart_item(uuid,uuid,integer)'::regprocedure;
+  SELECT prosecdef INTO merge_cart_definer
+  FROM pg_proc WHERE oid = 'public.merge_guest_cart(jsonb,text)'::regprocedure;
 
   IF public_wrapper_definer IS DISTINCT FROM false THEN
     RAISE EXCEPTION 'Public checkout RPC must be SECURITY INVOKER';
   END IF;
   IF private_impl_definer IS DISTINCT FROM true THEN
     RAISE EXCEPTION 'Private checkout implementation must be SECURITY DEFINER';
+  END IF;
+  IF add_cart_definer IS DISTINCT FROM false OR merge_cart_definer IS DISTINCT FROM false THEN
+    RAISE EXCEPTION 'Cart RPCs must remain SECURITY INVOKER';
+  END IF;
+  IF has_function_privilege('anon', 'public.add_cart_item(uuid,uuid,integer)', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.merge_guest_cart(jsonb,text)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'Anonymous role must not execute cart mutation functions';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE n.nspname = 'public' AND c.relname = 'cart_merge_operations' AND c.relrowsecurity
+  ) THEN
+    RAISE EXCEPTION 'Cart merge idempotency table must have RLS enabled';
   END IF;
   IF has_function_privilege('anon', 'public.checkout_cart(uuid,text)', 'EXECUTE')
      OR has_function_privilege('anon', 'public.set_default_address(uuid)', 'EXECUTE') THEN
@@ -56,6 +75,9 @@ VALUES ('phase4-checkout-product', 'PHASE4-SKU', 'Phase 4 Checkout Product', 'Ph
 
 INSERT INTO public.product_variants(product_id, sku, title)
 SELECT id, 'PHASE4-VARIANT', 'Default' FROM public.products WHERE slug = 'phase4-checkout-product';
+-- Duplicate title proves the merge refuses ambiguous variant labels.
+INSERT INTO public.product_variants(product_id, sku, title)
+SELECT id, 'PHASE4-VARIANT-ALT', 'Default' FROM public.products WHERE slug = 'phase4-checkout-product';
 
 INSERT INTO public.inventory(variant_id, quantity_on_hand, quantity_reserved)
 SELECT id, 5, 0 FROM public.product_variants WHERE sku = 'PHASE4-VARIANT';
@@ -97,12 +119,57 @@ SELECT 1 / CASE
    AND (SELECT street_address FROM public.addresses WHERE user_id = '00000000-0000-4000-8000-000000000101' AND is_default) = 'Test Address 2'
   THEN 1 ELSE 0 END;
 
-INSERT INTO public.cart_items(cart_id, product_id, variant_id, quantity)
-SELECT c.id, p.id, v.id, 2
-FROM public.carts c
-JOIN public.products p ON p.slug = 'phase4-checkout-product'
-JOIN public.product_variants v ON v.product_id = p.id AND v.sku = 'PHASE4-VARIANT'
-WHERE c.user_id = '00000000-0000-4000-8000-000000000101';
+DO $
+DECLARE
+  first_result jsonb;
+  replay_result jsonb;
+  final_quantity integer;
+BEGIN
+  -- Two concurrent-safe atomic additions must combine on the same cart line.
+  PERFORM * FROM public.add_cart_item(
+    (SELECT id FROM public.products WHERE slug = 'phase4-checkout-product'),
+    (SELECT id FROM public.product_variants WHERE sku = 'PHASE4-VARIANT'),
+    1
+  );
+  PERFORM * FROM public.add_cart_item(
+    (SELECT id FROM public.products WHERE slug = 'phase4-checkout-product'),
+    (SELECT id FROM public.product_variants WHERE sku = 'PHASE4-VARIANT'),
+    1
+  );
+
+  first_result := public.merge_guest_cart(
+    '[
+      {"slug":"phase4-checkout-product","variant_sku":"PHASE4-VARIANT","variant_label":"Default","quantity":1},
+      {"slug":"missing-phase4-product","variant_label":"Default","quantity":1},
+      {"slug":"phase4-checkout-product","variant_label":"Default","quantity":1}
+    ]'::jsonb,
+    'phase4-guest-cart-merge-0001'
+  );
+  replay_result := public.merge_guest_cart(
+    '[
+      {"slug":"phase4-checkout-product","variant_sku":"PHASE4-VARIANT","variant_label":"Default","quantity":1},
+      {"slug":"missing-phase4-product","variant_label":"Default","quantity":1},
+      {"slug":"phase4-checkout-product","variant_label":"Default","quantity":1}
+    ]'::jsonb,
+    'phase4-guest-cart-merge-0001'
+  );
+
+  SELECT ci.quantity INTO final_quantity
+  FROM public.cart_items ci
+  JOIN public.carts ca ON ca.id = ci.cart_id
+  JOIN public.product_variants pv ON pv.id = ci.variant_id
+  WHERE ca.user_id = auth.uid() AND pv.sku = 'PHASE4-VARIANT';
+
+  IF first_result->>'merged_count' <> '1' OR first_result->>'rejected_count' <> '2' THEN
+    RAISE EXCEPTION 'Guest cart merge did not report exact, unavailable and ambiguous variants correctly: %', first_result;
+  END IF;
+  IF replay_result IS DISTINCT FROM first_result THEN
+    RAISE EXCEPTION 'Guest cart merge idempotency replay changed its result';
+  END IF;
+  IF final_quantity <> 3 THEN
+    RAISE EXCEPTION 'Atomic add + guest merge quantity expected 3, got %', final_quantity;
+  END IF;
+END $;
 
 DO $$
 DECLARE
@@ -117,7 +184,7 @@ BEGIN
   SELECT * INTO result
   FROM public.checkout_cart(selected_address, 'phase4-test-000001');
 
-  IF result.status <> 'pending_payment' OR result.total_toman <> 255000 THEN
+  IF result.status <> 'pending_payment' OR result.total_toman <> 375000 THEN
     RAISE EXCEPTION 'Checkout returned incorrect status or authoritative total: %', row_to_json(result);
   END IF;
 
@@ -202,7 +269,7 @@ BEGIN
   IF (SELECT count(*) FROM public.order_items WHERE order_id = v_order_id) <> 1 THEN
     RAISE EXCEPTION 'Order item snapshot missing';
   END IF;
-  IF (SELECT count(*) FROM public.stock_reservations WHERE order_id = v_order_id AND status = 'expired' AND quantity = 2) <> 1 THEN
+  IF (SELECT count(*) FROM public.stock_reservations WHERE order_id = v_order_id AND status = 'expired' AND quantity = 3) <> 1 THEN
     RAISE EXCEPTION 'Inventory reservation was not created';
   END IF;
   IF (SELECT quantity_reserved FROM public.inventory WHERE variant_id = (SELECT id FROM public.product_variants WHERE sku = 'PHASE4-VARIANT')) <> 1 THEN
