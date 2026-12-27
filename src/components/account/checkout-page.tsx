@@ -64,7 +64,7 @@ export function CheckoutPage() {
       </section>
       <section className={styles.panel} style={{ marginTop: 16 }}>
         <h2>نشانی ارسال</h2>
-        {addresses.length ? <label className={styles.field}>انتخاب نشانی<select value={addressId} onChange={(e) => setAddressId(e.target.value)}>{addresses.map((a) => <option value={a.id} key={a.id}>{a.recipient_name} — {a.province}، {a.city} {a.is_default ? "(پیش‌فرض)" : ""}</option>)}</label> : <p className={styles.muted}>برای ثبت سفارش ابتدا نشانی اضافه کنید. <Link href="/account/addresses">مدیریت نشانی‌ها</Link></p>}
+        {addresses.length ? <label className={styles.field}>انتخاب نشانی<select value={addressId} onChange={(e) => setAddressId(e.target.value)}>{addresses.map((a) => <option value={a.id} key={a.id}>{a.recipient_name} — {a.province}، {a.city} {a.is_default ? "(پیش‌فرض)" : ""}</option>)}</select></label> : <p className={styles.muted}>برای ثبت سفارش ابتدا نشانی اضافه کنید. <Link href="/account/addresses">مدیریت نشانی‌ها</Link></p>}
         <button className={styles.button} type="button" disabled={busy || !addressId || !cart?.items.length} onClick={() => void submit()}>{busy ? "در حال ثبت…" : "ثبت سفارش و محاسبه مبلغ معتبر"}</button>
         <p className={styles.muted}>قیمت، موجودی و هزینه ارسال فقط در سمت پایگاه داده محاسبه می‌شود. در صورت نبود قیمت یا روش ارسال فعال، سفارش ثبت نخواهد شد.</p>
       </section>
