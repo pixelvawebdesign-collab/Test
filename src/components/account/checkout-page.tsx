@@ -2,47 +2,58 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useAuth } from "./auth-provider";
 import { accountApi, type AccountAddress, type AccountCart } from "@/lib/api/account";
 import styles from "./account-form.module.css";
 
 export function CheckoutPage() {
   const auth = useAuth();
+  const router = useRouter();
   const [cart, setCart] = useState<AccountCart | null>(null);
   const [addresses, setAddresses] = useState<AccountAddress[]>([]);
   const [addressId, setAddressId] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [order, setOrder] = useState<{ order_number: string; status: string; total_toman: number } | null>(null);
+
+  useEffect(() => {
+    if (!auth.isReady || auth.user) return;
+    router.replace(`/account/register?next=${encodeURIComponent("/checkout")}`);
+  }, [auth.isReady, auth.user, router]);
+
   useEffect(() => {
     if (!auth.accessToken) return;
     let active = true;
     Promise.all([accountApi.cart(auth.accessToken), accountApi.addresses(auth.accessToken)]).then(([nextCart, nextAddresses]) => {
       if (!active) return;
-      setCart(nextCart); setAddresses(nextAddresses.items);
+      setCart(nextCart);
+      setAddresses(nextAddresses.items);
       setAddressId(nextAddresses.items.find((a) => a.is_default)?.id || nextAddresses.items[0]?.id || "");
-    }).catch((e: unknown) => { if (active) setError(e instanceof Error ? e.message : "دریافت اطلاعات پرداخت ناموفق بود."); });
+    }).catch((e: unknown) => {
+      if (active) setError(e instanceof Error ? e.message : "دریافت اطلاعات پرداخت ناموفق بود.");
+    });
     return () => { active = false; };
   }, [auth.accessToken]);
+
   async function submit() {
     if (!auth.accessToken || !addressId) return;
-    setBusy(true); setError(null);
+    setBusy(true);
+    setError(null);
     try {
       const result = await accountApi.checkout(auth.accessToken, addressId, crypto.randomUUID());
       setOrder(result);
-    } catch (e) { setError(e instanceof Error ? e.message : "ثبت سفارش انجام نشد."); }
-    finally { setBusy(false); }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "ثبت سفارش انجام نشد.");
+    } finally {
+      setBusy(false);
+    }
   }
-  if (!auth.isReady) return <main className={styles.page}><p className={styles.muted}>در حال بررسی نشست…</p></main>;
-  if (!auth.user) return <main className={styles.page}>
-    <header className={styles.heading}><p className={styles.kicker}>NOVA / SECURE CHECKOUT</p><h1>برای ثبت سفارش وارد شوید</h1><p>پس از ورود یا ساخت حساب، مستقیماً به همین مرحله بازمی‌گردید.</p></header>
-    <section className={styles.panel}>
-      <div className={styles.links}>
-        <Link href="/account/login?next=%2Fcheckout">ورود به حساب</Link>
-        <Link href="/account/register?next=%2Fcheckout">ساخت حساب جدید</Link>
-      </div>
-    </section>
-  </main>;
+
+  if (!auth.isReady || !auth.user) {
+    return <main className={styles.page}><p className={styles.muted}>در حال انتقال به صفحه ورود و ثبت‌نام امن NOVA…</p></main>;
+  }
+
   return <main className={styles.page}>
     <header className={styles.heading}><p className={styles.kicker}>NOVA / SECURE CHECKOUT</p><h1>ثبت سفارش</h1><p><Link href="/account/cart">بازگشت به سبد</Link></p></header>
     {error ? <p className={styles.error} role="alert">{error}</p> : null}
