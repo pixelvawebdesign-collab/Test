@@ -248,27 +248,37 @@ async function handleAccount(request, env, url, requestId, cfg) {
     if (!items.response.ok) return mapUpstreamError(items.response.status, items.body, requestId);
     return json({ data: { cart, items: items.body || [] }, meta: { requestId, version: "v1" } });
   }
+  if (path === "cart/merge" && method === "POST") {
+    const parsed = await readBody(request);
+    const b = parsed.value;
+    const idempotencyKey = request.headers.get("idempotency-key") || b?.idempotency_key;
+    if (parsed.error || !Array.isArray(b?.items) || b.items.length < 1 || b.items.length > 100
+      || typeof idempotencyKey !== "string" || !/^[A-Za-z0-9._:-]{16,128}$/.test(idempotencyKey)) {
+      return fail("VALIDATION_FAILED", "اطلاعات ادغام سبد معتبر نیست.", 400, requestId);
+    }
+    const items = [];
+    for (const item of b.items) {
+      if (!item || typeof item !== "object" || typeof item.slug !== "string" || item.slug.length > 120
+        || (item.variant_sku != null && (typeof item.variant_sku !== "string" || item.variant_sku.length > 120))
+        || (item.variant_label != null && (typeof item.variant_label !== "string" || item.variant_label.length > 120))
+        || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 99) {
+        return fail("VALIDATION_FAILED", "یکی از اقلام سبد معتبر نیست.", 400, requestId);
+      }
+      items.push({ slug: item.slug, variant_sku: item.variant_sku ?? null, variant_label: item.variant_label ?? null, quantity: item.quantity });
+    }
+    const result = await dbCall(cfg, "rpc/merge_guest_cart", "POST", token,
+      { p_items: items, p_idempotency_key: idempotencyKey }, "return=representation");
+    if (!result.response.ok) return mapUpstreamError(result.response.status, result.body, requestId);
+    return json({ data: result.body, meta: { requestId, version: "v1" } }, 200);
+  }
   if (path === "cart/items" && method === "POST") {
     const parsed = await readBody(request);
     const b = parsed.value;
     if (parsed.error || !UUID.test(b?.product_id || "") || !UUID.test(b?.variant_id || "") || !Number.isInteger(b?.quantity) || b.quantity < 1 || b.quantity > 99) return fail("VALIDATION_FAILED", "محصول، گونه و تعداد معتبر نیست.", 400, requestId);
-    let carts = await dbCall(cfg, "carts?select=id&status=eq.active&limit=1", "GET", token);
-    if (!carts.response.ok) return mapUpstreamError(carts.response.status, carts.body, requestId);
-    let cartId = carts.body?.[0]?.id;
-    if (!cartId) {
-      const created = await dbCall(cfg, "carts", "POST", token, { user_id: user.id, status: "active" }, "return=representation");
-      if (!created.response.ok) return mapUpstreamError(created.response.status, created.body, requestId);
-      cartId = created.body?.[0]?.id;
-    }
-    const existing = await dbCall(cfg, `cart_items?select=id,quantity&cart_id=eq.${cartId}&variant_id=eq.${b.variant_id}&limit=1`, "GET", token);
-    if (!existing.response.ok) return mapUpstreamError(existing.response.status, existing.body, requestId);
-    const prior = existing.body?.[0];
-    const quantity = Math.min(99, (prior?.quantity || 0) + b.quantity);
-    const result = prior
-      ? await dbCall(cfg, `cart_items?id=eq.${prior.id}`, "PATCH", token, { quantity }, "return=representation")
-      : await dbCall(cfg, "cart_items", "POST", token, { cart_id: cartId, product_id: b.product_id, variant_id: b.variant_id, quantity }, "return=representation");
+    const result = await dbCall(cfg, "rpc/add_cart_item", "POST", token,
+      { p_product_id: b.product_id, p_variant_id: b.variant_id, p_quantity: b.quantity }, "return=representation");
     if (!result.response.ok) return mapUpstreamError(result.response.status, result.body, requestId);
-    return json({ data: result.body?.[0] ?? null, meta: { requestId, version: "v1" } }, 201);
+    return json({ data: Array.isArray(result.body) ? result.body[0] ?? null : result.body, meta: { requestId, version: "v1" } }, 201);
   }
   const cartItemMatch = path.match(/^cart\/items\/([0-9a-f-]{36})$/i);
   if (cartItemMatch && UUID.test(cartItemMatch[1]) && method === "PATCH") {
