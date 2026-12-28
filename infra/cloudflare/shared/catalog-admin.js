@@ -270,6 +270,7 @@ async function removeProductMedia(cfg, token, mediaId, requestId) {
   if (!UUID.test(mediaId)) return fail("VALIDATION_FAILED", "شناسه رسانه معتبر نیست.", 400, requestId);
   const rows = await requestDb(cfg, token, "product_media?id=eq." + mediaId + "&select=id,storage_key&limit=1");
   if (!Array.isArray(rows) || !rows[0]) return fail("NOT_FOUND", "رسانه پیدا نشد.", 404, requestId);
+  await requestDb(cfg, token, "media_sources?product_media_id=eq." + mediaId, "DELETE");
   await requestDb(cfg, token, "product_media?id=eq." + mediaId, "DELETE");
   const key = rows[0].storage_key;
   const bucket = typeof cfg.bucket === "string" && cfg.bucket ? cfg.bucket : MEDIA_BUCKET;

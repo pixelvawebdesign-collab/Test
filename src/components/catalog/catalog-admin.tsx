@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useAuth } from "@/components/account/auth-provider";
 import { novaApi } from "@/lib/api/client";
 import styles from "./catalog-admin.module.css";
+import { CatalogMediaManager } from "./catalog-media-manager";
 
 type CatalogProduct = {
   id: string;
@@ -164,6 +165,7 @@ export function CatalogAdminPanel() {
             <label className={styles.wide}>توضیحات<textarea name="description" rows={2} defaultValue={product.description || ""} /></label>
           </div>
           <div className={styles.actions}><button type="submit" disabled={saving}>ذخیره تغییرات</button><button type="button" className={styles.archive} disabled={saving || product.publication_status === "archived"} onClick={() => void archiveProduct(product)}>انتقال به بایگانی</button></div>
+          <CatalogMediaManager productId={product.id} />
         </form>)}
       </div>
     </section>

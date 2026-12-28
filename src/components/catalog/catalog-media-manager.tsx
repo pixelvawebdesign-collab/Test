@@ -1,6 +1,7 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useAuth } from "@/components/account/auth-provider";
 import { novaApi } from "@/lib/api/client";
 import styles from "./catalog-admin.module.css";
@@ -49,7 +50,7 @@ export function CatalogMediaManager({ productId }: { productId: string }) {
     if (next) await load();
   }
 
-  async function upload(event: React.FormEvent<HTMLFormElement>) {
+  async function upload(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!accessToken) return;
     const form = event.currentTarget;
