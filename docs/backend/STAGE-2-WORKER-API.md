@@ -1,55 +1,61 @@
-# NOVA Stage 2 — Worker API runtime
+# NOVA Worker API — runtime and current scope
 
-Status: Worker deployed to isolated Staging and live smoke-tested. PR #65 remains open until the complete repository CI run passes; this is not a production deployment.
+Status: **Core primary and staging Workers deployed; public catalog and protected account/commerce APIs are implemented in the shared Worker source.** Current deployment health and application behavior must be verified independently after each change.
 
-## Staging target
+## Environment targets
 
-- Worker: `nova-staging-api`
-- Supabase project: `NOVA-Staging` (`gdmhqcwbhgvakerbjfvi`, `eu-west-1`)
-- Public API base: `https://nova-staging-api.pixelva-web-design.workers.dev/api/v1`
-- Allowed browser origin: `https://pixelvawebdesign-collab.github.io`
-- The existing `test-api` Worker is a separate legacy/development deployment and must not be overwritten.
-
-## Runtime routes
-
-| Method | Route | Purpose |
+| Environment | Worker | Supabase project |
 |---|---|---|
-| GET | `/health` | Backward-compatible liveness response |
-| GET | `/api/v1/health` | API liveness |
-| GET | `/api/v1/ready` | Checks Supabase Data API connectivity without disclosing configuration |
-| GET | `/api/v1/catalog/products` | Published products with bounded pagination and verified HTTPS media |
-| GET | `/api/v1/catalog/products/:slug` | Published product detail |
-| GET | `/api/v1/catalog/brands` | Active brands |
-| GET | `/api/v1/catalog/categories` | Active categories |
-| GET | `/api/v1/catalog/devices` | Device model lookup |
+| Primary / integration | `nova-test-api` | `Test` (`kxkjgmbcgwszhsbkalrj`) |
+| Staging | `nova-staging-api` | `NOVA-Staging` (`gdmhqcwbhgvakerbjfvi`) |
 
-All routes are read-only. The Worker uses only the Staging project's publishable/anon API key; no service-role or secret key is used. PostgreSQL grants and RLS remain the authorization boundary. Unpublished products, unverified media and private commerce tables are not exposed.
+- Primary API origin: `https://nova-test-api.pixelva-web-design.workers.dev`
+- Staging API origin: `https://nova-staging-api.pixelva-web-design.workers.dev`
+- Allowed storefront origin: `https://pixelvawebdesign-collab.github.io`
 
-## Request controls
+The two NOVA Workers use the same source modules but separate Supabase targets, secrets and rate-limit namespaces. The legacy `test-api` Worker is not part of NOVA and must not be overwritten.
 
-- Exact-origin CORS allow-list; no wildcard or credentialed CORS.
-- GET/OPTIONS only, bounded query parameters and pagination, eight-second upstream timeout.
-- Cloudflare Rate Limiting binding: 120 requests per IP key per 60 seconds.
-- Stable Persian error messages, request IDs, no-store for health/errors, short public catalog cache.
-- Logs include request ID and upstream status only; no request body, API key, authorization header, email or customer data.
-- Readiness reports only ready/unavailable; it never returns project, host, schema or secret details.
+## API scope
 
-The Cloudflare simple rate limiter is an abuse-control layer, not a transactional quota or globally exact counter. Apply account-level WAF controls if stronger global enforcement is needed.
+All versioned routes are under `/api/v1`.
 
-## Authentication and storage boundaries
+| Area | Routes |
+|---|---|
+| Health/readiness | `GET /health`, `GET /api/v1/health`, `GET /api/v1/ready` |
+| Catalog | `GET /catalog/products`, `GET /catalog/products/:slug`, `GET /catalog/brands`, `GET /catalog/categories`, `GET /catalog/devices` |
+| Auth | `POST /auth/signup`, `/auth/login`, `/auth/refresh`, `/auth/recover`, `/auth/logout`; `GET /auth/user`; `PATCH /auth/password` |
+| Account | `GET/PATCH /account/profile`; `GET/POST /account/addresses`; `PATCH/DELETE /account/addresses/:id`; `POST /account/addresses/:id/default` |
+| Cart | `GET /account/cart`; `POST /account/cart/items`; `POST /account/cart/merge`; `PATCH/DELETE /account/cart/items/:id` |
+| Orders/checkout | `GET /account/orders`; `GET /account/orders/:id`; `POST /account/checkout` |
+| Digital | Public digital product reads and protected admin profile, product sync/list/review routes; digital checkout intentionally fails closed while payment is unconfigured. |
 
-The API phase establishes a Supabase Auth token-verification helper for future protected routes. Public catalog endpoints do not require a customer session. Authorization decisions must not trust user-editable user_metadata; role authorization will use server-controlled app_metadata/database role records and explicit ownership checks.
+Detailed authentication, account and checkout invariants are in [phase4-auth-commerce.md](./phase4-auth-commerce.md). Bunny review and fulfillment constraints are in [NOVA-DIGITAL-BUNNY.md](./NOVA-DIGITAL-BUNNY.md).
 
-The media adapter exposes only verified HTTPS source URLs. The existing public Supabase Storage bucket has an irregular name and was not reviewed for contents; it is deliberately not used. Cloudflare R2 is not enabled. Upload, delete, signed URL and object proxy operations remain disabled until a separate Staging bucket and its policies are reviewed. No bucket was created, renamed, or modified.
+## Security controls
 
-## Live Staging verification (2026-12-26)\n\n- Worker deployment created and active; worker-specific CI passed before deployment.\n- `GET /health`: HTTP 200.\n- `GET /api/v1/ready`: HTTP 200; Supabase Data API connectivity verified.\n- Products, brands, categories and device lookups: HTTP 200 with empty arrays; no fake catalog records exist.\n- Approved storefront origin receives the exact CORS allow-origin header; an unapproved origin receives HTTP 403 with no allow-origin header.\n- Approved preflight receives HTTP 204 and `GET, OPTIONS` methods.\n- The existing `test-api` Worker and development Supabase project were not modified.\n\n## Required Staging bindings
+- Browser -> Cloudflare Worker only; no direct browser-to-Supabase calls.
+- Workers use their environment's publishable/anon key; no service-role key in public code.
+- Protected account requests validate Supabase Auth bearer tokens and forward the user JWT to PostgREST so RLS enforces ownership.
+- Admin authorization uses server-controlled database role records, not user-editable metadata.
+- Exact-origin CORS allow-list; bounded inputs and request validation.
+- General API rate limit is separate from the dedicated Auth rate limit.
+- Request IDs and safe error envelopes; logs must not include passwords, tokens, API keys, email or customer payloads.
+- Checkout accepts an address identifier and idempotency key, obtains prices and shipping values from the server, validates inventory, and reserves stock transactionally.
+- Checkout creates a pending-payment order only. No live gateway is configured.
 
-- `SUPABASE_URL`: non-secret project URL in Wrangler vars.
-- `ALLOWED_ORIGINS`: exact comma-separated origins in Wrangler vars.
-- `SUPABASE_ANON_KEY`: Staging publishable/legacy anon key stored as a Cloudflare Worker secret binding. Never use `service_role` or `sb_secret_*`.
+## Storage boundary
 
-Do not configure the frontend to call the API until Staging health, readiness, CORS, rate limiting, catalog responses and browser E2E checks pass. The frontend remains in demo/mock mode.
+The legacy public Supabase Storage bucket named `product-media P` has not been reviewed and is not used by the current Worker media adapter. Cloudflare R2 is not enabled. Upload, delete, signed URL and object-proxy operations remain disabled until a dedicated Staging storage target and its policies are reviewed and approved. Do not rename or alter the legacy bucket without an object/access audit.
 
-## Validation
+## Current database state
 
-Run `npm ci --ignore-scripts`, `npm run build` and `npm test` from `workers/api`. CI runs the same commands on PRs touching this directory. Deployment is a separate gated operation and must be smoke-tested against Staging after CI passes.
+As verified on 2026-12-28, both Supabase projects are ACTIVE_HEALTHY and each has 15 applied migrations, 47 public tables, and RLS enabled on all 47. The schema includes Auth/account, cart, inventory, order, payment and digital-product structures. The operational catalog and commerce data are currently empty; empty public catalog responses are expected and do not indicate API failure.
+
+## Validation and release gates
+
+- Repository CI includes Worker tests, database tests, frontend lint/typecheck/build, unit/component tests, Playwright/axe and Storybook.
+- PR browser tests use deterministic local fixtures. The main-branch Pages artifact is rebuilt with the primary Worker origin.
+- A green PR does not prove that the Pages deployment completed or that live Auth/checkout works.
+- Re-run live health/readiness, CORS, rate-limit and API contract smoke tests after Worker deployments.
+- Staging account/cart/checkout E2E must pass before production launch.
+- No payment credentials or supplier order creation before signed payment verification and fulfillment safety are complete.
