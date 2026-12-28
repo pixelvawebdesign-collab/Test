@@ -3,6 +3,10 @@ BEGIN;
 -- The existing primary bucket was inspected before this migration:
 -- public bucket "product-media P", 5 MiB limit, JPEG/PNG/WebP/AVIF allow-list.
 -- Keep its public-download behavior; only authorized catalog managers may mutate objects.
+-- Generated catalog search columns invoke this immutable, side-effect-free helper
+-- during authenticated admin inserts. It exposes no data and is not in the Data API schema.
+GRANT EXECUTE ON FUNCTION app_private.normalize_persian_search(TEXT) TO authenticated;
+
 INSERT INTO public.admin_permissions (code, description)
 VALUES ('catalog.media.manage', 'Upload, review, reorder and delete physical product media.')
 ON CONFLICT (code) DO NOTHING;
