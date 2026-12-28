@@ -123,7 +123,8 @@ test("catalog admin validates source URLs and refuses insecure or local sources"
     assert.equal((await response.json()).error.code, "VALIDATION_FAILED");
   } finally { globalThis.fetch = originalFetch; }
 });
-\n
+
+
 test("physical catalog media upload rejects invalid file signatures before storage", async () => {
   const form = new FormData();
   form.set("product_id", "22222222-2222-4222-8222-222222222222");
