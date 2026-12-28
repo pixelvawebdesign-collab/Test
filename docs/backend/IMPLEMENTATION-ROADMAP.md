@@ -1,6 +1,6 @@
 # NOVA backend implementation roadmap
 
-Last verified: 2026-12-28  
+Last verified: 2026-12-28 (admin bootstrap and live Worker smoke checks)  
 Repository: `pixelvawebdesign-collab/Test`  
 Branch baseline: `main` (commit `c996c75104481caf3dbd571a57dd4e95a00b0af6` at audit time)
 
@@ -57,7 +57,7 @@ Status: **Core customer and checkout foundations implemented; operational commer
 - [x] Server-authoritative checkout validates address, active server-side prices, stock and shipping configuration.
 - [x] Transactional order creation, order snapshots, 15-minute stock reservation and idempotency controls.
 - [x] Checkout fails closed when required prices, stock or shipping configuration is missing.
-- [ ] Configure and test SMTP, confirmation/recovery templates and Auth redirect allow-lists in BOTH Supabase projects.
+- [ ] Configure and test SMTP, confirmation/recovery templates and Auth redirect allow-lists in BOTH Supabase projects. Worker redirect target and static callback route are verified; Supabase Auth allow-list and SMTP delivery are not yet verifiable/configurable through the connected project tools.
 - [ ] Populate verified product/variant data, Toman prices, inventory and shipping rates.
 - [ ] Select and integrate an Iranian payment provider; implement server-side payment creation, signed webhook/callback verification, idempotency, reconciliation, refund and failure handling.
 - [ ] Perform end-to-end tests with real test accounts and synthetic staging catalog/stock/shipping data.
@@ -72,7 +72,8 @@ Status: **RBAC foundation and digital-provider admin slice implemented; general 
 - [x] Server-side admin authorization foundations and audit-log schema.
 - [x] Bunny digital provider integration, protected admin API and digital product review/publication flow.
 - [x] Digital products default to unpublished and resale-unapproved; public visibility requires explicit approval and a valid price.
-- [ ] Bootstrap the intended admin user only after their NOVA account is registered and verified; grant least privilege.
+- [x] Bootstrap the registered, email-confirmed primary NOVA admin account with least-privilege `catalog_manager`; verified through the role mapping and `public.is_digital_admin()` authorization function. No super-administrator role granted.
+- [ ] Create a separate Staging test account and assign only the required staging role after its owner verifies the email.
 - [ ] Complete general catalog, media, inventory, order, shipment and refund admin workflows.
 - [ ] Implement and verify operational audit-log events, notification delivery, monitoring and alerts.
 - [ ] Document incident response, backup/restore and operational runbooks.
@@ -88,14 +89,15 @@ Status: **Integration in progress; final production launch gates remain open.**
 - [x] Cart persistence and guest-to-account synchronization implemented.
 - [x] CI includes lint, typecheck, static build, unit/component tests, Playwright/axe and Storybook.
 - [ ] Confirm latest main-branch CI and GitHub Pages deployment are successful after the latest merge.
-- [ ] Validate account registration, email confirmation, login, cart merge and checkout against staging end-to-end.
+- [x] Verify primary and Staging Worker `/api/v1/health` and `/api/v1/ready` endpoints; verify the static `/Test/auth/callback` route is deployed.
+- [ ] Validate actual email delivery, account login, cart merge and checkout against Staging end-to-end; the Staging Auth project currently has no test users.
 - [ ] Validate populated catalog, verified images, price/inventory/shipping consistency and payment sandbox.
 - [ ] Complete security, accessibility, performance and recovery checks.
 - [ ] Obtain explicit production approval before real customer data or live payment credentials are enabled.
 
 ## Immediate next work (ordered)
 
-1. Complete SMTP and Auth redirect configuration in Test and NOVA-Staging; test confirmation and recovery emails.
+1. Configure SMTP and Auth redirect allow-lists in Test and NOVA-Staging; send and verify confirmation/recovery emails. The primary admin account is already registered and email-confirmed; only its least-privilege catalog_manager role has been bootstrapped.
 2. Populate Staging with reviewed synthetic catalog/variant/price/inventory/shipping fixtures, then run account/cart/checkout integration tests.
 3. Finish the real catalog and verified-media ingestion workflow; do not invent product data or images.
 4. Implement payment-provider sandbox integration and webhook verification before any live-payment setup.

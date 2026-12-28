@@ -11,7 +11,7 @@ NOVA has progressed beyond the original infrastructure and read-only catalog sta
 
 Both Supabase projects are `ACTIVE_HEALTHY`, PostgreSQL 17, region `eu-west-1`. Live project metadata reports 15 applied migrations and 47 public tables in each project, with RLS enabled on every public table. Supabase security, performance and health advisor checks returned no issues at audit time. These checks do not replace application-level penetration tests or recovery drills.
 
-The implementation is **not production-commerce ready**. Product, media, brand, category, device, cart, inventory, order and digital product tables are empty in both environments. Checkout correctly fails closed until active server-side prices, inventory and shipping rates exist. No payment provider is configured; orders remain `pending_payment`. Auth email delivery/redirect configuration, media storage review, backup/restore, general admin operations and end-to-end staging verification remain open.
+The implementation is **not production-commerce ready**. Product, media, brand, category, device, cart, inventory, order and digital product tables are empty in both environments. Checkout correctly fails closed until active server-side prices, inventory and shipping rates exist. No payment provider is configured; orders remain `pending_payment`. The primary admin account is now email-confirmed and assigned the least-privilege `catalog_manager` role; the authorization function returns true for that account. The Staging Auth project still has no test users. SMTP delivery and the Supabase Auth redirect allow-list remain unverified/unconfigured through available project tools, alongside media storage review, backup/restore, general admin operations and end-to-end staging verification.
 
 ## Verified Supabase state (2026-12-28)
 
@@ -29,6 +29,15 @@ The implementation is **not production-commerce ready**. Product, media, brand, 
 | Health advisor | No issues | No issues |
 
 Core catalog, customer, commerce and digital-product tables exist in both projects. At audit time, the following operational tables had zero rows in both: products, product_media, device_models, accessory_compatibility, brands, categories, product_variants, profiles, addresses, carts, cart_items, inventory, stock_reservations, product_prices, orders, order_items, payments, digital_products, digital_provider_products and digital_orders. Primary admin role, permission and role-permission seed tables contain their baseline records. Zero rows in these tables means schema is present, not that the feature is configured or operational.
+
+## Verified Auth/admin bootstrap and live Worker checks
+
+- Primary Auth user registration was found and email confirmation is present; the account has one `catalog_manager` role mapping. No `administrator` or `super_administrator` role was granted.
+- The `public.is_digital_admin()` authorization function returns `true` for the verified primary admin user under that user's UUID claim.
+- The NOVA primary and Staging Workers both return `ok` for `/health` and `/api/v1/health`, and `ready` for `/api/v1/ready`.
+- The static GitHub Pages callback route `/Test/auth/callback/` is deployed and renders the expected no-token state when opened without an email token.
+- The Staging Auth project currently contains no users; a separate staging account is required for end-to-end Auth tests.
+- SMTP and Supabase Auth Redirect URLs could not be inspected or changed through the connected Supabase project tools; successful live email delivery is not claimed.
 
 ## Verified repository implementation
 
