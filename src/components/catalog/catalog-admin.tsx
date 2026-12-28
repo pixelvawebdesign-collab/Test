@@ -57,8 +57,17 @@ export function CatalogAdminPanel() {
   }, [accessToken]);
 
   useEffect(() => {
-    if (isReady && accessToken) void refresh();
-  }, [isReady, accessToken, refresh]);
+    if (!isReady || !accessToken) return;
+    let active = true;
+    void adminRequest<{ items: CatalogProduct[] }>(accessToken, "/api/v1/admin/catalog/products")
+      .then((result) => {
+        if (!active) return;
+        if ("error" in result) setError(result.error.message);
+        else { setItems(result.data.items); setError(""); }
+      })
+      .catch(() => { if (active) setError("دریافت محصولات کاتالوگ ممکن نشد."); });
+    return () => { active = false; };
+  }, [isReady, accessToken]);
 
   function updateDraft(key: keyof DraftInput, value: string) {
     setDraft((current) => ({ ...current, [key]: value }));
