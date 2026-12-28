@@ -47,13 +47,17 @@ This phase adds email/password authentication, tab-scoped session persistence, p
 - No service-role key is used. Only the existing Worker-side publishable/anon key is required.
 - The private checkout implementation is outside the exposed `public` API schema; the public RPC wrapper is SECURITY INVOKER.
 
+## Verified account bootstrap (primary Test project)
+
+The registered primary admin account is email-confirmed and has been assigned only the `catalog_manager` role. The server-side `public.is_digital_admin()` authorization check was verified for this user. No super-administrator privilege was granted. The Staging project currently has no Auth test users; create a separate staging account before end-to-end staging tests.
+
 ## Supabase setup still required in the dashboard
 
 For BOTH projects (Test and NOVA-Staging), add this exact URL to **Authentication → URL Configuration → Redirect URLs**:
 
 `https://pixelvawebdesign-collab.github.io/Test/auth/callback`
 
-Keep email confirmation enabled. Before public signup, configure a production SMTP provider and review the confirmation and password-recovery email templates so links return to the callback route above. The default hosted email sender has low test limits and is not a production mail service.
+Keep email confirmation enabled. Configure a production SMTP provider and review the confirmation and password-recovery email templates so links return to the callback route above. The Worker redirect target and deployed static callback route have been checked, but the Supabase Auth Redirect URLs allow-list and SMTP delivery have not yet been verified through the connected project tools. Do not treat email delivery as operational until a real confirmation and recovery email has been received and the resulting callback/session has been tested. The default hosted email sender has low test limits and is not a production mail service.
 
 ## Operational constraints
 
