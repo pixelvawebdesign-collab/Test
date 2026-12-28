@@ -88,6 +88,7 @@ export function ApiProductDetailPage() {
             {product.media.length ? product.media.map((media) => (
               <div className={styles.image} key={media.id}>
                 <Image src={media.url} alt={media.alt || product.name} fill sizes="(max-width: 760px) 100vw, 50vw" unoptimized />
+                {media.sourceUrl ? <a className={styles.mediaSource} href={media.sourceUrl} target="_blank" rel="noopener noreferrer">منبع تصویر ↗</a> : null}
               </div>
             )) : (
               <div className={styles.noImage} aria-label="تصویر تأییدشده‌ای برای این محصول ثبت نشده است">
@@ -102,6 +103,7 @@ export function ApiProductDetailPage() {
             {product.modelName ? <p className={styles.model}>{product.modelName}</p> : null}
             {product.description ? <p className={styles.description}>{product.description}</p> : null}
             {product.sku ? <p className={styles.sku}>SKU: {product.sku}</p> : null}
+            {product.sourceUrl ? <a className={styles.sourceLink} href={product.sourceUrl} target="_blank" rel="noopener noreferrer">منبع رسمی اطلاعات محصول ↗</a> : <p className={styles.sku}>منبع اطلاعات محصول هنوز ثبت نشده است.</p>}
             {variants.length ? (
               <section className={styles.cartPanel} aria-label="افزودن به سبد خرید">
                 <label className={styles.variantField}>انتخاب گونه محصول

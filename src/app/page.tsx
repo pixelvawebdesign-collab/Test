@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { products } from "@/data/products";
+import { NOVA_API_ENABLED } from "@/lib/api/config";
+import { ApiHomeCatalog } from "@/components/catalog/api-home-catalog";
 import { getBrandSlug } from "@/lib/brand-routing";
 import type { Product, ProductCategory } from "@/types/product";
 import { ProductCard } from "@/components/product/product-card";
@@ -103,6 +105,7 @@ export default function Home() {
         </div>
       </MotionSection>
 
+      {NOVA_API_ENABLED ? <ApiHomeCatalog /> : <>
       <section className={styles.section} id="categories" aria-labelledby="categories-title">
         <div className={styles.sectionIntro}>
           <div>
@@ -199,6 +202,8 @@ export default function Home() {
 
       <RecentlyViewedProducts />
 
+      </>}
+
       <section className={`${styles.section} ${styles.editorial}`} id="editorial" aria-labelledby="editorial-title">
         <div className={styles.editorialContent}>
           <p className={styles.sectionKicker}>04 / CHOOSE WITH CONFIDENCE</p>
@@ -230,6 +235,7 @@ export default function Home() {
         </div>
       </section>
 
+      {!NOVA_API_ENABLED ? (
       <section className={`${styles.section} ${styles.brandStrip}`} id="brands" aria-labelledby="brands-title">
         <div className={styles.sectionIntro}>
           <div>
@@ -245,6 +251,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      ) : null}
 
     </main>
   );

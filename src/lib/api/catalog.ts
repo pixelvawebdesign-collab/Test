@@ -5,6 +5,7 @@ import { novaApi } from "./client";
 export interface CatalogApiMedia {
   id: string;
   url: string;
+  sourceUrl: string | null;
   alt: string;
   sortOrder: number;
 }
@@ -24,6 +25,7 @@ export interface CatalogApiProduct {
   category: string;
   modelName: string | null;
   description: string | null;
+  sourceUrl: string | null;
   createdAt: string | null;
   media: readonly CatalogApiMedia[];
   variants?: readonly CatalogApiVariant[];
@@ -99,11 +101,15 @@ function isNullableString(value: unknown): value is string | null {
 }
 
 function isSafeMedia(value: unknown): value is CatalogApiMedia {
-  if (!isRecord(value) || typeof value.id !== "string" || typeof value.url !== "string") return false;
+  if (!isRecord(value) || typeof value.id !== "string" || typeof value.url !== "string" || !isNullableString(value.sourceUrl)) return false;
   try {
     const url = new URL(value.url);
-    return url.protocol === "https:" && !url.username && !url.password &&
-      typeof value.alt === "string" && Number.isFinite(value.sortOrder);
+    if (url.protocol !== "https:" || url.username || url.password) return false;
+    if (value.sourceUrl !== null) {
+      const source = new URL(value.sourceUrl);
+      if (source.protocol !== "https:" || source.username || source.password) return false;
+    }
+    return typeof value.alt === "string" && Number.isFinite(value.sortOrder);
   } catch {
     return false;
   }
@@ -125,6 +131,7 @@ function isCatalogProduct(value: unknown): value is CatalogApiProduct {
     isNullableString(value.sku) &&
     isNullableString(value.modelName) &&
     isNullableString(value.description) &&
+    isNullableString(value.sourceUrl) &&
     isNullableString(value.createdAt) &&
     Array.isArray(value.media) &&
     value.media.every(isSafeMedia)

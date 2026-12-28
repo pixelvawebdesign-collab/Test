@@ -13,7 +13,7 @@ This roadmap reflects merged repository work and live Supabase project metadata 
 | Primary / integration | `Test` (`kxkjgmbcgwszhsbkalrj`) | `nova-test-api` | Supabase ACTIVE_HEALTHY; Worker is the production Pages API target, not a separately approved production environment |
 | Staging | `NOVA-Staging` (`gdmhqcwbhgvakerbjfvi`) | `nova-staging-api` | Supabase ACTIVE_HEALTHY; isolated pre-release environment |
 
-Both Supabase projects are PostgreSQL 17 in `eu-west-1`. Each currently reports 15 applied migrations, 47 public tables, and RLS enabled on all 47 tables. Supabase security, performance and health advisor checks returned no issues at the time of this audit. Core catalog, customer, commerce and digital-product tables exist, but product/catalog/order/customer operational data is not populated. Both projects currently have zero rows in product, media, brand, category, device, cart, order, inventory and digital product tables; the primary admin role/permission seed tables contain their baseline records.
+Both Supabase projects are PostgreSQL 17 in `eu-west-1`. Each currently reports 15 applied migrations, 47 public tables, and RLS enabled on all 47 tables. The latest primary security advisor reports informational RLS-without-policy findings on restricted internal tables and a warning that leaked-password protection is disabled; these remain review items. Core catalog, customer, commerce and digital-product tables exist, but product/catalog/order/customer operational data is not populated. Both projects currently have zero rows in product, media, brand, category, device, cart, order, inventory and digital product tables; the primary admin role/permission seed tables contain their baseline records.
 
 ## Stage 1 — Secure infrastructure and data foundation
 
@@ -40,9 +40,9 @@ Status: **Core Worker and frontend catalog integration implemented; catalog data
 - [x] Shared Worker source of truth and environment-specific Wrangler configs merged (PR #68).
 - [x] Public catalog API for products, product detail, brands, categories and device models.
 - [x] Request validation, CORS allow-list, rate limiting, health/readiness and error/request-ID handling.
-- [x] Typed frontend catalog API adapter connected to the primary Worker in production Pages builds (PR #69).
+- [x] Typed frontend catalog API adapter connected to the primary Worker in production Pages builds (PR #69).\n- [x] Homepage product, category and brand sections now read from the same live catalog API instead of hard-coded local product fixtures (PR #84).\n- [x] Primary catalog draft administration schema, permission mapping, and audit trigger applied to the primary Supabase project (PR #82 / migration `primary_catalog_admin`).
 - [x] No service-role key or Supabase secret exposed to the browser.
-- [ ] Add reviewed, genuine catalog records and verified media; current live catalog is empty.
+- [ ] Add reviewed, genuine catalog records and verified media; current live catalog is empty. Live API smoke check on 2026-12-28 returned HTTP 200 but zero products, brands, categories and device models.
 - [ ] Complete controlled Storage upload/delete and admin media workflows after storage target and policies are approved.
 - [ ] Re-run live contract and browser checks against populated staging data.
 
@@ -75,7 +75,7 @@ Status: **RBAC foundation and digital-provider admin slice implemented; general 
 - [x] Digital products default to unpublished and resale-unapproved; public visibility requires explicit approval and a valid price.
 - [x] Bootstrap the registered, email-confirmed primary NOVA admin account with least-privilege `catalog_manager`; verified through the role mapping and `public.is_digital_admin()` authorization function. No super-administrator role granted.
 - [ ] Staging admin account and end-to-end testing are deferred by the project owner; they are not in the immediate primary-project delivery scope.
-- [ ] Complete general catalog, media, inventory, order, shipment and refund admin workflows.
+- [x] Repository code for primary physical catalog draft administration (list/create/edit/archive), RBAC and audit events merged (PR #82); the primary Worker was deployed as version 8 on 2026-12-28 with both existing secret bindings preserved; unauthenticated live requests return 401.\n- [ ] Complete general catalog publication review, media, pricing, inventory, order, shipment and refund admin workflows.
 - [ ] Implement and verify operational audit-log events, notification delivery, monitoring and alerts.
 - [ ] Document incident response, backup/restore and operational runbooks.
 - [ ] Verify the Bunny API key rotation and staging/primary secret separation; do not copy the exposed historical key.
@@ -85,7 +85,7 @@ Status: **RBAC foundation and digital-provider admin slice implemented; general 
 Status: **Primary account confirmation and sign-in have been exercised; production catalog, commerce operations and launch gates remain open.**
 
 - [x] Static GitHub Pages frontend remains compatible with base path `/Test`.
-- [x] Public catalog uses the primary Worker in production builds; PR/local builds use deterministic fixtures for test isolation.
+- [x] Public product index uses the primary Worker in production builds; PR/local builds use deterministic fixtures for test isolation.\n- [x] Homepage now uses live primary Worker API data rather than static product records (PR #84; Pages deployment follows its successful merge).
 - [x] Signup/login entry points and authenticated checkout redirect implemented.
 - [x] Cart persistence and guest-to-account synchronization implemented.
 - [x] CI includes lint, typecheck, static build, unit/component tests, Playwright/axe and Storybook.

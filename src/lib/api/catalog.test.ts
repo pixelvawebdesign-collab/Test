@@ -48,6 +48,7 @@ describe("API catalog repository", () => {
       category: "accessories",
       modelName: null,
       description: null,
+      sourceUrl: null,
       createdAt: null,
       media: [],
     };

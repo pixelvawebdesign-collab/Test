@@ -3,7 +3,7 @@ import { handleAccountRequest } from "./account.js";
 import { handleDigitalRequest } from "./digital.js";
 import { handleCatalogAdminRequest } from "./catalog-admin.js";
 const PREFIX = "/api/v1";
-const PRODUCT_FIELDS = "id,slug,sku,name,brand,category,model_name,description,created_at";
+const PRODUCT_FIELDS = "id,slug,sku,name,brand,category,model_name,description,source_url,created_at";
 const MEDIA_FIELDS = "id,product_id,source_url,alt_text,sort_order";
 const DEFAULT_ORIGIN = "https://pixelvawebdesign-collab.github.io";
 const MAX_PAGE_SIZE = 50;
@@ -87,7 +87,7 @@ async function productMedia(config, products, signal, storage) {
     const url = storage.publicUrl(row);
     if (!url) continue;
     const items = grouped.get(row.product_id) ?? [];
-    items.push({ id: row.id, url, alt: typeof row.alt_text === "string" ? row.alt_text : "", sortOrder: Number(row.sort_order) || 0 });
+    items.push({ id: row.id, url, sourceUrl: typeof row.source_url === "string" ? row.source_url : null, alt: typeof row.alt_text === "string" ? row.alt_text : "", sortOrder: Number(row.sort_order) || 0 });
     grouped.set(row.product_id, items);
   }
   return grouped;
@@ -95,7 +95,7 @@ async function productMedia(config, products, signal, storage) {
 
 function mapProduct(row, media = [], variants) {
   return { id: row.id, slug: row.slug, sku: row.sku, name: row.name, brand: row.brand, category: row.category,
-    modelName: row.model_name, description: row.description, createdAt: row.created_at, media,
+    modelName: row.model_name, description: row.description, sourceUrl: row.source_url ?? null, createdAt: row.created_at, media,
     ...(Array.isArray(variants) ? { variants } : {}) };
 }
 
