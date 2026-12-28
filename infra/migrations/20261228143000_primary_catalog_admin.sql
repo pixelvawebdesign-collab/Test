@@ -43,7 +43,9 @@ AS $function$
   );
 $function$;
 
-REVOKE ALL ON FUNCTION app_private.has_admin_permission(TEXT) FROM PUBLIC, anon, authenticated, service_role;
+REVOKE ALL ON FUNCTION app_private.has_admin_permission(TEXT) FROM PUBLIC, anon, service_role;
+GRANT USAGE ON SCHEMA app_private TO authenticated;
+GRANT EXECUTE ON FUNCTION app_private.has_admin_permission(TEXT) TO authenticated;
 
 CREATE OR REPLACE FUNCTION public.has_admin_permission(p_permission_code TEXT)
 RETURNS BOOLEAN
