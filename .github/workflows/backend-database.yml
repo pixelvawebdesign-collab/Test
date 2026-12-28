@@ -68,6 +68,12 @@ jobs:
             sh -lc 'psql -v ON_ERROR_STOP=1 -U postgres -d "$POSTGRES_DB"' \
             < infra/tests/digital_rls.sql
 
+      - name: Verify primary product-media upload RLS, provenance and audit
+        run: |
+          docker compose --env-file .env.example -f infra/compose.yaml exec -T db \
+            sh -lc 'psql -v ON_ERROR_STOP=1 -U postgres -d "$POSTGRES_DB"' \
+            < infra/tests/product_media_rls.sql
+
       - name: Stop isolated database
         if: always()
         run: docker compose --env-file .env.example -f infra/compose.yaml down -v
