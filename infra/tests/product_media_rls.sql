@@ -58,13 +58,13 @@ VALUES ('product-media P', 'products/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/cccccc
 -- Pending media must remain hidden from public readers.
 RESET ROLE;
 SET LOCAL ROLE anon;
-DO $
+DO $$
 DECLARE visible_count integer;
 BEGIN
   SELECT count(*) INTO visible_count FROM public.product_media
   WHERE storage_key = 'products/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/cccccccc-cccc-4ccc-8ccc-cccccccccccc.png';
   IF visible_count <> 0 THEN RAISE EXCEPTION 'pending media was publicly visible'; END IF;
-END $;
+END $$;
 RESET ROLE;
 SET LOCAL ROLE authenticated;
 SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
@@ -74,7 +74,7 @@ UPDATE public.product_media SET verification_status = 'verified' WHERE id = :'me
 UPDATE public.media_sources SET verified_at = now() WHERE product_media_id = :'media_id';
 UPDATE public.products SET publication_status = 'published' WHERE id = :'product_id';
 
-DO $
+DO $$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM public.product_media_audit_events WHERE product_media_id IN (SELECT id FROM public.product_media WHERE storage_key = 'products/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/cccccccc-cccc-4ccc-8ccc-cccccccccccc.png') AND action IN ('created','verified')) THEN
     RAISE EXCEPTION 'product media audit events were not recorded';
