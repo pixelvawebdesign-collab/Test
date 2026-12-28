@@ -1,47 +1,106 @@
 # NOVA backend implementation roadmap
 
-The NOVA backend uses two complementary Supabase projects: `Test` is the primary development/integration project connected to the GitHub repository; `NOVA-Staging` is the isolated pre-release validation environment. Both have the five-migration, 42-table foundation.
+Last verified: 2026-12-28  
+Repository: `pixelvawebdesign-collab/Test`  
+Branch baseline: `main` (commit `c996c75104481caf3dbd571a57dd4e95a00b0af6` at audit time)
+
+This roadmap reflects merged repository work and live Supabase project metadata checked on 2026-12-28. A merged implementation is not automatically equivalent to production readiness; operational setup and end-to-end verification are tracked separately.
+
+## Current environment state
+
+| Environment | Supabase | Cloudflare Worker | State |
+|---|---|---|---|
+| Primary / integration | `Test` (`kxkjgmbcgwszhsbkalrj`) | `nova-test-api` | Supabase ACTIVE_HEALTHY; Worker is the production Pages API target, not a separately approved production environment |
+| Staging | `NOVA-Staging` (`gdmhqcwbhgvakerbjfvi`) | `nova-staging-api` | Supabase ACTIVE_HEALTHY; isolated pre-release environment |
+
+Both Supabase projects are PostgreSQL 17 in `eu-west-1`. Each currently reports 15 applied migrations, 47 public tables, and RLS enabled on all 47 tables. Supabase security, performance and health advisor checks returned no issues at the time of this audit. Core catalog, customer, commerce and digital-product tables exist, but product/catalog/order/customer operational data is not populated. Both projects currently have zero rows in product, media, brand, category, device, cart, order, inventory and digital product tables; the primary admin role/permission seed tables contain their baseline records.
 
 ## Stage 1 — Secure infrastructure and data foundation
 
-Includes audit, architecture, PostgreSQL domain model, migration reconciliation, constraints/indexes, RLS, Persian search normalization, and development/staging separation.
+Status: **Implemented; backup/restore exercise remains open.**
 
-Exit gate:
 - [x] Architecture and environment topology documented.
-- [x] Existing Supabase migration history represented in Git.
-- [x] Full schema applied to both Test and NOVA-Staging.
-- [x] Both projects have 42 public tables and RLS enabled on all 42.
-- [x] Five migration records verified on both projects.
-- [x] Persian/Arabic character and digit normalization and search indexes included.
-- [x] No fake catalog, price or inventory data seeded.
-- [x] Development, Staging and Production boundaries documented.
-- [ ] Backup and restore tested in an isolated environment.
+- [x] Migration history represented in Git and applied to primary and staging.
+- [x] Primary and staging projects are ACTIVE_HEALTHY.
+- [x] Both projects have 47 public tables and RLS enabled on all 47.
+- [x] Both projects have 15 migration records.
+- [x] Security, performance and health advisor checks report no issues.
+- [x] No fake catalog, price, inventory or order data seeded.
+- [x] Development/integration and staging boundaries documented.
+- [ ] Verify backup retention and perform an isolated restore drill.
+- [ ] Review the legacy public Storage bucket and decide a separately approved media-storage design; do not rename or change it without inventory and access review.
+
+Exit gate: migration parity, RLS/security checks and a tested recovery procedure.
 
 ## Stage 2 — API runtime and catalog
 
-Cloudflare Worker API v1, request validation, CORS, rate limiting, health/readiness and public catalog read routes.
+Status: **Core Worker and frontend catalog integration implemented; catalog data and media operations remain incomplete.**
 
-- [x] `nova-staging-api` deployed and smoke-tested against NOVA-Staging.
-- [x] `nova-test-api` deployed against primary Test and its deployed modules matched the source files on `main`.
-- [x] Live smoke tests: `/health`, `/ready`, products, brands, categories and devices all returned HTTP 200.
-- [x] CORS verified: approved preflight returned 204 and unapproved Origin returned 403.
-- [x] Negative behavior verified: unknown route 404, unsupported method 405 and invalid pagination 400.
-- [x] Rate limiter verified with a bounded sequential burst; HTTP 429 observed at the configured threshold.
-- [x] Primary Worker configuration and environment documentation merged to `main` (PR #66).
-- [ ] Frontend API adapter switched to primary Test only after contract and E2E checks.
-- [ ] Storage uploads, Auth-protected routes and admin write APIs remain later work; the current media adapter is read-only.
+- [x] Primary and staging NOVA Workers deployed with separate Supabase targets, secrets and rate-limit namespaces.
+- [x] Shared Worker source of truth and environment-specific Wrangler configs merged (PR #68).
+- [x] Public catalog API for products, product detail, brands, categories and device models.
+- [x] Request validation, CORS allow-list, rate limiting, health/readiness and error/request-ID handling.
+- [x] Typed frontend catalog API adapter connected to the primary Worker in production Pages builds (PR #69).
+- [x] No service-role key or Supabase secret exposed to the browser.
+- [ ] Add reviewed, genuine catalog records and verified media; current live catalog is empty.
+- [ ] Complete controlled Storage upload/delete and admin media workflows after storage target and policies are approved.
+- [ ] Re-run live contract and browser checks against populated staging data.
 
 ## Stage 3 — Commerce engine
 
-Addresses, authoritative carts, SKU inventory and reservations, integer-Toman pricing, discounts, shipping calculation, order snapshots, payment-provider adapters, server-side verification, reconciliation and refunds.
+Status: **Core customer and checkout foundations implemented; operational commerce is not launch-ready.**
+
+- [x] Email/password Auth routes: signup, login, refresh, recovery, logout, current user and password change.
+- [x] Profile and delivery-address operations, including default-address selection.
+- [x] User-scoped account cart APIs and order-history/detail APIs.
+- [x] Guest cart merge with idempotency and atomic database upsert.
+- [x] Server-authoritative checkout validates address, active server-side prices, stock and shipping configuration.
+- [x] Transactional order creation, order snapshots, 15-minute stock reservation and idempotency controls.
+- [x] Checkout fails closed when required prices, stock or shipping configuration is missing.
+- [ ] Configure and test SMTP, confirmation/recovery templates and Auth redirect allow-lists in BOTH Supabase projects.
+- [ ] Populate verified product/variant data, Toman prices, inventory and shipping rates.
+- [ ] Select and integrate an Iranian payment provider; implement server-side payment creation, signed webhook/callback verification, idempotency, reconciliation, refund and failure handling.
+- [ ] Perform end-to-end tests with real test accounts and synthetic staging catalog/stock/shipping data.
+
+Orders remain `pending_payment`; no live payment gateway or real charge is configured. Do not describe checkout as live.
 
 ## Stage 4 — Administration and operations
 
-Role-based admin services, dashboard endpoints, catalog/inventory/order management, audit logs, notifications, monitoring, alerts, backups, restore drills and incident procedures.
+Status: **RBAC foundation and digital-provider admin slice implemented; general store operations remain incomplete.**
+
+- [x] Seeded admin roles, permissions and role-permission mappings.
+- [x] Server-side admin authorization foundations and audit-log schema.
+- [x] Bunny digital provider integration, protected admin API and digital product review/publication flow.
+- [x] Digital products default to unpublished and resale-unapproved; public visibility requires explicit approval and a valid price.
+- [ ] Bootstrap the intended admin user only after their NOVA account is registered and verified; grant least privilege.
+- [ ] Complete general catalog, media, inventory, order, shipment and refund admin workflows.
+- [ ] Implement and verify operational audit-log events, notification delivery, monitoring and alerts.
+- [ ] Document incident response, backup/restore and operational runbooks.
+- [ ] Verify the Bunny API key rotation and staging/primary secret separation; do not copy the exposed historical key.
 
 ## Stage 5 — Frontend integration and launch
 
-Incremental frontend API adapters, demo fallback, contract/integration/E2E/security/performance testing, staging validation, production approval and final launch gate.
+Status: **Integration in progress; final production launch gates remain open.**
+
+- [x] Static GitHub Pages frontend remains compatible with base path `/Test`.
+- [x] Public catalog uses the primary Worker in production builds; PR/local builds use deterministic fixtures for test isolation.
+- [x] Signup/login entry points and authenticated checkout redirect implemented.
+- [x] Cart persistence and guest-to-account synchronization implemented.
+- [x] CI includes lint, typecheck, static build, unit/component tests, Playwright/axe and Storybook.
+- [ ] Confirm latest main-branch CI and GitHub Pages deployment are successful after the latest merge.
+- [ ] Validate account registration, email confirmation, login, cart merge and checkout against staging end-to-end.
+- [ ] Validate populated catalog, verified images, price/inventory/shipping consistency and payment sandbox.
+- [ ] Complete security, accessibility, performance and recovery checks.
+- [ ] Obtain explicit production approval before real customer data or live payment credentials are enabled.
+
+## Immediate next work (ordered)
+
+1. Complete SMTP and Auth redirect configuration in Test and NOVA-Staging; test confirmation and recovery emails.
+2. Populate Staging with reviewed synthetic catalog/variant/price/inventory/shipping fixtures, then run account/cart/checkout integration tests.
+3. Finish the real catalog and verified-media ingestion workflow; do not invent product data or images.
+4. Implement payment-provider sandbox integration and webhook verification before any live-payment setup.
+5. Complete admin operations, observability and backup/restore drills.
+6. Reconcile CI/deployment status and perform the full launch gate.
 
 ## Delivery discipline
 
