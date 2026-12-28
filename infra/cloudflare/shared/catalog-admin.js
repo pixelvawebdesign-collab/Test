@@ -12,7 +12,7 @@ function fail(code, message, status = 400, requestId) {
   return json({ error: { code, message, ...(requestId ? { requestId } : {}) } }, status);
 }
 function bearer(request) {
-  const match = (request.headers.get("authorization") || "").match(/^Bearer\\s+([^\\s]+)$/i);
+  const match = (request.headers.get("authorization") || "").match(/^Bearer\s+([^\s]+)$/i);
   return match?.[1] || null;
 }
 function config(env) {
@@ -20,7 +20,7 @@ function config(env) {
   try {
     const url = new URL(env.SUPABASE_URL);
     if (url.protocol !== "https:" || !url.hostname.endsWith(".supabase.co")) return null;
-    return { base: url.toString().replace(/\\/$/, ""), key: env.SUPABASE_ANON_KEY };
+    return { base: url.toString().replace(/\/$/, ""), key: env.SUPABASE_ANON_KEY };
   } catch { return null; }
 }
 async function requestDb(cfg, token, resource, method = "GET", body, prefer) {
@@ -67,7 +67,7 @@ function validSourceUrl(value) {
     const url = new URL(value);
     return url.protocol === "https:" && !url.username && !url.password &&
       url.hostname !== "localhost" && !url.hostname.endsWith(".localhost") &&
-      !url.hostname.endsWith(".local") && !/^\\d{1,3}(?:\\.\\d{1,3}){3}$/.test(url.hostname);
+      !url.hostname.endsWith(".local") && !/^\d{1,3}(?:\.\d{1,3}){3}$/.test(url.hostname);
   } catch { return false; }
 }
 function validateCreate(body) {
@@ -145,7 +145,7 @@ export async function handleCatalogAdminRequest(request, env, url, requestId) {
       const rows = await requestDb(cfg, token, "products?select=id,slug,sku,name,brand,category,model_name,description,source_url,publication_status,created_at,updated_at", "POST", body, "return=representation");
       return json({ data: Array.isArray(rows) ? rows[0] : null, meta: { requestId } }, 201);
     }
-    const match = path.match(/^\\/products\\/([0-9a-f-]{36})$/i);
+    const match = path.match(/^\/products\/([0-9a-f-]{36})$/i);
     if (match && UUID.test(match[1]) && request.method === "PATCH") {
       const update = validatePatch(await readBody(request));
       if (!update) return fail("VALIDATION_FAILED", "فیلدهای ویرایش‌شده معتبر نیستند. انتشار مستقیم محصول در این مرحله مجاز نیست.", 400, requestId);
