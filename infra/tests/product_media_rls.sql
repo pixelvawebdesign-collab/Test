@@ -58,7 +58,8 @@ VALUES ('product-media P', 'products/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/cccccc
 -- Pending media must remain hidden from public readers.
 RESET ROLE;
 SET LOCAL ROLE anon;
-DO $$
+SET LOCAL request.jwt.claim.sub = '';
+DO $
 DECLARE visible_count integer;
 BEGIN
   SELECT count(*) INTO visible_count FROM public.product_media
@@ -84,7 +85,8 @@ RESET ROLE;
 
 -- Public readers see only verified media attached to published products.
 SET LOCAL ROLE anon;
-DO $$
+SET LOCAL request.jwt.claim.sub = '';
+DO $
 DECLARE visible_count integer;
 BEGIN
   SELECT count(*) INTO visible_count
