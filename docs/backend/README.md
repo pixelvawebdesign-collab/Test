@@ -1,79 +1,70 @@
-# NOVA backend API — Phase 2
+# NOVA backend — API and environment guide
 
-This directory documents the deployed Cloudflare Worker API. The canonical Worker source and the two environment-specific Wrangler configurations live under `infra/cloudflare/`.
+This directory documents the current NOVA backend, not only the original read-only Worker phase. The canonical Worker source and environment-specific Wrangler configurations live under `infra/cloudflare/`. The current implementation includes public catalog reads, email/password authentication, account/profile/address operations, cart synchronization, order history, guarded checkout, and a Bunny digital-products integration.
+
+For current completion status and remaining launch gates, see [IMPLEMENTATION-ROADMAP.md](./IMPLEMENTATION-ROADMAP.md).
 
 ## Environment map
 
 | Environment | Worker | Supabase project | Rate-limit namespace |
 | --- | --- | --- | --- |
-| Primary | `nova-test-api` | `Test` (`kxkjgmbcgwszhsbkalrj`) | `2026122602` |
+| Primary / integration | `nova-test-api` | `Test` (`kxkjgmbcgwszhsbkalrj`) | `2026122602` |
 | Staging | `nova-staging-api` | `NOVA-Staging` (`gdmhqcwbhgvakerbjfvi`) | `2026122601` |
 
-Both Workers use the same source modules. Their Supabase URL, rate-limit namespace, and `SUPABASE_ANON_KEY` secret are configured independently. The legacy `test-api` Worker is not part of NOVA and must not be changed.
+Both Workers use the shared NOVA source modules. Supabase URL, rate-limit namespace and `SUPABASE_ANON_KEY` are configured independently. The legacy `test-api` Worker is not part of NOVA and must not be changed or reused.
 
-## API contract
+## Implemented API surface
 
-All data endpoints are read-only and accept GET. CORS preflight accepts OPTIONS.
+All API paths below are under `/api/v1`.
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| GET | `/health` | Process health only; no database dependency |
-| GET | `/api/v1/health` | Versioned process health |
-| GET | `/api/v1/ready` | Checks Supabase Data API readiness |
-| GET | `/api/v1/catalog/products?page=0&pageSize=24` | Published products with pagination; optional `q`, `brand`, `category` |
-| GET | `/api/v1/catalog/products/:slug` | One published product and verified media |
-| GET | `/api/v1/catalog/brands` | Active brands |
-| GET | `/api/v1/catalog/categories` | Active categories |
-| GET | `/api/v1/catalog/devices` | Device model catalog |
+| Area | Methods and paths |
+|---|---|
+| Health | `GET /health`, `GET /health` (versioned API health), `GET /ready` |
+| Public catalog | `GET /catalog/products`, `GET /catalog/products/:slug`, `GET /catalog/brands`, `GET /catalog/categories`, `GET /catalog/devices` |
+| Authentication | `POST /auth/signup`, `/auth/login`, `/auth/refresh`, `/auth/recover`, `/auth/logout`; `GET /auth/user`; `PATCH /auth/password` |
+| Account | `GET/PATCH /account/profile`; `GET/POST /account/addresses`; `PATCH/DELETE /account/addresses/:id`; `POST /account/addresses/:id/default` |
+| Cart | `GET /account/cart`; `POST /account/cart/items`; `POST /account/cart/merge`; `PATCH/DELETE /account/cart/items/:id` |
+| Orders and checkout | `GET /account/orders`; `GET /account/orders/:id`; `POST /account/checkout` |
+| Digital products | Public `GET /digital/products`; protected admin profile, product list, sync and product review/update routes; digital checkout is intentionally disabled until payment is configured. |
 
-Successful responses use `{ data, meta }`; errors use `{ error: { code, message, requestId } }`. The API assigns a request ID and includes it in `x-request-id`.
+Successful responses use a structured data/meta envelope; errors use a stable code, message and request ID. Exact route contracts and checkout/security details are documented in [phase4-auth-commerce.md](./phase4-auth-commerce.md) and [NOVA-DIGITAL-BUNNY.md](./NOVA-DIGITAL-BUNNY.md).
 
-The Worker normalizes Persian/Arabic character variants and Persian/Arabic digits in search input. Product media is queried only with `verification_status=verified`; the RLS policy additionally requires the related product to be published. Media URLs must be HTTPS and must not contain embedded credentials.
+## Security and runtime boundaries
 
-## Access and security model
+- Browser requests go to a NOVA Cloudflare Worker. The browser never calls Supabase directly.
+- Workers use their environment's publishable/anon key; never expose service-role or secret keys to browser code.
+- Bearer tokens are verified through Supabase Auth. User JWTs are forwarded to PostgREST so RLS enforces ownership.
+- Admin authorization uses server-controlled database role records, not user-editable profile metadata.
+- Auth and general API rate limits are separate; CORS is restricted to the NOVA GitHub Pages origin.
+- Checkout does not trust client-supplied prices, shipping totals, order status or customer snapshots.
+- Checkout fails closed unless active server-side prices, stock and shipping configuration exist.
+- No live payment gateway or real charge is configured. Orders remain pending payment.
+- Bunny supplier API access is server-side only. Imported digital SKUs remain unpublished and resale-unapproved until reviewed.
 
-- The Worker uses only the Supabase anon/publishable key. Never add a service-role or secret key to the Worker or frontend.
-- Each Worker has its own `SUPABASE_ANON_KEY` secret and its own rate-limit namespace.
-- The allowed browser origin is the GitHub Pages origin `https://pixelvawebdesign-collab.github.io`.
-- Rate limiting is configured at 120 requests per 60 seconds per client IP key. Cloudflare documents this limit as approximate and location-scoped.
-- The API currently exposes catalog reads only. Authentication, cart persistence, checkout, orders, inventory mutations and admin operations belong to later phases.
-- An empty response is expected while the Supabase catalog is empty; it is not seeded with fake products.
+## Database status verified 2026-12-28
 
-## Deploying from this repository
+Both Supabase projects are ACTIVE_HEALTHY on PostgreSQL 17 in `eu-west-1`. Each reports 15 applied migrations, 47 public tables and RLS enabled on all 47 tables. Security, performance and health advisor checks reported no issues at audit time. The catalog, cart, order, inventory and digital-product tables currently contain no operational records; no fake data has been seeded. See [INFRASTRUCTURE-AUDIT.md](./INFRASTRUCTURE-AUDIT.md).
 
-Use Wrangler from the repository root and keep the two environments separate:
+## Deployment
+
+Worker deployments must use the matching environment config:
 
 ```bash
 npx wrangler deploy --config infra/cloudflare/nova-test-api/wrangler.jsonc
 npx wrangler deploy --config infra/cloudflare/nova-staging-api/wrangler.jsonc
 ```
 
-The `SUPABASE_ANON_KEY` value is intentionally absent from both config files. It must remain a Cloudflare secret. If a new Worker/environment is provisioned, set it interactively with Wrangler's `secret put` command for that exact config. Never put the key in Git, a plain-text variable, or a frontend `NEXT_PUBLIC_*` variable.
+Secrets are configured separately as Cloudflare Worker secrets. Never commit secret values or place them in frontend `NEXT_PUBLIC_*` variables.
 
-## Smoke tests
+## Validation
 
-The repository's `npm test` command includes `scripts/nova-worker.test.mjs`. For live checks after deployment, run:
+Repository CI validates Worker source, database tests, frontend quality and browser accessibility checks. Live environment smoke tests and staging integration tests are separate gates; a green static build does not prove a live checkout or payment flow.
 
-```bash
-for base in \
-  https://nova-test-api.pixelva-web-design.workers.dev \
-  https://nova-staging-api.pixelva-web-design.workers.dev
-do
-  for path in /health /api/v1/health /api/v1/ready \
-    /api/v1/catalog/products /api/v1/catalog/brands \
-    /api/v1/catalog/categories /api/v1/catalog/devices
-  do
-    printf '%s %s ' "$base" "$path"
-    curl -sS -o /dev/null -w '%{http_code}\n' "$base$path"
-  done
-done
-```
+## Deferred / incomplete work
 
-Expected results: health/readiness and catalog collection routes return 200 when their dependencies are available; empty collections are valid. Unknown paths return 404, invalid query parameters return 400, unsupported methods return 405, rate limiting returns 429, and upstream dependency failures return a generic 502.
-
-## Deferred to later phases
-
-- Phase 3: frontend API client, typed response models, loading/error/empty states, and controlled rollout.
-- Phase 4: Supabase Auth and user-scoped operations with RLS-backed authorization.
-- Phase 5: storage migration/media audit, backup ACL and object recovery, observability privacy/cost review, deployment secrets and production controls.
-- Phase 6: end-to-end, negative, security, accessibility and regression audits.
+- Genuine catalog ingestion, media verification and approved Storage upload workflows.
+- SMTP and Auth redirect configuration in both Supabase projects.
+- Real price, inventory and shipping configuration.
+- Payment provider sandbox, signed callback/webhook verification, reconciliation and refunds.
+- General admin operations, notification delivery, monitoring/alerts and recovery drills.
+- Full staging end-to-end and final production approval.
