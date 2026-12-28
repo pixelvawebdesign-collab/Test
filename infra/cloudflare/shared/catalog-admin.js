@@ -281,7 +281,8 @@ async function removeProductMedia(cfg, token, mediaId, requestId) {
   }
   return json({ data: { deleted: true, storage_cleanup_pending: cleanupPending }, meta: { requestId } });
 }
-\nexport async function handleCatalogAdminRequest(request, env, url, requestId) {
+
+export async function handleCatalogAdminRequest(request, env, url, requestId) {
   const cfg = config(env);
   if (!cfg) return fail("DEPENDENCY_UNAVAILABLE", "سرویس کاتالوگ موقتاً در دسترس نیست.", 503, requestId);
   const token = bearer(request);
