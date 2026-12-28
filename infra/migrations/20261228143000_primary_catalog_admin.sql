@@ -119,6 +119,11 @@ CREATE TRIGGER products_admin_audit
 AFTER INSERT OR UPDATE OR DELETE ON public.products
 FOR EACH ROW EXECUTE FUNCTION app_private.audit_product_change();
 
+DROP POLICY IF EXISTS products_catalog_admin_select ON public.products;
+CREATE POLICY products_catalog_admin_select
+  ON public.products FOR SELECT TO authenticated
+  USING (app_private.has_admin_permission('catalog.products.read'));
+
 DROP POLICY IF EXISTS products_catalog_admin_insert ON public.products;
 CREATE POLICY products_catalog_admin_insert
   ON public.products FOR INSERT TO authenticated
