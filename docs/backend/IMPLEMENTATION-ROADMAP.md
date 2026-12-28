@@ -48,7 +48,7 @@ Status: **Core Worker and frontend catalog integration implemented; catalog data
 
 ## Stage 3 — Commerce engine
 
-Status: **Core customer and checkout foundations implemented; operational commerce is not launch-ready.**
+Status: **Core customer and checkout foundations implemented; primary email confirmation and sign-in have now been exercised successfully by the owner. Operational commerce is not launch-ready.**
 
 - [x] Email/password Auth routes: signup, login, refresh, recovery, logout, current user and password change.
 - [x] Profile and delivery-address operations, including default-address selection.
@@ -57,7 +57,8 @@ Status: **Core customer and checkout foundations implemented; operational commer
 - [x] Server-authoritative checkout validates address, active server-side prices, stock and shipping configuration.
 - [x] Transactional order creation, order snapshots, 15-minute stock reservation and idempotency controls.
 - [x] Checkout fails closed when required prices, stock or shipping configuration is missing.
-- [ ] Configure and test SMTP, confirmation/recovery templates and Auth redirect allow-lists in BOTH Supabase projects. Worker redirect target and static callback route are verified; Supabase Auth allow-list and SMTP delivery are not yet verifiable/configurable through the connected project tools.
+- [x] Primary account: confirmation email was received, the owner completed the confirmation flow and signed in successfully; Supabase records a confirmed email and a recent successful sign-in. This verifies the primary confirmation-and-login path, not password recovery or every redirect/error case.
+- [ ] Verify primary password-recovery email and reset flow, plus review the primary Auth redirect allow-list and email templates. Staging Auth testing is deferred and is not a blocker for the next primary-project work.
 - [ ] Populate verified product/variant data, Toman prices, inventory and shipping rates.
 - [ ] Select and integrate an Iranian payment provider; implement server-side payment creation, signed webhook/callback verification, idempotency, reconciliation, refund and failure handling.
 - [ ] Perform end-to-end tests with real test accounts and synthetic staging catalog/stock/shipping data.
@@ -73,7 +74,7 @@ Status: **RBAC foundation and digital-provider admin slice implemented; general 
 - [x] Bunny digital provider integration, protected admin API and digital product review/publication flow.
 - [x] Digital products default to unpublished and resale-unapproved; public visibility requires explicit approval and a valid price.
 - [x] Bootstrap the registered, email-confirmed primary NOVA admin account with least-privilege `catalog_manager`; verified through the role mapping and `public.is_digital_admin()` authorization function. No super-administrator role granted.
-- [ ] Create a separate Staging test account and assign only the required staging role after its owner verifies the email.
+- [ ] Staging admin account and end-to-end testing are deferred by the project owner; they are not in the immediate primary-project delivery scope.
 - [ ] Complete general catalog, media, inventory, order, shipment and refund admin workflows.
 - [ ] Implement and verify operational audit-log events, notification delivery, monitoring and alerts.
 - [ ] Document incident response, backup/restore and operational runbooks.
@@ -81,7 +82,7 @@ Status: **RBAC foundation and digital-provider admin slice implemented; general 
 
 ## Stage 5 — Frontend integration and launch
 
-Status: **Integration in progress; final production launch gates remain open.**
+Status: **Primary account confirmation and sign-in have been exercised; production catalog, commerce operations and launch gates remain open.**
 
 - [x] Static GitHub Pages frontend remains compatible with base path `/Test`.
 - [x] Public catalog uses the primary Worker in production builds; PR/local builds use deterministic fixtures for test isolation.
@@ -90,19 +91,21 @@ Status: **Integration in progress; final production launch gates remain open.**
 - [x] CI includes lint, typecheck, static build, unit/component tests, Playwright/axe and Storybook.
 - [ ] Confirm latest main-branch CI and GitHub Pages deployment are successful after the latest merge.
 - [x] Verify primary and Staging Worker `/api/v1/health` and `/api/v1/ready` endpoints; verify the static `/Test/auth/callback` route is deployed.
-- [ ] Validate actual email delivery, account login, cart merge and checkout against Staging end-to-end; the Staging Auth project currently has no test users.
+- [x] Primary confirmation email and sign-in were completed by the owner.
+- [ ] Validate primary cart persistence/merge and guarded checkout with the owner account; no real payment may be attempted.
 - [ ] Validate populated catalog, verified images, price/inventory/shipping consistency and payment sandbox.
 - [ ] Complete security, accessibility, performance and recovery checks.
 - [ ] Obtain explicit production approval before real customer data or live payment credentials are enabled.
 
-## Immediate next work (ordered)
+## Immediate next work — primary project first (ordered)
 
-1. Configure SMTP and Auth redirect allow-lists in Test and NOVA-Staging; send and verify confirmation/recovery emails. The primary admin account is already registered and email-confirmed; only its least-privilege catalog_manager role has been bootstrapped.
-2. Populate Staging with reviewed synthetic catalog/variant/price/inventory/shipping fixtures, then run account/cart/checkout integration tests.
-3. Finish the real catalog and verified-media ingestion workflow; do not invent product data or images.
-4. Implement payment-provider sandbox integration and webhook verification before any live-payment setup.
-5. Complete admin operations, observability and backup/restore drills.
-6. Reconcile CI/deployment status and perform the full launch gate.
+1. Complete primary account recovery verification and inspect the primary Auth redirect allow-list/templates. The owner has already received the confirmation email, confirmed the account and signed in; Staging is intentionally deferred.
+2. Implement the general primary-store catalog administration workflow with least-privilege RBAC: product drafts, edit/review/publish/archive, brand/category/device management, and audit events. Do not expose write operations through public catalog routes.
+3. Implement a controlled primary media workflow: approve a storage target and policies, upload/verify/reorder/delete media through authenticated admin APIs, and preserve provenance. Do not use the unreviewed legacy public bucket until its contents and access are audited.
+4. Populate the primary catalog only from reviewed, traceable product sources and licensed/verified images. Add exact Toman prices, variants, stock and shipping only when verified; no placeholders or invented availability.
+5. Run primary account/cart/order/checkout smoke tests. Checkout must continue to fail closed if price, inventory or shipping prerequisites are missing.
+6. Implement an Iranian payment-provider sandbox, signed callbacks/webhooks, idempotency, reconciliation and refund/failure paths before any live-payment setup.
+7. Complete production monitoring/alerts and backup/restore drills, then run the launch gate. Staging remains a later optional validation environment and is not the immediate delivery target.
 
 ## Delivery discipline
 
