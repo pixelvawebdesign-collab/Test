@@ -75,7 +75,7 @@ Status: **RBAC foundation and digital-provider admin slice implemented; general 
 - [x] Digital products default to unpublished and resale-unapproved; public visibility requires explicit approval and a valid price.
 - [x] Bootstrap the registered, email-confirmed primary NOVA admin account with least-privilege `catalog_manager`; verified through the role mapping and `public.is_digital_admin()` authorization function. No super-administrator role granted.
 - [ ] Staging admin account and end-to-end testing are deferred by the project owner; they are not in the immediate primary-project delivery scope.
-- [x] Repository code for primary physical catalog draft administration (list/create/edit/archive), RBAC and audit events merged (PR #82); the production Worker still needs deployment of this new admin route.\n- [ ] Complete general catalog publication review, media, pricing, inventory, order, shipment and refund admin workflows.
+- [x] Repository code for primary physical catalog draft administration (list/create/edit/archive), RBAC and audit events merged (PR #82); the primary Worker was deployed as version 8 on 2026-12-28 with both existing secret bindings preserved; unauthenticated live requests return 401.\n- [ ] Complete general catalog publication review, media, pricing, inventory, order, shipment and refund admin workflows.
 - [ ] Implement and verify operational audit-log events, notification delivery, monitoring and alerts.
 - [ ] Document incident response, backup/restore and operational runbooks.
 - [ ] Verify the Bunny API key rotation and staging/primary secret separation; do not copy the exposed historical key.
@@ -85,7 +85,7 @@ Status: **RBAC foundation and digital-provider admin slice implemented; general 
 Status: **Primary account confirmation and sign-in have been exercised; production catalog, commerce operations and launch gates remain open.**
 
 - [x] Static GitHub Pages frontend remains compatible with base path `/Test`.
-- [x] Public product index uses the primary Worker in production builds; PR/local builds use deterministic fixtures for test isolation.\n- [x] Homepage now uses live primary Worker API data rather than static product records (PR #84; awaiting its CI and Pages deployment).
+- [x] Public product index uses the primary Worker in production builds; PR/local builds use deterministic fixtures for test isolation.\n- [x] Homepage now uses live primary Worker API data rather than static product records (PR #84; Pages deployment follows its successful merge).
 - [x] Signup/login entry points and authenticated checkout redirect implemented.
 - [x] Cart persistence and guest-to-account synchronization implemented.
 - [x] CI includes lint, typecheck, static build, unit/component tests, Playwright/axe and Storybook.
