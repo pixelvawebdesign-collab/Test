@@ -23,7 +23,6 @@ export function ApiHomeCatalog() {
 
   useEffect(() => {
     const controller = new AbortController();
-    setState("loading");
     void Promise.all([
       apiCatalogRepository.list({ page: 0, pageSize: 8 }, controller.signal),
       apiCatalogRepository.listBrands(controller.signal),
@@ -60,7 +59,7 @@ export function ApiHomeCatalog() {
         ) : categories.length ? (
           <div className={styles.categoryGrid}>
             {categories.slice(0, 8).map((category, index) => (
-              <Link className={styles.categoryCard} href={`/products?category=${encodeURIComponent(category.slug)}`} key={category.id}>
+              <Link className={styles.categoryCard} href="/products" key={category.id}>
                 <span className={styles.categoryIndex}>{String(index + 1).padStart(2, "0")}</span>
                 <span className={styles.categoryName}>{category.name}</span>
                 <span className={styles.categoryArrow} aria-hidden="true">↗</span>
@@ -89,7 +88,7 @@ export function ApiHomeCatalog() {
         ) : state === "error" ? (
           <div className={styles.stateMessage} role="alert">
             <p>ارتباط با کاتالوگ برقرار نشد.</p>
-            <button type="button" onClick={() => setRetry((value) => value + 1)}>تلاش دوباره</button>
+            <button type="button" onClick={() => { setState("loading"); setRetry((value) => value + 1); }}>تلاش دوباره</button>
           </div>
         ) : products.length === 0 ? (
           <div className={styles.emptyProducts} role="status">
@@ -132,7 +131,7 @@ export function ApiHomeCatalog() {
         {brands.length ? (
           <div className={styles.brandList}>
             {brands.map((brand) => (
-              <Link href={`/products?brand=${encodeURIComponent(brand.name)}`} key={brand.id}>{brand.name}</Link>
+              <Link href="/products" key={brand.id}>{brand.name}</Link>
             ))}
           </div>
         ) : <div className={styles.emptyMeta}>برند فعالی برای نمایش ثبت نشده است.</div>}
