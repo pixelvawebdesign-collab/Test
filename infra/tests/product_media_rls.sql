@@ -59,7 +59,7 @@ VALUES ('product-media P', 'products/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/cccccc
 RESET ROLE;
 SET LOCAL ROLE anon;
 SET LOCAL request.jwt.claim.sub = '';
-DO $
+DO $$
 DECLARE visible_count integer;
 BEGIN
   SELECT count(*) INTO visible_count FROM public.product_media
@@ -86,7 +86,7 @@ RESET ROLE;
 -- Public readers see only verified media attached to published products.
 SET LOCAL ROLE anon;
 SET LOCAL request.jwt.claim.sub = '';
-DO $
+DO $$
 DECLARE visible_count integer;
 BEGIN
   SELECT count(*) INTO visible_count
