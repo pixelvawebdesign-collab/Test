@@ -30,3 +30,17 @@ BEGIN
   RETURN;
 END;
 $$;
+
+
+-- Minimal local Storage schema shim. Production Supabase owns this schema;
+-- this table exists only so the migration chain can verify Storage RLS policies.
+CREATE SCHEMA IF NOT EXISTS storage;
+CREATE TABLE IF NOT EXISTS storage.objects (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  bucket_id text NOT NULL,
+  name text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
+GRANT USAGE ON SCHEMA storage TO anon, authenticated, service_role;
+GRANT SELECT ON storage.objects TO anon, authenticated, service_role;
