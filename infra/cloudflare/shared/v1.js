@@ -1,6 +1,7 @@
 import { createMediaStorageAdapter } from "./storage.js";
 import { handleAccountRequest } from "./account.js";
 import { handleDigitalRequest } from "./digital.js";
+import { handleCatalogAdminRequest } from "./catalog-admin.js";
 const PREFIX = "/api/v1";
 const PRODUCT_FIELDS = "id,slug,sku,name,brand,category,model_name,description,created_at";
 const MEDIA_FIELDS = "id,product_id,source_url,alt_text,sort_order";
@@ -147,6 +148,10 @@ async function routeApi(request, env, url, id) {
       if (!result.success) return responseJson({ error: { code: "RATE_LIMITED", message: "تعداد درخواست‌ها بیش از حد مجاز است.", requestId: id } }, 429, { "retry-after": "60" });
     }
     return handleAccountRequest(request, env, url, id);
+  }
+  if (url.pathname.startsWith(`${PREFIX}/admin/catalog/`)) {
+    if (!(await rateAllowed(request, env))) return responseJson({ error: { code: "RATE_LIMITED", message: "تعداد درخواست‌ها بیش از حد مجاز است.", requestId: id } }, 429, { "retry-after": "60" });
+    return handleCatalogAdminRequest(request, env, url, id);
   }
   if (url.pathname.startsWith(`${PREFIX}/digital/`) || url.pathname.startsWith(`${PREFIX}/admin/digital/`)) {
     if (!(await rateAllowed(request, env))) return responseJson({ error: { code: "RATE_LIMITED", message: "تعداد درخواست‌ها بیش از حد مجاز است.", requestId: id } }, 429, { "retry-after": "60" });

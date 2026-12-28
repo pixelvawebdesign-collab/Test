@@ -199,6 +199,8 @@ test("all verified manufacturer product gallery images load", async ({ page }) =
 });
 
 test("expanded smartphone official-source galleries load and disclose pending visual review", async ({ page }) => {
+  // Four external manufacturer images may load sequentially in CI; preserve all image assertions.
+  test.setTimeout(120_000);
   const phones = [
     { slug: "galaxy-s26", count: 3 },
     { slug: "galaxy-s26-plus", count: 4 },
