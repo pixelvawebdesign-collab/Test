@@ -29,14 +29,6 @@ export function ApiProductsPage() {
   const [retry, setRetry] = useState(0);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const requestedBrand = params.get("brand");
-    const requestedCategory = params.get("category");
-    if (requestedBrand && requestedBrand.length <= 80) setBrand(requestedBrand);
-    if (requestedCategory && /^[\\p{L}\\p{N}_ -]{1,80}$/u.test(requestedCategory)) setCategory(requestedCategory);
-  }, []);
-
-  useEffect(() => {
     const controller = new AbortController();
     void Promise.all([
       apiCatalogRepository.listBrands(controller.signal),
