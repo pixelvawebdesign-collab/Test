@@ -1,71 +1,47 @@
 # Product media asset workflow
 
-NOVA serves product images as static files. No application backend or runtime upload endpoint is required.
+## Primary Storage target
 
-## Storage location
+The primary NOVA project has one bucket named `product-media P`. It was inspected on 2026-12-28:
+- Public download enabled (required for product images displayed by the static GitHub Pages storefront).
+- Maximum object size: 5 MiB.
+- Allowed MIME types: JPEG, PNG, WebP and AVIF.
+- No Storage object policies existed before the media workflow migration.
 
-Place approved product images in this directory:
+The media workflow keeps public downloads unchanged but adds RLS policies so only users with the `catalog.media.manage` permission can upload or delete objects. The API never uses a Supabase service-role/secret key. The bucket name is intentionally kept as it exists in the primary project; do not rename or recreate it without a separate migration and asset plan.
 
-`public/images/products/`
+## Admin workflow
 
-Use stable, lowercase, model-specific filenames:
-- `apple-iphone-18-pro-max-front.webp`
-- `samsung-galaxy-s26-ultra-titanium-black-front.webp`
-- `xiaomi-18-pro-black-front.webp`
+1. Open `/admin/catalog` and create or select a product draft.
+2. Open **مدیریت تصاویر محصول** for that product.
+3. Upload JPEG, PNG, WebP or AVIF (up to 5 MiB), with a descriptive alt text, HTTPS source page, source type, and license/permission name.
+4. The Worker validates MIME and file signatures, creates a UUID-based object key, uploads with upsert disabled, and records the image plus its provenance in `product_media` and `media_sources`.
+5. New media always starts as `pending`. A catalog manager must review the image, source and reuse permission before marking it verified.
+6. Only verified media belonging to published products is visible through the public catalog policy.
+7. Admins can reorder, reject, or delete media. Deleting the database record is authoritative; a failed object cleanup is surfaced as a pending cleanup warning for operator follow-up.
 
-Prefer WebP for photographic assets. PNG is appropriate when transparency is required. Keep original source files outside the public directory unless they are intended for delivery.
+## Security
 
-## Referencing files from product data
+- Worker verifies Supabase Auth and `catalog.media.manage` for every write.
+- Database RLS independently checks the same permission for product media, provenance, and Storage object mutations.
+- Public bucket reads remain public by design; listing and writes are not opened to the public.
+- No service-role key is used by the Worker.
+- Uploads are limited to 5 MiB and the exact allow-list JPEG/PNG/WebP/AVIF. The Worker checks file signatures instead of trusting the browser-provided MIME value.
+- Upload paths are constrained to `products/<product-uuid>/<object-uuid>.<extension>`.
+- Upload uses `x-upsert: false`; overwrite is not enabled.
+- Every media row change is captured in `product_media_audit_events`.
 
-The public directory is served from the site root. In product records, use root-relative paths:
+## Local product imagery
 
-```ts
-image: "/images/products/apple-iphone-18-pro-max-front.webp",
-gallery: [
-  "/images/products/apple-iphone-18-pro-max-front.webp",
-  "/images/products/apple-iphone-18-pro-max-back.webp",
-],
-```
+The static `public/images/products/` manifest pipeline remains independent. Use local static assets when a source is licensed for repository redistribution and has passed the existing image audit. Storage uploads are for controlled primary catalog media, not a way to bypass source and license review.
 
-Do not use filesystem paths such as `public/images/...` in product data. Do not assign a generic reference render to a branded product.
+## Operational verification
 
-## Asset acceptance checklist
-
-Before adding an image:
-1. Confirm the exact manufacturer, model, and visible colour/finish.
-2. Confirm the asset's license permits the intended commercial use and repository redistribution.
-3. Prefer a direct, optimized image file with no watermark, unrelated background, or misleading crop.
-4. Use consistent product framing and transparent backgrounds where the design expects cutouts.
-5. Record the source page, license/permission, dimensions, and review date in the product's `imageSource` metadata.
-6. Check the image at card and detail-page sizes after the site build.
-
-## Automated provenance and asset audit
-
-Run the standard-library audit locally:
-
-```bash
-python scripts/audit_product_images.py
-python -m unittest discover -s scripts -p "test_*.py"
-```
-
-The audit cross-checks manifest IDs against the product catalog, checks exact model labels, HTTPS source URLs, gallery URL uniqueness/counts, local PNG dimensions/alpha-channel metadata and byte-identical duplicate files. Missing local files are reported as pending; they are not silently replaced with generic imagery.
-
-After the image-processing workflow runs, it must pass:
-
-```bash
-python scripts/audit_product_images.py --require-all-local
-```
-
-Technical validation is not visual identity verification. Every local image remains marked as requiring human review of exact model, finish, crop and visible product details. The audit never promotes an image to `verified` automatically.
-
-## Deployment
-
-Files in `public/images/products/` are copied into the static export by Next.js and published with the GitHub Pages artifact. This does not require Supabase, a server, or a separate backend. The deployed URL includes the repository base path automatically through the app's configured asset handling.
-
-## Current limitation
-
-The repository currently contains 38 manifest-backed local PNG cutouts in `public/images/products/`. The pipeline validates dimensions, alpha channel, file integrity and duplicate binary hashes, but this technical validation does not replace a human review of exact model, finish, crop, visible details and applicable reuse terms. Product gallery metadata also contains remote manufacturer-hosted photos; each image keeps its own `verified` state. Do not mark pending photos or local cutouts visually verified without a recorded review. Some recently added accessories still have incomplete or pending-review galleries.
-
-## Source correction note
-
-The ASUS ROG Zephyrus G14 (2025) GA403 manifest now points to the official ROG gallery's front-view image. The previous image was skipped by the foreground-size safety check; no fallback or generic laptop image is used. If segmentation still fails, the asset remains pending rather than being fabricated.
+After the migration is applied to the primary project:
+- Check the bucket's public flag, 5 MiB limit, and four allowed MIME types.
+- Verify that an ordinary signed-in customer cannot upload or delete objects.
+- Verify that the catalog manager can upload, list, reorder, verify, reject, and delete.
+- Verify that unverified images remain hidden from the public product API.
+- Verify that a verified image for an unpublished product remains hidden.
+- Verify that a verified image for a published product can be read publicly.
+- Run the product media audit query and confirm actor, action, and before/after state are recorded.

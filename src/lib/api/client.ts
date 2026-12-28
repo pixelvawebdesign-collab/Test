@@ -134,13 +134,13 @@ export function createApiTransport(
         if (init.headers) {
           for (const [key, value] of Object.entries(init.headers)) headers.set(key, value);
         }
-        if (init.body !== undefined) headers.set("content-type", "application/json");
+        const isFormData = typeof FormData !== "undefined" && init.body instanceof FormData;\n        if (init.body !== undefined && !isFormData) headers.set("content-type", "application/json");
         if (init.idempotencyKey) headers.set("idempotency-key", init.idempotencyKey);
 
         const response = await fetch(target, {
           method: init.method ?? "GET",
           headers,
-          ...(init.body !== undefined ? { body: JSON.stringify(init.body) } : {}),
+          ...(init.body !== undefined ? { body: isFormData ? init.body as FormData : JSON.stringify(init.body) } : {}),
           signal: controller.signal,
           credentials: "omit",
           mode: "cors",

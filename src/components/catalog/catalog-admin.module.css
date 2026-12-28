@@ -39,3 +39,25 @@
 .login h1{margin-top:0}
 .login p{color:#9eafbd;line-height:1.8}
 @media(max-width:680px){.header{align-items:flex-start;flex-direction:column}.form{grid-template-columns:1fr}.wide{grid-column:auto}.panel,.product{padding:16px}.panelHeading{align-items:flex-start;flex-direction:column}.actions button{flex:1}}
+
+.mediaManager{margin-top:16px;padding-top:14px;border-top:1px solid #263746}
+.mediaToggle{border:1px solid #355062;background:#172634;color:#9be7ef;border-radius:9px;padding:9px 13px;cursor:pointer}
+.mediaForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.mediaForm label{display:flex;flex-direction:column;gap:6px;color:#b9c7d2;font-size:12px}
+.mediaForm input,.mediaForm select{min-width:0;width:100%;padding:9px;background:#09121b;color:#f3f7fa;border:1px solid #304354;border-radius:8px;font:inherit}
+.mediaForm button,.mediaActions button{border:0;border-radius:8px;background:#243747;color:#dcebf2;padding:8px 11px;cursor:pointer}
+.mediaForm button{justify-self:start;background:#42c7d8;color:#07141b;font-weight:700}
+.mediaForm button:disabled,.mediaActions button:disabled{opacity:.5;cursor:not-allowed}
+.mediaWide{grid-column:1/-1}
+.mediaList{display:grid;gap:10px}
+.mediaItem{display:flex;gap:12px;align-items:flex-start;padding:12px;background:#0b1520;border:1px solid #263746;border-radius:12px}
+.mediaItem img{width:88px;height:88px;object-fit:contain;background:#111e2a;border-radius:8px}
+.mediaMeta{display:grid;gap:6px;min-width:0;flex:1}
+.mediaMeta strong{font-size:13px}
+.mediaMeta>span{font-size:11px;color:#d6c18a}
+.mediaMeta>span[data-status="verified"]{color:#83dfb7}
+.mediaMeta>span[data-status="rejected"]{color:#f0a3a3}
+.mediaMeta small{font-size:10px;color:#8fa1af;overflow-wrap:anywhere}
+.mediaActions{display:flex;gap:6px;flex-wrap:wrap}
+.mediaActions button{font-size:11px}
+@media(max-width:680px){.mediaForm{grid-template-columns:1fr}.mediaWide{grid-column:auto}.mediaItem{flex-direction:column}.mediaItem img{width:100%;height:130px}}

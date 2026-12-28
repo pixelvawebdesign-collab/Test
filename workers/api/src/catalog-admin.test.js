@@ -123,3 +123,44 @@ test("catalog admin validates source URLs and refuses insecure or local sources"
     assert.equal((await response.json()).error.code, "VALIDATION_FAILED");
   } finally { globalThis.fetch = originalFetch; }
 });
+\n
+test("physical catalog media upload rejects invalid file signatures before storage", async () => {
+  const form = new FormData();
+  form.set("product_id", "22222222-2222-4222-8222-222222222222");
+  form.set("alt_text", "تصویر محصول");
+  form.set("source_url", "https://manufacturer.example/image");
+  form.set("license_name", "Manufacturer permission");
+  form.set("file", new File(["not an image"], "fake.png", { type: "image/png" }));
+  let storageCalls = 0;
+  globalThis.fetch = async (input) => {
+    const url = new URL(String(input));
+    if (url.pathname.endsWith("/auth/v1/user")) return Response.json({ id: "11111111-1111-4111-8111-111111111111" });
+    if (url.pathname.endsWith("/rpc/has_admin_permission")) return Response.json(true);
+    if (url.pathname.endsWith("/rest/v1/products")) return Response.json([{ id: "22222222-2222-4222-8222-222222222222", publication_status: "draft" }]);
+    if (url.pathname.includes("/storage/v1/object/")) storageCalls++;
+    throw new Error("invalid image must fail before storage");
+  };
+  try {
+    const response = await handleRequest(new Request("https://api.example/api/v1/admin/catalog/media", {
+      method: "POST", headers: { origin, authorization: "Bearer " + token }, body: form,
+    }), env);
+    assert.equal(response.status, 415);
+    assert.equal(storageCalls, 0);
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("physical catalog media upload is denied to users without media permission", async () => {
+  const form = new FormData();
+  globalThis.fetch = async (input) => {
+    const url = new URL(String(input));
+    if (url.pathname.endsWith("/auth/v1/user")) return Response.json({ id: "11111111-1111-4111-8111-111111111111" });
+    if (url.pathname.endsWith("/rpc/has_admin_permission")) return Response.json(false);
+    throw new Error("storage must not be touched");
+  };
+  try {
+    const response = await handleRequest(new Request("https://api.example/api/v1/admin/catalog/media", {
+      method: "POST", headers: { origin, authorization: "Bearer " + token }, body: form,
+    }), env);
+    assert.equal(response.status, 403);
+  } finally { globalThis.fetch = originalFetch; }
+});

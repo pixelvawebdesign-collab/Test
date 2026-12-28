@@ -43,7 +43,7 @@ Status: **Core Worker and frontend catalog integration implemented; catalog data
 - [x] Typed frontend catalog API adapter connected to the primary Worker in production Pages builds (PR #69).
 - [x] No service-role key or Supabase secret exposed to the browser.
 - [ ] Add reviewed, genuine catalog records and verified media; current live catalog is empty.
-- [ ] Complete controlled Storage upload/delete and admin media workflows after storage target and policies are approved.
+- [x] Controlled primary product-media upload/delete and admin review/reorder workflow implemented in PR #83; primary bucket, MIME/size limits and existing public-download behavior inspected; migration adds permission-scoped Storage RLS, provenance and media audit events. Live migration application and account-level smoke tests remain open.
 - [ ] Re-run live contract and browser checks against populated staging data.
 
 ## Stage 3 — Commerce engine
@@ -101,7 +101,7 @@ Status: **Primary account confirmation and sign-in have been exercised; producti
 
 1. Complete primary account recovery verification and inspect the primary Auth redirect allow-list/templates. The owner has already received the confirmation email, confirmed the account and signed in; Staging is intentionally deferred.
 2. [In progress] Primary physical catalog administration: authenticated catalog-manager product draft creation/list/edit/archive, source URL provenance, least-privilege RBAC and audit events. Public routes remain read-only; publication is deliberately blocked until verified media, pricing, inventory and shipping checks are implemented. Brand/category/device CRUD and formal review/publish remain follow-up work.
-3. Implement a controlled primary media workflow: approve a storage target and policies, upload/verify/reorder/delete media through authenticated admin APIs, and preserve provenance. Do not use the unreviewed legacy public bucket until its contents and access are audited.
+3. [Implemented in PR #83; operational verification pending] Use the inspected primary `product-media P` bucket with authenticated upload/verify/reorder/delete APIs, strict image signature checks, source/license provenance and RLS. Apply the migration to the primary project only after merge, then run the ordinary-user denial and catalog-manager media smoke tests.
 4. Populate the primary catalog only from reviewed, traceable product sources and licensed/verified images. Add exact Toman prices, variants, stock and shipping only when verified; no placeholders or invented availability.
 5. Run primary account/cart/order/checkout smoke tests. Checkout must continue to fail closed if price, inventory or shipping prerequisites are missing.
 6. Implement an Iranian payment-provider sandbox, signed callbacks/webhooks, idempotency, reconciliation and refund/failure paths before any live-payment setup.
