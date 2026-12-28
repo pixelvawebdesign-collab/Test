@@ -153,8 +153,9 @@ export function CatalogAdminPanel() {
       {loading ? <p className={styles.empty}>در حال دریافت محصولات…</p> : null}
       {!loading && !items.length ? <p className={styles.empty}>هنوز محصولی ثبت نشده است.</p> : null}
       <div className={styles.list}>
-        {items.map((product) => <form className={styles.product} key={product.id} onSubmit={(e) => { e.preventDefault(); void updateProduct(product, e.currentTarget); }}>
+        {items.map((product) => <article className={styles.product} key={product.id}>
           <div className={styles.productTop}><div><strong>{product.name}</strong><small>{product.slug} · {product.created_at ? new Date(product.created_at).toLocaleDateString("fa-IR") : "—"}</small></div><span data-status={product.publication_status}>{statusLabel[product.publication_status]}</span></div>
+          <form onSubmit={(e) => { e.preventDefault(); void updateProduct(product, e.currentTarget); }}>
           <div className={styles.form}>
             <label>نام<input name="name" required defaultValue={product.name} /></label>
             <label>برند<input name="brand" required defaultValue={product.brand} /></label>
@@ -165,8 +166,9 @@ export function CatalogAdminPanel() {
             <label className={styles.wide}>توضیحات<textarea name="description" rows={2} defaultValue={product.description || ""} /></label>
           </div>
           <div className={styles.actions}><button type="submit" disabled={saving}>ذخیره تغییرات</button><button type="button" className={styles.archive} disabled={saving || product.publication_status === "archived"} onClick={() => void archiveProduct(product)}>انتقال به بایگانی</button></div>
+          </form>
           <CatalogMediaManager productId={product.id} />
-        </form>)}
+        </article>)}
       </div>
     </section>
     <p className={styles.note}>انتشار عمومی در این مرحله عمداً غیرفعال است؛ تا زمانی که رسانه تأییدشده، قیمت معتبر، موجودی و شرایط ارسال متصل و بررسی نشده‌اند، هیچ محصولی منتشر نمی‌شود. تمام تغییرات محصول در رویدادهای مدیریتی ثبت می‌شوند.</p>

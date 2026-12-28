@@ -120,10 +120,11 @@ export function createApiTransport(
 
       const controller = new AbortController();
       let timedOut = false;
+      const effectiveTimeoutMs = typeof FormData !== "undefined" && init.body instanceof FormData ? Math.max(timeoutMs, 30_000) : timeoutMs;
       const timeout = setTimeout(() => {
         timedOut = true;
         controller.abort();
-      }, timeoutMs);
+      }, effectiveTimeoutMs);
       const abortFromCaller = () => controller.abort();
 
       if (init.signal?.aborted) controller.abort();
