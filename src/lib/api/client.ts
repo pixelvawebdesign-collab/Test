@@ -135,7 +135,8 @@ export function createApiTransport(
         if (init.headers) {
           for (const [key, value] of Object.entries(init.headers)) headers.set(key, value);
         }
-        const isFormData = typeof FormData !== "undefined" && init.body instanceof FormData;\n        if (init.body !== undefined && !isFormData) headers.set("content-type", "application/json");
+        const isFormData = typeof FormData !== "undefined" && init.body instanceof FormData;
+        if (init.body !== undefined && !isFormData) headers.set("content-type", "application/json");
         if (init.idempotencyKey) headers.set("idempotency-key", init.idempotencyKey);
 
         const response = await fetch(target, {
