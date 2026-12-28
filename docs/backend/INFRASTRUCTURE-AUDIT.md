@@ -1,60 +1,83 @@
-# NOVA infrastructure audit
+# NOVA infrastructure and backend status audit
 
-Audit date: 2026-12-26  
+Audit date: 2026-12-28  
 Repository: `pixelvawebdesign-collab/Test`  
 Branch baseline: `main`  
-Scope: Supabase primary/Staging topology, Worker separation and repository state.
+Scope: Supabase primary/Staging metadata and advisors, backend migrations/tables, merged GitHub implementation and current operational gaps.
 
 ## Executive summary
 
-Both Supabase projects belong to NOVA. `Test` is the primary development/integration database and is connected to the GitHub repository. `NOVA-Staging` is the isolated pre-release validation database. Both are `ACTIVE_HEALTHY`, PostgreSQL 17, region `eu-west-1`, with 42 public tables, RLS enabled on all 42, and five migration records. The same additive commerce and security-hardening migrations have been applied to both projects without resetting either database.
+NOVA has progressed beyond the original infrastructure and read-only catalog stages. The repository now includes shared Cloudflare Worker runtime code, public catalog APIs, email/password authentication, user-scoped profile/address/cart/order APIs, guest-cart merge, guarded transactional checkout and a Bunny digital-products provider/admin slice.
 
-Cloudflare has dedicated Workers for both NOVA environments: `nova-staging-api` for NOVA-Staging and primary `nova-test-api` for Test. The primary Worker is deployed and live-smoke-tested: health/readiness and all four catalog collection routes returned HTTP 200; approved CORS preflight returned 204; an unapproved Origin returned 403; invalid route/method/pagination returned 404/405/400; and a bounded sequential burst observed HTTP 429 from the configured rate limiter. Catalog responses are correctly empty because the primary database currently contains zero products, active brands, active categories, device models and verified media. The older `test-api` Worker is a legacy resource and remains untouched. Public catalog API credentials are publishable/anon keys only; no service-role key belongs in a public Worker. Production resources are not provisioned.
+Both Supabase projects are `ACTIVE_HEALTHY`, PostgreSQL 17, region `eu-west-1`. Live project metadata reports 15 applied migrations and 47 public tables in each project, with RLS enabled on every public table. Supabase security, performance and health advisor checks returned no issues at audit time. These checks do not replace application-level penetration tests or recovery drills.
 
-The existing Supabase Storage bucket is named `product-media P` and is public. It must not be renamed, deleted, duplicated or have its visibility changed until its objects and intended access are reviewed. Cloudflare R2 is not enabled. No real catalog, price, inventory, customer or order data has been seeded.
+The implementation is **not production-commerce ready**. Product, media, brand, category, device, cart, inventory, order and digital product tables are empty in both environments. Checkout correctly fails closed until active server-side prices, inventory and shipping rates exist. No payment provider is configured; orders remain `pending_payment`. Auth email delivery/redirect configuration, media storage review, backup/restore, general admin operations and end-to-end staging verification remain open.
 
-## Verified resource inventory
+## Verified Supabase state (2026-12-28)
+
+| Property | Primary Test | NOVA-Staging |
+|---|---|---|
+| Project ref | `kxkjgmbcgwszhsbkalrj` | `gdmhqcwbhgvakerbjfvi` |
+| Status | ACTIVE_HEALTHY | ACTIVE_HEALTHY |
+| Region | eu-west-1 | eu-west-1 |
+| PostgreSQL | 17 | 17 |
+| Applied migrations | 15 | 15 |
+| Public tables | 47 | 47 |
+| Public tables with RLS | 47 | 47 |
+| Security advisor | No issues | No issues |
+| Performance advisor | No issues | No issues |
+| Health advisor | No issues | No issues |
+
+Core catalog, customer, commerce and digital-product tables exist in both projects. At audit time, the following operational tables had zero rows in both: products, product_media, device_models, accessory_compatibility, brands, categories, product_variants, profiles, addresses, carts, cart_items, inventory, stock_reservations, product_prices, orders, order_items, payments, digital_products, digital_provider_products and digital_orders. Primary admin role, permission and role-permission seed tables contain their baseline records. Zero rows in these tables means schema is present, not that the feature is configured or operational.
+
+## Verified repository implementation
+
+Merged work includes:
+- PR #68: shared Worker source of truth and separate primary/staging configurations.
+- PR #69: typed frontend catalog API integration with production Worker origin.
+- PR #70: Phase 4 Auth, account, addresses, orders and server-authoritative checkout foundations.
+- PR #71–#74: Bunny provider/digital storefront/admin implementation and digital RLS hardening.
+- PR #75–#77: account entry, checkout login gate and cart persistence/synchronization work.
+- PR #78: deterministic local fixture use for PR browser tests, followed by a production API-enabled Pages build on main.
+
+The above are merged code changes; they do not prove all dashboard configuration, real user journeys or payment flows have been completed.
+
+## Resource inventory
 
 | System | Resource | Observed state | Notes |
 |---|---|---|---|
-| GitHub | `pixelvawebdesign-collab/Test` | Public, default branch `main`, read/write connection | Preserve static export under `/Test` |
-| Supabase | Project `Test` | `ACTIVE_HEALTHY` | Primary NOVA database; ref `kxkjgmbcgwszhsbkalrj`, `eu-west-1`, PostgreSQL 17 |
-| Supabase | Project `NOVA-Staging` | `ACTIVE_HEALTHY` | Staging database; ref `gdmhqcwbhgvakerbjfvi`, `eu-west-1`, PostgreSQL 17 |
-| Supabase | Both public schemas | 42 tables each | Full catalog and commerce foundation |
-| Supabase | Both migration histories | Five records each | Catalog core, security baseline, catalog visibility, commerce foundation, phase-1 hardening |
-| Supabase | Both RLS states | Enabled on all 42 public tables | 22 tables have explicit policies; 20 internal/privileged tables intentionally default-deny |
-| Supabase Storage | Bucket `product-media P` | Exists, public, 5 MiB limit | Legacy bucket; no rename/visibility changes approved |
-| Cloudflare | Worker `nova-staging-api` | Deployed | Bound to NOVA-Staging URL, publishable key secret, exact Pages origin and independent rate limiter |
-| Cloudflare | Worker `nova-test-api` | Deployed and live-smoke-tested | Bound only to Test URL, anon secret, exact Pages origin and independent rate limiter; logs/traces enabled |
-| Cloudflare | Worker `test-api` | Legacy Worker remains deployed | Do not overwrite or use for NOVA primary |
-| Cloudflare | R2 | Not enabled | Storage migration remains blocked pending owner action |
+| GitHub | `pixelvawebdesign-collab/Test` | Public, default branch `main` | Preserve static export and `/Test` base path |
+| Supabase | `Test` | ACTIVE_HEALTHY | Primary/integration database |
+| Supabase | `NOVA-Staging` | ACTIVE_HEALTHY | Isolated pre-release validation database |
+| Cloudflare | `nova-test-api` | Dedicated NOVA Worker | Targets primary Test project |
+| Cloudflare | `nova-staging-api` | Dedicated NOVA Worker | Targets NOVA-Staging |
+| Cloudflare | `test-api` | Legacy Worker | Not part of NOVA; leave untouched |
+| Supabase Storage | `product-media P` | Legacy public bucket, 5 MiB limit | Contents/access intent not reviewed; do not rename/change visibility |
+| Cloudflare R2 | — | Not enabled | No claim of isolated R2 storage readiness |
 
-## Environment matrix
+## Security and operational boundaries
 
-| Capability | Primary Development / Integration | Staging | Production |
-|---|---|---|---|
-| Database | Supabase `Test` | Supabase `NOVA-Staging` | Separate approved project (not created) |
-| Worker | `nova-test-api` | `nova-staging-api` | Not created |
-| Data | Development records; no fabricated seed data | Synthetic/anonymized validation data only | Real customer data only after launch gate |
-| Storage | Legacy bucket is not used by current Worker adapter | Separate storage target not provisioned | Approved production bucket not provisioned |
-| Payments | No live credentials | Provider sandbox only | Explicit owner approval required |
+- Primary and Staging URLs, keys, rate-limit namespaces and data remain separate.
+- Public Worker catalog routes use only the project's publishable/anon key and RLS.
+- Protected account routes validate the bearer token and forward the user's JWT to PostgREST.
+- Admin authorization must use server-controlled role records; do not grant roles from user-editable metadata.
+- Do not print or commit secret values. Never expose a service-role key in browser code.
+- The legacy public Storage bucket was not reviewed and is not approved as the new NOVA media-storage design.
+- No live payment credentials or real payment processing are configured.
+- Bunny supplier order creation must remain disabled until payment verification, idempotent fulfillment, encrypted delivery storage and failure/refund handling are complete.
 
-## Security and operational constraints
+## Remaining audit gates
 
-- Public Worker catalog routes use only the project's publishable/anon key and Supabase RLS.
-- Never put a service-role/secret key in frontend code or public catalog Worker bindings.
-- Keep Test and Staging URLs, keys, rate-limit namespaces and data isolated.
-- The old `test-api` Worker currently has a privileged secret binding; it is not the NOVA API and must not be copied to either new Worker.
-- Do not print or commit secret values.
-- Do not create a third Supabase project; the Free organization allowance is already occupied by Test and NOVA-Staging.
-- R2 remains disabled; do not claim object storage separation is complete.
+1. Configure and test SMTP, confirmation/recovery templates and Auth redirect allow-list in both Supabase projects.
+2. Add reviewed real catalog and verified media records; stage synthetic test fixtures separately.
+3. Configure server-side price, inventory, shipping and reservation data.
+4. Run account/cart/checkout end-to-end tests against staging with real test accounts.
+5. Choose a payment provider and complete sandbox callbacks/webhook signature validation, reconciliation and refund tests.
+6. Review Storage objects and access rules; approve a dedicated media target before enabling writes.
+7. Perform backup-retention review and an isolated restore drill.
+8. Complete general admin, notifications, monitoring, alerts and incident runbooks.
+9. Verify latest GitHub Actions and Pages deployment after main merges; deployment status is a separate check from PR merge status.
 
-## Audit limitations and remaining gates
+## Audit limitations
 
-- The existing legacy bucket contents and intended public-read requirements have not been reviewed.
-- R2 inventory is unavailable because R2 is not enabled.
-- Actual current quota consumption and backup-retention settings need dashboard review.
-- No production database restore test was performed.
-- Runtime user-ownership behavior remains to be tested with real Auth users before protected commerce APIs.
-- Live primary Worker smoke tests completed on 2026-12-26. The API contract is validated, but catalog content remains empty until reviewed real catalog records and verified media are added.
-
+This audit verifies GitHub merged PR metadata, Supabase project/migration/table/RLS state and Supabase advisor responses. It does not claim that SMTP delivery, live user ownership journeys, media uploads, payment callbacks, backup restoration or production incident procedures have been exercised.
