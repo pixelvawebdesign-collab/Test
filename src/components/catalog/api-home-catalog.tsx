@@ -25,8 +25,8 @@ export function ApiHomeCatalog() {
     const controller = new AbortController();
     void Promise.all([
       apiCatalogRepository.list({ page: 0, pageSize: 8 }, controller.signal),
-      apiCatalogRepository.listBrands(controller.signal),
-      apiCatalogRepository.listCategories(controller.signal),
+      apiCatalogRepository.listBrands(controller.signal).catch(() => []),
+      apiCatalogRepository.listCategories(controller.signal).catch(() => []),
     ]).then(([catalog, nextBrands, nextCategories]) => {
       if (controller.signal.aborted) return;
       setProducts(catalog.items);
