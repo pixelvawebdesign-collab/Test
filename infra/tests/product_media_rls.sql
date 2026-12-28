@@ -42,12 +42,12 @@ SET LOCAL ROLE authenticated;
 SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 INSERT INTO public.products(slug, name, brand, category, source_url)
 VALUES ('nova-media-rls-test', 'محصول آزمایشی رسانه', 'NOVA Test', 'case', 'https://manufacturer.example/product')
-RETURNING id \\gset product_
+RETURNING id \gset product_
 
 INSERT INTO public.product_media(product_id, storage_key, source_url, alt_text, verification_status, sort_order)
 VALUES (:'product_id', 'products/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/cccccccc-cccc-4ccc-8ccc-cccccccccccc.png',
         'https://manufacturer.example/image', 'تصویر آزمایشی', 'pending', 0)
-RETURNING id \\gset media_
+RETURNING id \gset media_
 
 INSERT INTO public.media_sources(product_media_id, source_type, source_url, source_name, license_name)
 VALUES (:'media_id', 'manufacturer', 'https://manufacturer.example/image', 'Manufacturer', 'Written permission');
@@ -55,14 +55,28 @@ VALUES (:'media_id', 'manufacturer', 'https://manufacturer.example/image', 'Manu
 INSERT INTO storage.objects(bucket_id, name)
 VALUES ('product-media P', 'products/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/cccccccc-cccc-4ccc-8ccc-cccccccccccc.png');
 
+-- Pending media must remain hidden from public readers.
+RESET ROLE;
+SET LOCAL ROLE anon;
+DO $
+DECLARE visible_count integer;
+BEGIN
+  SELECT count(*) INTO visible_count FROM public.product_media
+  WHERE storage_key = 'products/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/cccccccc-cccc-4ccc-8ccc-cccccccccccc.png';
+  IF visible_count <> 0 THEN RAISE EXCEPTION 'pending media was publicly visible'; END IF;
+END $;
+RESET ROLE;
+SET LOCAL ROLE authenticated;
+SET LOCAL request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+
 -- A catalog manager may review and verify the source-backed media.
 UPDATE public.product_media SET verification_status = 'verified' WHERE id = :'media_id';
 UPDATE public.media_sources SET verified_at = now() WHERE product_media_id = :'media_id';
 UPDATE public.products SET publication_status = 'published' WHERE id = :'product_id';
 
-DO $$
+DO $
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM public.product_media_audit_events WHERE product_media_id = :'media_id'::uuid AND action IN ('created','verified')) THEN
+  IF NOT EXISTS (SELECT 1 FROM public.product_media_audit_events WHERE product_media_id IN (SELECT id FROM public.product_media WHERE storage_key = 'products/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/cccccccc-cccc-4ccc-8ccc-cccccccccccc.png') AND action IN ('created','verified')) THEN
     RAISE EXCEPTION 'product media audit events were not recorded';
   END IF;
 END $$;
@@ -75,7 +89,7 @@ DECLARE visible_count integer;
 BEGIN
   SELECT count(*) INTO visible_count
   FROM public.product_media
-  WHERE id = :'media_id'::uuid;
+  WHERE storage_key = 'products/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/cccccccc-cccc-4ccc-8ccc-cccccccccccc.png';
   IF visible_count <> 1 THEN
     RAISE EXCEPTION 'verified media for a published product was not publicly readable';
   END IF;
