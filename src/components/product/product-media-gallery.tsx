@@ -303,6 +303,7 @@ export function ProductMediaGallery({ product }: { product: Product }) {
       className={styles.gallery}
       role="group"
       aria-label={`گالری تصاویر ${product.name}`}
+      aria-busy={imageLoading}
     >
       <div
         className={styles.stage}
@@ -326,7 +327,7 @@ export function ProductMediaGallery({ product }: { product: Product }) {
               onError={() => updateInteraction({ imageLoading: false, imageError: true })}
             />
             {imageLoading ? (
-              <div className={styles.loadingOverlay} aria-hidden="true" />
+              <div className={styles.loadingOverlay} role="status" aria-label="در حال بارگذاری تصویر" />
             ) : null}
             {imageError ? (
               <div className={styles.errorOverlay} role="status">
