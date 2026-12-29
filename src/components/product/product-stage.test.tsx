@@ -80,6 +80,21 @@ describe("ProductStage", () => {
     expect(screen.getByRole("button", { name: "مدل مرجع سه‌بعدی" })).toBeInTheDocument();
   });
 
+  it("labels generic models as references even when accuracy metadata is absent", () => {
+    render(
+      <ProductStage
+        product={{
+          ...withModel(),
+          brand: "Generic",
+          imageKind: "generic-cc0",
+        }}
+      />,
+    );
+
+    expect(screen.getByRole("button", { name: "مدل مرجع سه‌بعدی" })).toBeInTheDocument();
+    expect(screen.getByText(/مدل مرجع عمومی/)).toBeInTheDocument();
+  });
+
   it("uses a product-category presentation profile without changing product data", () => {
     expect(getProductStageProfile("smartphones")).toBe("smartphone");
     expect(getProductStageProfile("smartwatches")).toBe("wearable");
