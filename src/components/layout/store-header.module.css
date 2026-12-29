@@ -365,7 +365,7 @@
 
 .categoryCard:hover,
 .finderCard:hover {
-  transform: translateY(-2px);
+  transform: translateY(calc(-1 * var(--motion-distance-hover)));
   border-color: var(--color-accent-primary);
   box-shadow: 0 14px 28px rgb(9 13 18 / 12%);
 }
@@ -469,7 +469,7 @@
 @keyframes menu-enter {
   from {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(calc(-1 * var(--motion-distance-menu)));
   }
   to {
     opacity: 1;
