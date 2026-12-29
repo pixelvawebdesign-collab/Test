@@ -248,6 +248,7 @@
   color: var(--color-text-secondary);
   font: inherit;
   font-size: 10.5px;
+  padding-inline: 10px;
   white-space: nowrap;
   cursor: pointer;
   transition: color var(--motion-duration-interaction) var(--motion-easing-standard), background var(--motion-duration-fast) var(--motion-easing-standard);
