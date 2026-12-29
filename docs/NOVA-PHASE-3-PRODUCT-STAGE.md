@@ -71,4 +71,23 @@ The detail page now has one media environment rather than a gallery followed by 
 
 ## Validation status
 
-The frontend workflow's first run on the pre-fix branch commit failed at ESLint because the new `ProductStage` used `ProductMediaGallery` without importing it. This was corrected in the branch. CodeQL and secret scanning passed on the preceding implementation SHA. A fresh complete lint/typecheck/token/static-build/unit/Playwright+axe/Storybook run against the post-fix SHA is required before merge. No local commands or manual device measurements are claimed here.
+**Final verified branch SHA:** `b395a3ce1b25a40a7045e7af21c239345c670471`  
+**Frontend GitHub Actions run:** [#52544401719 — success](https://github.com/pixelvawebdesign-collab/Test/actions/runs/52544401719)  
+**CodeQL:** [#52544401702 — success](https://github.com/pixelvawebdesign-collab/Test/actions/runs/52544401702)  
+**Secret scanning:** [#52544401693 — success](https://github.com/pixelvawebdesign-collab/Test/actions/runs/52544401693)
+
+The final SHA passed:
+- ESLint.
+- TypeScript type check.
+- Style Dictionary token build.
+- Next.js static export used by browser tests.
+- Static route smoke tests.
+- 129 unit/component tests.
+- Chromium Playwright and axe smoke suite: **50 passed**.
+- Storybook production build.
+
+The browser suite includes the 1440, 1024, 768, 390 and 360 CSS-pixel viewport checks, image-first stage, on-demand 3D entry, no-model image fallback, no-WebGL fallback, 3D fullscreen with Escape, RTL overflow checks and the TECH REVEALED disclosure/source checks.
+
+The workflow's **production API-enabled static build and GitHub Pages artifact upload were skipped because this is a pull-request run**; those jobs are configured for the protected main-branch push/deployment path. They are not represented as completed here. The PR is ready for human review and has not been merged.
+
+No local shell commands were run in this session. No screenshots were manually captured or attached. LCP, INP, CLS, GPU memory, physical-device frame rate, thermal behavior and battery usage remain unmeasured; they must not be inferred from CI success.
