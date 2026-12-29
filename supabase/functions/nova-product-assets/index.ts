@@ -159,7 +159,7 @@ async function ensureBucket(base: string, service: string, serviceIsLegacyJwt: b
   if (!needsUpdate) return;
   const updateResponse = await fetch(path, {
     method: "PUT",
-    headers: { ...serviceHeaders(service, "application/json"), accept: "application/json" },
+    headers: { ...serviceHeaders(service, "application/json", serviceIsLegacyJwt), accept: "application/json" },
     body: JSON.stringify(settings),
     signal: AbortSignal.timeout(15000),
   });
