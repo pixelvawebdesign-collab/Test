@@ -2,7 +2,7 @@
 
 type WorkerRequest = { type: "process"; file: File };
 type ProgressEvent = { status?: string; progress?: number; file?: string; loaded?: number; total?: number };
-type CutoutPipeline = (input: string, options?: { progress_callback?: (event: ProgressEvent) => void }) => Promise<Array<{
+type CutoutPipeline = (input: string[], options?: { progress_callback?: (event: ProgressEvent) => void }) => Promise<Array<{
   data: Uint8Array | Uint8ClampedArray;
   width: number;
   height: number;
@@ -66,7 +66,7 @@ async function process(file: File) {
     inputUrl = URL.createObjectURL(prepared);
     const remover = await getPipeline();
     sendProgress(65, "هوش مصنوعی در حال جداسازی محصول است…");
-    const [output] = await remover(inputUrl, {
+    const [output] = await remover([inputUrl], {
       progress_callback: (event) => {
         if (event.status === "progress" && typeof event.progress === "number") {
           sendProgress(65 + event.progress * 0.3, "در حال جداسازی سوژه از پس‌زمینه…");
