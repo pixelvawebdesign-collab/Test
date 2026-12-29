@@ -1,3 +1,4 @@
+/// <reference lib="deno.ns" />
 const BUCKET = "product-media P";
 const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
 const MAX_MODEL_BYTES = 50 * 1024 * 1024;
@@ -129,7 +130,7 @@ async function validateAdmin(base: string, anon: string, token: string, productI
   if (!productResponse.ok) return { error: "dependency" as const };
   const products = await productResponse.json();
   if (!Array.isArray(products) || !products[0]) return { error: "not_found" as const };
-  return { error: null as const };
+  return { error: null };
 }
 
 async function ensureBucket(base: string, service: string, serviceIsLegacyJwt: boolean) {
