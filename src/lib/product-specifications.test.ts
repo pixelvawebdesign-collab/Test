@@ -21,7 +21,7 @@ describe("groupProductSpecifications", () => {
       "performance",
       "camera",
       "battery",
-      "other",
+      "design",
     ]);
     expect(groups[0]?.items).toEqual([input[0]]);
     expect(groups[1]?.items).toEqual([input[1]]);
