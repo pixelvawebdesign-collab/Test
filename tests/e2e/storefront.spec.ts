@@ -329,6 +329,7 @@ test("product detail uses one image-first unified stage and loads generic 3D onl
   await expect(page.getByText("3D / ASSET STATUS")).toHaveCount(0);
   await expect(page.locator('[aria-label="پیش‌نمایش سه‌بعدی محصول"]')).toHaveCount(0);
 
+  await stage.scrollIntoViewIfNeeded();
   await stage.getByRole("button", { name: "مدل مرجع سه‌بعدی" }).click();
   await expect(stage).toHaveAttribute("data-stage-mode", "3d");
   await expect(stage.locator('[aria-label="کنترل‌های نمایش سه‌بعدی"]')).toBeVisible();
@@ -345,9 +346,9 @@ test("products without an eligible 3D model retain the image gallery without a 3
 });
 
 test("TECH REVEALED displays recorded specifications and product-level sources", async ({ page }) => {
-  await page.goto("./products/reference-modern-smartphone/");
+  await page.goto("./products/iphone-18-pro/");
 
-  const tech = page.getByRole("region", { name: "TECH / REVEALED" });
+  const tech = page.getByRole("region", { name: "جزئیات فنی، دسته‌بندی‌شده." });
   await expect(tech).toBeVisible();
   await expect(tech.getByRole("heading", { name: "جزئیات فنی، دسته‌بندی‌شده." })).toBeVisible();
   await expect(tech.locator("details").first()).toBeVisible();
