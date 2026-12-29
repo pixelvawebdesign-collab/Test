@@ -58,6 +58,7 @@
   --color-focus-ring: #43d9e8;
   --color-bg-canvas: #090d12;
   --color-bg-section: #111923;
+  --color-divider: rgba(233, 238, 242, 0.12);
   --typography-family-base: Vazirmatn, Tahoma, Arial, sans-serif;
   --typography-family-display: Vazirmatn, Tahoma, Arial, sans-serif;
   --typography-size-xs: 0.75rem;
