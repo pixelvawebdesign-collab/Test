@@ -7,7 +7,7 @@
 ## Implemented in this branch
 
 - Added semantic background, surface, divider, hover, typography scale and motion-distance tokens while retaining legacy names.
-- Changed `color.status.success` to the approved Signal value `#A7F06B`.
+- Changed `color.status.success` to the approved Signal value `#A7F06B`; replaced decorative Signal use in the shared intro/progress UI with Electric and kept Signal on positive status indicators. The out-of-scope legacy `scene.highlight` remains unchanged.
 - Regenerated Style Dictionary CSS from the JSON source. A parity check reproduced the existing Style Dictionary output byte-for-byte before applying the new tokens.
 - Added shared typography utility roles and explicit LTR isolation for technical strings/prices.
 - Refined shared header, mobile navigation, footer, product-card and live catalog styles to consume semantic tokens and reduce hardcoded palette literals.
@@ -19,7 +19,7 @@
 
 - Next.js static export, `basePath`, `assetPrefix`, trailing-slash behavior and `/Test` deployment configuration.
 - API client, Worker, Supabase, schema, product data, pricing calculations, authentication, cart, wishlist, comparison and checkout contracts.
-- Homepage cinematic 3D hero, 3D product viewer, exploded views, scroll story and major product-page storytelling.
+- Homepage cinematic 3D hero, 3D product viewer, exploded views, scroll story and major product-page storytelling. The existing scene highlight token is deliberately frozen until the 3D phase.
 
 ## Evidence and known constraints
 
