@@ -16,6 +16,14 @@ export interface CatalogApiVariant {
   title: string;
 }
 
+export interface CatalogApiSpecification {
+  id: string;
+  name: string;
+  value: string;
+  unit: string | null;
+  sortOrder: number;
+}
+
 export interface CatalogApiProduct {
   id: string;
   slug: string;
@@ -28,6 +36,7 @@ export interface CatalogApiProduct {
   sourceUrl: string | null;
   createdAt: string | null;
   media: readonly CatalogApiMedia[];
+  specifications: readonly CatalogApiSpecification[];
   variants?: readonly CatalogApiVariant[];
 }
 
@@ -115,6 +124,12 @@ function isSafeMedia(value: unknown): value is CatalogApiMedia {
   }
 }
 
+function isCatalogSpecification(value: unknown): value is CatalogApiSpecification {
+  return isRecord(value) && typeof value.id === "string" &&
+    typeof value.name === "string" && typeof value.value === "string" &&
+    isNullableString(value.unit) && Number.isFinite(value.sortOrder);
+}
+
 function isCatalogVariant(value: unknown): value is CatalogApiVariant {
   return isRecord(value) && typeof value.id === "string" &&
     typeof value.sku === "string" && typeof value.title === "string";
@@ -134,7 +149,10 @@ function isCatalogProduct(value: unknown): value is CatalogApiProduct {
     isNullableString(value.sourceUrl) &&
     isNullableString(value.createdAt) &&
     Array.isArray(value.media) &&
-    value.media.every(isSafeMedia)
+    value.media.every(isSafeMedia) &&
+    Array.isArray(value.specifications) &&
+    value.specifications.every(isCatalogSpecification) &&
+    (value.variants === undefined || (Array.isArray(value.variants) && value.variants.every(isCatalogVariant)))
   );
 }
 
