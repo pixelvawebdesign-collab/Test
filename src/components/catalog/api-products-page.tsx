@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { products as localProducts } from "@/data/products";
 import {
   apiCatalogRepository,
   CatalogApiError,
@@ -160,14 +161,16 @@ export function ApiProductsPage() {
           <>
             <div className={styles.grid}>
               {products.map((product) => {
+                const localProduct = localProducts.find((item) => item.slug === product.slug);
                 const image = product.media[0];
+                const imageUrl = image?.url ?? localProduct?.image ?? localProduct?.gallery?.[0] ?? null;
                 return (
                   <article className={styles.card} key={product.id}>
                     <div className={styles.visual}>
-                      {image ? (
+                      {imageUrl ? (
                         <Image
-                          src={image.url}
-                          alt={image.alt || product.name}
+                          src={imageUrl}
+                          alt={image?.alt || product.name}
                           fill
                           sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw"
                           unoptimized
@@ -179,6 +182,11 @@ export function ApiProductsPage() {
                       <h2><Link href={`/products/view?slug=${encodeURIComponent(product.slug)}`}>{product.name}</Link></h2>
                       {product.modelName ? <p className={styles.model}>{product.modelName}</p> : null}
                       {product.description ? <p className={styles.description}>{product.description}</p> : null}
+                      {product.specifications.length ? (
+                        <ul className={styles.specPreview}>
+                          {product.specifications.slice(0, 3).map((spec) => <li key={spec.id}><span>{spec.name}</span><strong>{spec.value}</strong></li>)}
+                        </ul>
+                      ) : null}
                       {product.sku ? <p className={styles.sku}>SKU: {product.sku}</p> : null}
                     </div>
                   </article>
