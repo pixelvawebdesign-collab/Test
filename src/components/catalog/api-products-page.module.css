@@ -50,3 +50,8 @@
   .details { padding: 12px; }
   .details h2 { font-size: .9rem; }
 }
+
+.specPreview{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px;border-top:1px solid #263746}
+.specPreview li{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-top:7px;font-size:11px;line-height:1.6}
+.specPreview li span{color:#8da0af;flex-shrink:0}
+.specPreview li strong{font-weight:600;color:#dce7ed;text-align:left;overflow-wrap:anywhere}
