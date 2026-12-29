@@ -87,7 +87,7 @@ function ProductViewer3DContent({ product }: { product: Product }) {
     <div className={styles.fallback}>
       <ProductMediaGallery product={product} />
       <span className={styles.note}>
-        مدل سه‌بعدی دقیق و دارای مجوز برای این محصول ثبت نشده است؛ تصویر کاتالوگ نمایش داده می‌شود.
+        نمایش سه‌بعدی در دسترس نیست یا بارگذاری نشد؛ تصویر و گالری محصول همچنان قابل استفاده هستند.
       </span>
     </div>
   );
