@@ -226,13 +226,29 @@ async function upsertProductModel(request, cfg, token, productId, requestId) {
 async function updateMediaReview(request, cfg, token, productId, mediaId, requestId) {
   if (!UUID.test(mediaId)) return fail("NOT_FOUND", "رسانه پیدا نشد.", 404, requestId);
   const body = await readBody(request);
-  if (!body || !["verified", "rejected"].includes(body.verification_status)) {
-    return fail("VALIDATION_FAILED", "وضعیت بررسی رسانه معتبر نیست.", 400, requestId);
+  if (!body) return fail("VALIDATION_FAILED", "اطلاعات رسانه معتبر نیست.", 400, requestId);
+  const update = {};
+  if (Object.hasOwn(body, "verification_status")) {
+    if (!["pending", "verified", "rejected"].includes(body.verification_status)) {
+      return fail("VALIDATION_FAILED", "وضعیت بررسی رسانه معتبر نیست.", 400, requestId);
+    }
+    update.verification_status = body.verification_status;
   }
+  if (Object.hasOwn(body, "source_url")) {
+    if (body.source_url !== null && !validSourceUrl(body.source_url)) return fail("VALIDATION_FAILED", "منبع تصویر باید HTTPS معتبر باشد.", 400, requestId);
+    update.source_url = body.source_url || null;
+  }
+  if (Object.hasOwn(body, "alt_text")) {
+    if (typeof body.alt_text !== "string" || body.alt_text.trim().length < 1 || body.alt_text.trim().length > 300) {
+      return fail("VALIDATION_FAILED", "متن جایگزین تصویر معتبر نیست.", 400, requestId);
+    }
+    update.alt_text = body.alt_text.trim();
+  }
+  if (!Object.keys(update).length) return fail("VALIDATION_FAILED", "هیچ تغییری برای رسانه ارسال نشده است.", 400, requestId);
   const rows = await requestDb(cfg, token,
     "product_media?id=eq." + mediaId + "&product_id=eq." + productId +
     "&select=id,product_id,storage_key,source_url,alt_text,verification_status,sort_order",
-    "PATCH", { verification_status: body.verification_status }, "return=representation");
+    "PATCH", update, "return=representation");
   if (!Array.isArray(rows) || !rows[0]) return fail("NOT_FOUND", "رسانه پیدا نشد.", 404, requestId);
   return json({ data: rows[0], meta: { requestId } });
 }
