@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import type { ReactNode } from "react";
 import type { Group } from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, Float, RoundedBox, Sparkles } from "@react-three/drei";
@@ -12,10 +13,31 @@ import { ReflectiveFloor } from "./primitives/ReflectiveFloor";
 import { useNovaTokens } from "@/hooks/use-nova-tokens";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
-function Smartphone() {
+function MotionFloat({
+  children,
+  reducedMotion,
+  speed,
+  rotationIntensity,
+  floatIntensity,
+}: {
+  children: ReactNode;
+  reducedMotion: boolean;
+  speed: number;
+  rotationIntensity: number;
+  floatIntensity: number;
+}) {
+  if (reducedMotion) return <group>{children}</group>;
+  return (
+    <MotionFloat reducedMotion={reducedMotion} speed={speed} rotationIntensity={rotationIntensity} floatIntensity={floatIntensity}>
+      {children}
+    </MotionFloat>
+  );
+}
+
+function Smartphone({ reducedMotion }: { reducedMotion: boolean }) {
   return (
     <group position={[-0.12, 0.02, 0.12]} rotation={[0.08, -0.22, -0.12]}>
-      <Float speed={0.72} rotationIntensity={0.08} floatIntensity={0.16}>
+      <MotionFloat reducedMotion={reducedMotion} speed={0.72} rotationIntensity={0.08} floatIntensity={0.16}>
         <RoundedBox args={[0.82, 1.58, 0.13]} radius={0.105} smoothness={5} castShadow>
           <meshPhysicalMaterial color="#9AA7B4" metalness={0.94} roughness={0.19} clearcoat={1} />
         </RoundedBox>
@@ -37,15 +59,15 @@ function Smartphone() {
             </mesh>
           ))}
         </group>
-      </Float>
+      </MotionFloat>
     </group>
   );
 }
 
-function Smartwatch() {
+function Smartwatch({ reducedMotion }: { reducedMotion: boolean }) {
   return (
     <group position={[-1.28, -0.48, -0.42]} rotation={[0.3, 0.3, -0.48]} scale={0.72}>
-      <Float speed={0.62} rotationIntensity={0.12} floatIntensity={0.22}>
+      <MotionFloat reducedMotion={reducedMotion} speed={0.62} rotationIntensity={0.12} floatIntensity={0.22}>
         <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
           <torusGeometry args={[0.36, 0.12, 20, 64]} />
           <meshPhysicalMaterial color="#526779" metalness={0.82} roughness={0.24} clearcoat={0.7} />
@@ -56,15 +78,15 @@ function Smartwatch() {
         <RoundedBox args={[0.52, 0.57, 0.035]} radius={0.105} smoothness={5} position={[0, 0, 0.095]}>
           <meshStandardMaterial color="#102B43" emissive="#1C5C82" emissiveIntensity={0.42} />
         </RoundedBox>
-      </Float>
+      </MotionFloat>
     </group>
   );
 }
 
-function Earbuds() {
+function Earbuds({ reducedMotion }: { reducedMotion: boolean }) {
   return (
     <group position={[1.28, 0.5, -0.34]} rotation={[0.1, -0.3, 0.28]} scale={0.76}>
-      <Float speed={0.82} rotationIntensity={0.12} floatIntensity={0.24}>
+      <MotionFloat reducedMotion={reducedMotion} speed={0.82} rotationIntensity={0.12} floatIntensity={0.24}>
         <RoundedBox args={[0.72, 0.48, 0.3]} radius={0.14} smoothness={5} castShadow>
           <meshPhysicalMaterial color="#DCE5E9" metalness={0.46} roughness={0.2} clearcoat={1} />
         </RoundedBox>
@@ -84,15 +106,15 @@ function Earbuds() {
             </mesh>
           </group>
         ))}
-      </Float>
+      </MotionFloat>
     </group>
   );
 }
 
-function PortableAccessory() {
+function PortableAccessory({ reducedMotion }: { reducedMotion: boolean }) {
   return (
     <group position={[0.98, -0.92, 0.18]} rotation={[0.18, -0.34, 0.48]} scale={0.62}>
-      <Float speed={0.7} rotationIntensity={0.1} floatIntensity={0.18}>
+      <MotionFloat reducedMotion={reducedMotion} speed={0.7} rotationIntensity={0.1} floatIntensity={0.18}>
         <RoundedBox args={[0.68, 0.94, 0.16]} radius={0.12} smoothness={5} castShadow>
           <meshPhysicalMaterial color="#34495B" metalness={0.78} roughness={0.23} clearcoat={0.8} />
         </RoundedBox>
@@ -104,7 +126,7 @@ function PortableAccessory() {
           <boxGeometry args={[0.26, 0.035, 0.012]} />
           <meshStandardMaterial color="#A8E8D8" metalness={0.5} />
         </mesh>
-      </Float>
+      </MotionFloat>
     </group>
   );
 }
@@ -120,6 +142,40 @@ function OrbitalStructure({ reducedMotion }: { reducedMotion: boolean }) {
 
   return (
     <group ref={orbitRef}>
+      {/* Architectural frame: a restrained orbital gateway around the product ecosystem. */}
+      <group position={[0, 0.02, -0.58]}>
+        <RoundedBox args={[0.095, 2.38, 0.12]} radius={0.035} smoothness={4} position={[-1.78, 0, 0]}>
+          <meshPhysicalMaterial color="#526A7A" metalness={0.92} roughness={0.24} />
+        </RoundedBox>
+        <RoundedBox args={[0.095, 2.38, 0.12]} radius={0.035} smoothness={4} position={[1.78, 0, 0]}>
+          <meshPhysicalMaterial color="#526A7A" metalness={0.92} roughness={0.24} />
+        </RoundedBox>
+        <RoundedBox args={[3.72, 0.075, 0.12]} radius={0.03} smoothness={4} position={[0, 1.2, 0]}>
+          <meshPhysicalMaterial color="#8ABBCB" metalness={0.94} roughness={0.2} clearcoat={0.8} />
+        </RoundedBox>
+        <mesh position={[0, -1.16, 0]}>
+          <cylinderGeometry args={[1.46, 1.52, 0.1, 96]} />
+          <meshPhysicalMaterial color="#182633" metalness={0.82} roughness={0.3} />
+        </mesh>
+        <mesh position={[0, -1.105, 0]}>
+          <torusGeometry args={[1.34, 0.018, 8, 96]} />
+          <meshStandardMaterial color="#43D9E8" emissive="#43D9E8" emissiveIntensity={0.28} />
+        </mesh>
+        <mesh position={[0, -1.095, -0.02]}>
+          <cylinderGeometry args={[0.88, 0.88, 0.012, 96]} />
+          <meshStandardMaterial color="#263A49" metalness={0.75} roughness={0.32} />
+        </mesh>
+        {[-1, 1].map((side) => (
+          <mesh key={side} position={[side * 1.78, 1.02, 0.08]}>
+            <sphereGeometry args={[0.045, 18, 14]} />
+            <meshStandardMaterial color="#43D9E8" emissive="#43D9E8" emissiveIntensity={0.72} />
+          </mesh>
+        ))}
+      </group>
+      <mesh rotation={[0.18, 0.05, 0.22]} position={[0, 0.02, -0.72]} scale={[0.96, 1.34, 1]}>
+        <torusGeometry args={[1, 0.014, 8, 144]} />
+        <meshPhysicalMaterial color="#6D899A" metalness={0.9} roughness={0.26} />
+      </mesh>
       <mesh rotation={[1.08, 0.18, -0.42]} scale={[1.82, 0.78, 1]}>
         <torusGeometry args={[1, 0.012, 10, 160]} />
         <meshPhysicalMaterial color="#8ABBCB" metalness={0.94} roughness={0.2} clearcoat={1} />
@@ -159,10 +215,10 @@ function HeroObjects({ reducedMotion }: { reducedMotion: boolean }) {
     <group ref={group}>
       <AmbientGlow />
       <OrbitalStructure reducedMotion={reducedMotion} />
-      <Smartphone />
-      <Smartwatch />
-      <Earbuds />
-      <PortableAccessory />
+      <Smartphone reducedMotion={reducedMotion} />
+      <Smartwatch reducedMotion={reducedMotion} />
+      <Earbuds reducedMotion={reducedMotion} />
+      <PortableAccessory reducedMotion={reducedMotion} />
     </group>
   );
 }
@@ -194,7 +250,7 @@ function HeroCanvas() {
       <StudioLighting mode="cinematic" />
       <HeroObjects reducedMotion={reducedMotion} />
       <Sparkles
-        count={Math.min(42, tokens.particleCount)}
+        count={Math.min(28, tokens.particleCount)}
         scale={[5.8, 3.8, 4.5]}
         size={1.05}
         speed={reducedMotion ? 0 : 0.1}
