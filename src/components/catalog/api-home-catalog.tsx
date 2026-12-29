@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { products as localProducts } from "@/data/products";
 import {
   apiCatalogRepository,
   type CatalogApiBrand,
@@ -101,11 +102,13 @@ export function ApiHomeCatalog() {
           <div className={styles.productGrid}>
             {products.map((product) => {
               const media = product.media[0];
+              const localProduct = localProducts.find((item) => item.slug === product.slug);
+              const imageUrl = media?.url ?? localProduct?.image ?? localProduct?.gallery?.[0] ?? null;
               return (
                 <article className={styles.productCard} key={product.id}>
                   <Link className={styles.productVisual} href={`/products/view?slug=${encodeURIComponent(product.slug)}`}>
-                    {media ? (
-                      <Image src={media.url} alt={media.alt || product.name} fill sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" unoptimized />
+                    {imageUrl ? (
+                      <Image src={imageUrl} alt={media?.alt || product.name} fill sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw" unoptimized />
                     ) : <span className={styles.noImage}>NOVA</span>}
                   </Link>
                   <div className={styles.productInfo}>
