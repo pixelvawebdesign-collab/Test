@@ -3,6 +3,14 @@ import { groupProductSpecifications } from "@/lib/product-specifications";
 import { SpecValue } from "./spec-value";
 import styles from "./tech-revealed.module.css";
 
+function getSourceLabel(source: string): string {
+  try {
+    return new URL(source).hostname;
+  } catch {
+    return source;
+  }
+}
+
 function getRecordedSources(product: Product): string[] {
   return [
     ...new Set([
@@ -61,7 +69,7 @@ export function TechRevealed({ product }: { product: Product }) {
             {sources.map((source) => (
               <li key={source}>
                 <a href={source} target="_blank" rel="noopener noreferrer">
-                  {new URL(source).hostname}
+                  {getSourceLabel(source)}
                   <span aria-hidden="true">↗</span>
                 </a>
               </li>
