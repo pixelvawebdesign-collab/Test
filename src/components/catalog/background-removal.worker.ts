@@ -80,7 +80,8 @@ async function process(file: File) {
     const canvas = new OffscreenCanvas(output.width, output.height);
     const context = canvas.getContext("2d");
     if (!context) throw new Error("ساخت تصویر خروجی ممکن نیست.");
-    const pixels = new Uint8ClampedArray(output.data.buffer, output.data.byteOffset, output.data.byteLength);
+    const pixels = new Uint8ClampedArray(output.data.byteLength);
+    pixels.set(output.data);
     context.putImageData(new ImageData(pixels, output.width, output.height), 0, 0);
     const blob = await canvas.convertToBlob({ type: "image/png" });
     scope.postMessage({ type: "done", blob });
@@ -92,6 +93,7 @@ async function process(file: File) {
 }
 
 scope.onmessage = (event: MessageEvent<WorkerRequest>) => {
+  if (event.origin !== scope.location.origin) return;
   if (event.data?.type === "process" && event.data.file instanceof Blob) void process(event.data.file);
 };
 
