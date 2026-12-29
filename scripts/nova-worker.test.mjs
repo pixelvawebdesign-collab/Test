@@ -182,6 +182,11 @@ test("product detail includes only verified media with safe HTTPS URLs", async (
         sort_order: 0,
       }]);
     }
+    if (calls === 4) {
+      assert.match(String(url), /product_3d_models/);
+      assert.match(String(url), /verification_status=eq\\.verified/);
+      return jsonResponse([]);
+    }
     assert.match(String(url), /product_variants/);
     assert.match(String(url), /is_active=eq\.true/);
     return jsonResponse([{ id: "33333333-3333-4333-8333-333333333333", sku: "CASE-BLACK", title: "Black" }]);
