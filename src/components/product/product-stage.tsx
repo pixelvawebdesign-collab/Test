@@ -39,6 +39,14 @@ export function getProductStageProfile(category: ProductCategory): ProductStageP
   }
 }
 
+function getModelSourceLabel(sourceUrl: string): string {
+  try {
+    return new URL(sourceUrl).hostname;
+  } catch {
+    return "مشاهده منبع ثبت‌شده";
+  }
+}
+
 function hasUsableProductModel(product: Product): boolean {
   const model = product.model3d;
   return Boolean(model?.url.trim() && model.sourceUrl.trim() && model.license.trim());
@@ -103,12 +111,26 @@ export function ProductStage({ product }: { product: Product }) {
       ) : null}
 
       {modelAvailable && product.model3d ? (
+        <>
+          <p className={styles.modelDisclosure} role="note">
+            {modelIsIllustrative
+              ? "این یک مدل مرجع عمومی برای نمایش فرم کلی دسته‌بندی است؛ هندسه و جزئیات اختصاصی این محصول را بازسازی نمی‌کند."
+              : "مدل سه‌بعدی با منبع و مجوز ثبت‌شده در اطلاعات محصول ارائه می‌شود."}
+          </p>
+          <details className={styles.modelProvenance}>
+            <summary>مشاهده منبع و مجوز مدل سه‌بعدی</summary>
+            <a href={product.model3d.sourceUrl} target="_blank" rel="noopener noreferrer">
+              {getModelSourceLabel(product.model3d.sourceUrl)}
+              <span aria-hidden="true">↗</span>
+            </a>
+            <p>{product.model3d.license}</p>
+          </details>
+        </>
+      ) : (
         <p className={styles.modelDisclosure} role="note">
-          {modelIsIllustrative
-            ? "این یک مدل مرجع عمومی برای نمایش فرم کلی دسته‌بندی است؛ هندسه و جزئیات اختصاصی این محصول را بازسازی نمی‌کند."
-            : "مدل سه‌بعدی با منبع و مجوز ثبت‌شده در اطلاعات محصول ارائه می‌شود."}
+          برای این محصول مدل سه‌بعدی با منبع و مجوز ثبت‌شده در دسترس نیست؛ گالری تصاویر همچنان تجربه کامل نمایش محصول را فراهم می‌کند.
         </p>
-      ) : null}
+      )}
     </section>
   );
 }
