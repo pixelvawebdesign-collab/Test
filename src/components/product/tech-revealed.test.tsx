@@ -4,8 +4,9 @@ import { products } from "@/data/products";
 import type { Product } from "@/types/product";
 import { TechRevealed } from "./tech-revealed";
 
-const sourceProduct = products.find((item) => item.category === "smartphones");
-if (!sourceProduct) throw new Error("Missing smartphone test fixture.");
+const sourceProductCandidate = products.find((item) => item.category === "smartphones");
+if (!sourceProductCandidate) throw new Error("Missing smartphone test fixture.");
+const sourceProduct: Product = sourceProductCandidate;
 
 function createProduct(overrides: Partial<Product> = {}): Product {
   return {
