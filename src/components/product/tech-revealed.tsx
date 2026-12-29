@@ -58,7 +58,7 @@ export function TechRevealed({ product }: { product: Product }) {
       </div>
 
       {sources.length > 0 ? (
-        <footer className={styles.sources}>
+        <div className={styles.sources}>
           <div>
             <h3>منابع تکمیلی ثبت‌شده برای این محصول</h3>
             <p>
@@ -75,7 +75,7 @@ export function TechRevealed({ product }: { product: Product }) {
               </li>
             ))}
           </ul>
-        </footer>
+        </div>
       ) : null}
     </section>
   );
