@@ -2,9 +2,9 @@
   position: sticky;
   z-index: var(--z-index-header);
   top: 0;
-  color: var(--color-dark-text-primary);
+  color: var(--color-text-primary);
   background: var(--color-bg-canvas);
-  border-bottom: 1px solid var(--color-dark-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
   transition: transform var(--motion-duration-normal) var(--motion-easing-standard);
 }
 
@@ -20,8 +20,8 @@
 
 .utilityBar {
   min-height: 24px;
-  border-bottom: 1px solid var(--color-dark-border-subtle);
-  color: var(--color-dark-text-muted);
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text-muted);
   font-size: 9px;
 }
 
@@ -35,7 +35,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--color-brand-signal);
+  background: var(--color-status-success);
   box-shadow: 0 0 10px rgb(167 240 107 / 40%);
 }
 
@@ -87,7 +87,7 @@
 }
 
 .brandText small {
-  color: var(--color-dark-text-muted);
+  color: var(--color-text-muted);
   font-family: var(--font-display);
   font-size: 6.5px;
   letter-spacing: 0.14em;
@@ -101,10 +101,10 @@
   align-items: center;
   gap: 10px;
   padding-inline: 14px;
-  border: 1px solid var(--color-dark-border-subtle);
+  border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-pill);
   background: var(--color-surface-primary);
-  color: var(--color-dark-text-secondary);
+  color: var(--color-text-secondary);
   font-size: 11px;
   transition:
     border-color var(--motion-duration-interaction) var(--motion-easing-standard),
@@ -135,7 +135,7 @@
   border: 1px solid rgb(67 217 232 / 25%);
   border-radius: var(--radius-pill);
   background: var(--color-accent-soft);
-  color: var(--color-dark-text-secondary);
+  color: var(--color-text-secondary);
   font-size: 10px;
   white-space: nowrap;
   transition:
@@ -163,7 +163,7 @@
   place-items: center;
   border: 1px solid transparent;
   border-radius: 50%;
-  color: var(--color-dark-text-secondary);
+  color: var(--color-text-secondary);
   transition:
     border-color var(--motion-duration-interaction) var(--motion-easing-standard),
     background var(--motion-duration-interaction) var(--motion-easing-standard),
@@ -226,7 +226,7 @@
 
 .navigationRow {
   min-height: 44px;
-  border-top: 1px solid var(--color-dark-border-subtle);
+  border-top: 1px solid var(--color-border-subtle);
   background: rgb(9 13 18 / 35%);
 }
 
@@ -244,7 +244,7 @@
   gap: 8px;
   border: 0;
   background: transparent;
-  color: var(--color-dark-text-secondary);
+  color: var(--color-text-secondary);
   font: inherit;
   font-size: 10.5px;
   white-space: nowrap;
@@ -266,13 +266,13 @@
 
 .chevron {
   margin-inline-start: 2px;
-  color: var(--color-dark-text-muted);
+  color: var(--color-text-muted);
   font-size: 14px;
 }
 
 .navStatement {
   margin: 0;
-  color: var(--color-dark-text-muted);
+  color: var(--color-text-muted);
   direction: ltr;
   font-family: var(--font-display);
   font-size: 7.5px;
@@ -284,7 +284,7 @@
   top: 100%;
   inset-inline: 0;
   padding: 22px var(--layout-gutter) 26px;
-  border-bottom: 1px solid var(--color-dark-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
   background: var(--color-surface-elevated);
   color: var(--color-text-primary);
   box-shadow: var(--shadow-floating);
@@ -326,7 +326,7 @@
 
 .menuHeading p {
   margin: 0;
-  color: var(--color-dark-text-secondary);
+  color: var(--color-text-secondary);
   font-size: 10.5px;
 }
 
@@ -354,7 +354,7 @@
   align-items: flex-start;
   padding: 16px 18px;
   overflow: hidden;
-  border: 1px solid var(--color-dark-border-subtle);
+  border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-lg);
   background: var(--color-surface-secondary);
   transition:
@@ -374,7 +374,7 @@
   position: absolute;
   top: 14px;
   inset-inline-end: 16px;
-  color: var(--color-dark-text-muted);
+  color: var(--color-text-muted);
   direction: ltr;
   font-family: var(--font-display);
   font-size: 9.5px;
@@ -407,7 +407,7 @@
 
 .categoryDetail,
 .finderCard > span:nth-last-child(2) {
-  color: var(--color-dark-text-secondary);
+  color: var(--color-text-secondary);
   font-size: 9.5px;
 }
 
@@ -432,7 +432,7 @@
 
 .finderCard > span:nth-last-child(2) {
   margin-top: 3px;
-  color: var(--color-dark-text-secondary);
+  color: var(--color-text-secondary);
 }
 
 .finderIcon {
@@ -454,11 +454,11 @@
   gap: 18px;
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 1px solid var(--color-dark-border-subtle);
+  border-top: 1px solid var(--color-border-subtle);
 }
 
 .menuFooter a {
-  color: var(--color-dark-text-secondary);
+  color: var(--color-text-secondary);
   font-size: 9.5px;
 }
 
@@ -564,7 +564,7 @@
     height: 38px;
     flex: 0 0 auto;
     place-items: center;
-    border: 1px solid var(--color-dark-border-subtle);
+    border: 1px solid var(--color-border-subtle);
     border-radius: 50%;
     background: var(--color-surface-primary);
     color: var(--color-text-primary);
