@@ -70,7 +70,7 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
     <main className={styles.page}>
       <section className={styles.product} aria-labelledby="product-title">
         <div className={styles.media}>
-          <ProductStage product={product} />
+          <ProductStage key={product.id} product={product} />
         </div>
 
         <div className={styles.details}>
