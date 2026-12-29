@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { SpecValue } from "@/components/product/spec-value";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProductBySlug, products, categoryLabels } from "@/data/products";
-import { ProductViewer3D } from "@/components/three/ProductViewer3D";
-import { ProductMediaGallery } from "@/components/product/product-media-gallery";
+import { ProductStage } from "@/components/product/product-stage";
+import { TechRevealed } from "@/components/product/tech-revealed";
 import { ProductActions } from "@/components/store/product-actions";
 import { formatProductPrice, getProductPriceAmount } from "@/lib/product-pricing";
 import { ProductRecommendations } from "@/components/product/product-recommendations";
@@ -72,27 +71,7 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
     <main className={styles.page}>
       <section className={styles.product} aria-labelledby="product-title">
         <div className={styles.media}>
-          <ProductMediaGallery key={product.id} product={product} />
-          {product.model3d ? (
-            <section className={styles.viewerPanel} aria-label="پیش‌نمایش سه‌بعدی محصول">
-              <div className={styles.viewerHeading}>
-                <p className={styles.kicker}>3D / INTERACTIVE PREVIEW</p>
-                <h2>نمایش سه‌بعدی تعاملی</h2>
-              </div>
-              <ProductViewer3D product={product} />
-              <p className={styles.mediaNotice}>
-                {product.model3d.accuracy === "illustrative"
-                  ? "پیش‌نمایش سه‌بعدی از یک مدل مرجع عمومیِ هم‌دسته استفاده می‌کند و هندسه دقیق این مدل برنددار نیست."
-                  : "مدل سه‌بعدی از منبع و مجوز ثبت‌شده در اطلاعات محصول بارگذاری می‌شود."}
-              </p>
-            </section>
-          ) : (
-            <p className={styles.mediaNotice}>
-              {hasVerifiedPhotos
-                ? "گالری عکس‌های رسمی این مدل با منبع سازنده ثبت شده است."
-                : "عکس دقیق این مدل هنوز از نظر هویت، فایل و مجوز بازنشر تأیید نشده است."}
-            </p>
-          )}
+          <ProductStage product={product} />
         </div>
 
         <div className={styles.details}>
@@ -175,30 +154,7 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
             </section>
           ) : null}
 
-          <section className={styles.specs} aria-labelledby="specs-title">
-            <h2 id="specs-title">مشخصات و اطلاعات ثبت‌شده</h2>
-            {product.specifications.length > 0 ? (
-              <dl>
-                {product.specifications.map((item) => (
-                  <div key={item.label}>
-                    <dt>{item.label}</dt>
-                    <dd><SpecValue value={item.value} /></dd>
-                  </div>
-                ))}
-              </dl>
-            ) : (
-              <p>مشخصات فنی این مدل هنوز از منبع رسمی استخراج نشده است.</p>
-            )}
-          </section>
 
-          <a className={styles.source} href={product.source.url} target="_blank" rel="noreferrer">
-            مشاهده منبع مشخصات فنی <span aria-hidden="true">↗</span>
-          </a>
-          {product.research?.specificationSources.slice(1).map((url) => (
-            <a key={url} className={styles.source} href={url} target="_blank" rel="noreferrer">
-              منبع تکمیلی: {new URL(url).hostname} <span aria-hidden="true">↗</span>
-            </a>
-          ))}
           {product.imageSource ? (
             <a className={styles.source} href={product.imageSource.url} target="_blank" rel="noreferrer">
               {hasVerifiedPhotos ? "مشاهده منبع عکس رسمی و مجوز" : "مشاهده منبع نامزد تصویر (در انتظار تأیید)"} <span aria-hidden="true">↗</span>
@@ -208,36 +164,7 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
         </div>
       </section>
 
-      <section className={styles.fallback} aria-label="وضعیت نمایش سه‌بعدی">
-        <div>
-          <p className={styles.kicker}>3D / ASSET STATUS</p>
-          <h2>
-            {product.model3d?.accuracy === "illustrative"
-              ? "پیش‌نمایش سه‌بعدی مرجع برای این دسته محصول"
-              : product.model3d
-                ? "مدل سه‌بعدی دقیق ثبت‌شده برای این محصول"
-                : "مدل سه‌بعدی برای این محصول هنوز در دسترس نیست."}
-          </h2>
-          <p>
-            {product.model3d?.accuracy === "illustrative"
-              ? "این مدل برای نمایش تعاملی فرم کلی دسته‌بندی است؛ ابعاد، دکمه‌ها، دوربین‌ها، متریال و جزئیات اختصاصی دستگاه را بازسازی نمی‌کند."
-              : product.model3d
-                ? "این مدل بر اساس منبع و مجوز ثبت‌شده در کاتالوگ بارگذاری می‌شود."
-                : "تا زمان تأیید عکس یا مدل سه‌بعدی دقیق، این محصول بدون تصویر اختصاصی نمایش داده می‌شود."}
-          </p>
-          {product.model3d ? (
-            <p>
-              <a href={product.model3d.sourceUrl} target="_blank" rel="noreferrer">
-                منبع مدل سه‌بعدی
-              </a>
-              {" · "}
-              {product.model3d.license}
-            </p>
-          ) : null}
-        </div>
-        <Link href="/products">بازگشت به کاتالوگ <span aria-hidden="true">↗</span></Link>
-      </section>
-
+      <TechRevealed product={product} />
       <ProductRecommendations product={product} />
 
     </main>
