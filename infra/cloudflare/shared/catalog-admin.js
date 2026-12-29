@@ -24,25 +24,22 @@ function mediaPublicUrl(cfg, env, storageKey) {
     "/" + storageKey.split("/").map(encodeURIComponent).join("/");
 }
 
-function storagePath(cfg, key) {
-  return cfg.base + "/storage/v1/object/" + encodeURIComponent(MEDIA_BUCKET) +
-    "/" + key.split("/").map(encodeURIComponent).join("/");
-}
-
-async function storageDelete(cfg, token, key) {
-  const response = await fetch(cfg.base + "/storage/v1/object/" + encodeURIComponent(MEDIA_BUCKET), {
-    method: "DELETE",
+async function storageDelete(cfg, token, productId, key) {
+  const response = await fetch(cfg.base + "/functions/v1/nova-product-assets/delete", {
+    method: "POST",
     headers: {
       apikey: cfg.key,
       authorization: "Bearer " + token,
       "content-type": "application/json",
     },
-    body: JSON.stringify({ prefixes: [key] }),
-    signal: AbortSignal.timeout(12000),
+    body: JSON.stringify({ product_id: productId, storage_key: key }),
+    signal: AbortSignal.timeout(25000),
   });
-  if (!response.ok) {
-    const error = new Error("Storage delete failed");
+  const result = await response.json().catch(() => null);
+  if (!response.ok || result?.data?.deleted !== true) {
+    const error = new Error("Product asset delete failed");
     error.status = response.status;
+    error.dbCode = result?.error?.code || null;
     throw error;
   }
 }
@@ -111,33 +108,33 @@ async function uploadProductAsset(request, cfg, env, token, product, productId, 
     }
   }
 
-  const folder = isModel ? "models" : "images";
-  const key = "products/" + productId + "/" + folder + "/" + crypto.randomUUID() + "-" + filename;
-  const uploadResponse = await fetch(storagePath(cfg, key), {
+  const uploadUrl = new URL(cfg.base + "/functions/v1/nova-product-assets/upload");
+  uploadUrl.searchParams.set("product_id", productId);
+  uploadUrl.searchParams.set("kind", kind);
+  uploadUrl.searchParams.set("filename", filename);
+  const uploadResponse = await fetch(uploadUrl.toString(), {
     method: "POST",
     headers: {
       apikey: cfg.key,
       authorization: "Bearer " + token,
       "content-type": mime,
-      "x-upsert": "false",
-      "cache-control": "31536000",
     },
     body: buffer,
-    signal: AbortSignal.timeout(60000),
+    signal: AbortSignal.timeout(70000),
   });
-  if (!uploadResponse.ok) {
-    const error = new Error("Storage upload failed");
+  const uploadResult = await uploadResponse.json().catch(() => null);
+  if (!uploadResponse.ok || !uploadResult?.data?.storage_key || !uploadResult?.data?.url) {
+    const error = new Error("Secure product asset upload failed");
     error.status = uploadResponse.status;
-    let payload = null;
-    try { payload = await uploadResponse.json(); } catch { payload = null; }
-    error.dbCode = payload?.code || payload?.error || null;
+    error.dbCode = uploadResult?.error?.code || null;
     throw error;
   }
 
+  const key = uploadResult.data.storage_key;
   const url = mediaPublicUrl(cfg, env, key);
   if (isModel) {
     return json({
-      data: { storage_key: key, url, file_size_bytes: bytes.length, model_format: "glb" },
+      data: { ...uploadResult.data, url, model_format: "glb" },
       meta: { requestId },
     }, 201);
   }
@@ -162,7 +159,7 @@ async function uploadProductAsset(request, cfg, env, token, product, productId, 
       meta: { requestId },
     }, 201);
   } catch (error) {
-    try { await storageDelete(cfg, token, key); } catch { /* keep the original database failure */ }
+    try { await storageDelete(cfg, token, productId, key); } catch { /* keep the original database failure */ }
     throw error;
   }
 }
@@ -271,7 +268,7 @@ async function deleteMedia(cfg, token, productId, mediaId, requestId) {
     "&select=id,storage_key", "GET");
   const media = Array.isArray(rows) ? rows[0] : null;
   if (!media) return fail("NOT_FOUND", "رسانه پیدا نشد.", 404, requestId);
-  if (media.storage_key) await storageDelete(cfg, token, media.storage_key);
+  if (media.storage_key) await storageDelete(cfg, token, productId, media.storage_key);
   await requestDb(cfg, token, "product_media?id=eq." + mediaId + "&product_id=eq." + productId, "DELETE");
   return json({ data: { deleted: true }, meta: { requestId } });
 }
@@ -281,7 +278,7 @@ async function deleteProductModel(cfg, token, productId, requestId) {
     "product_3d_models?product_id=eq." + productId + "&select=storage_key&limit=1");
   const model = Array.isArray(rows) ? rows[0] : null;
   if (!model) return fail("NOT_FOUND", "مدل سه‌بعدی ثبت نشده است.", 404, requestId);
-  if (model.storage_key) await storageDelete(cfg, token, model.storage_key);
+  if (model.storage_key) await storageDelete(cfg, token, productId, model.storage_key);
   await requestDb(cfg, token, "product_3d_models?product_id=eq." + productId, "DELETE");
   return json({ data: { deleted: true }, meta: { requestId } });
 }

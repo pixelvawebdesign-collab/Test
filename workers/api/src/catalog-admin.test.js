@@ -200,13 +200,13 @@ test("catalog admin can list image and 3D assets with public object URLs", async
 });
 
 test("model upload rejects a fake GLB file before calling Storage", async () => {
-  let storageCalls = 0;
+  let uploadCalls = 0;
   globalThis.fetch = async (input) => {
     const url = new URL(String(input));
     if (url.pathname.endsWith("/auth/v1/user")) return Response.json({ id: userId });
     if (url.pathname.endsWith("/rpc/has_admin_permission")) return Response.json(true);
     if (url.pathname.endsWith("/rest/v1/products")) return Response.json([{ id: productId, name: "Product", publication_status: "draft" }]);
-    if (url.pathname.includes("/storage/v1/object/")) storageCalls++;
+    if (url.pathname.includes("/functions/v1/nova-product-assets/upload")) uploadCalls++;
     throw new Error("unexpected request " + url.pathname);
   };
   try {
@@ -218,7 +218,7 @@ test("model upload rejects a fake GLB file before calling Storage", async () => 
     const response = await handleRequest(request, env);
     assert.equal(response.status, 400);
     assert.equal((await response.json()).error.code, "VALIDATION_FAILED");
-    assert.equal(storageCalls, 0);
+    assert.equal(uploadCalls, 0);
   } finally { globalThis.fetch = originalFetch; }
 });
 
@@ -230,7 +230,14 @@ test("model upload accepts a valid GLB 2 container and stores it in the product 
     if (url.pathname.endsWith("/auth/v1/user")) return Response.json({ id: userId });
     if (url.pathname.endsWith("/rpc/has_admin_permission")) return Response.json(true);
     if (url.pathname.endsWith("/rest/v1/products")) return Response.json([{ id: productId, name: "Product", publication_status: "draft" }]);
-    if (url.pathname.includes("/storage/v1/object/")) return Response.json({ Key: "stored" }, { status: 200 });
+    if (url.pathname.endsWith("/functions/v1/nova-product-assets/upload")) {
+      return Response.json({ data: {
+        storage_key: "products/" + productId + "/models/asset-device.glb",
+        url: "https://primary-project.supabase.co/storage/v1/object/public/product-media%20P/products/" + productId + "/models/asset-device.glb",
+        file_size_bytes: bytes.length,
+        model_format: "glb",
+      } }, { status: 201 });
+    }
     throw new Error("unexpected request " + url.pathname);
   };
   const json = new TextEncoder().encode('{"asset":{"version":"2.0"}}');
@@ -256,7 +263,11 @@ test("model upload accepts a valid GLB 2 container and stores it in the product 
     assert.equal(body.data.model_format, "glb");
     assert.equal(body.data.file_size_bytes, bytes.length);
     assert.match(body.data.storage_key, new RegExp("^products/" + productId + "/models/"));
-    assert.ok(calls.some((call) => call.path.includes("/storage/v1/object/product-media%20P/")));
+    const uploadCall = calls.find((call) => call.path.endsWith("/functions/v1/nova-product-assets/upload"));
+    assert.ok(uploadCall);
+    assert.equal(uploadCall.method, "POST");
+    assert.equal(uploadCall.headers.authorization, "Bearer " + token);
+    assert.equal(uploadCall.headers["content-type"], "model/gltf-binary");
   } finally { globalThis.fetch = originalFetch; }
 });
 

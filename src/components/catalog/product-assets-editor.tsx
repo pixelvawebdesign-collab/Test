@@ -41,9 +41,9 @@ async function getBackgroundPipeline(): Promise<BackgroundPipeline> {
       const libraryUrl = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
       // Browser-only import: the model and inference runtime are loaded only after the admin requests cutout.
       const library = await import(/* webpackIgnore: true */ libraryUrl) as {
-        pipeline: (task: string, model: string) => Promise<BackgroundPipeline>;
+        pipeline: (task: string, model: string, options?: { dtype?: string }) => Promise<BackgroundPipeline>;
       };
-      return library.pipeline("background-removal", "onnx-community/BEN2-ONNX");
+      return library.pipeline("background-removal", "onnx-community/ormbg-ONNX", { dtype: "q8" });
     })();
   }
   try {
