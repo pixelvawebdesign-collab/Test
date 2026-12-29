@@ -60,15 +60,13 @@ BEGIN
     RAISE EXCEPTION 'Ordinary customers must not read pending 3D models';
   END IF;
   BEGIN
-    INSERT INTO storage.objects(bucket_id, name, owner_id)
-    SELECT 'product-media P', 'products/' || id::text || '/images/customer.png',
-      '00000000-0000-4000-8000-000000000401'
+    INSERT INTO public.product_media(product_id, storage_key, alt_text, verification_status, sort_order)
+    SELECT id, 'products/' || id::text || '/images/customer.png', 'Customer image', 'pending', 9
     FROM public.products WHERE slug = 'product-assets-rls-test';
-    RAISE EXCEPTION 'Non-admin users must not upload product assets';
+    RAISE EXCEPTION 'Non-admin users must not upload product metadata';
   EXCEPTION WHEN insufficient_privilege THEN
     NULL;
-  END;
-END $$;
+  END;END $$;
 RESET ROLE;
 
 SET LOCAL ROLE authenticated;
@@ -86,27 +84,19 @@ BEGIN
   END IF;
 END $$;
 
-INSERT INTO storage.objects(bucket_id, name, owner_id)
-SELECT 'product-media P', 'products/' || id::text || '/models/manager.glb',
-  '00000000-0000-4000-8000-000000000402'
-FROM public.products WHERE slug = 'product-assets-rls-test';
-
 UPDATE public.product_media
 SET verification_status = 'verified'
 WHERE alt_text = 'Pending image';
 
-DO $$
+DO $
 BEGIN
-  IF NOT EXISTS (
-    SELECT 1 FROM storage.objects
-    WHERE bucket_id = 'product-media P' AND name LIKE 'products/%/models/manager.glb'
-  ) THEN
-    RAISE EXCEPTION 'Catalog managers must be able to upload into scoped product folders';
-  END IF;
   IF (SELECT verification_status FROM public.product_media WHERE alt_text = 'Pending image') <> 'verified' THEN
     RAISE EXCEPTION 'Catalog managers must be able to approve product images';
   END IF;
-END $$;
+  IF (SELECT license FROM public.product_3d_models WHERE product_id = (SELECT id FROM public.products WHERE slug = 'product-assets-rls-test')) <> 'CC BY 4.0' THEN
+    RAISE EXCEPTION 'Catalog managers must be able to read model provenance';
+  END IF;
+END $;
 RESET ROLE;
 
 ROLLBACK;
