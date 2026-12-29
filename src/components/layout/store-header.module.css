@@ -35,8 +35,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--color-status-success);
-  box-shadow: 0 0 10px rgb(167 240 107 / 40%);
+  background: var(--color-accent-primary);
+  box-shadow: 0 0 10px rgb(67 217 232 / 35%);
 }
 
 .utilityNote {
