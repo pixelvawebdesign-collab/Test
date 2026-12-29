@@ -79,6 +79,7 @@
 .stageHeader p {
   margin: 0;
   color: var(--color-accent-primary);
+  direction: ltr;
   font-weight: 700;
 }
 
@@ -103,6 +104,7 @@
 
 .surface > * {
   min-width: 0;
+  animation: product-stage-media-enter 240ms ease-out both;
 }
 
 .modeSwitcher {
@@ -209,6 +211,11 @@
   .modeSwitcher button { min-height: 40px; font-size: 10px; }
 }
 
+@keyframes product-stage-media-enter {
+  from { opacity: 0.55; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @keyframes product-stage-enter {
   from {
     opacity: 0;
@@ -222,5 +229,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .stage { animation: none; }
+  .surface > * { animation: none; }
   .modeSwitcher button { transition: none; }
 }
