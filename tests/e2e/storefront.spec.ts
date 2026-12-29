@@ -317,7 +317,7 @@ test("product detail image supports an accessible zoom dialog", async ({ page })
 });
 
 test("product detail uses one image-first unified stage and loads generic 3D only on request", async ({ page }) => {
-  await page.goto("./products/reference-modern-smartphone/");
+  await page.goto("./products/iphone-18-pro-max/");
 
   const stage = page.locator('[data-stage-profile="smartphone"]');
   await expect(stage).toBeVisible();
@@ -345,9 +345,9 @@ test("product detail uses one image-first unified stage and loads generic 3D onl
 });
 
 test("products without an eligible 3D model retain the image gallery without a 3D switch", async ({ page }) => {
-  await page.goto("./products/xiaomi-pad-8/");
+  await page.goto("./products/apple-pencil-pro/");
 
-  const stage = page.locator('[data-stage-profile="tablet"]');
+  const stage = page.locator('[data-stage-profile="accessory"]');
   await expect(stage).toBeVisible();
   await expect(stage.getByRole("group", { name: /^گالری تصاویر/ })).toBeVisible();
   await expect(stage.getByRole("button", { name: /سه‌بعدی/ })).toHaveCount(0);
@@ -360,7 +360,7 @@ test("3D selection falls back to the image gallery when WebGL is unavailable", a
     Object.defineProperty(window, "WebGLRenderingContext", { configurable: true, value: undefined });
     Object.defineProperty(window, "WebGL2RenderingContext", { configurable: true, value: undefined });
   });
-  await page.goto("./products/reference-modern-smartphone/");
+  await page.goto("./products/iphone-18-pro-max/");
 
   const stage = page.locator('[data-stage-profile="smartphone"]');
   await stage.scrollIntoViewIfNeeded();
@@ -372,7 +372,7 @@ test("3D selection falls back to the image gallery when WebGL is unavailable", a
 });
 
 test("TECH REVEALED displays recorded specifications and product-level sources", async ({ page }) => {
-  await page.goto("./products/iphone-18-pro/");
+  await page.goto("./products/iphone-18-pro-max/");
 
   const tech = page.getByRole("region", { name: "جزئیات فنی، دسته‌بندی‌شده." });
   await expect(tech).toBeVisible();
@@ -385,7 +385,7 @@ test("product stage remains within desktop, tablet and narrow mobile widths", as
   for (const width of [1440, 1024, 768, 390, 360]) {
     await test.step(`product detail at ${width}px`, async () => {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto("./products/reference-modern-smartphone/");
+      await page.goto("./products/iphone-18-pro-max/");
       const stage = page.locator('[data-stage-profile="smartphone"]');
       await expect(stage).toBeVisible();
 
@@ -405,7 +405,7 @@ test("product stage remains within desktop, tablet and narrow mobile widths", as
 });
 
 test("product detail stage and technical discovery pass automated WCAG smoke checks", async ({ page }) => {
-  await page.goto("./products/reference-modern-smartphone/");
+  await page.goto("./products/iphone-18-pro-max/");
 
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
@@ -555,18 +555,19 @@ test("cinematic intro can be skipped without blocking storefront navigation", as
 });
 
 
-test("brand products show an honestly labeled category-level 3D reference preview", async ({ page }) => {
+test("brand products disclose category-level 3D references and load them only on request", async ({ page }) => {
   await page.goto("./products/apple-watch-series-12/");
 
-  await expect(page.locator("main")).toContainText(
-    "پیش‌نمایش سه‌بعدی مرجع برای این دسته محصول",
-  );
-  await expect(page.locator("main")).toContainText(
-    "هندسه دقیق این مدل برنددار نیست",
-  );
-  // Bring the lazy-mounted viewer into the viewport before checking its controls.
-  await page.getByRole("heading", { name: "نمایش سه‌بعدی تعاملی" }).scrollIntoViewIfNeeded();
-  await expect(page.getByRole("button", { name: "بازنشانی زاویه نمایش" })).toBeVisible({ timeout: 30000 });
+  const stage = page.locator('[data-stage-profile="wearable"]');
+  await expect(stage).toContainText("مدل مرجع عمومی");
+  await expect(stage).toContainText("هندسه و جزئیات اختصاصی این محصول را بازسازی نمی‌کند");
+  await expect(stage.locator("canvas")).toHaveCount(0);
+
+  await stage.scrollIntoViewIfNeeded();
+  await stage.getByRole("button", { name: "مدل مرجع سه‌بعدی" }).click();
+  await expect(stage).toHaveAttribute("data-stage-mode", "3d");
+  await expect(stage.locator('[aria-label="کنترل‌های نمایش سه‌بعدی"]')).toBeVisible({ timeout: 30000 });
+  await expect(page.getByRole("button", { name: "بازنشانی زاویه نمایش" })).toBeVisible();
   await expect(page.getByRole("button", { name: /چرخش خودکار/ })).toBeVisible();
   await expect(page.getByRole("button", { name: "نمای انفجاری" })).toHaveCount(0);
 });
