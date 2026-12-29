@@ -316,6 +316,78 @@ test("product detail image supports an accessible zoom dialog", async ({ page })
   await expect(page.getByRole("dialog", { name: /نمایش بزرگ تصویر/ })).not.toBeVisible();
 });
 
+test("product detail uses one image-first unified stage and loads generic 3D only on request", async ({ page }) => {
+  await page.goto("./products/reference-modern-smartphone/");
+
+  const stage = page.locator('[data-stage-profile="smartphone"]');
+  await expect(stage).toBeVisible();
+  await expect(stage).toHaveAttribute("data-stage-mode", "images");
+  await expect(stage.getByRole("button", { name: "تصاویر محصول" })).toHaveAttribute("aria-pressed", "true");
+  await expect(stage.getByRole("button", { name: "مدل مرجع سه‌بعدی" })).toBeVisible();
+  await expect(stage).toContainText("مدل مرجع عمومی");
+  await expect(stage.locator("canvas")).toHaveCount(0);
+  await expect(page.getByText("3D / ASSET STATUS")).toHaveCount(0);
+  await expect(page.locator('[aria-label="پیش‌نمایش سه‌بعدی محصول"]')).toHaveCount(0);
+
+  await stage.getByRole("button", { name: "مدل مرجع سه‌بعدی" }).click();
+  await expect(stage).toHaveAttribute("data-stage-mode", "3d");
+  await expect(stage.locator('[aria-label="کنترل‌های نمایش سه‌بعدی"]')).toBeVisible();
+});
+
+test("products without an eligible 3D model retain the image gallery without a 3D switch", async ({ page }) => {
+  await page.goto("./products/xiaomi-pad-8/");
+
+  const stage = page.locator('[data-stage-profile="tablet"]');
+  await expect(stage).toBeVisible();
+  await expect(stage.getByRole("group", { name: /^گالری تصاویر/ })).toBeVisible();
+  await expect(stage.getByRole("button", { name: /سه‌بعدی/ })).toHaveCount(0);
+  await expect(stage.locator("canvas")).toHaveCount(0);
+});
+
+test("TECH REVEALED displays recorded specifications and product-level sources", async ({ page }) => {
+  await page.goto("./products/reference-modern-smartphone/");
+
+  const tech = page.getByRole("region", { name: "TECH / REVEALED" });
+  await expect(tech).toBeVisible();
+  await expect(tech.getByRole("heading", { name: "جزئیات فنی، دسته‌بندی‌شده." })).toBeVisible();
+  await expect(tech.locator("details").first()).toBeVisible();
+  await expect(tech.getByText(/منشأ مستقل هر ردیف مشخصات/)).toBeVisible();
+});
+
+test("product stage remains within desktop, tablet and narrow mobile widths", async ({ page }) => {
+  for (const width of [1440, 1024, 768, 390, 360]) {
+    await test.step(`product detail at ${width}px`, async () => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("./products/reference-modern-smartphone/");
+      const stage = page.locator('[data-stage-profile="smartphone"]');
+      await expect(stage).toBeVisible();
+
+      const metrics = await page.evaluate(() => ({
+        viewport: window.innerWidth,
+        document: document.documentElement.scrollWidth,
+        body: document.body.scrollWidth,
+        direction: getComputedStyle(document.documentElement).direction,
+      }));
+
+      expect(metrics.document).toBeLessThanOrEqual(metrics.viewport + 1);
+      expect(metrics.body).toBeLessThanOrEqual(metrics.viewport + 1);
+      expect(metrics.direction).toBe("rtl");
+      await expect(stage.getByRole("button", { name: "تصاویر محصول" })).toBeVisible();
+    });
+  }
+});
+
+test("product detail stage and technical discovery pass automated WCAG smoke checks", async ({ page }) => {
+  await page.goto("./products/reference-modern-smartphone/");
+
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+
+  const criticalViolations = results.violations.filter((violation) => violation.impact === "critical");
+  expect(criticalViolations).toEqual([]);
+});
+
 test("cart drawer reflects shared cart state and closes with Escape", async ({ page }) => {
   await page.goto("./products/");
   await page.getByRole("button", { name: "نمایش سریع" }).first().click();
