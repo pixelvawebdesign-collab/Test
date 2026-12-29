@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProductBySlug, products, categoryLabels } from "@/data/products";
 import { ProductStage } from "@/components/product/product-stage";
@@ -168,6 +169,11 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
 
       <TechRevealed product={product} />
       <ProductRecommendations product={product} />
+      <div className={styles.catalogReturn}>
+        <Link href="/products">
+          بازگشت به کاتالوگ <span aria-hidden="true">↗</span>
+        </Link>
+      </div>
 
     </main>
   );
