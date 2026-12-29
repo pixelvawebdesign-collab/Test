@@ -60,15 +60,12 @@ describe("TechRevealed", () => {
   it("shows unique product-level source URLs and does not claim per-row attribution", () => {
     render(<TechRevealed product={createProduct()} />);
 
-    expect(screen.getByRole("link", { name: /manufacturer.example/ })).toHaveAttribute(
-      "href",
-      "https://manufacturer.example/device",
-    );
+    expect(screen.queryByRole("link", { name: /manufacturer.example/ })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /support.example/ })).toHaveAttribute(
       "href",
       "https://support.example/device",
     );
-    expect(screen.getAllByRole("link")).toHaveLength(2);
+    expect(screen.getAllByRole("link")).toHaveLength(1);
     expect(screen.getByText(/منشأ مستقل هر ردیف مشخصات/)).toBeInTheDocument();
   });
 
