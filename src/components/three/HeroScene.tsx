@@ -28,9 +28,9 @@ function MotionFloat({
 }) {
   if (reducedMotion) return <group>{children}</group>;
   return (
-    <MotionFloat reducedMotion={reducedMotion} speed={speed} rotationIntensity={rotationIntensity} floatIntensity={floatIntensity}>
+    <Float speed={speed} rotationIntensity={rotationIntensity} floatIntensity={floatIntensity}>
       {children}
-    </MotionFloat>
+    </Float>
   );
 }
 
