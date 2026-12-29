@@ -38,7 +38,7 @@ test("hybrid semantic color roles are defined", () => {
   assert.equal(value("color.accent.hover"), "#6BE5EF");
   assert.equal(value("color.status.success"), "#A7F06B");
   assert.equal(value("color.border.divider"), "rgba(233, 238, 242, 0.12)");
-  assert.equal(value("color.divider"), "rgba(233, 238, 242, 0.12");
+  assert.equal(value("color.divider"), "rgba(233, 238, 242, 0.12)");
   assert.equal(value("motion.distance.hover"), "2px");
   assert.equal(value("motion.distance.menu"), "6px");
 });
