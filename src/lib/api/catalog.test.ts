@@ -51,6 +51,7 @@ describe("API catalog repository", () => {
       sourceUrl: null,
       createdAt: null,
       media: [],
+      specifications: [],
     };
     const repository = new ApiCatalogRepository(
       transportWith({ items: [product], page: 0, pageSize: 24, totalItems: 1, totalPages: 1 }),
