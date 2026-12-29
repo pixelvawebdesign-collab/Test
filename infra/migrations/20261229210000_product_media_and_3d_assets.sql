@@ -160,7 +160,7 @@ BEGIN
           AND split_part(name, '/', 4) <> ''
           AND split_part(name, '/', 5) = ''
           AND app_private.has_admin_permission('catalog.products.manage')
-          AND EXISTS (SELECT 1 FROM public.products p WHERE p.id::text = split_part(name, '/', 2))
+          AND EXISTS (SELECT 1 FROM public.products p WHERE p.id::text = split_part(storage.objects.name, '/', 2))
         )
     $policy$;
 
