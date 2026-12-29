@@ -689,7 +689,7 @@
   border-radius: var(--radius-lg);
   background:
     radial-gradient(ellipse at 75% 30%, rgb(67 217 232 / 12%), transparent 48%),
-    linear-gradient(145deg, var(--color-background-raised), var(--color-background));
+    linear-gradient(145deg, var(--color-background-raised), var(--color-bg-canvas));
   color: var(--color-text-secondary);
 }
 
