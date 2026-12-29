@@ -333,6 +333,13 @@ test("product detail uses one image-first unified stage and loads generic 3D onl
   await stage.getByRole("button", { name: "مدل مرجع سه‌بعدی" }).click();
   await expect(stage).toHaveAttribute("data-stage-mode", "3d");
   await expect(stage.locator('[aria-label="کنترل‌های نمایش سه‌بعدی"]')).toBeVisible();
+
+  const fullscreen = stage.getByRole("button", { name: "نمایش تمام‌صفحه سه‌بعدی" });
+  await expect(fullscreen).toBeVisible();
+  await fullscreen.click();
+  await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(false);
 });
 
 test("products without an eligible 3D model retain the image gallery without a 3D switch", async ({ page }) => {
