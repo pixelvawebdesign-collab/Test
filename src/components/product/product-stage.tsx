@@ -78,10 +78,10 @@ export function ProductStage({ product }: { product: Product }) {
         <span className={styles.alignmentMark} />
       </div>
 
-      <header className={styles.stageHeader}>
+      <div className={styles.stageHeader}>
         <p>PRODUCT / SHOWCASE</p>
         <span>01 — {product.category.toUpperCase()}</span>
-      </header>
+      </div>
 
       <div className={styles.surface}>
         {mode === "images" || !modelAvailable ? (
