@@ -633,3 +633,75 @@ test("the brand directory lists all published brands and links to their archives
     await expect(page.getByRole("link", { name: new RegExp(brand) })).toBeVisible();
   }
 });
+
+
+test("bundled Vazirmatn font loads from the local static asset", async ({ page }) => {
+  await page.goto("./");
+  const result = await page.evaluate(async () => {
+    await document.fonts.load('400 16px "Vazirmatn"');
+    return {
+      available: document.fonts.check('400 16px "Vazirmatn"'),
+      face: [...document.fonts].find((font) => font.family.replaceAll('"', "") === "Vazirmatn")?.status ?? null,
+    };
+  });
+  expect(result.available).toBe(true);
+  expect(result.face).toBe("loaded");
+});
+
+test("Phase 1 shell stays within the viewport at desktop, tablet and narrow mobile widths", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.sessionStorage.setItem("nova-cinematic-intro-seen-v1", "1");
+  });
+
+  for (const width of [1440, 1024, 390, 360]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("./");
+
+    const metrics = await page.evaluate(() => ({
+      viewportWidth: document.documentElement.clientWidth,
+      documentWidth: document.documentElement.scrollWidth,
+      headerWidth: document.querySelector("header")?.getBoundingClientRect().width ?? 0,
+    }));
+
+    expect(metrics.documentWidth, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(metrics.viewportWidth + 1);
+    expect(metrics.headerWidth, `header exceeds viewport at ${width}px`).toBeLessThanOrEqual(metrics.viewportWidth + 1);
+
+    if (width > 760) {
+      await expect(page.getByRole("navigation", { name: "ناوبری اصلی" })).toBeVisible();
+      await expect(page.getByRole("navigation", { name: "ناوبری موبایل" })).toBeHidden();
+    } else {
+      await expect(page.getByRole("navigation", { name: "ناوبری موبایل" })).toBeVisible();
+      await expect(page.getByRole("navigation", { name: "ناوبری اصلی" })).toBeHidden();
+    }
+
+    const visibleHeaderTargets = await page.locator("header a, header button").evaluateAll((elements) =>
+      elements
+        .filter((element) => element.getClientRects().length > 0)
+        .map((element) => {
+          const bounds = element.getBoundingClientRect();
+          return { width: bounds.width, height: bounds.height };
+        }),
+    );
+    expect(visibleHeaderTargets.length).toBeGreaterThan(0);
+    expect(
+      Math.min(...visibleHeaderTargets.map((target) => Math.min(target.width, target.height))),
+      `header touch target below 44px at ${width}px`,
+    ).toBeGreaterThanOrEqual(44);
+
+    if (width <= 760) {
+      const mobileTargets = await page.getByRole("navigation", { name: "ناوبری موبایل" }).getByRole("link").evaluateAll((elements) =>
+        elements.map((element) => {
+          const bounds = element.getBoundingClientRect();
+          return { width: bounds.width, height: bounds.height };
+        }),
+      );
+      expect(Math.min(...mobileTargets.map((target) => Math.min(target.width, target.height)))).toBeGreaterThanOrEqual(44);
+    }
+
+    const footer = page.getByRole("contentinfo");
+    await footer.scrollIntoViewIfNeeded();
+    await expect(footer).toBeVisible();
+    const footerWidth = await footer.evaluate((element) => element.getBoundingClientRect().width);
+    expect(footerWidth, `footer exceeds viewport at ${width}px`).toBeLessThanOrEqual(width + 1);
+  }
+});

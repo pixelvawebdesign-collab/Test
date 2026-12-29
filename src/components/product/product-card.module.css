@@ -3,51 +3,52 @@
   grid-template-rows: auto 1fr;
   min-width: 0;
   min-height: 0;
+  overflow: hidden;
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-md);
-  background: var(--color-background-raised);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-primary);
+  transform: perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
   transition:
     border-color var(--motion-duration-normal) var(--motion-easing-standard),
-    box-shadow var(--motion-duration-normal) var(--motion-easing-standard);
-  overflow: hidden;
+    box-shadow var(--motion-duration-normal) var(--motion-easing-standard),
+    transform var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
-.card:focus-visible {
-  outline: 2px solid var(--color-focus-ring);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 2px var(--color-focus-ring);
-}
-
-.productLink {
-  display: block;
-  padding: 10px;
+.card:focus-within {
+  border-color: var(--color-border-strong);
 }
 
 .card:hover {
   border-color: var(--color-border-strong);
   box-shadow: var(--shadow-card);
+  transform: perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(calc(-1 * var(--motion-distance-hover)));
 }
 
-/* Product image stage — product imagery extends beyond card bounds at the top. */
+.productLink {
+  display: block;
+  min-width: 0;
+  padding: 10px;
+}
+
 .productStage {
   position: relative;
   min-width: 0;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: var(--color-surface-base);
   border-bottom: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-secondary);
 }
 
 .productStage::before {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.04), transparent 60%);
+  background: radial-gradient(ellipse at 50% 40%, rgb(233 238 242 / 5%), transparent 62%);
   content: "";
   pointer-events: none;
 }
 
-/* ProductVisual renders its own internal image; the card stage wraps it.
-   Apply the lift through the ProductVisual root instead of a non-existent class. */
 .productStage > div {
   transition:
     transform var(--motion-duration-normal) var(--motion-easing-standard),
@@ -55,8 +56,8 @@
 }
 
 .card:hover .productStage > div {
-  transform: scale(1.02);
-  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.4));
+  transform: scale(1.025);
+  filter: drop-shadow(0 22px 30px rgb(0 0 0 / 28%));
 }
 
 .imagePlaceholder {
@@ -64,54 +65,70 @@
   width: 100%;
   height: 100%;
   place-items: center;
+  background: var(--color-surface-secondary);
   color: var(--color-text-muted);
   font-family: var(--font-display);
   font-size: clamp(4rem, 18vw, 8rem);
   line-height: 1;
-  background: var(--color-surface-base);
 }
 
 .meta {
   display: grid;
   grid-template-rows: auto auto auto 1fr auto;
   gap: 0;
-  padding: 14px 12px 12px;
   min-height: 0;
+  padding: 14px 12px 12px;
 }
 
 .eyebrow {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   color: var(--color-text-muted);
-  font-size: 8px;
-  line-height: 1;
+  font-size: var(--typography-size-caption);
+  line-height: 1.4;
 }
 
 .eyebrow span:first-child {
   color: var(--color-accent-primary);
   direction: ltr;
+  unicode-bidi: isolate;
   font-family: var(--font-display);
-  font-size: 9px;
+  font-size: var(--typography-size-caption);
   font-weight: 700;
   letter-spacing: 0.08em;
+}
+
+.threeDBadge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 18px;
+  padding: 2px 7px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-primary);
+  font-size: var(--typography-size-caption);
+  line-height: 1.4;
 }
 
 .meta h2 {
   margin: 8px 0 0;
   color: var(--color-text-primary);
   font-size: 15px;
-  font-weight: 600;
-  line-height: 1.5;
+  font-weight: var(--typography-weight-semibold);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .meta > p {
-  margin: 6px 0 0;
-  color: var(--color-text-secondary);
-  font-size: 9.5px;
-  line-height: 1.7;
   display: -webkit-box;
   overflow: hidden;
+  margin: 6px 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--typography-size-caption);
+  line-height: 1.8;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
@@ -119,10 +136,9 @@
 .highlights {
   display: grid;
   gap: 5px;
-  margin: 0;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
-  margin-top: 10px;
 }
 
 .highlights li {
@@ -130,14 +146,14 @@
   justify-content: space-between;
   gap: 8px;
   color: var(--color-text-muted);
-  font-size: 8.5px;
+  font-size: var(--typography-size-caption);
 }
 
 .highlights strong {
-  color: var(--color-text-secondary);
-  font-weight: 500;
-  text-align: left;
   overflow: hidden;
+  color: var(--color-text-secondary);
+  font-weight: var(--typography-weight-medium);
+  text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -146,18 +162,21 @@
   display: inline-block;
   margin-top: 8px;
   color: var(--color-text-muted);
-  font-size: 8.5px;
+  font-size: var(--typography-size-caption);
 }
 
 .bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   margin-top: 10px;
   padding-top: 9px;
-  border-top: 1px solid var(--color-border-subtle);
-  color: var(--color-text-secondary);
-  font-size: 9.5px;
+  border-top: 1px solid var(--color-divider);
+  color: var(--color-text-primary);
+  font-size: var(--typography-size-metadata);
+  font-weight: var(--typography-weight-semibold);
+  font-variant-numeric: tabular-nums;
 }
 
 .arrow {
@@ -167,9 +186,7 @@
   transition: transform var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
-.card:hover .arrow {
-  transform: translateX(-3px);
-}
+.card:hover .arrow { transform: translateX(-3px); }
 
 @media (max-width: 520px) {
   .eyebrow { gap: 6px; }
@@ -178,20 +195,14 @@
   .productStage { padding: 12px; }
 }
 
-/* Respect reduced motion — disable hover transforms and transitions. */
 @media (prefers-reduced-motion: reduce) {
   .card,
   .card:hover,
   .arrow,
-  .card:hover .arrow {
-    transform: none;
-    transition: none;
-    filter: none;
-  }
-
+  .card:hover .arrow,
   .productStage > div {
-    transition: none;
     transform: none;
+    transition: none;
     filter: none;
   }
 
