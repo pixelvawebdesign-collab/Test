@@ -7,16 +7,17 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
   align-items: start;
-  gap: clamp(34px, 5vw, 80px);
-  padding: clamp(60px, 8vw, 100px) 0 clamp(100px, 14vw, 140px);
+  gap: clamp(30px, 4.5vw, 72px);
+  padding: clamp(48px, 7vw, 88px) 0 clamp(56px, 8vw, 100px);
 }
 
-.media {
+.media,
+.details {
   min-width: 0;
 }
 
-
-  min-width: 0;
+.details {
+  position: relative;
 }
 
 .kicker {
@@ -31,25 +32,26 @@
 
 .details h1 {
   margin: 16px 0 12px;
-  font-size: clamp(32px, 4.2vw, 50px);
+  font-size: clamp(30px, 4vw, 48px);
   font-weight: 600;
   letter-spacing: -0.05em;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 .summary {
-  margin: 0 0 30px;
+  margin: 0 0 26px;
   color: var(--color-text-secondary);
-  font-size: 14px;
-  line-height: 2.1;
+  font-size: 13px;
+  line-height: 2;
 }
 
 .notice {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 15px;
-  padding: 16px 0;
+  flex-wrap: wrap;
+  gap: 8px 15px;
+  padding: 14px 0;
   border-top: 1px solid var(--color-border-subtle);
   color: var(--color-text-muted);
   font-size: 11px;
@@ -57,19 +59,19 @@
 
 .notice strong {
   color: var(--color-text-primary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  text-align: left;
+  text-align: start;
 }
 
 .attribute {
-  margin-top: 32px;
+  margin-top: 26px;
 }
 
 .attribute h2 {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   color: var(--color-text-primary);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -87,52 +89,39 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 10px 14px;
+  padding: 9px 13px;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
   color: var(--color-text-secondary);
   font-size: 10px;
 }
 
-
+.source {
   display: inline-flex;
+  min-height: 36px;
   align-items: center;
-  gap: 10px;
-  margin-top: 30px;
+  gap: 8px;
+  margin: 18px 12px 0 0;
   color: var(--color-accent-primary);
-  font-size: 11px;
+  font-size: 10px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 .source span {
-  font-size: 17px;
+  font-size: 16px;
 }
 
-
-
-@media (max-width: 900px) {
-  .product {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 28px;
-  }
+.source:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
 }
 
-@media (max-width: 700px) {
-  .product {
-    grid-template-columns: 1fr;
-    padding: clamp(48px, 8vw, 80px) 0 clamp(80px, 12vw, 120px);
-  }
-
-  .details h1 {
-    font-size: 36px;
-  }
-
-}
-
-
-/* Stage 5 — product data confidence and provenance summary. */
+/* Product confidence remains a product-level data integrity disclosure. */
 .integrityPanel {
-  margin: 24px 0 28px;
-  padding: 18px;
+  margin: 22px 0 26px;
+  padding: 16px;
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-lg);
   background:
@@ -145,14 +134,14 @@
   align-items: baseline;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px 16px;
-  margin-bottom: 16px;
+  gap: 9px 14px;
+  margin-bottom: 14px;
 }
 
 .integrityHeading h2 {
   margin: 0;
   color: var(--color-text-primary);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -165,14 +154,14 @@
 .integrityGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 9px;
 }
 
 .integrityItem {
   display: grid;
   min-width: 0;
   gap: 5px;
-  padding: 12px;
+  padding: 11px;
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-md);
   background: var(--color-surface-primary);
@@ -185,7 +174,7 @@
 
 .integrityItem strong {
   color: var(--color-text-primary);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
@@ -197,18 +186,45 @@
 }
 
 .integrityFootnote {
-  margin: 14px 0 0;
+  margin: 13px 0 0;
   color: var(--color-text-muted);
   font-size: 9px;
   line-height: 1.9;
 }
 
-@media (max-width: 460px) {
+@media (max-width: 900px) {
+  .product {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    gap: 24px;
+  }
+
+  .details h1 {
+    font-size: clamp(28px, 3.8vw, 40px);
+  }
+}
+
+@media (max-width: 700px) {
+  .product {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 40px 0 56px;
+  }
+
+  .details h1 {
+    font-size: clamp(30px, 8vw, 38px);
+  }
+
   .integrityPanel {
     padding: 13px;
   }
+}
 
+@media (max-width: 420px) {
   .integrityGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .notice {
+    align-items: flex-start;
   }
 }
