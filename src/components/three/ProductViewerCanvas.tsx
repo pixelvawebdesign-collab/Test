@@ -334,7 +334,6 @@ function ViewerCanvas({
       }}
     >
       <InvalidateViewerOnActivate active={active} />
-      <color attach="background" args={["#F5F7FB"]} />
       <Suspense
         fallback={
           <Html center>
