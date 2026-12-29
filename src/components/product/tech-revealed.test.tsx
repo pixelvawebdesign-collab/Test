@@ -25,6 +25,7 @@ function createProduct(overrides: Partial<Product> = {}): Product {
       ...sourceProduct.source,
       url: "https://manufacturer.example/device",
     },
+    research: undefined,
     ...overrides,
   };
 }
