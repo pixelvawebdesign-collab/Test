@@ -29,13 +29,13 @@ export function TechRevealed({ product }: { product: Product }) {
 
   return (
     <section className={styles.section} aria-labelledby="tech-revealed-title">
-      <header className={styles.heading}>
+      <div className={styles.heading}>
         <p className={styles.kicker}>TECH / REVEALED</p>
         <h2 id="tech-revealed-title">جزئیات فنی، دسته‌بندی‌شده.</h2>
         <p className={styles.intro}>
           اطلاعات زیر از مشخصات ثبت‌شده همین محصول استخراج شده‌اند؛ گروه‌های خالی نمایش داده نمی‌شوند.
         </p>
-      </header>
+      </div>
 
       <div className={styles.groups}>
         {groups.map((group, index) => (
