@@ -171,8 +171,19 @@ test("product detail includes only verified media with safe HTTPS URLs", async (
         sort_order: 1,
       }], { "content-range": "0-0/1" });
     }
-    assert.match(String(url), /\/rest\/v1\/product_variants\?/);
-    assert.match(String(url), /is_active=eq\.true/);
+    if (calls === 3) {
+      assert.match(String(url), /product_specifications/);
+      return jsonResponse([{
+        id: "44444444-4444-4444-8444-444444444444",
+        product_id: productId,
+        name: "Capacity",
+        value: "5000 mAh",
+        unit: null,
+        sort_order: 0,
+      }]);
+    }
+    assert.match(String(url), /product_variants/);
+    assert.match(String(url), /is_active=eq\\.true/);
     return jsonResponse([{ id: "33333333-3333-4333-8333-333333333333", sku: "CASE-BLACK", title: "Black" }]);
   }, async () => {
     const response = await handleRequest(makeRequest("/api/v1/catalog/products/nova-phone-case"), makeEnv());
@@ -182,6 +193,7 @@ test("product detail includes only verified media with safe HTTPS URLs", async (
     assert.equal(body.data.media[0].url, "https://cdn.example.test/case.webp");
     assert.equal(body.data.variants.length, 1);
     assert.equal(body.data.variants[0].sku, "CASE-BLACK");
+    assert.equal(body.data.specifications[0].value, "5000 mAh");
   });
 });
 
