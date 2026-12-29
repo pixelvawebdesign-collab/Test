@@ -13,6 +13,10 @@
   --color-surface-glass: rgba(17, 25, 35, 0.82);
   --color-surface-default: #111923;
   --color-surface-inverse: #202c38;
+  --color-surface-primary: #111923;
+  --color-surface-secondary: #202c38;
+  --color-surface-elevated: #293846;
+  --color-surface-overlay: rgba(9, 13, 18, 0.94);
   --color-text-primary: #f7f9fa;
   --color-text-secondary: #c3cdd6;
   --color-text-muted: #8494a4;
@@ -21,9 +25,11 @@
   --color-accent-primary: #43d9e8;
   --color-accent-strong: #43d9e8;
   --color-accent-soft: rgba(67, 217, 232, 0.12);
+  --color-accent-hover: #6be5ef;
   --color-border-subtle: rgba(233, 238, 242, 0.12);
   --color-border-strong: rgba(233, 238, 242, 0.22);
-  --color-status-success: #69d6a0;
+  --color-border-divider: rgba(233, 238, 242, 0.12);
+  --color-status-success: #a7f06b;
   --color-status-warning: #f4c66a;
   --color-status-error: #ff7885;
   --color-status-warning-soft: rgba(244, 198, 106, 0.14);
@@ -50,6 +56,8 @@
   --color-action-primary-hover: #6be5ef;
   --color-action-focus: #43d9e8;
   --color-focus-ring: #43d9e8;
+  --color-bg-canvas: #090d12;
+  --color-bg-section: #111923;
   --typography-family-base: Vazirmatn, Tahoma, Arial, sans-serif;
   --typography-family-display: Vazirmatn, Tahoma, Arial, sans-serif;
   --typography-size-xs: 0.75rem;
@@ -60,6 +68,13 @@
   --typography-size-2xl: 1.75rem;
   --typography-size-3xl: 2.5rem;
   --typography-size-display: clamp(3rem, 6.8vw, 6.5rem);
+  --typography-size-title: clamp(2rem, 4vw, 3.5rem);
+  --typography-size-body: 1rem;
+  --typography-size-metadata: 0.8125rem;
+  --typography-size-label: 0.75rem;
+  --typography-size-button: 0.875rem;
+  --typography-size-price: 1.25rem;
+  --typography-size-caption: 0.6875rem;
   --typography-weight-regular: 400;
   --typography-weight-medium: 500;
   --typography-weight-semibold: 600;
@@ -67,6 +82,8 @@
   --typography-line-height-tight: 1.12;
   --typography-line-height-normal: 1.65;
   --typography-line-height-relaxed: 1.9;
+  --typography-line-height-body: 1.75;
+  --typography-line-height-metadata: 1.55;
   --spacing-1: 0.25rem;
   --spacing-2: 0.5rem;
   --spacing-3: 0.75rem;
@@ -94,9 +111,12 @@
   --motion-duration-pressed: 100ms;
   --motion-duration-cinematic: 560ms;
   --motion-duration-interaction: 180ms;
+  --motion-duration-stagger: 40ms;
   --motion-easing-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
   --motion-easing-entrance: cubic-bezier(0.16, 1, 0.3, 1);
   --motion-easing-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-distance-hover: 2px;
+  --motion-distance-menu: 6px;
   --breakpoint-tablet: 48rem;
   --breakpoint-desktop: 64rem;
   --breakpoint-wide: 80rem;
