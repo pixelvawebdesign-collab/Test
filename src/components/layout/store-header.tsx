@@ -117,7 +117,7 @@ export function StoreHeader() {
           <div className={styles.actions} aria-label="ابزارهای فروشگاه">
             {isAdmin ? (
               <Link className={styles.adminAction} href="/admin" aria-label="ورود به پنل مدیریت NOVA">
-                <StoreIcon name="settings" size={17} />
+                <StoreIcon name="grid" size={17} />
                 <span>مدیریت</span>
                 <span className={styles.adminIndicator} aria-hidden="true" />
               </Link>
