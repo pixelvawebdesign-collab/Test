@@ -24,10 +24,10 @@
 ## Evidence and known constraints
 
 - The repository has no tracked local Vazirmatn font file (`woff`, `woff2`, `ttf` or `otf`). CSS still declares Vazirmatn followed by Persian-compatible system fallbacks; actual Vazirmatn loading is **not verified** and remains an acceptance blocker.
-- The connected Figma seat reports **View** access and no target NOVA file was supplied/discoverable from the connected tools. No Figma variables, components or styles were mutated; Figma/code parity remains blocked.
-- Product Design screenshot capture/browser access is unavailable in this execution surface. No before/after browser screenshots are claimed.
-- MagicPath exploration is a private editable wireframe project, not the production source of truth. No real product imagery is embedded.
-- Canva has no existing NOVA Brand Kit. Creating a new AI-generated Canva design may consume design credits; it is deferred under the no-credit-generation-without-approval constraint.
+- A new canonical Figma draft was created: [NOVA — Phase 1 Design System](https://www.figma.com/design/g4F7Lb2IpnAccMPjMNbmoR/NOVA---Phase-1-Design-System). It contains five NOVA collections (79 variables total), 30 semantic color aliases with zero broken targets, eight Vazirmatn text styles, three effect styles, and seven responsive component sets (34 variants). Existing team, Material 3 and Simple Design System libraries were searched before authoring. The Figma Starter plan restricts collections to one mode and files to three pages, so the Color collection currently has Dark only. The Starter MCP call limit prevented screenshot export after authoring; visual screenshot QA remains pending.
+- Product Design browser screenshot capture is unavailable in this execution surface. The Figma screenshot tool call limit was also reached after creating the design assets. No before/after production-browser screenshots are claimed.
+- MagicPath exploration is a private editable wireframe project, not the production source of truth: https://www.magicpath.ai/files/488620693307662336. It contains desktop/mobile navigation and product/category card wireframes. No real product imagery is embedded.
+- Canva has no existing NOVA Brand Kit. A new editable guide was not created because Canva generation credit usage was not confirmed and the user prohibited paid/credit-consuming generation without approval.
 - WCAG contrast values in the design-system document are computed for named foreground/background pairs. They do not certify every interactive state or page.
 - Live deployment and browser behavior remain unverified until the PR checks complete and the Pages deployment is inspected.
 
