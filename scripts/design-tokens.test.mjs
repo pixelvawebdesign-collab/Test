@@ -38,6 +38,8 @@ test("hybrid semantic color roles are defined", () => {
   assert.equal(value("color.accent.hover"), "#6BE5EF");
   assert.equal(value("color.status.success"), "#A7F06B");
   assert.equal(value("color.border.divider"), "rgba(233, 238, 242, 0.12)");
+  assert.equal(value("motion.distance.hover"), "2px");
+  assert.equal(value("motion.distance.menu"), "6px");
 });
 
 test("approved NOVA brand palette remains stable", () => {
@@ -68,6 +70,8 @@ test("semantic tokens are present in generated CSS", () => {
     ["--color-accent-hover", "#6be5ef"],
     ["--color-status-success", "#a7f06b"],
     ["--color-divider", "rgba(233, 238, 242, 0.12)"],
+    ["--motion-distance-hover", "2px"],
+    ["--motion-distance-menu", "6px"],
   ]) {
     assert.ok(css.includes(`${name}: ${expected};`), `Missing or incorrect generated token: ${name}`);
   }
