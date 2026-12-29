@@ -12,6 +12,8 @@
 - Added shared typography utility roles and explicit LTR isolation for technical strings/prices.
 - Refined shared header, mobile navigation, footer, product-card and live catalog styles to consume semantic tokens and reduce hardcoded palette literals.
 - Added keyboard focus states and active/pressed feedback while preserving route destinations and store/provider state ownership.
+- Raised interactive header controls and mobile navigation targets to at least 44px, and added Playwright assertions for target dimensions at all four required widths.
+- Preserved the product card's 3D badge and pointer tilt affordance while refactoring its surfaces.
 - Expanded token tests for new semantic roles, generated CSS variables and contrast checks.
 - Updated the design-system reference.
 
