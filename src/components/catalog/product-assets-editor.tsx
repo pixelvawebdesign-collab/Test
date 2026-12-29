@@ -248,7 +248,7 @@ export function ProductAssetsEditor({
     setCutoutProgress({ percent: 1, label: "آماده‌سازی تصویر برای پردازش…" });
     setError("");
     setMessage("");
-    const worker = new Worker(new URL("./background-removal.worker.ts", import.meta.url), { type: "module", name: "nova-background-removal" });
+    const worker = workerRef.current || new Worker(new URL("./background-removal.worker.ts", import.meta.url), { type: "module", name: "nova-background-removal" });
     workerRef.current = worker;
     worker.onmessage = (event: MessageEvent<{ type: string; progress?: number; label?: string; blob?: Blob; error?: string }>) => {
       const data = event.data;
@@ -272,8 +272,6 @@ export function ProductAssetsEditor({
             setMessage("پس‌زمینه حذف شد. اندازه و موقعیت سوژه را تنظیم و تصویر را ذخیره کنید.");
             URL.revokeObjectURL(url);
           }
-          worker.terminate();
-          if (workerRef.current === worker) workerRef.current = null;
           setRemovingBackground(false);
           setCutoutProgress({ percent: 100, label: "جداسازی کامل شد" });
         };
@@ -286,8 +284,6 @@ export function ProductAssetsEditor({
         };
         image.src = url;
       } else if (data.type === "error") {
-        worker.terminate();
-        if (workerRef.current === worker) workerRef.current = null;
         setError(data.error || "حذف پس‌زمینه ناموفق بود.");
         setRemovingBackground(false);
         setCutoutProgress({ percent: 0, label: "" });
