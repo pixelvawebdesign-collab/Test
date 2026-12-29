@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import type { Product, ProductCategory } from "@/types/product";
+import { ProductMediaGallery } from "./product-media-gallery";
 import styles from "./product-stage.module.css";
 
 const LazyProductViewer3D = dynamic(
