@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import type { Product3DModel } from "@/types/product";
 import { NOVA_API_BASE_URL } from "@/lib/api/config";
 import { ProductModelPreview } from "./product-model-preview";
@@ -196,7 +197,7 @@ export function ProductAssetsEditor({
     return () => { cancelled = true; };
   }, [cutoutCanvas, zoom, offsetX, offsetY, isCutout, selectedImage]);
 
-  async function refreshAssets() {
+  const refreshAssets = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
@@ -213,9 +214,9 @@ export function ProductAssetsEditor({
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "دریافت رسانه‌ها ناموفق بود.");
     } finally { setLoading(false); }
-  }
+  }, [accessToken, productId]);
 
-  useEffect(() => { void refreshAssets(); }, [productId, accessToken]);
+  useEffect(() => { void refreshAssets(); }, [refreshAssets]);
 
   async function chooseImage(file: File | null) {
     setSelectedImage(file);
@@ -392,7 +393,7 @@ export function ProductAssetsEditor({
           </label>
           {selectedImage ? <div className={styles.imageWorkflow}>
             <p className={styles.fileInfo}>{selectedImage.name} · {(selectedImage.size / 1024 / 1024).toFixed(2)} MB</p>
-            {imagePreviewUrl ? <div className={styles.imagePreview}><img src={imagePreviewUrl} alt="پیش‌نمایش تصویر کات‌خورده محصول" /></div> : null}
+            {imagePreviewUrl ? <div className={styles.imagePreview}><Image src={imagePreviewUrl} alt="پیش‌نمایش تصویر کات‌خورده محصول" width={1200} height={1200} unoptimized /></div> : null}
             {!isCutout ? <button className={styles.secondary} type="button" disabled={removingBackground} onClick={() => void removeBackground()}>{removingBackground ? "در حال پردازش هوش مصنوعی…" : "✦ حذف خودکار پس‌زمینه و کات تصویر"}</button> : null}
             {isCutout ? <>
               <div className={styles.adjustments}>
@@ -406,7 +407,7 @@ export function ProductAssetsEditor({
           </div> : <p className={styles.hint}>تصویر PNG شفاف را مستقیم انتخاب کنید یا تصویر معمولی را انتخاب و پس‌زمینه آن را حذف کنید.</p>}
           <div className={styles.mediaList}>
             {loading ? <p className={styles.hint}>در حال دریافت رسانه‌ها…</p> : assets.media.map((media) => <article className={styles.mediaItem} key={media.id}>
-              {media.url ? <img src={media.url} alt={media.alt_text || productName} /> : null}
+              {media.url ? <Image src={media.url} alt={media.alt_text || productName} width={104} height={104} unoptimized /> : null}
               <div><strong>{media.alt_text || productName}</strong><small>{statusText(media.verification_status)}</small></div>
               <div className={styles.mediaActions}>
                 {media.verification_status !== "verified" ? <button type="button" disabled={busyAssetId === media.id} onClick={() => void reviewMedia(media, "verified")}>تأیید</button> : null}
