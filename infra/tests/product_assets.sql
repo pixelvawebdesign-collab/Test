@@ -20,22 +20,11 @@ SELECT id, 'products/' || id::text || '/images/verified.png', 'Verified image', 
 FROM public.products WHERE slug = 'product-assets-rls-test';
 
 INSERT INTO public.product_3d_models(
-  product_id, storage_key, source_url, license, accuracy, model_format, verification_status, file_size_bytes
-)
-SELECT id, 'products/' || id::text || '/models/pending.glb',
-  'https://models.example/source', 'CC BY 4.0', 'exact', 'glb', 'pending', 1024
-FROM public.products WHERE slug = 'product-assets-rls-test';
-
-INSERT INTO public.product_3d_models(
   product_id, external_url, source_url, license, accuracy, model_format, verification_status
 )
 SELECT id, 'https://cdn.example/verified.glb', 'https://models.example/source',
   'CC BY 4.0', 'exact', 'glb', 'verified'
-FROM public.products WHERE slug = 'product-assets-rls-test'
-ON CONFLICT (product_id) DO UPDATE SET
-  storage_key = NULL,
-  external_url = EXCLUDED.external_url,
-  verification_status = 'verified';
+FROM public.products WHERE slug = 'product-assets-rls-test';
 
 SET LOCAL ROLE anon;
 DO $$
@@ -67,7 +56,7 @@ BEGIN
   EXCEPTION WHEN insufficient_privilege THEN
     NULL;
   END;
-END $;
+END $$;
 RESET ROLE;
 
 SET LOCAL ROLE authenticated;
