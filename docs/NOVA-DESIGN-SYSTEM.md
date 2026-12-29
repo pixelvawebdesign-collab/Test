@@ -96,6 +96,13 @@ The canonical Phase 1 design-system draft is [NOVA — Phase 1 Design System](ht
 - The Figma Starter plan permits only one mode per collection and three pages. The color collection therefore has a single Dark mode; a Light mode and additional pages require a plan change. Existing shared libraries were searched before creating NOVA-specific assets.
 - The Figma MCP Starter call limit prevented screenshot export/visual screenshot QA after authoring. Structural/token validation succeeded; final visual QA remains open.
 
+## Local Persian font asset
+
+- Bundled upstream Vazirmatn v33.003 variable WOFF2 (weight axis 100–900) at `src/assets/fonts/Vazirmatn-Variable.woff2` (113,006 bytes).
+- Retained the upstream SIL Open Font License 1.1 at `src/assets/fonts/OFL-Vazirmatn.txt`.
+- `src/app/globals.css` declares a local `@font-face` with `font-display: swap`; the relative CSS import lets Next.js emit the font as a hashed static asset and automatically respects GitHub Pages `basePath`/ `assetPrefix`.
+- A Playwright check now asks the browser to load the local Vazirmatn face and asserts its loaded state. This must pass in CI before claiming browser-level font verification.
+
 ## Validation
 
 - `scripts/design-tokens.test.mjs` validates required token roles, generated CSS values, stable brand colors and core contrast pairings.
