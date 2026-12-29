@@ -1,0 +1,72 @@
+.fallback {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 68% 48%, rgb(67 217 232 / 8%), transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgb(32 44 56 / 48%), transparent 64%);
+}
+
+.architecture {
+  position: absolute;
+  top: 12%;
+  left: 52%;
+  width: min(58%, 430px);
+  height: 74%;
+  border: 1px solid rgb(132 148 164 / 26%);
+  border-radius: 48% 48% 3% 3% / 34% 34% 3% 3%;
+  transform: translateX(-50%) rotate(9deg) skewY(-3deg);
+  box-shadow: inset 0 0 34px rgb(67 217 232 / 4%);
+}
+
+.architecture::before {
+  content: "";
+  position: absolute;
+  inset: 8% 12% 9% 12%;
+  border: 1px solid rgb(67 217 232 / 24%);
+  border-radius: 50% 50% 2% 2% / 38% 38% 2% 2%;
+  transform: rotate(-17deg);
+}
+
+.architecture::after {
+  content: "";
+  position: absolute;
+  left: -9%;
+  right: -5%;
+  bottom: 4%;
+  height: 14%;
+  border: 1px solid rgb(132 148 164 / 30%);
+  border-radius: 50%;
+  box-shadow: 0 7px 0 -5px rgb(67 217 232 / 34%);
+}
+
+.bridge {
+  position: absolute;
+  top: 13%;
+  left: 17%;
+  width: 68%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgb(233 238 242 / 70%), transparent);
+  transform: rotate(-3deg);
+}
+
+.spine {
+  position: absolute;
+  top: 21%;
+  left: 57%;
+  width: 1px;
+  height: 48%;
+  background: linear-gradient(180deg, transparent, rgb(67 217 232 / 65%), transparent);
+  transform: rotate(21deg);
+}
+
+@media (max-width: 760px) {
+  .architecture {
+    top: 14%;
+    left: 50%;
+    width: 68%;
+    height: 70%;
+    transform: translateX(-50%) rotate(7deg);
+  }
+}
