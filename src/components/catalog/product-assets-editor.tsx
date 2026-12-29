@@ -285,7 +285,7 @@ export function ProductAssetsEditor({
   }
 
   function inferModelFormat(value: string): "glb" | "gltf" {
-    return /.gltf(?:$|[?#])/i.test(value) ? "gltf" : "glb";
+    return /\.gltf(?:$|[?#])/i.test(value) ? "gltf" : "glb";
   }
 
   async function uploadModelFile(file: File | null) {

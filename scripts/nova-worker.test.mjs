@@ -184,7 +184,7 @@ test("product detail includes only verified media with safe HTTPS URLs", async (
     }
     if (calls === 4) {
       assert.match(String(url), /product_3d_models/);
-      assert.match(String(url), /verification_status=eq\\.verified/);
+      assert.match(String(url), /verification_status=eq\.verified/);
       return jsonResponse([]);
     }
     assert.match(String(url), /product_variants/);
