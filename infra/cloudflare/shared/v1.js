@@ -6,6 +6,7 @@ const PREFIX = "/api/v1";
 const PRODUCT_FIELDS = "id,slug,sku,name,brand,category,model_name,description,source_url,created_at";
 const MEDIA_FIELDS = "id,product_id,source_url,alt_text,sort_order";
 const SPEC_FIELDS = "id,product_id,name,value,unit,sort_order";
+const MODEL_FIELDS = "id,product_id,storage_key,external_url,source_url,license,accuracy,model_format,verification_status";
 const DEFAULT_ORIGIN = "https://pixelvawebdesign-collab.github.io";
 const MAX_PAGE_SIZE = 50;
 
@@ -109,10 +110,28 @@ async function productSpecifications(config, products, signal) {
   return grouped;
 }
 
-function mapProduct(row, media = [], variants, specifications = []) {
+async function product3dModels(config, products, signal, storage) {
+  const ids = products.map((product) => product.id).filter((id) => /^[0-9a-f-]{36}$/i.test(id));
+  if (!ids.length) return new Map();
+  const { rows } = await selectRows(config, "product_3d_models", {
+    select: MODEL_FIELDS, product_id: "in.(" + ids.join(",") + ")",
+    verification_status: "eq.verified", order: "updated_at.desc", limit: String(ids.length),
+  }, signal);
+  const grouped = new Map();
+  for (const row of rows) {
+    if (grouped.has(row.product_id)) continue;
+    const url = row.storage_key ? storage.publicUrl({ storage_key: row.storage_key }) :
+      (typeof row.external_url === "string" && row.external_url.startsWith("https://") ? row.external_url : null);
+    const sourceUrl = typeof row.source_url === "string" && row.source_url.startsWith("https://") ? row.source_url : null;
+    if (!url || !sourceUrl || typeof row.license !== "string" || !row.license.trim() || !["glb", "gltf"].includes(row.model_format)) continue;
+    grouped.set(row.product_id, { url, sourceUrl, license: row.license, accuracy: row.accuracy === "illustrative" ? "illustrative" : "exact", format: row.model_format });
+  }
+  return grouped;
+}
+function mapProduct(row, media = [], variants, specifications = [], model3d = null) {
   return { id: row.id, slug: row.slug, sku: row.sku, name: row.name, brand: row.brand, category: row.category,
     modelName: row.model_name, description: row.description, sourceUrl: row.source_url ?? null, createdAt: row.created_at, media,
-    specifications, ...(Array.isArray(variants) ? { variants } : {}) };
+    specifications, ...(model3d ? { model3d } : {}), ...(Array.isArray(variants) ? { variants } : {}) };
 }
 
 async function catalogProducts(url, config, signal, storage) {
@@ -135,7 +154,8 @@ async function catalogProducts(url, config, signal, storage) {
   const result = await selectRows(config, "products", params, signal);
   const media = await productMedia(config, result.rows, signal, storage);
   const specifications = await productSpecifications(config, result.rows, signal);
-  return { data: { items: result.rows.map((row) => mapProduct(row, media.get(row.id) ?? [], undefined, specifications.get(row.id) ?? [])), page: page.page,
+  const models = await product3dModels(config, result.rows, signal, storage);
+  return { data: { items: result.rows.map((row) => mapProduct(row, media.get(row.id) ?? [], undefined, specifications.get(row.id) ?? [], models.get(row.id) ?? null)), page: page.page,
     pageSize: page.pageSize, totalItems: result.total, totalPages: result.total ? Math.ceil(result.total / page.pageSize) : 0 } };
 }
 
@@ -145,10 +165,11 @@ async function catalogProduct(slug, config, signal, storage) {
   if (!result.rows[0]) return { status: 404, code: "NOT_FOUND", message: "محصول پیدا نشد." };
   const media = await productMedia(config, result.rows, signal, storage);
   const specifications = await productSpecifications(config, result.rows, signal);
+  const models = await product3dModels(config, result.rows, signal, storage);
   const variants = await selectRows(config, "product_variants", {
     select: "id,sku,title", product_id: `eq.${result.rows[0].id}`, is_active: "eq.true", order: "created_at.asc", limit: "50",
   }, signal);
-  return { data: mapProduct(result.rows[0], media.get(result.rows[0].id) ?? [], variants.rows, specifications.get(result.rows[0].id) ?? []) };
+  return { data: mapProduct(result.rows[0], media.get(result.rows[0].id) ?? [], variants.rows, specifications.get(result.rows[0].id) ?? [], models.get(result.rows[0].id) ?? null) };
 }
 
 async function rateAllowed(request, env) {

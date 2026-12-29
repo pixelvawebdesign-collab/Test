@@ -21,8 +21,16 @@ export function createMediaStorageAdapter(env = {}) {
   }
   return {
     publicUrl(record) {
-      if (record?.storage_key && base && /^[a-zA-Z0-9._/-]{1,512}$/.test(record.storage_key) && !record.storage_key.split("/").some((part) => part === "." || part === "..")) {
-        return `${base}/${record.storage_key.split("/").map(encodeURIComponent).join("/")}`;
+      if (record?.storage_key && /^[a-zA-Z0-9._/-]{1,512}$/.test(record.storage_key) && !record.storage_key.split("/").some((part) => !part || part === "." || part === "..")) {
+        const path = record.storage_key.split("/").map(encodeURIComponent).join("/");
+        if (base) return base + "/" + path;
+        try {
+          const supabase = new URL(env.SUPABASE_URL);
+          if (supabase.protocol === "https:" && supabase.hostname.endsWith(".supabase.co")) {
+            const bucket = typeof env.MEDIA_STORAGE_BUCKET === "string" && env.MEDIA_STORAGE_BUCKET.trim() ? env.MEDIA_STORAGE_BUCKET.trim() : "product-media P";
+            return supabase.origin + "/storage/v1/object/public/" + encodeURIComponent(bucket) + "/" + path;
+          }
+        } catch { /* use only a valid external source URL */ }
       }
       return validHttpsUrl(record?.source_url);
     },
