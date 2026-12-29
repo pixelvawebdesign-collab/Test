@@ -86,24 +86,6 @@ BEGIN
   END IF;
 END $$;
 
-WITH candidate AS (
-  SELECT id, 'products/' || id::text || '/models/manager.glb' AS object_name
-  FROM public.products WHERE slug = 'product-assets-rls-test'
-)
-SELECT
-  ('product-media P' = 'product-media P') AS bucket_match,
-  split_part(object_name, '/', 1) = 'products' AS root_match,
-  split_part(object_name, '/', 2) <> '' AS product_segment,
-  split_part(object_name, '/', 3) IN ('images', 'models') AS folder_match,
-  split_part(object_name, '/', 4) <> '' AS filename_match,
-  split_part(object_name, '/', 5) = '' AS path_depth_match,
-  app_private.has_admin_permission('catalog.products.manage') AS manage_permission,
-  EXISTS (SELECT 1 FROM public.products p WHERE p.id::text = split_part(candidate.object_name, '/', 2)) AS product_exists,
-  has_table_privilege('authenticated', 'storage.objects', 'INSERT') AS insert_grant,
-  object_name
-FROM candidate;
-SELECT policyname, roles::text, cmd, with_check FROM pg_policies
-WHERE schemaname = 'storage' AND tablename = 'objects' ORDER BY policyname;
 INSERT INTO storage.objects(bucket_id, name, owner_id)
 SELECT 'product-media P', 'products/' || id::text || '/models/manager.glb',
   '00000000-0000-4000-8000-000000000402'
