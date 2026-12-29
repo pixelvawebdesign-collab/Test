@@ -32,11 +32,11 @@ function createProduct(overrides: Partial<Product> = {}): Product {
 
 describe("TechRevealed", () => {
   it("groups actual specification rows and preserves their exact labels and values", () => {
-    render(<TechRevealed product={createProduct()} />);
+    const { container } = render(<TechRevealed product={createProduct()} />);
 
     expect(screen.getByRole("heading", { name: "جزئیات فنی، دسته‌بندی‌شده." })).toBeInTheDocument();
     expect(screen.getAllByText("نمایشگر")).toHaveLength(2);
-    expect(screen.getByText("6.7 اینچ OLED")).toBeInTheDocument();
+    expect(container.querySelector("dd")?.textContent?.replace(/\\s+/g, " ").trim()).toBe("6.7 اینچ OLED");
     expect(screen.getByText("تراشه")).toBeInTheDocument();
     expect(screen.getByText("مقدار ثبت‌شده")).toBeInTheDocument();
     expect(screen.getByText("جزئیات ناشناخته")).toBeInTheDocument();
