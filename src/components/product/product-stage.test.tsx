@@ -54,6 +54,7 @@ describe("ProductStage", () => {
 
     expect(screen.queryByRole("button", { name: /سه‌بعدی/ })).not.toBeInTheDocument();
     expect(screen.getByTestId("product-gallery")).toBeInTheDocument();
+    expect(screen.getByText(/مدل سه‌بعدی با منبع و مجوز ثبت‌شده در دسترس نیست/)).toBeInTheDocument();
   });
 
   it("does not offer 3D when the model URL, source or license is incomplete", () => {
@@ -78,6 +79,19 @@ describe("ProductStage", () => {
 
     expect(screen.getByText(/مدل مرجع عمومی/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "مدل مرجع سه‌بعدی" })).toBeInTheDocument();
+  });
+
+  it("keeps the recorded 3D source and license accessible", () => {
+    render(<ProductStage product={withModel("exact")} />);
+
+    const provenance = screen.getByText("مشاهده منبع و مجوز مدل سه‌بعدی");
+    expect(provenance.closest("details")).not.toBeNull();
+    fireEvent.click(provenance);
+    expect(screen.getByRole("link", { name: /example.test/ })).toHaveAttribute(
+      "href",
+      "https://example.test/phone-model",
+    );
+    expect(screen.getByText("CC0")).toBeInTheDocument();
   });
 
   it("labels generic models as references even when accuracy metadata is absent", () => {
