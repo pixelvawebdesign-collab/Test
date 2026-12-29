@@ -84,6 +84,18 @@ Contrast is calculated using the WCAG sRGB relative-luminance formula. Measured 
 
 These are measured palette pairings, not a blanket WCAG certification of every UI state. Border and icon contrast, overlays, focus against non-dark surfaces, imagery and rendered components still require page-level validation. Never communicate state by color alone.
 
+## Figma source of truth
+
+The canonical Phase 1 design-system draft is [NOVA — Phase 1 Design System](https://www.figma.com/design/g4F7Lb2IpnAccMPjMNbmoR/NOVA---Phase-1-Design-System).
+
+- Collections: NOVA Primitives (19), NOVA Color (30 semantic aliases, Dark mode), NOVA Typography (17), NOVA Spacing (8), NOVA Radius (5).
+- All 30 semantic color variables alias primitives; alias validation found zero broken targets. Web code syntax is set for every NOVA variable; primitive scopes are intentionally empty and semantic scopes are role-specific.
+- Text styles: Display/Large, Heading/1, Heading/2, Body/Regular, Body/Metadata, Label/Medium, Button/Medium, Price/Bold — all using available Vazirmatn weights.
+- Effect styles: Shadow/Subtle, Shadow/Card, Shadow/Overlay.
+- Component sets: Button (18 variants), Catalog Card (4), Navigation Item (3), Badge (3), Header (2), Footer (2), Store Menu (2).
+- The Figma Starter plan permits only one mode per collection and three pages. The color collection therefore has a single Dark mode; a Light mode and additional pages require a plan change. Existing shared libraries were searched before creating NOVA-specific assets.
+- The Figma MCP Starter call limit prevented screenshot export/visual screenshot QA after authoring. Structural/token validation succeeded; final visual QA remains open.
+
 ## Validation
 
 - `scripts/design-tokens.test.mjs` validates required token roles, generated CSS values, stable brand colors and core contrast pairings.
