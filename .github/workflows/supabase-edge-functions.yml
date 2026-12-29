@@ -1,0 +1,27 @@
+name: NOVA Supabase Edge Functions validation
+
+on:
+  pull_request:
+    paths:
+      - "supabase/functions/**"
+      - ".github/workflows/supabase-edge-functions.yml"
+  push:
+    branches: [main]
+    paths:
+      - "supabase/functions/**"
+      - ".github/workflows/supabase-edge-functions.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  typecheck:
+    name: Deno type-check product asset function
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+      - name: Type-check Edge Function
+        run: deno check supabase/functions/nova-product-assets/index.ts
