@@ -7,7 +7,7 @@
 ## Principles
 
 - Dark architectural surfaces establish the NOVA signature; light neutrals remain available for intentional product-readability areas rather than being applied globally.
-- Interface chrome is precise and quiet. Electric is reserved for primary interaction and focus; Signal is reserved for positive status.
+- Interface chrome is precise and quiet. Electric is reserved for primary interaction and focus; Signal is reserved for positive status across the 2D interface. The existing `scene.highlight` token remains a frozen legacy 3D exception until the separately scoped 3D phase.
 - Verified product media and data remain authoritative. No synthetic product photography, fabricated price, stock, rating, review, contact or trust claim.
 - Shopping, account, search, filters, navigation and checkout behavior must not be delayed or redesigned as part of decorative motion.
 - Keep the existing Next.js App Router, CSS Modules, Motion, Style Dictionary and static GitHub Pages deployment. No new runtime or styling dependency is introduced.
@@ -20,7 +20,7 @@
 | Graphite | `#111923` | Section and primary surface |
 | Steel | `#202C38` | Secondary / elevated surfaces |
 | Electric | `#43D9E8` | Primary accent, interaction, focus |
-| Signal | `#A7F06B` | Positive status only |
+| Signal | `#A7F06B` | Positive status in the 2D interface; frozen legacy 3D highlight is deferred |
 | Mist | `#E9EEF2` | Intentional soft neutral |
 | Snow | `#F7F9FA` | High-contrast light surface / inverse text |
 | Muted | `#8494A4` | Secondary content on dark |
