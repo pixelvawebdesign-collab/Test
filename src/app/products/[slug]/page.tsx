@@ -96,7 +96,7 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
               <div className={styles.integrityItem}>
                 <span>منابع مشخصات</span>
                 <strong>{specificationSourceCount.toLocaleString("fa-IR")} منبع</strong>
-                <small>پیوند منابع در پایین مشخصات قرار دارد</small>
+                <small>منابع محصول در کنار جزئیات فنی نمایش داده می‌شوند</small>
               </div>
               <div className={styles.integrityItem}>
                 <span>وضعیت قیمت</span>
@@ -154,6 +154,9 @@ export default async function ProductDetailsPage({ params }: ProductRouteProps) 
           ) : null}
 
 
+          <a className={styles.source} href={product.source.url} target="_blank" rel="noreferrer">
+            مشاهده منبع اصلی اطلاعات محصول <span aria-hidden="true">↗</span>
+          </a>
           {product.imageSource ? (
             <a className={styles.source} href={product.imageSource.url} target="_blank" rel="noreferrer">
               {hasVerifiedPhotos ? "مشاهده منبع عکس رسمی و مجوز" : "مشاهده منبع نامزد تصویر (در انتظار تأیید)"} <span aria-hidden="true">↗</span>
