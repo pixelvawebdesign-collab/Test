@@ -66,7 +66,7 @@ const smartwatchGroups: readonly GroupDefinition[] = [
   {
     id: "health",
     label: "سلامت و تناسب اندام",
-    keywords: ["health", "fitness", "heart", "sleep", "سلامت", "تناسب اندام", "خواب", "ضربان"],
+    keywords: ["health", "fitness", "sleep", "سلامت", "تناسب اندام", "خواب"],
   },
   commonDeviceGroups[8]!,
   commonDeviceGroups[3]!,
