@@ -32,6 +32,62 @@ type ProductModelAsset = {
 
 type AssetData = { media: ProductMediaAsset[]; model: ProductModelAsset | null };
 
+
+function runCutoutWorker(
+  worker: Worker,
+  file: File,
+  onProgress: (progress: number, label: string) => void,
+): Promise<HTMLCanvasElement> {
+  return new Promise((resolve, reject) => {
+    const cleanup = () => {
+      worker.removeEventListener("message", onMessage);
+      worker.removeEventListener("error", onError);
+    };
+    const onError = () => {
+      cleanup();
+      reject(new Error("موتور پردازش تصویر متوقف شد. دوباره تلاش کنید."));
+    };
+    const onMessage = (event: MessageEvent<{ type: string; progress?: number; label?: string; blob?: Blob; error?: string }>) => {
+      const data = event.data;
+      if (data.type === "progress") {
+        onProgress(Math.max(1, Math.min(99, Math.round(data.progress || 0))), data.label || "در حال پردازش…");
+        return;
+      }
+      if (data.type === "error") {
+        cleanup();
+        reject(new Error(data.error || "حذف پس‌زمینه ناموفق بود."));
+        return;
+      }
+      if (data.type !== "done" || !data.blob) return;
+      const url = URL.createObjectURL(data.blob);
+      const image = new window.Image();
+      image.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        const context = canvas.getContext("2d", { willReadFrequently: true });
+        URL.revokeObjectURL(url);
+        cleanup();
+        if (!context) {
+          reject(new Error("مرورگر امکان ساخت خروجی شفاف را فراهم نکرد."));
+          return;
+        }
+        context.drawImage(image, 0, 0);
+        resolve(canvas);
+      };
+      image.onerror = () => {
+        URL.revokeObjectURL(url);
+        cleanup();
+        reject(new Error("خواندن خروجی شفاف ناموفق بود."));
+      };
+      image.src = url;
+    };
+    worker.addEventListener("message", onMessage);
+    worker.addEventListener("error", onError);
+    worker.postMessage({ type: "process", file });
+  });
+}
+
 function canvasFromImage(file: File): Promise<HTMLCanvasElement> {
   return createImageBitmap(file).then((bitmap) => {
     const ratio = Math.min(1, 1800 / Math.max(bitmap.width, bitmap.height));
@@ -250,53 +306,22 @@ export function ProductAssetsEditor({
     setMessage("");
     const worker = workerRef.current || new Worker(new URL("./background-removal.worker.ts", import.meta.url), { type: "module", name: "nova-background-removal" });
     workerRef.current = worker;
-    worker.onmessage = (event: MessageEvent<{ type: string; progress?: number; label?: string; blob?: Blob; error?: string }>) => {
-      const data = event.data;
-      if (data.type === "progress") {
-        setCutoutProgress({ percent: Math.max(1, Math.min(99, Math.round(data.progress || 0))), label: data.label || "در حال پردازش…" });
-      } else if (data.type === "done" && data.blob) {
-        const url = URL.createObjectURL(data.blob);
-        const image = new window.Image();
-        image.onload = () => {
-          const canvas = document.createElement("canvas");
-          canvas.width = image.naturalWidth;
-          canvas.height = image.naturalHeight;
-          const context = canvas.getContext("2d", { willReadFrequently: true });
-          if (!context) {
-            URL.revokeObjectURL(url);
-            setError("مرورگر امکان ساخت خروجی شفاف را فراهم نکرد.");
-          } else {
-            context.drawImage(image, 0, 0);
-            setCutoutCanvas(canvas);
-            setIsCutout(true);
-            setMessage("پس‌زمینه حذف شد. اندازه و موقعیت سوژه را تنظیم و تصویر را ذخیره کنید.");
-            URL.revokeObjectURL(url);
-          }
-          setRemovingBackground(false);
-          setCutoutProgress({ percent: 100, label: "جداسازی کامل شد" });
-        };
-        image.onerror = () => {
-          URL.revokeObjectURL(url);
-          worker.terminate();
-          if (workerRef.current === worker) workerRef.current = null;
-          setError("خواندن خروجی شفاف ناموفق بود.");
-          setRemovingBackground(false);
-        };
-        image.src = url;
-      } else if (data.type === "error") {
-        setError(data.error || "حذف پس‌زمینه ناموفق بود.");
-        setRemovingBackground(false);
-        setCutoutProgress({ percent: 0, label: "" });
+    try {
+      const canvas = await runCutoutWorker(worker, selectedImage, (percent, label) => setCutoutProgress({ percent, label }));
+      setCutoutCanvas(canvas);
+      setIsCutout(true);
+      setMessage("پس‌زمینه حذف شد. اندازه و موقعیت سوژه را تنظیم و تصویر را ذخیره کنید.");
+      setCutoutProgress({ percent: 100, label: "جداسازی کامل شد" });
+    } catch (cause) {
+      if (workerRef.current === worker) {
+        worker.terminate();
+        workerRef.current = null;
       }
-    };
-    worker.onerror = () => {
-      worker.terminate();
-      if (workerRef.current === worker) workerRef.current = null;
-      setError("موتور پردازش تصویر متوقف شد. دوباره تلاش کنید.");
-      setRemovingBackground(false);
+      setError(cause instanceof Error ? cause.message : "حذف پس‌زمینه ناموفق بود.");
       setCutoutProgress({ percent: 0, label: "" });
-    };
-    worker.postMessage({ type: "process", file: selectedImage });
+    } finally {
+      setRemovingBackground(false);
+    }
   }
 
   function cancelBackgroundRemoval() {
