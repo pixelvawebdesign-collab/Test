@@ -198,8 +198,6 @@ export function ProductAssetsEditor({
   }, [cutoutCanvas, zoom, offsetX, offsetY, isCutout, selectedImage]);
 
   const refreshAssets = useCallback(async () => {
-    setLoading(true);
-    setError("");
     try {
       const result = await requestJson<AssetData>(accessToken, "/api/v1/admin/catalog/products/" + productId + "/assets");
       setAssets({ media: result.media || [], model: result.model || null });
