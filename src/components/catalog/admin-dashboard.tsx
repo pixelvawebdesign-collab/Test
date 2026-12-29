@@ -14,7 +14,7 @@ type AdminProduct = {
 type AdminResult = { items: AdminProduct[]; totalItems: number };
 
 async function readAdminCatalog(token: string) {
-  return novaApi.request<AdminResult>("/api/v1/admin/catalog/products" as "/api/v1/admin/catalog/products", {
+  return novaApi.request<AdminResult>("/api/v1/admin/catalog/products", {
     method: "GET", headers: { authorization: "Bearer " + token },
   });
 }
@@ -26,7 +26,7 @@ export function AdminDashboard() {
   const [error, setError] = useState("");
   useEffect(() => {
     if (!isReady) return;
-    if (!accessToken) { setLoading(false); return; }
+    if (!accessToken) return;
     let active = true;
     void readAdminCatalog(accessToken).then((result) => {
       if (!active) return;
