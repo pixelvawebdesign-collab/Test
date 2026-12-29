@@ -89,7 +89,7 @@ UPDATE public.product_media
 SET verification_status = 'verified'
 WHERE alt_text = 'Pending image';
 
-DO $
+DO $$
 BEGIN
   IF (SELECT verification_status FROM public.product_media WHERE alt_text = 'Pending image') <> 'verified' THEN
     RAISE EXCEPTION 'Catalog managers must be able to approve product images';
@@ -97,7 +97,7 @@ BEGIN
   IF (SELECT license FROM public.product_3d_models WHERE product_id = (SELECT id FROM public.products WHERE slug = 'product-assets-rls-test')) <> 'CC BY 4.0' THEN
     RAISE EXCEPTION 'Catalog managers must be able to read model provenance';
   END IF;
-END $;
+END $$;
 RESET ROLE;
 
 ROLLBACK;
