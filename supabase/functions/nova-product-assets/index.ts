@@ -69,28 +69,38 @@ function pathForStorage(productId: string, kind: "image" | "model3d", filename: 
   return "products/" + productId + "/" + folder + "/" + crypto.randomUUID() + "-" + filename;
 }
 
+function readKeyBundle(name: string, keyName = "default"): string | null {
+  const raw = Deno.env.get(name);
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    const value = parsed[keyName];
+    return typeof value === "string" && value.length > 10 ? value : null;
+  } catch { return null; }
+}
+
 function envConfig() {
   const url = Deno.env.get("SUPABASE_URL");
-  const anon = Deno.env.get("SUPABASE_ANON_KEY");
-  const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const anon = Deno.env.get("SUPABASE_ANON_KEY") || readKeyBundle("SUPABASE_PUBLISHABLE_KEYS");
+  const legacyService = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const secretKey = readKeyBundle("SUPABASE_SECRET_KEYS");
+  const service = legacyService || secretKey;
   if (!url || !anon || !service) return null;
   try {
     const parsed = new URL(url);
     if (parsed.protocol !== "https:" || !parsed.hostname.endsWith(".supabase.co")) return null;
-    return { base: parsed.origin, anon, service };
-  } catch {
-    return null;
-  }
+    return { base: parsed.origin, anon, service, serviceIsLegacyJwt: /^eyJ[A-Za-z0-9_-]+\./.test(service) };
+  } catch { return null; }
 }
 
 function userHeaders(anon: string, token: string) {
   return { apikey: anon, authorization: "Bearer " + token, accept: "application/json" };
 }
 
-function serviceHeaders(service: string, contentType?: string) {
+function serviceHeaders(service: string, contentType?: string, legacyJwt = false) {
   return {
     apikey: service,
-    authorization: "Bearer " + service,
+    ...(legacyJwt ? { authorization: "Bearer " + service } : {}),
     ...(contentType ? { "content-type": contentType } : {}),
   };
 }
@@ -122,9 +132,9 @@ async function validateAdmin(base: string, anon: string, token: string, productI
   return { error: null as const };
 }
 
-async function ensureBucket(base: string, service: string) {
+async function ensureBucket(base: string, service: string, serviceIsLegacyJwt: boolean) {
   const path = base + "/storage/v1/bucket/" + encodeURIComponent(BUCKET);
-  const headers = serviceHeaders(service);
+  const headers = serviceHeaders(service, undefined, serviceIsLegacyJwt);
   const currentResponse = await fetch(path, { headers, signal: AbortSignal.timeout(10000) });
   const settings = {
     public: true,
@@ -134,7 +144,7 @@ async function ensureBucket(base: string, service: string) {
   if (currentResponse.status === 404) {
     const createResponse = await fetch(base + "/storage/v1/bucket", {
       method: "POST",
-      headers: { ...serviceHeaders(service, "application/json"), accept: "application/json" },
+      headers: { ...serviceHeaders(service, "application/json", serviceIsLegacyJwt), accept: "application/json" },
       body: JSON.stringify({ id: BUCKET, name: BUCKET, ...settings }),
       signal: AbortSignal.timeout(15000),
     });
@@ -164,7 +174,7 @@ function safeStorageKey(value: unknown, productId: string) {
     !value.split("/").some((part) => !part || part === "." || part === "..");
 }
 
-async function upload(req: Request, base: string, anon: string, service: string, token: string, url: URL) {
+async function upload(req: Request, base: string, anon: string, service: string, serviceIsLegacyJwt: boolean, token: string, url: URL) {
   const productId = url.searchParams.get("product_id") || "";
   const kind = url.searchParams.get("kind");
   const maxBytes = kind === "model3d" ? MAX_MODEL_BYTES : MAX_IMAGE_BYTES;
@@ -193,13 +203,13 @@ async function upload(req: Request, base: string, anon: string, service: string,
 
   const key = pathForStorage(productId, kind as "image" | "model3d", filename);
   try {
-    await ensureBucket(base, service);
+    await ensureBucket(base, service, serviceIsLegacyJwt);
     const objectUrl = base + "/storage/v1/object/" + encodeURIComponent(BUCKET) + "/" +
       key.split("/").map(encodeURIComponent).join("/");
     const response = await fetch(objectUrl, {
       method: "POST",
       headers: {
-        ...serviceHeaders(service, mime),
+        ...serviceHeaders(service, mime, serviceIsLegacyJwt),
         "cache-control": "31536000",
         "x-upsert": "false",
       },
@@ -221,7 +231,7 @@ async function upload(req: Request, base: string, anon: string, service: string,
   }
 }
 
-async function remove(req: Request, base: string, anon: string, service: string, token: string) {
+async function remove(req: Request, base: string, anon: string, service: string, serviceIsLegacyJwt: boolean, token: string) {
   let body: { product_id?: unknown; storage_key?: unknown };
   try { body = await req.json(); } catch { return fail("VALIDATION_FAILED", "درخواست حذف معتبر نیست.", 400); }
   const productId = typeof body.product_id === "string" ? body.product_id : "";
@@ -256,7 +266,7 @@ Deno.serve(async (req: Request) => {
   if (!token) return fail("UNAUTHENTICATED", "نشست کاربری معتبر نیست.", 401);
 
   const url = new URL(req.url);
-  if (url.pathname.endsWith("/upload")) return await upload(req, config.base, config.anon, config.service, token, url);
-  if (url.pathname.endsWith("/delete")) return await remove(req, config.base, config.anon, config.service, token);
+  if (url.pathname.endsWith("/upload")) return await upload(req, config.base, config.anon, config.service, config.serviceIsLegacyJwt, token, url);
+  if (url.pathname.endsWith("/delete")) return await remove(req, config.base, config.anon, config.service, config.serviceIsLegacyJwt, token);
   return fail("NOT_FOUND", "مسیر درخواست پیدا نشد.", 404);
 });
