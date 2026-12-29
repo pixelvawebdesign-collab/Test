@@ -270,7 +270,7 @@ describe("ProductMediaGallery", () => {
     await user.click(screen.getByRole("button", { name: /بزرگ‌نمایی تصویر/ }));
     await user.keyboard("{Escape}");
 
-    expect(screen.getByRole("dialog", { name: /نمایش بزرگ تصویر/ })).not.toBeVisible();
+    expect(screen.queryByRole("dialog", { name: /نمایش بزرگ تصویر/ })).not.toBeInTheDocument();
   });
 
 });
