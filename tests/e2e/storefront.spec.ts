@@ -352,6 +352,22 @@ test("products without an eligible 3D model retain the image gallery without a 3
   await expect(stage.locator("canvas")).toHaveCount(0);
 });
 
+test("3D selection falls back to the image gallery when WebGL is unavailable", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "WebGLRenderingContext", { configurable: true, value: undefined });
+    Object.defineProperty(window, "WebGL2RenderingContext", { configurable: true, value: undefined });
+  });
+  await page.goto("./products/reference-modern-smartphone/");
+
+  const stage = page.locator('[data-stage-profile="smartphone"]');
+  await stage.scrollIntoViewIfNeeded();
+  await stage.getByRole("button", { name: "مدل مرجع سه‌بعدی" }).click();
+
+  await expect(stage).toContainText("نمایش سه‌بعدی در دسترس نیست");
+  await expect(stage.getByRole("group", { name: /^گالری تصاویر/ })).toBeVisible();
+  await expect(stage.getByRole("button", { name: "تصاویر محصول" })).toBeVisible();
+});
+
 test("TECH REVEALED displays recorded specifications and product-level sources", async ({ page }) => {
   await page.goto("./products/iphone-18-pro/");
 
