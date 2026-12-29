@@ -46,6 +46,8 @@ function ProductViewer3DContent({ product }: { product: Product }) {
   );
   const [selectedHotspotId, setSelectedHotspotId] = useState<string | null>(null);
   const [viewerApi, setViewerApi] = useState<ProductViewerApi | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [fullscreenNotice, setFullscreenNotice] = useState("");
   const reducedMotion = usePrefersReducedMotion();
   const model = product.model3d;
   const hasVerifiedModel = Boolean(
@@ -57,6 +59,40 @@ function ProductViewer3DContent({ product }: { product: Product }) {
   const activeHotspot = hotspots.find(
     (hotspot) => hotspot.id === selectedHotspotId,
   );
+
+  useEffect(() => {
+    function handleFullscreenChange() {
+      setIsFullscreen(document.fullscreenElement === containerRef.current);
+      setFullscreenNotice("");
+    }
+
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
+  }, []);
+
+  async function toggleFullscreen() {
+    const element = containerRef.current;
+    if (!element) return;
+
+    try {
+      if (document.fullscreenElement === element) {
+        await document.exitFullscreen();
+        return;
+      }
+
+      if (typeof element.requestFullscreen !== "function") {
+        setFullscreenNotice("حالت تمام‌صفحه در این مرورگر پشتیبانی نمی‌شود.");
+        return;
+      }
+
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      }
+      await element.requestFullscreen();
+    } catch {
+      setFullscreenNotice("امکان فعال‌سازی تمام‌صفحه وجود نداشت؛ نمایش معمولی همچنان فعال است.");
+    }
+  }
 
   useEffect(() => {
     const element = containerRef.current;
@@ -146,6 +182,15 @@ function ProductViewer3DContent({ product }: { product: Product }) {
               <button
                 type="button"
                 className={styles.controlButton}
+                aria-label={isFullscreen ? "خروج از تمام‌صفحه" : "نمایش تمام‌صفحه سه‌بعدی"}
+                aria-pressed={isFullscreen}
+                onClick={toggleFullscreen}
+              >
+                {isFullscreen ? "خروج از تمام‌صفحه" : "تمام‌صفحه"}
+              </button>
+              <button
+                type="button"
+                className={styles.controlButton}
                 aria-pressed={autoRotate && !reducedMotion}
                 disabled={reducedMotion}
                 title={reducedMotion ? "با تنظیم کاهش حرکت غیرفعال است" : undefined}
@@ -225,6 +270,9 @@ function ProductViewer3DContent({ product }: { product: Product }) {
             </aside>
           ) : null}
 
+          {fullscreenNotice ? (
+            <p className={styles.fullscreenNotice} role="status">{fullscreenNotice}</p>
+          ) : null}
           <p className={styles.interactionHint}>
             برای چرخاندن مدل، آن را بکشید؛ برای بزرگ‌نمایی از اسکرول یا دکمه‌ها استفاده کنید.
           </p>
