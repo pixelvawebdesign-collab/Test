@@ -27,7 +27,7 @@ const commonDeviceGroups: readonly GroupDefinition[] = [
   {
     id: "camera",
     label: "دوربین",
-    keywords: ["camera", "photography", "sensor", "دوربین", "عکاسی", "تصویربرداری", "حسگر دوربین"],
+    keywords: ["camera", "photography", "دوربین", "عکاسی", "تصویربرداری", "حسگر دوربین"],
   },
   {
     id: "battery",
