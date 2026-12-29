@@ -66,7 +66,8 @@ BEGIN
     RAISE EXCEPTION 'Non-admin users must not upload product metadata';
   EXCEPTION WHEN insufficient_privilege THEN
     NULL;
-  END;END $$;
+  END;
+END $;
 RESET ROLE;
 
 SET LOCAL ROLE authenticated;
