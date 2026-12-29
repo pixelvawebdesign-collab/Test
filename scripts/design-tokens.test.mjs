@@ -90,10 +90,10 @@ test("scene palette follows the NOVA identity", () => {
 test("cinematic intro and scroll feedback use the NOVA brand palette", () => {
   assert.match(introMotion, /var\(--color-brand-obsidian\)/);
   assert.match(introMotion, /var\(--color-brand-electric\)/);
-  assert.match(introMotion, /rgb\(167 240 107 \/ 8%\)/);
-  assert.match(scrollMotion, /var\(--color-brand-signal\)/);
+  assert.match(introMotion, /rgb\(67 217 232 \/ 8%\)/);
+  assert.match(scrollMotion, /var\(--color-accent-primary\)/);
   assert.match(scrollMotion, /var\(--color-brand-electric\)/);
-  assert.doesNotMatch(introMotion + scrollMotion, /#7dd3fc|#a8e8d8|rgb\(37 99 235/);
+  assert.doesNotMatch(introMotion + scrollMotion, /#7dd3fc|#a8e8d8|rgb\(37 99 235|rgb\(167 240 107|var\(--color-brand-signal\)/);
 });
 
 test("core text and focus color pairs meet contrast thresholds", () => {
