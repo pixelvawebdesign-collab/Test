@@ -12,12 +12,12 @@ function getSourceLabel(source: string): string {
 }
 
 function getRecordedSources(product: Product): string[] {
+  const primarySource = product.source.url;
   return [
     ...new Set([
       ...(product.research?.specificationSources ?? []),
       ...(product.specificationSources ?? []),
-      product.source.url,
-    ].filter((source) => Boolean(source?.trim()))),
+    ].filter((source) => Boolean(source?.trim()) && source !== primarySource)),
   ];
 }
 
@@ -60,7 +60,7 @@ export function TechRevealed({ product }: { product: Product }) {
       {sources.length > 0 ? (
         <footer className={styles.sources}>
           <div>
-            <h3>منابع ثبت‌شده برای این محصول</h3>
+            <h3>منابع تکمیلی ثبت‌شده برای این محصول</h3>
             <p>
               این پیوندها به‌عنوان منابع سطح محصول در کاتالوگ ثبت شده‌اند؛ منشأ مستقل هر ردیف مشخصات در داده فعلی تعریف نشده است.
             </p>
