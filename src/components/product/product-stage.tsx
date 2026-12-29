@@ -47,7 +47,14 @@ export function ProductStage({ product }: { product: Product }) {
   const [mode, setMode] = useState<"images" | "3d">("images");
   const modelAvailable = hasUsableProductModel(product);
   const profile = getProductStageProfile(product.category);
-  const modelIsIllustrative = product.model3d?.accuracy === "illustrative";
+  const modelIsIllustrative = Boolean(
+    product.model3d &&
+    (
+      product.model3d.accuracy === "illustrative" ||
+      product.brand === "Generic" ||
+      product.imageKind === "generic-cc0"
+    ),
+  );
 
   return (
     <section
