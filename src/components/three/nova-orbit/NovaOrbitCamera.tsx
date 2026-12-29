@@ -12,7 +12,7 @@ export function NovaOrbitCamera({
   profile: NovaOrbitProfile;
   reducedMotion: boolean;
 }) {
-  const { camera, gl } = useThree();
+  const { gl } = useThree();
   const pointer = useRef(new Vector2());
 
   useEffect(() => {
@@ -50,14 +50,16 @@ export function NovaOrbitCamera({
     };
   }, [gl, profile.pointerParallax, reducedMotion]);
 
-  useFrame(({ clock }, delta) => {
+  useFrame((state, delta) => {
+    const activeCamera = state.camera;
+
     if (reducedMotion) {
-      camera.position.set(
+      activeCamera.position.set(
         0,
         profile.cameraPosition[1],
         profile.cameraPosition[2],
       );
-      camera.lookAt(0, 0.04, 0);
+      activeCamera.lookAt(0, 0.04, 0);
       return;
     }
 
@@ -67,18 +69,28 @@ export function NovaOrbitCamera({
       profile.cameraPosition[1] +
       (parallaxEnabled ? pointer.current.y * 0.11 : 0) +
       (profile.ambientMotion
-        ? Math.sin(clock.elapsedTime * 0.12) * 0.018
+        ? Math.sin(state.clock.elapsedTime * 0.12) * 0.018
         : 0);
 
-    camera.position.x = MathUtils.damp(camera.position.x, targetX, 2.2, delta);
-    camera.position.y = MathUtils.damp(camera.position.y, targetY, 2.2, delta);
-    camera.position.z = MathUtils.damp(
-      camera.position.z,
+    activeCamera.position.x = MathUtils.damp(
+      activeCamera.position.x,
+      targetX,
+      2.2,
+      delta,
+    );
+    activeCamera.position.y = MathUtils.damp(
+      activeCamera.position.y,
+      targetY,
+      2.2,
+      delta,
+    );
+    activeCamera.position.z = MathUtils.damp(
+      activeCamera.position.z,
       profile.cameraPosition[2],
       2.2,
       delta,
     );
-    camera.lookAt(0, 0.04, 0);
+    activeCamera.lookAt(0, 0.04, 0);
   });
 
   return null;
