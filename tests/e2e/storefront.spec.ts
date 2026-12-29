@@ -635,6 +635,19 @@ test("the brand directory lists all published brands and links to their archives
 });
 
 
+test("bundled Vazirmatn font loads from the local static asset", async ({ page }) => {
+  await page.goto("./");
+  const result = await page.evaluate(async () => {
+    await document.fonts.load('400 16px "Vazirmatn"');
+    return {
+      available: document.fonts.check('400 16px "Vazirmatn"'),
+      face: [...document.fonts].find((font) => font.family.replaceAll('"', "") === "Vazirmatn")?.status ?? null,
+    };
+  });
+  expect(result.available).toBe(true);
+  expect(result.face).toBe("loaded");
+});
+
 test("Phase 1 shell stays within the viewport at desktop, tablet and narrow mobile widths", async ({ page }) => {
   await page.addInitScript(() => {
     window.sessionStorage.setItem("nova-cinematic-intro-seen-v1", "1");
