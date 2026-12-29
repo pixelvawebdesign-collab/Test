@@ -139,9 +139,11 @@ BEGIN
         ON storage.objects FOR SELECT TO authenticated
         USING (
           bucket_id = 'product-media P'
-          AND (storage.foldername(name))[1] = 'products'
-          AND (storage.foldername(name))[2] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'
-          AND (storage.foldername(name))[3] IN ('images', 'models')
+          AND split_part(name, '/', 1) = 'products'
+          AND split_part(name, '/', 2) <> ''
+          AND split_part(name, '/', 3) IN ('images', 'models')
+          AND split_part(name, '/', 4) <> ''
+          AND split_part(name, '/', 5) = ''
           AND app_private.has_admin_permission('catalog.products.read')
         )
     $policy$;
@@ -152,14 +154,13 @@ BEGIN
         ON storage.objects FOR INSERT TO authenticated
         WITH CHECK (
           bucket_id = 'product-media P'
-          AND (storage.foldername(name))[1] = 'products'
-          AND (storage.foldername(name))[2] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'
-          AND (storage.foldername(name))[3] IN ('images', 'models')
+          AND split_part(name, '/', 1) = 'products'
+          AND split_part(name, '/', 2) <> ''
+          AND split_part(name, '/', 3) IN ('images', 'models')
+          AND split_part(name, '/', 4) <> ''
+          AND split_part(name, '/', 5) = ''
           AND app_private.has_admin_permission('catalog.products.manage')
-          AND EXISTS (
-            SELECT 1 FROM public.products p
-            WHERE p.id::text = (storage.foldername(name))[2]
-          )
+          AND EXISTS (SELECT 1 FROM public.products p WHERE p.id::text = split_part(name, '/', 2))
         )
     $policy$;
 
@@ -169,9 +170,11 @@ BEGIN
         ON storage.objects FOR DELETE TO authenticated
         USING (
           bucket_id = 'product-media P'
-          AND (storage.foldername(name))[1] = 'products'
-          AND (storage.foldername(name))[2] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'
-          AND (storage.foldername(name))[3] IN ('images', 'models')
+          AND split_part(name, '/', 1) = 'products'
+          AND split_part(name, '/', 2) <> ''
+          AND split_part(name, '/', 3) IN ('images', 'models')
+          AND split_part(name, '/', 4) <> ''
+          AND split_part(name, '/', 5) = ''
           AND app_private.has_admin_permission('catalog.products.manage')
         )
     $policy$;
