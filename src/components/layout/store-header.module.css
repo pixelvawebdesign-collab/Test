@@ -727,8 +727,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #a7f06b;
-  box-shadow: 0 0 8px rgb(167 240 107 / 65%);
+  background: var(--color-accent-primary);
+  box-shadow: 0 0 8px rgb(67 217 232 / 65%);
 }
 
 @media (max-width: 760px) {
