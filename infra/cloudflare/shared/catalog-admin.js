@@ -68,7 +68,7 @@ function isValidGlb(buffer, filename) {
   if (view.getUint32(16, true) !== 0x4e4f534a || jsonLength < 2 || 20 + jsonLength > bytes.length) return false;
   let document;
   try {
-    const jsonText = new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength)).replace(/[\\u0000\\u0020]+$/g, "");
+    const jsonText = new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength)).replace(/[\u0000\u0020]+$/g, "");
     document = JSON.parse(jsonText);
   } catch { return false; }
   if (document?.asset?.version !== "2.0") return false;
