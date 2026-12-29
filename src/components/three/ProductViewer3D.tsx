@@ -70,6 +70,25 @@ function ProductViewer3DContent({ product }: { product: Product }) {
     return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
   }, []);
 
+  useEffect(() => {
+    function handleFullscreenEscape(event: KeyboardEvent) {
+      if (
+        event.key !== "Escape" ||
+        document.fullscreenElement !== containerRef.current
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      void document.exitFullscreen().catch(() => {
+        setFullscreenNotice("برای خروج از تمام‌صفحه از کنترل خروج استفاده کنید.");
+      });
+    }
+
+    document.addEventListener("keydown", handleFullscreenEscape, true);
+    return () => document.removeEventListener("keydown", handleFullscreenEscape, true);
+  }, []);
+
   async function toggleFullscreen() {
     const element = containerRef.current;
     if (!element) return;
