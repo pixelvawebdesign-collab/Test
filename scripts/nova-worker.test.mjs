@@ -183,7 +183,7 @@ test("product detail includes only verified media with safe HTTPS URLs", async (
       }]);
     }
     assert.match(String(url), /product_variants/);
-    assert.match(String(url), /is_active=eq\\.true/);
+    assert.match(String(url), /is_active=eq\.true/);
     return jsonResponse([{ id: "33333333-3333-4333-8333-333333333333", sku: "CASE-BLACK", title: "Black" }]);
   }, async () => {
     const response = await handleRequest(makeRequest("/api/v1/catalog/products/nova-phone-case"), makeEnv());
