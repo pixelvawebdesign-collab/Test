@@ -1,3 +1,5 @@
+@import "../styles/generated/tokens.css";
+
 @font-face {
   font-family: "Vazirmatn";
   src: url("../assets/fonts/Vazirmatn-Variable.woff2") format("woff2");
@@ -5,8 +7,6 @@
   font-weight: 100 900;
   font-display: swap;
 }
-
-@import "../styles/generated/tokens.css";
 
 :root {
   color-scheme: dark;
