@@ -83,6 +83,23 @@ BEGIN
   END IF;
 END $$;
 
+DO $debug$
+DECLARE v_product_id uuid;
+DECLARE v_folders text[];
+BEGIN
+  SELECT id INTO v_product_id FROM public.products WHERE slug = 'product-assets-rls-test';
+  v_folders := storage.foldername('products/' || v_product_id::text || '/models/manager.glb');
+  IF NOT app_private.has_admin_permission('catalog.products.manage') THEN
+    RAISE EXCEPTION 'Catalog manager fixture is missing catalog.products.manage';
+  END IF;
+  IF v_folders <> ARRAY['products', v_product_id::text, 'models']::text[] THEN
+    RAISE EXCEPTION 'Unexpected Storage foldername result: %', v_folders;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.products WHERE id = v_product_id) THEN
+    RAISE EXCEPTION 'Catalog manager cannot see the owning product';
+  END IF;
+END
+$debug$;
 INSERT INTO storage.objects(bucket_id, name, owner_id)
 SELECT 'product-media P', 'products/' || id::text || '/models/manager.glb',
   '00000000-0000-4000-8000-000000000402'
