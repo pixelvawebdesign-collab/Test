@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/components/store/store-provider";
 import { useAuth } from "@/components/account/auth-provider";
+import { novaApi } from "@/lib/api/client";
 import { StoreIcon } from "./store-icon";
 import styles from "./store-header.module.css";
 
@@ -32,7 +33,8 @@ export function StoreHeader() {
   const hasBasePath = BASE_PATH && (rawPathname === BASE_PATH || rawPathname.startsWith(`${BASE_PATH}/`));
   const pathname = hasBasePath ? rawPathname.slice(BASE_PATH.length) || "/" : rawPathname;
   const { cart, favoriteIds, compareIds } = useStore();
-  const { user, isReady: authReady } = useAuth();
+  const { user, accessToken, isReady: authReady } = useAuth();
+  const [isAdmin, setIsAdmin] = useState(false);
   const accountHref = user
     ? "/account"
     : authReady
@@ -46,6 +48,25 @@ export function StoreHeader() {
   const categoryTriggerRef = useRef<HTMLButtonElement | null>(null);
   const lastMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+
+  useEffect(() => {
+    if (!authReady || !user || !accessToken) {
+      setIsAdmin(false);
+      return;
+    }
+    let active = true;
+    setIsAdmin(false);
+    void novaApi.request<{ items: unknown[]; totalItems: number }>(
+      "/api/v1/admin/catalog/products?page=0&pageSize=1",
+      { method: "GET", headers: { authorization: "Bearer " + accessToken } },
+    ).then((result) => {
+      if (active) setIsAdmin(!("error" in result));
+    }).catch(() => {
+      if (active) setIsAdmin(false);
+    });
+    return () => { active = false; };
+  }, [authReady, user?.id, accessToken]);
+
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -94,6 +115,13 @@ export function StoreHeader() {
           </Link>
 
           <div className={styles.actions} aria-label="ابزارهای فروشگاه">
+            {isAdmin ? (
+              <Link className={styles.adminAction} href="/admin" aria-label="ورود به پنل مدیریت NOVA">
+                <StoreIcon name="settings" size={17} />
+                <span>مدیریت</span>
+                <span className={styles.adminIndicator} aria-hidden="true" />
+              </Link>
+            ) : null}
             <Link
               className={styles.accountAction}
               href={accountHref}
