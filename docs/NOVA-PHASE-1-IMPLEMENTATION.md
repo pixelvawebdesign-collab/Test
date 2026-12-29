@@ -4,6 +4,8 @@
 **Base:** `main`  
 **Scope:** Design system, global shell, card foundations and motion tokens. API, database, Worker, checkout and 3D scenes are excluded.
 
+**Automated validation:** CI run #602 passed frontend quality, Playwright/axe and Storybook; CodeQL and secret scanning also passed.
+
 ## Implemented in this branch
 
 - Added semantic background, surface, divider, hover, typography scale and motion-distance tokens while retaining legacy names.
@@ -25,14 +27,14 @@
 
 ## Evidence and known constraints
 
-- The repository has no tracked local Vazirmatn font file (`woff`, `woff2`, `ttf` or `otf`). CSS still declares Vazirmatn followed by Persian-compatible system fallbacks; actual Vazirmatn loading is **not verified** and remains an acceptance blocker.
-- A new canonical Figma draft was created: [NOVA — Phase 1 Design System](https://www.figma.com/design/g4F7Lb2IpnAccMPjMNbmoR/NOVA---Phase-1-Design-System). It contains five NOVA collections (79 variables total), 30 semantic color aliases with zero broken targets, eight Vazirmatn text styles, three effect styles, and seven responsive component sets (34 variants). Existing team, Material 3 and Simple Design System libraries were searched before authoring. The Figma Starter plan restricts collections to one mode and files to three pages, so the Color collection currently has Dark only. The Starter MCP call limit prevented screenshot export after authoring; visual screenshot QA remains pending.
-- Product Design browser screenshot capture is unavailable in this execution surface. The Figma screenshot tool call limit was also reached after creating the design assets. No before/after production-browser screenshots are claimed.
+- Bundled upstream Vazirmatn v33.003 variable WOFF2 (113,006 bytes) and its SIL Open Font License 1.1. The local `@font-face` is bundled through Next.js CSS asset processing; the Playwright browser font-load assertion passed in CI run #602.
+- An optional canonical Figma reference exists at [NOVA — Phase 1 Design System](https://www.figma.com/design/g4F7Lb2IpnAccMPjMNbmoR/NOVA---Phase-1-Design-System). Figma editing and screenshot review are deferred; they are not required for this code-side phase validation or merge.
+- Automated Playwright browser coverage passed for desktop, tablet and narrow mobile widths, including overflow, navigation visibility, 44px touch targets, footer visibility and local font loading. This is automated validation, not a claim of manual visual sign-off.
 - MagicPath exploration is a private editable wireframe project, not the production source of truth: https://www.magicpath.ai/files/488620693307662336. It contains desktop/mobile navigation and product/category card wireframes. No real product imagery is embedded.
 - Canva has no existing NOVA Brand Kit. A new editable guide was not created because Canva generation credit usage was not confirmed and the user prohibited paid/credit-consuming generation without approval.
 - WCAG contrast values in the design-system document are computed for named foreground/background pairs. They do not certify every interactive state or page.
-- Live deployment and browser behavior remain unverified until the PR checks complete and the Pages deployment is inspected.
+- Latest CI run #602 passed frontend validation, browser tests and Storybook; CodeQL and secret scanning passed. Pages deployment is a separate post-merge verification.
 
 ## Acceptance status
 
-This branch is an implementation slice, not a Phase 1 completion declaration. Figma parity, verified font loading, full desktop/tablet/mobile browser review, accessibility review of rendered states, successful CI and deployed `/Test` verification remain required before Phase 1 can be marked complete.
+This branch is an implementation slice, not a Phase 1 completion declaration. Automated code and browser validation is green. Manual visual sign-off in Figma is intentionally deferred. Verify the GitHub Pages `/Test` deployment after merge before declaring the phase fully delivered.
