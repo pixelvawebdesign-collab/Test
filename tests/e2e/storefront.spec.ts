@@ -326,7 +326,9 @@ test("product detail uses one image-first unified stage and loads generic 3D onl
   await expect(stage.getByRole("button", { name: "مدل مرجع سه‌بعدی" })).toBeVisible();
   await expect(stage).toContainText("مدل مرجع عمومی");
   await expect(page.getByRole("link", { name: "مشاهده منبع اصلی اطلاعات محصول" })).toBeVisible();
-  await expect(page.getByRole("region", { name: "جزئیات فنی، دسته‌بندی‌شده." })).toHaveCount(0);
+  const tech = page.getByRole("region", { name: "جزئیات فنی، دسته‌بندی‌شده." });
+  await expect(tech).toBeVisible();
+  await expect(tech.locator("details").first()).toBeVisible();
   await expect(stage.locator("canvas")).toHaveCount(0);
   await expect(page.getByText("3D / ASSET STATUS")).toHaveCount(0);
   await expect(page.locator('[aria-label="پیش‌نمایش سه‌بعدی محصول"]')).toHaveCount(0);
