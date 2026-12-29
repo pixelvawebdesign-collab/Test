@@ -251,7 +251,7 @@ export function ProductAssetsEditor({
     worker.onmessage = (event: MessageEvent<{ type: string; progress?: number; label?: string; blob?: Blob; error?: string }>) => {
       const data = event.data;
       if (data.type === "progress") {
-        setCutoutProgress({ percent: Math.max(1, Math.min(99, Math.round(data.progress || 0)), label: data.label || "در حال پردازش…" });
+        setCutoutProgress({ percent: Math.max(1, Math.min(99, Math.round(data.progress || 0))), label: data.label || "در حال پردازش…" });
       } else if (data.type === "done" && data.blob) {
         const url = URL.createObjectURL(data.blob);
         const image = new window.Image();
