@@ -246,7 +246,7 @@ async function remove(req: Request, base: string, anon: string, service: string,
 
   const response = await fetch(base + "/storage/v1/object/" + encodeURIComponent(BUCKET), {
     method: "DELETE",
-    headers: { ...serviceHeaders(service, "application/json"), accept: "application/json" },
+    headers: { ...serviceHeaders(service, "application/json", serviceIsLegacyJwt), accept: "application/json" },
     body: JSON.stringify({ prefixes: [key] }),
     signal: AbortSignal.timeout(20000),
   });
