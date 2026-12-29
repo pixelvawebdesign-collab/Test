@@ -11,6 +11,71 @@
     var(--color-background-raised);
 }
 
+.viewer:fullscreen {
+  width: 100vw;
+  height: 100dvh;
+  min-height: 100dvh;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  background: #090D12;
+}
+
+.viewer:fullscreen .viewerControls {
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  left: max(16px, env(safe-area-inset-left));
+}
+
+.modelLoading {
+  display: grid;
+  min-width: 190px;
+  justify-items: center;
+  gap: 9px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: rgb(9 13 18 / 94%);
+  color: var(--color-text-secondary);
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: center;
+  box-shadow: 0 12px 36px rgb(0 0 0 / 24%);
+}
+
+.modelLoading progress {
+  width: 100%;
+  height: 5px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-secondary);
+  accent-color: var(--color-accent-primary);
+}
+
+.modelLoading bdi {
+  color: var(--color-accent-primary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fullscreenNotice {
+  position: absolute;
+  z-index: 6;
+  right: 12px;
+  bottom: 42px;
+  left: 12px;
+  margin: 0;
+  padding: 8px 11px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: rgb(17 25 35 / 96%);
+  color: var(--color-text-secondary);
+  font-size: 10px;
+  line-height: 1.7;
+  text-align: center;
+}
+
 .fallback {
   position: absolute;
   inset: 0;
@@ -252,7 +317,7 @@
 
 @media (max-width: 560px) {
   .viewerControls {
-    top: 8px;
+    top: max(8px, env(safe-area-inset-top));
     right: 8px;
     left: 8px;
     gap: 5px;

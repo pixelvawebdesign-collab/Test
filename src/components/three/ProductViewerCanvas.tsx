@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import type { ComponentRef, ReactNode, RefObject } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { Html, OrbitControls, Stage, useGLTF } from "@react-three/drei";
+import { Html, OrbitControls, Stage, useGLTF, useProgress } from "@react-three/drei";
 import { Color, Vector3 } from "three";
 import type { Material, Mesh, Object3D } from "three";
 import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
@@ -286,6 +286,20 @@ const lightingOptions: Record<
   dramatic: { environment: "night", intensity: 0.82 },
 };
 
+function ModelLoadingProgress() {
+  const { progress } = useProgress();
+
+  return (
+    <Html center>
+      <div className={styles.modelLoading} role="status" aria-live="polite">
+        <span>در حال بارگذاری مدل سه‌بعدی</span>
+        <progress value={progress} max={100} aria-label="پیشرفت بارگذاری مدل" />
+        <bdi dir="ltr">{Math.round(progress)}%</bdi>
+      </div>
+    </Html>
+  );
+}
+
 function ViewerCanvas({
   modelUrl,
   model,
@@ -334,22 +348,7 @@ function ViewerCanvas({
       }}
     >
       <InvalidateViewerOnActivate active={active} />
-      <color attach="background" args={["#F5F7FB"]} />
-      <Suspense
-        fallback={
-          <Html center>
-            <span
-              style={{
-                color: "#4B5563",
-                fontSize: "12px",
-                whiteSpace: "nowrap",
-              }}
-            >
-              در حال بارگذاری مدل…
-            </span>
-          </Html>
-        }
-      >
+      <Suspense fallback={<ModelLoadingProgress />}>
         <Stage
           environment={lighting.environment}
           intensity={lighting.intensity}

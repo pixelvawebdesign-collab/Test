@@ -23,6 +23,9 @@ export function ProductMediaGallery({ product }: { product: Product }) {
     zoomOpen: false,
     imageLoading: false,
     imageError: false,
+    zoomScale: 1,
+    panX: 0,
+    panY: 0,
   });
   const isCurrentProduct = interaction.productId === product.id;
   const lastFocusedElement = useRef<HTMLElement | null>(null);
@@ -41,6 +44,17 @@ export function ProductMediaGallery({ product }: { product: Product }) {
   const zoomOpen = isCurrentProduct && interaction.zoomOpen;
   const imageLoading = isCurrentProduct && interaction.imageLoading;
   const imageError = isCurrentProduct && interaction.imageError;
+  const zoomScale = isCurrentProduct ? interaction.zoomScale : 1;
+  const panX = isCurrentProduct ? interaction.panX : 0;
+  const panY = isCurrentProduct ? interaction.panY : 0;
+  const swipeStartRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
+  const zoomDragRef = useRef<{
+    x: number;
+    y: number;
+    panX: number;
+    panY: number;
+    pointerId: number;
+  } | null>(null);
 
   const updateInteraction = useCallback((updates: Partial<Omit<typeof interaction, "productId">>) => {
     setInteraction((current) => ({
@@ -52,6 +66,9 @@ export function ProductMediaGallery({ product }: { product: Product }) {
             zoomOpen: false,
             imageLoading: false,
             imageError: false,
+            zoomScale: 1,
+            panX: 0,
+            panY: 0,
           }),
       ...updates,
       productId: product.id,
@@ -78,6 +95,84 @@ export function ProductMediaGallery({ product }: { product: Product }) {
 
   const goNext = useCallback(() => goToImage(activeIndex + 1), [activeIndex, goToImage]);
   const goPrev = useCallback(() => goToImage(activeIndex - 1), [activeIndex, goToImage]);
+
+  const setZoom = useCallback((nextScale: number) => {
+    const boundedScale = Math.min(3, Math.max(1, Math.round(nextScale * 100) / 100));
+    updateInteraction({
+      zoomScale: boundedScale,
+      ...(boundedScale === 1 ? { panX: 0, panY: 0 } : {}),
+    });
+  }, [updateInteraction]);
+
+  const closeZoom = useCallback(() => {
+    zoomDragRef.current = null;
+    updateInteraction({ zoomOpen: false, zoomScale: 1, panX: 0, panY: 0 });
+  }, [updateInteraction]);
+
+  function handleStagePointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    if (event.button !== 0) return;
+    const target = event.target instanceof HTMLElement ? event.target : null;
+    if (target?.closest("button, a, input, textarea, select")) return;
+    swipeStartRef.current = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+  }
+
+  function handleStagePointerUp(event: React.PointerEvent<HTMLDivElement>) {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    if (!start || start.pointerId !== event.pointerId || images.length < 2) return;
+
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+    if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+
+    if (deltaX < 0) goNext();
+    else goPrev();
+  }
+
+  function handleZoomPointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    if (zoomScale <= 1 || event.button !== 0) return;
+    zoomDragRef.current = {
+      x: event.clientX,
+      y: event.clientY,
+      panX,
+      panY,
+      pointerId: event.pointerId,
+    };
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  }
+
+  function handleZoomPointerMove(event: React.PointerEvent<HTMLDivElement>) {
+    const start = zoomDragRef.current;
+    if (!start || start.pointerId !== event.pointerId) return;
+    const limit = Math.min(420, 160 * (zoomScale - 1));
+    updateInteraction({
+      panX: Math.max(-limit, Math.min(limit, start.panX + event.clientX - start.x)),
+      panY: Math.max(-limit, Math.min(limit, start.panY + event.clientY - start.y)),
+    });
+  }
+
+  function handleZoomPointerUp(event: React.PointerEvent<HTMLDivElement>) {
+    if (zoomDragRef.current?.pointerId === event.pointerId) {
+      zoomDragRef.current = null;
+    }
+  }
+
+  function handleZoomWheel(event: React.WheelEvent<HTMLDivElement>) {
+    event.preventDefault();
+    setZoom(zoomScale + (event.deltaY < 0 ? 0.15 : -0.15));
+  }
+
+  // Escape closes the fullscreen viewer in browsers and test environments.
+  useEffect(() => {
+    if (!zoomOpen) return;
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      closeZoom();
+    }
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [closeZoom, zoomOpen]);
 
   // Prevent background scrolling while the zoom dialog is open.
   useEffect(() => {
@@ -135,14 +230,14 @@ export function ProductMediaGallery({ product }: { product: Product }) {
     function handleDocumentClick(event: MouseEvent) {
       const dialog = dialogRef.current;
       if (dialog && event.target === dialog) {
-        updateInteraction({ zoomOpen: false });
+        closeZoom();
       }
     }
     document.addEventListener("click", handleDocumentClick);
     return () => {
       document.removeEventListener("click", handleDocumentClick);
     };
-  }, [updateInteraction, zoomOpen]);
+  }, [closeZoom, zoomOpen]);
 
   // Document-level thumbnail keyboard navigation (captures global key presses
   // when no button is focused, e.g. from userEvent.keyboard in tests).
@@ -208,8 +303,14 @@ export function ProductMediaGallery({ product }: { product: Product }) {
       className={styles.gallery}
       role="group"
       aria-label={`گالری تصاویر ${product.name}`}
+      aria-busy={imageLoading}
     >
-      <div className={styles.stage}>
+      <div
+        className={styles.stage}
+        onPointerDown={handleStagePointerDown}
+        onPointerUp={handleStagePointerUp}
+        onPointerCancel={() => { swipeStartRef.current = null; }}
+      >
         {resolvedImage ? (
           <>
             <Image
@@ -226,7 +327,7 @@ export function ProductMediaGallery({ product }: { product: Product }) {
               onError={() => updateInteraction({ imageLoading: false, imageError: true })}
             />
             {imageLoading ? (
-              <div className={styles.loadingOverlay} aria-hidden="true" />
+              <div className={styles.loadingOverlay} role="status" aria-label="در حال بارگذاری تصویر" />
             ) : null}
             {imageError ? (
               <div className={styles.errorOverlay} role="status">
@@ -244,7 +345,7 @@ export function ProductMediaGallery({ product }: { product: Product }) {
             type="button"
             onClick={() => {
               lastFocusedElement.current = zoomTriggerRef.current;
-              updateInteraction({ zoomOpen: true });
+              updateInteraction({ zoomOpen: true, zoomScale: 1, panX: 0, panY: 0 });
             }}
             aria-label={`بزرگ‌نمایی تصویر ${product.name}`}
           >
@@ -325,14 +426,60 @@ export function ProductMediaGallery({ product }: { product: Product }) {
         ref={dialogRef}
         className={styles.zoomDialog}
         aria-label={`نمایش بزرگ تصویر ${product.name}`}
-        onCancel={() => updateInteraction({ zoomOpen: false })}
+        onCancel={closeZoom}
       >
         <div className={styles.zoomContent}>
           <div className={styles.zoomHeader}>
             <span>{product.name}</span>
-            <button type="button" onClick={() => updateInteraction({ zoomOpen: false })} aria-label="بستن بزرگ‌نمایی">×</button>
+            <div className={styles.zoomActions} role="group" aria-label="کنترل بزرگ‌نمایی تصویر">
+              <button
+                type="button"
+                aria-label="بزرگ‌نمایی بیشتر"
+                title="بزرگ‌نمایی بیشتر"
+                disabled={zoomScale >= 3}
+                onClick={() => setZoom(zoomScale + 0.25)}
+              >+</button>
+              <output aria-label="میزان بزرگ‌نمایی">{Math.round(zoomScale * 100)}%</output>
+              <button
+                type="button"
+                aria-label="کوچک‌نمایی"
+                title="کوچک‌نمایی"
+                disabled={zoomScale <= 1}
+                onClick={() => setZoom(zoomScale - 0.25)}
+              >−</button>
+              <button
+                type="button"
+                aria-label="بازنشانی بزرگ‌نمایی"
+                title="بازنشانی بزرگ‌نمایی"
+                disabled={zoomScale === 1 && panX === 0 && panY === 0}
+                onClick={() => setZoom(1)}
+              >↺</button>
+              <button type="button" onClick={closeZoom} aria-label="بستن بزرگ‌نمایی">×</button>
+            </div>
           </div>
-          {resolvedImage ? <Image className={styles.zoomImage} src={resolvedImage} alt={activeImageMetadata?.alt ?? product.name} width={1600} height={1600} sizes="94vw" unoptimized /> : null}
+          <div
+            className={styles.zoomViewport}
+            onPointerDown={handleZoomPointerDown}
+            onPointerMove={handleZoomPointerMove}
+            onPointerUp={handleZoomPointerUp}
+            onPointerCancel={handleZoomPointerUp}
+            onWheel={handleZoomWheel}
+            data-zoomed={zoomScale > 1}
+          >
+            {resolvedImage ? (
+              <Image
+                className={styles.zoomImage}
+                src={resolvedImage}
+                alt={activeImageMetadata?.alt ?? product.name}
+                width={1600}
+                height={1600}
+                sizes="100vw"
+                unoptimized
+                draggable={false}
+                style={{ transform: `translate(${panX}px, ${panY}px) scale(${zoomScale})` }}
+              />
+            ) : null}
+          </div>
         </div>
       </dialog>
     </div>

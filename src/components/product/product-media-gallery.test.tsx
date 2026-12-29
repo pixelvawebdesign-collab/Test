@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { products } from "@/data/products";
 import { ProductMediaGallery } from "./product-media-gallery";
@@ -206,4 +206,71 @@ describe("ProductMediaGallery", () => {
 
     expect(document.activeElement).toBe(zoomButton);
   });
+
+  it("navigates to the next image on a horizontal swipe", () => {
+    const { container } = render(<ProductMediaGallery product={product} />);
+    const stage = container.querySelector('[class*="stage"]');
+    if (!stage) throw new Error("Missing gallery stage.");
+
+    fireEvent.pointerDown(stage, { pointerId: 7, pointerType: "touch", button: 0, clientX: 240, clientY: 100 });
+    fireEvent.pointerUp(stage, { pointerId: 7, pointerType: "touch", button: 0, clientX: 110, clientY: 104 });
+
+    expect(screen.getByRole("button", { name: "نمایش تصویر شماره 2" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("does not interpret a gesture that starts on a gallery control as a swipe", () => {
+    render(<ProductMediaGallery product={product} />);
+    const nextButton = screen.getByRole("button", { name: "تصویر بعدی" });
+
+    fireEvent.pointerDown(nextButton, { pointerId: 8, pointerType: "touch", button: 0, clientX: 220, clientY: 100 });
+    fireEvent.pointerUp(nextButton, { pointerId: 8, pointerType: "touch", button: 0, clientX: 80, clientY: 100 });
+
+    expect(screen.getByRole("button", { name: "نمایش تصویر شماره 1" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("provides bounded zoom controls and resets the image transform", async () => {
+    const user = userEvent.setup();
+    render(<ProductMediaGallery product={product} />);
+    await user.click(screen.getByRole("button", { name: /بزرگ‌نمایی تصویر/ }));
+
+    const zoomIn = screen.getByRole("button", { name: "بزرگ‌نمایی بیشتر" });
+    for (let index = 0; index < 12; index += 1) {
+      await user.click(zoomIn);
+    }
+    expect(screen.getByLabelText("میزان بزرگ‌نمایی")).toHaveTextContent("300%");
+    expect(zoomIn).toBeDisabled();
+
+    await user.click(screen.getByRole("button", { name: "بازنشانی بزرگ‌نمایی" }));
+    expect(screen.getByLabelText("میزان بزرگ‌نمایی")).toHaveTextContent("100%");
+  });
+
+  it("pans the image only after the user zooms in", () => {
+    const { container } = render(<ProductMediaGallery product={product} />);
+    fireEvent.click(screen.getByRole("button", { name: /بزرگ‌نمایی تصویر/ }));
+    const viewport = container.querySelector('[class*="zoomViewport"]');
+    if (!viewport) throw new Error("Missing zoom viewport.");
+
+    fireEvent.pointerDown(viewport, { pointerId: 9, button: 0, clientX: 100, clientY: 100 });
+    fireEvent.pointerMove(viewport, { pointerId: 9, clientX: 130, clientY: 140 });
+    fireEvent.pointerUp(viewport, { pointerId: 9, clientX: 130, clientY: 140 });
+    expect(screen.getByLabelText("میزان بزرگ‌نمایی")).toHaveTextContent("100%");
+
+    fireEvent.click(screen.getByRole("button", { name: "بزرگ‌نمایی بیشتر" }));
+    fireEvent.pointerDown(viewport, { pointerId: 10, button: 0, clientX: 100, clientY: 100 });
+    fireEvent.pointerMove(viewport, { pointerId: 10, clientX: 130, clientY: 140 });
+    fireEvent.pointerUp(viewport, { pointerId: 10, clientX: 130, clientY: 140 });
+
+    const image = container.querySelector('[class*="zoomImage"]');
+    expect(image).toHaveStyle({ transform: "translate(30px, 40px) scale(1.25)" });
+  });
+
+  it("closes the fullscreen-style media dialog with Escape", async () => {
+    const user = userEvent.setup();
+    render(<ProductMediaGallery product={product} />);
+    await user.click(screen.getByRole("button", { name: /بزرگ‌نمایی تصویر/ }));
+    await user.keyboard("{Escape}");
+
+    expect(screen.queryByRole("dialog", { name: /نمایش بزرگ تصویر/ })).not.toBeInTheDocument();
+  });
+
 });
