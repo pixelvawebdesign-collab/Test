@@ -145,6 +145,49 @@
   line-height: 1.8;
 }
 
+.modelProvenance {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: rgb(17 25 35 / 58%);
+}
+
+.modelProvenance summary {
+  color: var(--color-text-secondary);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.modelProvenance summary:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.modelProvenance a {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  color: var(--color-accent-primary);
+  direction: ltr;
+  font-size: 9px;
+}
+
+.modelProvenance a span {
+  font-size: 14px;
+}
+
+.modelProvenance p {
+  margin: 5px 0 0;
+  color: var(--color-text-muted);
+  font-size: 9px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
 .viewerLoading {
   display: grid;
   min-height: 320px;
