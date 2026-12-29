@@ -138,7 +138,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--color-brand-signal);
+  background: var(--color-status-success);
   box-shadow: 0 0 14px rgb(167 240 107 / 55%);
 }
 
