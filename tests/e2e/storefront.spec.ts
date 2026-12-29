@@ -661,6 +661,30 @@ test("Phase 1 shell stays within the viewport at desktop, tablet and narrow mobi
       await expect(page.getByRole("navigation", { name: "ناوبری اصلی" })).toBeHidden();
     }
 
+    const visibleHeaderTargets = await page.locator("header a, header button").evaluateAll((elements) =>
+      elements
+        .filter((element) => element.getClientRects().length > 0)
+        .map((element) => {
+          const bounds = element.getBoundingClientRect();
+          return { width: bounds.width, height: bounds.height };
+        }),
+    );
+    expect(visibleHeaderTargets.length).toBeGreaterThan(0);
+    expect(
+      Math.min(...visibleHeaderTargets.map((target) => Math.min(target.width, target.height))),
+      `header touch target below 44px at ${width}px`,
+    ).toBeGreaterThanOrEqual(44);
+
+    if (width <= 760) {
+      const mobileTargets = await page.getByRole("navigation", { name: "ناوبری موبایل" }).getByRole("link").evaluateAll((elements) =>
+        elements.map((element) => {
+          const bounds = element.getBoundingClientRect();
+          return { width: bounds.width, height: bounds.height };
+        }),
+      );
+      expect(Math.min(...mobileTargets.map((target) => Math.min(target.width, target.height)))).toBeGreaterThanOrEqual(44);
+    }
+
     const footer = page.getByRole("contentinfo");
     await footer.scrollIntoViewIfNeeded();
     await expect(footer).toBeVisible();
