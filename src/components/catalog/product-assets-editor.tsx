@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import type { Product3DModel } from "@/types/product";
 import { NOVA_API_BASE_URL } from "@/lib/api/config";
@@ -32,26 +32,60 @@ type ProductModelAsset = {
 
 type AssetData = { media: ProductMediaAsset[]; model: ProductModelAsset | null };
 
-type BackgroundPipeline = (input: string[]) => Promise<Array<{ toCanvas: () => HTMLCanvasElement }>>;
-let backgroundPipelinePromise: Promise<BackgroundPipeline> | null = null;
 
-async function getBackgroundPipeline(): Promise<BackgroundPipeline> {
-  if (!backgroundPipelinePromise) {
-    backgroundPipelinePromise = (async () => {
-      const libraryUrl = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
-      // Browser-only import: the model and inference runtime are loaded only after the admin requests cutout.
-      const library = await import(/* webpackIgnore: true */ libraryUrl) as {
-        pipeline: (task: string, model: string, options?: { dtype?: string }) => Promise<BackgroundPipeline>;
+function runCutoutWorker(
+  worker: Worker,
+  file: File,
+  onProgress: (progress: number, label: string) => void,
+): Promise<HTMLCanvasElement> {
+  return new Promise((resolve, reject) => {
+    const cleanup = () => {
+      worker.removeEventListener("message", onMessage);
+      worker.removeEventListener("error", onError);
+    };
+    const onError = () => {
+      cleanup();
+      reject(new Error("موتور پردازش تصویر متوقف شد. دوباره تلاش کنید."));
+    };
+    const onMessage = (event: MessageEvent<{ type: string; progress?: number; label?: string; blob?: Blob; error?: string }>) => {
+      const data = event.data;
+      if (data.type === "progress") {
+        onProgress(Math.max(1, Math.min(99, Math.round(data.progress || 0))), data.label || "در حال پردازش…");
+        return;
+      }
+      if (data.type === "error") {
+        cleanup();
+        reject(new Error(data.error || "حذف پس‌زمینه ناموفق بود."));
+        return;
+      }
+      if (data.type !== "done" || !data.blob) return;
+      const url = URL.createObjectURL(data.blob);
+      const image = new window.Image();
+      image.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        const context = canvas.getContext("2d", { willReadFrequently: true });
+        URL.revokeObjectURL(url);
+        cleanup();
+        if (!context) {
+          reject(new Error("مرورگر امکان ساخت خروجی شفاف را فراهم نکرد."));
+          return;
+        }
+        context.drawImage(image, 0, 0);
+        resolve(canvas);
       };
-      return library.pipeline("background-removal", "onnx-community/ormbg-ONNX", { dtype: "q8" });
-    })();
-  }
-  try {
-    return await backgroundPipelinePromise;
-  } catch (error) {
-    backgroundPipelinePromise = null;
-    throw error;
-  }
+      image.onerror = () => {
+        URL.revokeObjectURL(url);
+        cleanup();
+        reject(new Error("خواندن خروجی شفاف ناموفق بود."));
+      };
+      image.src = url;
+    };
+    worker.addEventListener("message", onMessage);
+    worker.addEventListener("error", onError);
+    worker.postMessage({ type: "process", file });
+  });
 }
 
 function canvasFromImage(file: File): Promise<HTMLCanvasElement> {
@@ -169,6 +203,8 @@ export function ProductAssetsEditor({
   const [offsetY, setOffsetY] = useState(0);
   const [isCutout, setIsCutout] = useState(false);
   const [removingBackground, setRemovingBackground] = useState(false);
+  const [cutoutProgress, setCutoutProgress] = useState({ percent: 0, label: "" });
+  const workerRef = useRef<Worker | null>(null);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [modelFile, setModelFile] = useState<File | null>(null);
   const [storedModelKey, setStoredModelKey] = useState("");
@@ -185,6 +221,8 @@ export function ProductAssetsEditor({
 
   const imagePreviewUrl = useMemo(() => cutoutFile ? URL.createObjectURL(cutoutFile) : null, [cutoutFile]);
   useEffect(() => () => { if (imagePreviewUrl) URL.revokeObjectURL(imagePreviewUrl); }, [imagePreviewUrl]);
+
+  useEffect(() => () => { workerRef.current?.terminate(); workerRef.current = null; }, []);
 
   useEffect(() => {
     if (!cutoutCanvas || !isCutout) return;
@@ -261,26 +299,37 @@ export function ProductAssetsEditor({
   }
 
   async function removeBackground() {
-    if (!selectedImage) return;
+    if (!selectedImage || removingBackground) return;
     setRemovingBackground(true);
+    setCutoutProgress({ percent: 1, label: "آماده‌سازی تصویر برای پردازش…" });
     setError("");
-    setMessage("در حال آماده‌سازی موتور حذف پس‌زمینه؛ بار اول مدل از اینترنت دریافت می‌شود…");
-    let objectUrl = "";
+    setMessage("");
+    const worker = workerRef.current || new Worker(new URL("./background-removal.worker.ts", import.meta.url), { type: "module", name: "nova-background-removal" });
+    workerRef.current = worker;
     try {
-      objectUrl = URL.createObjectURL(selectedImage);
-      const remover = await getBackgroundPipeline();
-      setMessage("هوش مصنوعی در حال جداسازی محصول از پس‌زمینه است…");
-      const [output] = await remover([objectUrl]);
-      if (!output) throw new Error("مدل هوش مصنوعی خروجی معتبری نداد.");
-      setCutoutCanvas(output.toCanvas());
+      const canvas = await runCutoutWorker(worker, selectedImage, (percent, label) => setCutoutProgress({ percent, label }));
+      setCutoutCanvas(canvas);
       setIsCutout(true);
       setMessage("پس‌زمینه حذف شد. اندازه و موقعیت سوژه را تنظیم و تصویر را ذخیره کنید.");
+      setCutoutProgress({ percent: 100, label: "جداسازی کامل شد" });
     } catch (cause) {
+      if (workerRef.current === worker) {
+        worker.terminate();
+        workerRef.current = null;
+      }
       setError(cause instanceof Error ? cause.message : "حذف پس‌زمینه ناموفق بود.");
+      setCutoutProgress({ percent: 0, label: "" });
     } finally {
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
       setRemovingBackground(false);
     }
+  }
+
+  function cancelBackgroundRemoval() {
+    workerRef.current?.terminate();
+    workerRef.current = null;
+    setRemovingBackground(false);
+    setCutoutProgress({ percent: 0, label: "پردازش لغو شد" });
+    setMessage("پردازش تصویر لغو شد؛ می‌توانید دوباره تلاش کنید.");
   }
 
   async function uploadImage() {
@@ -414,7 +463,14 @@ export function ProductAssetsEditor({
           {selectedImage ? <div className={styles.imageWorkflow}>
             <p className={styles.fileInfo}>{selectedImage.name} · {(selectedImage.size / 1024 / 1024).toFixed(2)} MB</p>
             {imagePreviewUrl ? <div className={styles.imagePreview}><Image src={imagePreviewUrl} alt="پیش‌نمایش تصویر کات‌خورده محصول" width={1200} height={1200} unoptimized /></div> : null}
-            {!isCutout ? <button className={styles.secondary} type="button" disabled={removingBackground} onClick={() => void removeBackground()}>{removingBackground ? "در حال پردازش هوش مصنوعی…" : "✦ حذف خودکار پس‌زمینه و کات تصویر"}</button> : null}
+            {!isCutout ? <div className={styles.cutoutActions}>
+              <button className={styles.secondary} type="button" disabled={removingBackground} onClick={() => void removeBackground()}>{removingBackground ? "در حال پردازش هوش مصنوعی…" : "✦ حذف خودکار پس‌زمینه و کات تصویر"}</button>
+              {removingBackground ? <div className={styles.progressPanel} role="status" aria-live="polite">
+                <div className={styles.progressMeta}><span>{cutoutProgress.label}</span><strong>{cutoutProgress.percent.toLocaleString("fa-IR")}%</strong></div>
+                <div className={styles.progressTrack}><span style={{ width: cutoutProgress.percent + "%" }} /></div>
+                <button className={styles.cancelButton} type="button" onClick={cancelBackgroundRemoval}>لغو پردازش</button>
+              </div> : null}
+            </div> : null}
             {isCutout ? <>
               <div className={styles.adjustments}>
                 <label>اندازه سوژه <input type="range" min="0.75" max="1.15" step="0.01" value={zoom} onChange={(event) => setZoom(Number(event.target.value))} /></label>
