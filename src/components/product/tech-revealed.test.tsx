@@ -35,7 +35,7 @@ describe("TechRevealed", () => {
     render(<TechRevealed product={createProduct()} />);
 
     expect(screen.getByRole("heading", { name: "جزئیات فنی، دسته‌بندی‌شده." })).toBeInTheDocument();
-    expect(screen.getByText("نمایشگر")).toBeInTheDocument();
+    expect(screen.getAllByText("نمایشگر")).toHaveLength(2);
     expect(screen.getByText("6.7 اینچ OLED")).toBeInTheDocument();
     expect(screen.getByText("تراشه")).toBeInTheDocument();
     expect(screen.getByText("مقدار ثبت‌شده")).toBeInTheDocument();
@@ -71,10 +71,11 @@ describe("TechRevealed", () => {
   });
 
   it("uses native summary disclosures for keyboard-accessible specification groups", () => {
-    render(<TechRevealed product={createProduct()} />);
-    const summary = screen.getByText("نمایشگر").closest("summary");
+    const { container } = render(<TechRevealed product={createProduct()} />);
+    const summary = container.querySelector("details > summary");
 
     expect(summary).not.toBeNull();
+    expect(summary?.textContent).toContain("نمایشگر");
     expect(summary?.parentElement?.tagName).toBe("DETAILS");
   });
 });
