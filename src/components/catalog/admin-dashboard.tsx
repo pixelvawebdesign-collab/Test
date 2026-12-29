@@ -116,7 +116,7 @@ export function AdminDashboard() {
   const recent = [...items].sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at)).slice(0, 6);
   const previewProducts = useMemo<readonly PreviewProduct[]>(() =>
     items.length
-      ? items.map((item) => ({ slug: item.slug, name: item.name, brand: item.brand, category: item.category, model: item.model_name || "" }))
+      ? items.map((item) => ({ slug: item.slug, name: item.name, brand: item.brand, category: item.category, model: item.specifications?.find((spec) => /^(model|مدل)$/i.test(spec.name.trim()))?.value || "" }))
       : localProducts.map((item) => ({ slug: item.slug, name: item.name, brand: item.brand, category: item.category, model: item.model })),
   [items]);
 
