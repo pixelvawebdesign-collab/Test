@@ -54,15 +54,30 @@ function bytesStart(bytes, values) {
 function detectImageMime(bytes) {
   if (bytesStart(bytes, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return "image/png";
   if (bytesStart(bytes, [0xff, 0xd8, 0xff])) return "image/jpeg";
-  if (bytes.length >= 12 &&
-      String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" &&
-      String.fromCharCode(...bytes.slice(8, 12)) === "WEBP") return "image/webp";
-  if (bytes.length >= 12 &&
-      String.fromCharCode(...bytes.slice(4, 8)) === "ftyp" &&
-      ["avif", "avis"].includes(String.fromCharCode(...bytes.slice(8, 12)))) return "image/avif";
+  if (bytes.length >= 12 && String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" && String.fromCharCode(...bytes.slice(8, 12)) === "WEBP") return "image/webp";
+  if (bytes.length >= 12 && String.fromCharCode(...bytes.slice(4, 8)) === "ftyp" && ["avif", "avis"].includes(String.fromCharCode(...bytes.slice(8, 12)))) return "image/avif";
   return null;
 }
 
+function isValidGlb(buffer, filename) {
+  const bytes = new Uint8Array(buffer);
+  if (!filename.toLowerCase().endsWith(".glb") || bytes.length < 28 || !bytesStart(bytes, [0x67, 0x6c, 0x54, 0x46])) return false;
+  const view = new DataView(buffer);
+  if (view.getUint32(4, true) !== 2 || view.getUint32(8, true) !== bytes.length) return false;
+  const jsonLength = view.getUint32(12, true);
+  if (view.getUint32(16, true) !== 0x4e4f534a || jsonLength < 2 || 20 + jsonLength > bytes.length) return false;
+  let document;
+  try {
+    const jsonText = new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength)).replace(/[\\u0000\\u0020]+$/g, "");
+    document = JSON.parse(jsonText);
+  } catch { return false; }
+  if (document?.asset?.version !== "2.0") return false;
+  let offset = 20 + jsonLength;
+  if (offset === bytes.length) return true;
+  if (offset + 8 > bytes.length || view.getUint32(offset + 4, true) !== 0x004e4942) return false;
+  offset += 8 + view.getUint32(offset, true);
+  return offset === bytes.length;
+}
 function safeFilename(value, fallback) {
   const name = typeof value === "string" ? value.split(/[\\/]/).pop() || "" : "";
   const safe = name.normalize("NFKC").replace(/[^a-zA-Z0-9._-]/g, "-").replace(/-+/g, "-").slice(-120);
@@ -87,11 +102,7 @@ async function uploadProductAsset(request, cfg, env, token, product, productId, 
   const filename = safeFilename(new URL(request.url).searchParams.get("filename"), isModel ? "model.glb" : "product.png");
   let mime = null;
   if (isModel) {
-    const header = new DataView(buffer);
-    const validGlb = bytesStart(bytes, [0x67, 0x6c, 0x54, 0x46]) &&
-      bytes.length >= 20 && header.getUint32(4, true) === 2 &&
-      header.getUint32(8, true) === bytes.length && filename.toLowerCase().endsWith(".glb");
-    if (!validGlb) return fail("VALIDATION_FAILED", "فایل مدل معتبر نیست؛ فقط GLB نسخه ۲ پشتیبانی می‌شود.", 400, requestId);
+    if (!isValidGlb(buffer, filename)) return fail("VALIDATION_FAILED", "فایل مدل معتبر نیست؛ فقط GLB نسخه ۲ با ساختار صحیح پشتیبانی می‌شود.", 400, requestId);
     mime = "model/gltf-binary";
   } else {
     mime = detectImageMime(bytes);
