@@ -166,6 +166,8 @@ export function ProductAssetsEditor({
   const imagePreviewUrl = useMemo(() => cutoutFile ? URL.createObjectURL(cutoutFile) : null, [cutoutFile]);
   useEffect(() => () => { if (imagePreviewUrl) URL.revokeObjectURL(imagePreviewUrl); }, [imagePreviewUrl]);
 
+  useEffect(() => () => { workerRef.current?.terminate(); workerRef.current = null; }, []);
+
   useEffect(() => {
     if (!cutoutCanvas || !isCutout) return;
     let cancelled = false;
