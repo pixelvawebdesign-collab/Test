@@ -81,7 +81,7 @@ test("catalog manager can list products and joined specifications after permissi
 
 test("catalog product creation creates a draft and saves specifications through the atomic RPC", async () => {
   const calls = [];
-  globalThis.fetch = async (input) => {
+  globalThis.fetch = async (input, init) => {
     const url = new URL(String(input)); calls.push({ path: url.pathname, method: init?.method || "GET", body: init?.body });
     if (url.pathname.endsWith("/auth/v1/user")) return Response.json({ id: userId });
     if (url.pathname.endsWith("/rpc/has_admin_permission")) return Response.json(true);
@@ -154,7 +154,7 @@ test("catalog admin validates source URLs and refuses insecure or local sources"
 });
 
 test("catalog admin accepts products with no source URL while requiring a traceable source when supplied", async () => {
-  globalThis.fetch = async (input, init) => {
+  globalThis.fetch = async (input) => {
     const url = new URL(String(input));
     if (url.pathname.endsWith("/auth/v1/user")) return Response.json({ id: userId });
     if (url.pathname.endsWith("/rpc/has_admin_permission")) return Response.json(true);
