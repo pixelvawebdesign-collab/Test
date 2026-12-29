@@ -2,7 +2,7 @@
 
 **Direction:** OBSIDIAN ARCHITECTURE × ORBITAL FUTURE  
 **Interface:** Persian-first, RTL, Toman  
-**Status:** Phase 1 implementation branch — validation and design-tool parity pending.
+**Status:** Phase 1 code implementation — automated validation passed; visual design-tool review is deferred and is not a merge prerequisite.
 
 ## Principles
 
@@ -50,7 +50,7 @@ Legacy token names are retained for compatibility. New and refactored components
 - Persian-first family order: Vazirmatn, Tahoma, Arial, sans-serif.
 - Shared roles are exposed as `.type-display`, `.type-title`, `.type-body`, `.type-metadata`, `.type-label`, `.type-button`, `.type-price` and `.type-caption`.
 - Latin model names and numeric prices use direction isolation and tabular numerals where applicable.
-- The repository currently contains no local `.woff`, `.woff2`, `.ttf` or `.otf` font asset. The CSS family declaration therefore remains a fallback stack; do not describe Vazirmatn as loaded until licensed font files are supplied and a browser network/font audit confirms them.
+- The local variable font is bundled at `src/assets/fonts/Vazirmatn-Variable.woff2`; `src/app/globals.css` registers it with `@font-face` and `font-display: swap`. The Playwright browser font-load assertion passed in the latest CI run.
 
 ## Surfaces and components
 
@@ -101,10 +101,10 @@ The canonical Phase 1 design-system draft is [NOVA — Phase 1 Design System](ht
 - Bundled upstream Vazirmatn v33.003 variable WOFF2 (weight axis 100–900) at `src/assets/fonts/Vazirmatn-Variable.woff2` (113,006 bytes).
 - Retained the upstream SIL Open Font License 1.1 at `src/assets/fonts/OFL-Vazirmatn.txt`.
 - `src/app/globals.css` declares a local `@font-face` with `font-display: swap`; the relative CSS import lets Next.js emit the font as a hashed static asset and automatically respects GitHub Pages `basePath`/ `assetPrefix`.
-- A Playwright check now asks the browser to load the local Vazirmatn face and asserts its loaded state. This must pass in CI before claiming browser-level font verification.
+- The Playwright check loads the local Vazirmatn face and asserts its browser `FontFace` state; it passed in CI run #602.
 
 ## Validation
 
 - `scripts/design-tokens.test.mjs` validates required token roles, generated CSS values, stable brand colors and core contrast pairings.
-- CI remains authoritative for lint, typecheck, token generation, static build, routes, unit/component tests, Playwright/axe and Storybook.
+- CI run #602 passed lint, typecheck, token generation, static build, route smoke tests, unit/component tests, Playwright/axe (including local font and responsive touch-target assertions), and Storybook. CodeQL and secret scanning also passed.
 - Test static export with `/Test` base path; do not add server-only Next.js features or modify API contracts in this phase.
