@@ -51,7 +51,6 @@ function ProductEditor({
 }) {
   const [specifications, setSpecifications] = useState<Specification[]>(product.specifications.map((item) => ({ ...item })));
   const [expanded, setExpanded] = useState(false);
-  useEffect(() => setSpecifications(product.specifications.map((item) => ({ ...item }))), [product.id, product.updated_at]);
   const validSpecCount = specifications.filter((item) => item.name.trim() && item.value.trim()).length;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
