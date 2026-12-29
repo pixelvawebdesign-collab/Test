@@ -95,7 +95,10 @@ test("cinematic intro and scroll feedback use the NOVA brand palette", () => {
   assert.match(introMotion, /rgb\(67 217 232 \/ 8%\)/);
   assert.match(scrollMotion, /var\(--color-accent-primary\)/);
   assert.match(scrollMotion, /var\(--color-brand-electric\)/);
-  assert.doesNotMatch(introMotion + scrollMotion, /#7dd3fc|#a8e8d8|rgb\(37 99 235|rgb\(167 240 107|var\(--color-brand-signal\)/);
+  assert.match(headerStyles, /\.statusDot[\s\S]*?background: var\(--color-accent-primary\)/);
+  assert.match(productCardStyles, /\.threeDBadge/);
+  assert.match(productCardStyles, /rotateX\(var\(--tilt-x/);
+  assert.doesNotMatch(introMotion + scrollMotion + headerStyles, /#7dd3fc|#a8e8d8|rgb\(37 99 235|rgb\(167 240 107|var\(--color-brand-signal\)/);
 });
 
 test("core text and focus color pairs meet contrast thresholds", () => {
