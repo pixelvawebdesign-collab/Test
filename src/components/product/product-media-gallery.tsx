@@ -162,6 +162,18 @@ export function ProductMediaGallery({ product }: { product: Product }) {
     setZoom(zoomScale + (event.deltaY < 0 ? 0.15 : -0.15));
   }
 
+  // Escape closes the fullscreen viewer in browsers and test environments.
+  useEffect(() => {
+    if (!zoomOpen) return;
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      closeZoom();
+    }
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [closeZoom, zoomOpen]);
+
   // Prevent background scrolling while the zoom dialog is open.
   useEffect(() => {
     if (!zoomOpen) return;
