@@ -6,6 +6,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { useAuth } from "@/components/account/auth-provider";
 import { products as localProducts } from "@/data/products";
 import { accountApi } from "@/lib/api/account";
+import { ProductModelPreview } from "./product-model-preview";
 import { apiCatalogRepository, CatalogApiError, type CatalogApiProduct } from "@/lib/api/catalog";
 import styles from "./api-product-detail-page.module.css";
 
@@ -27,6 +28,7 @@ export function ApiProductDetailPage() {
   const slug = useSyncExternalStore(subscribeToLocation, getSlugFromLocation, () => null);
   const auth = useAuth();
   const [selectedVariantId, setSelectedVariantId] = useState("");
+  const [viewMode, setViewMode] = useState<"images" | "3d">("images");
   const [quantity, setQuantity] = useState(1);
   const [cartBusy, setCartBusy] = useState(false);
   const [cartMessage, setCartMessage] = useState<string | null>(null);
@@ -87,7 +89,20 @@ export function ApiProductDetailPage() {
         </section>
       ) : product ? (
         <article className={styles.product}>
-          <div className={styles.gallery}>
+          <section className={styles.mediaStage}>
+            {product.model3d ? <div className={styles.modelSwitcher} role="group" aria-label="حالت نمایش محصول">
+              <button type="button" aria-pressed={viewMode === "images"} onClick={() => setViewMode("images")}>تصاویر محصول</button>
+              <button type="button" aria-pressed={viewMode === "3d"} onClick={() => setViewMode("3d")}>نمایش سه‌بعدی</button>
+            </div> : null}
+            {product.model3d && viewMode === "3d" ? (
+              <ProductModelPreview model={{
+                url: product.model3d.url,
+                sourceUrl: product.model3d.sourceUrl,
+                license: product.model3d.license,
+                accuracy: product.model3d.accuracy,
+              }} />
+            ) : (
+              <div className={styles.gallery}>
             {product.media.length ? product.media.map((media) => (
               <div className={styles.image} key={media.id}>
                 <Image src={media.url} alt={media.alt || product.name} fill sizes="(max-width: 760px) 100vw, 50vw" unoptimized />
@@ -104,7 +119,10 @@ export function ApiProductDetailPage() {
                 <p>تصویری برای این محصول موجود نیست</p>
               </div>
             )}
-          </div>
+
+              </div>
+            )}
+          </section>
           <div className={styles.copy}>
             <p className={styles.kicker}>{product.brand} / {product.category}</p>
             <h1>{product.name}</h1>
