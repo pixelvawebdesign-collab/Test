@@ -49,3 +49,8 @@
 .specifications dt{color:#91a1b1;font-size:.75rem;line-height:1.7}
 .specifications dd{margin:0;color:#e5edf2;font-size:.78rem;line-height:1.8}
 @media(max-width:760px){.specifications dl{grid-template-columns:1fr}}
+
+.mediaStage{display:grid;gap:12px;min-width:0}
+.modelSwitcher{display:flex;gap:8px;justify-content:flex-start}
+.modelSwitcher button{border:1px solid #344454;border-radius:999px;background:#111923;color:#aab7c4;padding:9px 14px;font:inherit;font-size:.78rem;cursor:pointer}
+.modelSwitcher button[aria-pressed="true"]{border-color:#43d9e8;background:#12313b;color:#b9f4f6}

@@ -24,6 +24,14 @@ export interface CatalogApiSpecification {
   sortOrder: number;
 }
 
+export interface CatalogApi3DModel {
+  url: string;
+  sourceUrl: string;
+  license: string;
+  accuracy: "exact" | "illustrative";
+  format: "glb" | "gltf";
+}
+
 export interface CatalogApiProduct {
   id: string;
   slug: string;
@@ -37,6 +45,7 @@ export interface CatalogApiProduct {
   createdAt: string | null;
   media: readonly CatalogApiMedia[];
   specifications: readonly CatalogApiSpecification[];
+  model3d?: CatalogApi3DModel | null;
   variants?: readonly CatalogApiVariant[];
 }
 
@@ -135,6 +144,19 @@ function isCatalogVariant(value: unknown): value is CatalogApiVariant {
     typeof value.sku === "string" && typeof value.title === "string";
 }
 
+function isCatalog3DModel(value: unknown): value is CatalogApi3DModel {
+  if (!isRecord(value) || typeof value.url !== "string" || typeof value.sourceUrl !== "string" ||
+      typeof value.license !== "string" || !value.license.trim() ||
+      !["exact", "illustrative"].includes(String(value.accuracy)) ||
+      !["glb", "gltf"].includes(String(value.format))) return false;
+  try {
+    const url = new URL(value.url);
+    const source = new URL(value.sourceUrl);
+    return url.protocol === "https:" && !url.username && !url.password &&
+      source.protocol === "https:" && !source.username && !source.password;
+  } catch { return false; }
+}
+
 function isCatalogProduct(value: unknown): value is CatalogApiProduct {
   return (
     isRecord(value) &&
@@ -152,6 +174,7 @@ function isCatalogProduct(value: unknown): value is CatalogApiProduct {
     value.media.every(isSafeMedia) &&
     Array.isArray(value.specifications) &&
     value.specifications.every(isCatalogSpecification) &&
+    (value.model3d === undefined || value.model3d === null || isCatalog3DModel(value.model3d)) &&
     (value.variants === undefined || (Array.isArray(value.variants) && value.variants.every(isCatalogVariant)))
   );
 }

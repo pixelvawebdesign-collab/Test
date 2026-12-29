@@ -47,6 +47,8 @@ jobs:
           node --check ../../infra/cloudflare/shared/account.js
           node --check ../../infra/cloudflare/shared/bunny.js
           node --check ../../infra/cloudflare/shared/digital.js
+          node --check ../../infra/cloudflare/shared/catalog-admin.js
+          node --check ../../infra/cloudflare/shared/storage.js
       - name: Unit and security tests
         run: |
           npm test

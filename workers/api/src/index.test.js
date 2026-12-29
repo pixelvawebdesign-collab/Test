@@ -80,3 +80,14 @@ test("auth helper rejects missing bearer tokens without contacting Supabase", as
   const user = await resolveSupabaseUser(new Request("https://api.example/private"), env);
   assert.equal(user, null);
 });
+
+test("media adapter builds safe Supabase public URLs when no CDN base is configured", () => {
+  const storage = createMediaStorageAdapter({
+    SUPABASE_URL: "https://primary-project.supabase.co",
+    MEDIA_STORAGE_BUCKET: "product-media P",
+  });
+  assert.equal(
+    storage.publicUrl({ storage_key: "products/11111111-1111-4111-8111-111111111111/images/cutout.png" }),
+    "https://primary-project.supabase.co/storage/v1/object/public/product-media%20P/products/11111111-1111-4111-8111-111111111111/images/cutout.png",
+  );
+});

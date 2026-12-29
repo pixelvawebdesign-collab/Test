@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import Link from "next/link";
 import { useAuth } from "@/components/account/auth-provider";
 import { novaApi } from "@/lib/api/client";
+import { ProductAssetsEditor } from "./product-assets-editor";
 import styles from "./catalog-admin.module.css";
 
 type Specification = { id?: string; name: string; value: string; unit?: string | null; sort_order?: number };
@@ -43,9 +44,9 @@ function SpecificationEditor({ items, onChange }: { items: Specification[]; onCh
 }
 
 function ProductEditor({
-  product, saving, onSave, onArchive,
+  product, saving, onSave, onArchive, accessToken,
 }: {
-  product: CatalogProduct; saving: boolean;
+  product: CatalogProduct; saving: boolean; accessToken: string;
   onSave: (product: CatalogProduct, body: Record<string, unknown>) => Promise<void>;
   onArchive: (product: CatalogProduct) => void;
 }) {
@@ -84,7 +85,7 @@ function ProductEditor({
         <span className={styles.chevron}>{expanded ? "−" : "+"}</span>
       </span>
     </button>
-    {expanded ? <form className={styles.editor} onSubmit={submit}>
+    {expanded ? <><form className={styles.editor} onSubmit={submit}>
       <div className={styles.editorGrid}>
         <label>نام نمایشی محصول<input name="name" required minLength={2} maxLength={180} defaultValue={product.name} /></label>
         <label>برند<input name="brand" required maxLength={100} defaultValue={product.brand} /></label>
@@ -107,7 +108,9 @@ function ProductEditor({
         {product.publication_status !== "archived" ? <button className={styles.secondaryButton} type="button" disabled={saving} onClick={() => onArchive(product)}>انتقال به بایگانی</button> : null}
         <span className={styles.readonly}>شناسه یکتا: <bdi>{product.id}</bdi></span>
       </div>
-    </form> : null}
+    </form>
+    <ProductAssetsEditor productId={product.id} productName={product.name} accessToken={accessToken} />
+    </> : null}
   </article>;
 }
 
@@ -238,9 +241,9 @@ export function CatalogAdminPanel() {
         </div>
       </div>
       <div className={styles.list} aria-busy={loading}>
-        {loading ? <p className={styles.loading}>در حال دریافت داده‌های بک‌اند…</p> : items.length ? items.map((product) => <ProductEditor key={product.id + product.updated_at} product={product} saving={saving} onSave={saveProduct} onArchive={archiveProduct} />) : <div className={styles.empty}><span>◇</span><h3>محصولی پیدا نشد</h3><p>عبارت جست‌وجو یا فیلتر وضعیت را تغییر دهید.</p></div>}
+        {loading ? <p className={styles.loading}>در حال دریافت داده‌های بک‌اند…</p> : items.length ? items.map((product) => <ProductEditor key={product.id + product.updated_at} product={product} saving={saving} onSave={saveProduct} onArchive={archiveProduct} accessToken={accessToken} />) : <div className={styles.empty}><span>◇</span><h3>محصولی پیدا نشد</h3><p>عبارت جست‌وجو یا فیلتر وضعیت را تغییر دهید.</p></div>}
       </div>
     </section>
-    <footer className={styles.footer}><span>NOVA CONTROL PLANE</span><span>تغییرات محصولات و انتشار از طریق API امن و مجوزهای دیتابیس کنترل می‌شود. رسانه‌های محصول در این عملیات به دیتابیس منتقل نشده‌اند.</span><Link href="/admin">بازگشت به داشبورد</Link></footer>
+    <footer className={styles.footer}><span>NOVA CONTROL PLANE</span><span>تغییرات محصولات و انتشار از طریق API امن و مجوزهای دیتابیس کنترل می‌شود. تصاویر و مدل‌های سه‌بعدی در فضای رسانه‌ای اختصاصی ذخیره و با تأیید مدیر منتشر می‌شوند.</span><Link href="/admin">بازگشت به داشبورد</Link></footer>
   </main>;
 }

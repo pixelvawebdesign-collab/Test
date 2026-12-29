@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: nova-backend-db-${{ github.workflow }}-${{ github.ref }}
+  group: nova-backend-db-\${{ github.workflow }}-\${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -67,6 +67,12 @@ jobs:
           docker compose --env-file .env.example -f infra/compose.yaml exec -T db \
             sh -lc 'psql -v ON_ERROR_STOP=1 -U postgres -d "$POSTGRES_DB"' \
             < infra/tests/digital_rls.sql
+
+      - name: Verify product media and 3D asset permissions
+        run: |
+          docker compose --env-file .env.example -f infra/compose.yaml exec -T db \
+            sh -lc 'psql -v ON_ERROR_STOP=1 -U postgres -d "$POSTGRES_DB"' \
+            < infra/tests/product_assets.sql
 
       - name: Stop isolated database
         if: always()
