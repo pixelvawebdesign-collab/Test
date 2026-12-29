@@ -6,6 +6,8 @@ const tokens = JSON.parse(readFileSync("src/design-tokens/tokens.json", "utf8"))
 const css = readFileSync("src/styles/generated/tokens.css", "utf8");
 const introMotion = readFileSync("src/components/motion/cinematic-intro.module.css", "utf8");
 const scrollMotion = readFileSync("src/components/motion/scroll-progress.module.css", "utf8");
+const headerStyles = readFileSync("src/components/layout/store-header.module.css", "utf8");
+const productCardStyles = readFileSync("src/components/product/product-card.module.css", "utf8");
 
 function luminance(hex) {
   const channels = hex.replace("#", "").match(/.{2}/g).map((part) => parseInt(part, 16) / 255);
