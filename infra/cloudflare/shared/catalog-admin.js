@@ -24,11 +24,6 @@ function mediaPublicUrl(cfg, env, storageKey) {
     "/" + storageKey.split("/").map(encodeURIComponent).join("/");
 }
 
-function storagePath(cfg, key) {
-  return cfg.base + "/storage/v1/object/" + encodeURIComponent(MEDIA_BUCKET) +
-    "/" + key.split("/").map(encodeURIComponent).join("/");
-}
-
 async function storageDelete(cfg, token, productId, key) {
   const response = await fetch(cfg.base + "/functions/v1/nova-product-assets/delete", {
     method: "POST",
