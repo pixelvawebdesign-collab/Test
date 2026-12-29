@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useAuth } from "@/components/account/auth-provider";
+import { products as localProducts } from "@/data/products";
 import { accountApi } from "@/lib/api/account";
 import { apiCatalogRepository, CatalogApiError, type CatalogApiProduct } from "@/lib/api/catalog";
 import styles from "./api-product-detail-page.module.css";
@@ -35,6 +36,8 @@ export function ApiProductDetailPage() {
   const loading = slug === null || (Boolean(slug) && current === null);
   const error = slug === "" ? "شناسه محصول معتبر نیست." : current?.error ?? null;
   const product = current && "product" in current ? current.product : null;
+  const localProduct = product ? localProducts.find((item) => item.slug === product.slug) : undefined;
+  const localImages = localProduct ? Array.from(new Set([localProduct.image, ...localProduct.gallery].filter((value): value is string => typeof value === "string" && value.length > 0))).slice(0, 4) : [];
   const variants = product?.variants ?? [];
   const selectedVariant = variants.find((variant) => variant.id === selectedVariantId) ?? variants[0] ?? null;
 
@@ -90,10 +93,15 @@ export function ApiProductDetailPage() {
                 <Image src={media.url} alt={media.alt || product.name} fill sizes="(max-width: 760px) 100vw, 50vw" unoptimized />
                 {media.sourceUrl ? <a className={styles.mediaSource} href={media.sourceUrl} target="_blank" rel="noopener noreferrer">منبع تصویر ↗</a> : null}
               </div>
+            )) : localImages.length ? localImages.map((url, index) => (
+              <div className={styles.image} key={url}>
+                <Image src={url} alt={product.name + " — نمای " + (index + 1)} fill sizes="(max-width: 760px) 100vw, 50vw" unoptimized />
+                <span className={styles.localMediaNote}>رسانه موجود در فرانت‌اند</span>
+              </div>
             )) : (
-              <div className={styles.noImage} aria-label="تصویر تأییدشده‌ای برای این محصول ثبت نشده است">
+              <div className={styles.noImage} aria-label="برای این محصول تصویری در فرانت‌اند یا بک‌اند موجود نیست">
                 <span aria-hidden="true">NOVA</span>
-                <p>تصویر تأییدشده‌ای ثبت نشده است</p>
+                <p>تصویری برای این محصول موجود نیست</p>
               </div>
             )}
           </div>
@@ -102,6 +110,14 @@ export function ApiProductDetailPage() {
             <h1>{product.name}</h1>
             {product.modelName ? <p className={styles.model}>{product.modelName}</p> : null}
             {product.description ? <p className={styles.description}>{product.description}</p> : null}
+            {product.specifications.length ? (
+              <section className={styles.specifications} aria-labelledby="product-specifications-title">
+                <div className={styles.specHeading}><h2 id="product-specifications-title">مشخصات فنی</h2><span>{product.specifications.length.toLocaleString("fa-IR")} ویژگی ثبت‌شده</span></div>
+                <dl>
+                  {product.specifications.map((spec) => <div key={spec.id}><dt>{spec.name}</dt><dd>{spec.value}{spec.unit ? " " + spec.unit : ""}</dd></div>)}
+                </dl>
+              </section>
+            ) : null}
             {product.sku ? <p className={styles.sku}>SKU: {product.sku}</p> : null}
             {product.sourceUrl ? <a className={styles.sourceLink} href={product.sourceUrl} target="_blank" rel="noopener noreferrer">منبع رسمی اطلاعات محصول ↗</a> : <p className={styles.sku}>منبع اطلاعات محصول هنوز ثبت نشده است.</p>}
             {variants.length ? (
