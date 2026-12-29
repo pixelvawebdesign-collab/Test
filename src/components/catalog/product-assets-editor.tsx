@@ -214,7 +214,29 @@ export function ProductAssetsEditor({
     } finally { setLoading(false); }
   }, [accessToken, productId]);
 
-  useEffect(() => { void refreshAssets(); }, [refreshAssets]);
+  useEffect(() => {
+    let cancelled = false;
+    requestJson<AssetData>(accessToken, "/api/v1/admin/catalog/products/" + productId + "/assets")
+      .then((result) => {
+        if (cancelled) return;
+        setAssets({ media: result.media || [], model: result.model || null });
+        if (result.model) {
+          setModelUrl(result.model.url || "");
+          setModelSourceUrl(result.model.source_url || "");
+          setModelLicense(result.model.license || "");
+          setModelAccuracy(result.model.accuracy || "exact");
+          setModelFormat(result.model.model_format || "glb");
+          setStoredModelKey(result.model.storage_key || "");
+        }
+      })
+      .catch((cause: unknown) => {
+        if (!cancelled) setError(cause instanceof Error ? cause.message : "دریافت رسانه‌ها ناموفق بود.");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => { cancelled = true; };
+  }, [accessToken, productId]);
 
   async function chooseImage(file: File | null) {
     setSelectedImage(file);
