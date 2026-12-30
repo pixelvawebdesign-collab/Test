@@ -17,7 +17,7 @@ type Props = {
 
 function createLink(order: number, parentId: string | null = null): NavigationLinkItem {
   return {
-    id: `nav-${Date.now().toString(36)}`,
+    id: `nav-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
     type: "link",
     titleFa: "لینک جدید",
     href: "/products",
@@ -31,10 +31,6 @@ function createLink(order: number, parentId: string | null = null): NavigationLi
 export function NavigationManager({ items, onChange }: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(items[0]?.id ?? null);
   const selected = items.find((item) => item.id === selectedId) ?? null;
-  const roots = useMemo(
-    () => [...items].filter((item) => item.parentId === null).sort((a, b) => a.order - b.order),
-    [items],
-  );
   const orderedItems = useMemo(() => [...items].sort((a, b) => a.order - b.order), [items]);
 
   function addItem(parentId: string | null = null) {
