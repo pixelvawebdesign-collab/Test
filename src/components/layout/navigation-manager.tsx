@@ -15,7 +15,7 @@ type Props = {
   onChange: (items: NavigationItem[]) => void;
 };
 
-function createLink(order: number): NavigationLinkItem {
+function createLink(order: number, parentId: string | null = null): NavigationLinkItem {
   return {
     id: `nav-${Date.now().toString(36)}`,
     type: "link",
@@ -23,7 +23,7 @@ function createLink(order: number): NavigationLinkItem {
     href: "/products",
     enabled: true,
     visibility: { mode: "all" },
-    parentId: null,
+    parentId,
     order,
   };
 }
@@ -35,9 +35,11 @@ export function NavigationManager({ items, onChange }: Props) {
     () => [...items].filter((item) => item.parentId === null).sort((a, b) => a.order - b.order),
     [items],
   );
+  const orderedItems = useMemo(() => [...items].sort((a, b) => a.order - b.order), [items]);
 
-  function addItem() {
-    const next = createLink(Math.max(-1, ...roots.map((item) => item.order)) + 1);
+  function addItem(parentId: string | null = null) {
+    const siblings = items.filter((item) => item.parentId === parentId);
+    const next = createLink(Math.max(-1, ...siblings.map((item) => item.order)) + 1, parentId);
     onChange(addNavigationItem(items, next));
     setSelectedId(next.id);
   }
@@ -49,12 +51,12 @@ export function NavigationManager({ items, onChange }: Props) {
 
   function move(direction: -1 | 1) {
     if (!selected) return;
-    const siblings = roots;
+    const siblings = [...items].filter((item) => item.parentId === selected.parentId).sort((a, b) => a.order - b.order);
     const index = siblings.findIndex((item) => item.id === selected.id);
     const target = siblings[index + direction];
     if (!target) return;
-    const reordered = moveNavigationItem(items, target.id, null, selected.order);
-    onChange(moveNavigationItem(reordered, selected.id, null, target.order));
+    const reordered = moveNavigationItem(items, target.id, selected.parentId, selected.order);
+    onChange(moveNavigationItem(reordered, selected.id, selected.parentId, target.order));
   }
 
   function remove() {
@@ -72,16 +74,17 @@ export function NavigationManager({ items, onChange }: Props) {
           <h3>مدیریت آیتم‌های ناوبری</h3>
           <p>آیتم‌ها را اضافه، ویرایش، مرتب یا غیرفعال کن. تغییرات در پیش‌نویس Header Studio باقی می‌مانند.</p>
         </div>
-        <button type="button" onClick={addItem}>افزودن لینک</button>
+        <button type="button" onClick={() => addItem(null)}>افزودن لینک اصلی</button>
       </div>
       <div className={styles.workspace}>
         <div className={styles.tree} role="list" aria-label="درخت ناوبری">
-          {roots.map((item, index) => (
+          {orderedItems.map((item, index) => (
             <button
               type="button"
               role="listitem"
               key={item.id}
               className={selected?.id === item.id ? styles.selected : styles.treeItem}
+              style={{ paddingInlineStart: item.parentId ? 26 : 10 }}
               aria-pressed={selected?.id === item.id}
               onClick={() => setSelectedId(item.id)}
             >
@@ -91,7 +94,7 @@ export function NavigationManager({ items, onChange }: Props) {
               {!item.enabled ? <small>غیرفعال</small> : null}
             </button>
           ))}
-          {roots.length === 0 ? <p className={styles.empty}>هنوز آیتمی وجود ندارد.</p> : null}
+          {orderedItems.length === 0 ? <p className={styles.empty}>هنوز آیتمی وجود ندارد.</p> : null}
         </div>
         {selected ? (
           <div className={styles.editor}>
@@ -111,8 +114,9 @@ export function NavigationManager({ items, onChange }: Props) {
                 <span>فعال</span>
               </label>
               <div>
-                <button type="button" onClick={() => move(-1)} disabled={roots.findIndex((item) => item.id === selected.id) <= 0}>بالا</button>
-                <button type="button" onClick={() => move(1)} disabled={roots.findIndex((item) => item.id === selected.id) >= roots.length - 1}>پایین</button>
+                {selected.type === "dropdown" || selected.type === "mega-menu" ? <button type="button" onClick={() => addItem(selected.id)}>افزودن زیرلینک</button> : null}
+                <button type="button" onClick={() => move(-1)} disabled={items.filter((item) => item.parentId === selected.parentId).sort((a, b) => a.order - b.order).findIndex((item) => item.id === selected.id) <= 0}>بالا</button>
+                <button type="button" onClick={() => move(1)} disabled={items.filter((item) => item.parentId === selected.parentId).sort((a, b) => a.order - b.order).findIndex((item) => item.id === selected.id) >= items.filter((item) => item.parentId === selected.parentId).length - 1}>پایین</button>
                 <button type="button" className={styles.remove} onClick={remove}>حذف</button>
               </div>
             </div>
