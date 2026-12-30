@@ -31,7 +31,20 @@ function createLink(order: number, parentId: string | null = null): NavigationLi
 export function NavigationManager({ items, onChange }: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(items[0]?.id ?? null);
   const selected = items.find((item) => item.id === selectedId) ?? null;
-  const orderedItems = useMemo(() => [...items].sort((a, b) => a.order - b.order), [items]);
+  const orderedItems = useMemo(() => {
+    const result: Array<{ item: NavigationItem; depth: number }> = [];
+    const visit = (parentId: string | null, depth: number) => {
+      items
+        .filter((item) => item.parentId === parentId)
+        .sort((a, b) => a.order - b.order)
+        .forEach((item) => {
+          result.push({ item, depth });
+          visit(item.id, depth + 1);
+        });
+    };
+    visit(null, 0);
+    return result;
+  }, [items]);
 
   function addItem(parentId: string | null = null) {
     const siblings = items.filter((item) => item.parentId === parentId);
@@ -73,14 +86,13 @@ export function NavigationManager({ items, onChange }: Props) {
         <button type="button" onClick={() => addItem(null)}>افزودن لینک اصلی</button>
       </div>
       <div className={styles.workspace}>
-        <div className={styles.tree} role="list" aria-label="درخت ناوبری">
-          {orderedItems.map((item, index) => (
+        <div className={styles.tree} role="group" aria-label="درخت ناوبری">
+          {orderedItems.map(({ item, depth }, index) => (
             <button
               type="button"
-              role="listitem"
               key={item.id}
               className={selected?.id === item.id ? styles.selected : styles.treeItem}
-              style={{ paddingInlineStart: item.parentId ? 26 : 10 }}
+              style={{ paddingInlineStart: 10 + depth * 18 }}
               aria-pressed={selected?.id === item.id}
               onClick={() => setSelectedId(item.id)}
             >
