@@ -183,7 +183,7 @@ export function HeaderStudio() {
               ["05", "Responsive Manager", "تنظیمات نمایش دسکتاپ و موبایل", "next"],
               ["06", "Style & Motion", "توکن‌ها، حالت‌ها و حرکت", "next"],
               ["07", "Publish & Versioning", "نسخه‌ها، اعتبارسنجی و بازگشت", "next"],
-              ["08", "Dynamic Renderer", "موتور مشترک رندر هدر عمومی و پیش‌نمایش", "next"],
+              ["08", "Dynamic Renderer", "هسته رندر پیکربندی‌محور هدر عمومی", "active"],
             ].map(([number, title, description, state]) => (
               <article className={styles.module} key={number} data-state={state}>
                 <span>{number}</span><div><h3>{title}</h3><p>{description}</p></div>
