@@ -450,6 +450,15 @@ test("cart clear action asks for confirmation before removing saved items", asyn
   await expect(page.getByText("سبد شما خالی است.")).toBeVisible();
 });
 
+test("Header Studio route presents the existing authentication gate", async ({ page }) => {
+  await page.goto("./admin/header/");
+  await expect(page.getByRole("heading", { name: "ورود مدیر الزامی است." })).toBeVisible();
+  await expect(page.getByRole("link", { name: /ورود به حساب/ })).toHaveAttribute(
+    "href",
+    "/account/login?next=%2Fadmin%2Fheader",
+  );
+});
+
 test("admin preview exposes read-only catalog sections", async ({ page }) => {
   await page.goto("./admin/");
   await expect(page.getByRole("heading", { name: "پیش‌نمایش مدیریت NOVA" })).toBeVisible();
