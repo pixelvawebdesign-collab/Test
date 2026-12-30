@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { RefObject } from "react";
-import type { HeaderConfiguration, MenuContentBlock, NavigationItem } from "@/features/header-studio/types";
+import type { HeaderConfiguration, MenuContentBlock } from "@/features/header-studio/types";
 import { StoreIcon } from "./store-icon";
 import styles from "./store-header.module.css";
 
