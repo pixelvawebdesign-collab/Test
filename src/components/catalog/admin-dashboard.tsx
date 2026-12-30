@@ -130,6 +130,7 @@ export function AdminDashboard() {
       <Link href="/admin" className={styles.activeNav}>◈ <span>نمای کلی</span></Link>
       <Link href="/admin/catalog" className={styles.navLink}>▦ <span>کاتالوگ فیزیکی</span></Link>
       <Link href="/admin/digital" className={styles.navLink}>◇ <span>محصولات دیجیتال</span></Link>
+      <Link href="/admin/header" className={styles.navLink}>⌘ <span>Header Studio</span></Link>
       <div className={styles.sideBottom}><span className={styles.online}></span><span>اتصال زنده به بک‌اند</span><Link href="/">بازگشت به فروشگاه ↗</Link></div>
     </aside>
     <section className={styles.main}>
@@ -151,6 +152,7 @@ export function AdminDashboard() {
           <div className={styles.quickLinks}>
             <Link href="/admin/catalog"><span className={styles.quickIcon}>▦</span><span><strong>مدیریت کاتالوگ</strong><small>افزودن، ویرایش، انتشار و بایگانی محصولات</small></span><b>↗</b></Link>
             <Link href="/admin/digital"><span className={styles.quickIcon}>◇</span><span><strong>فروشگاه دیجیتال</strong><small>مدیریت محصولات دیجیتال و همگام‌سازی</small></span><b>↗</b></Link>
+            <Link href="/admin/header"><span className={styles.quickIcon}>⌘</span><span><strong>Header Studio</strong><small>پیکربندی پیش‌نویس هدر و ساختار ناوبری</small></span><b>↗</b></Link>
             <Link href="/products"><span className={styles.quickIcon}>⌂</span><span><strong>مشاهده فروشگاه</strong><small>بررسی تجربه عمومی کاتالوگ و محصولات</small></span><b>↗</b></Link>
           </div>
           <div className={styles.statusLine}><span className={styles.online}></span><span>احراز هویت از Supabase Auth</span><span>·</span><span>مجوز از نقش‌های پایگاه داده</span></div>
