@@ -46,7 +46,7 @@ export function HeaderStudio() {
     return () => { active = false; };
   }, []);
 
-  const dirty = config.revision !== savedRevision || status === "unsaved";
+  const dirty = status === "unsaved";
 
   async function saveDraft() {
     setSaving(true);
