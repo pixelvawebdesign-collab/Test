@@ -53,13 +53,8 @@ export function NavigationManager({ items, onChange }: Props) {
     const index = siblings.findIndex((item) => item.id === selected.id);
     const target = siblings[index + direction];
     if (!target) return;
-    onChange(moveNavigationItem(items, selected.id, null, target.order));
-    onChange(moveNavigationItem(
-      moveNavigationItem(items, target.id, null, selected.order),
-      selected.id,
-      null,
-      target.order,
-    ));
+    const reordered = moveNavigationItem(items, target.id, null, selected.order);
+    onChange(moveNavigationItem(reordered, selected.id, null, target.order));
   }
 
   function remove() {
