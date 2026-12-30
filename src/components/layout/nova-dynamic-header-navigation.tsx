@@ -38,7 +38,7 @@ function renderBlock(block: MenuContentBlock, onNavigate: () => void) {
         </div>
       );
     case "cta":
-      return <Link key={block.id} href={block.href} className={styles.finderCard} onClick={onNavigate}><strong>{block.text}</strong><StoreIcon name="arrow" size={17} /></Link>;
+      return <Link key={block.id} href={block.href} className={styles.finderCard} aria-label={block.href === "/finder" ? "راهنمای سازگاری دستگاه" : block.text} onClick={onNavigate}><strong>{block.text}</strong><StoreIcon name="arrow" size={17} /></Link>;
     case "divider":
       return <hr className={styles.dynamicMenuDivider} key={block.id} />;
     case "spacer":
