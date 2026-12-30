@@ -24,7 +24,7 @@ describe("HeaderStudio", () => {
 
   it("renders the initial configuration and labels publishing as unavailable", async () => {
     render(<HeaderStudio />);
-    expect(await screen.findByRole("heading", { name: /Header Studio/ })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: /Header Studio/ })).toBeInTheDocument();
     expect(screen.getByLabelText("پریست چیدمان")).toHaveValue("cinematic-nova");
     expect(screen.getByText(/انتشار عمومی و تاریخچه نسخه‌ها/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "ذخیره پیش‌نویس" })).toBeDisabled();
