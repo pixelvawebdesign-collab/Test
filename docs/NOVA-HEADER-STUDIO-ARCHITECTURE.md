@@ -92,17 +92,20 @@ Publishing over a remote backend must be authorized by the backend, use revision
 
 ## 6. Implementation sequence
 
-- Phase 0: audit and baseline inventory — this document.
-- Phase 1: shared versioned schema, validators, normalization, safe default configuration, persistence interfaces, and tests.
-- Phase 2: navigation tree operations and Navigation Manager.
-- Phase 3: typed mega-menu model, block registry, catalog product resolver, and Mega Menu Builder.
-- Phase 4: shared dynamic renderer and storefront migration with regression tests.
-- Phase 5: editor preview, selection, undo/redo, and draft isolation.
-- Phase 6: responsive settings and RTL verification.
-- Phase 7: style/motion controls using existing tokens and Motion.
-- Phase 8: draft/published workflow, version history, import/export, and rollback according to the actual adapter capabilities.
-- Phase 9: admin integration, full unit/component/browser/accessibility/static-export QA.
+- Phase 0: audit and baseline inventory — complete.
+- Phase 1: versioned schema, runtime validation, normalization, safe default configuration, browser-local draft repository, Navigation Manager, configuration-driven navigation/mega-menu renderer, and public-header integration — implementation delivered in the current phase-one completion PR; CI verification pending.
+- Phase 2: complete Mega Menu Builder, including the full supported block editor and typed catalog-product resolver.
+- Phase 3: Visual Editor preview, element selection, undo/redo, and strict draft/published isolation.
+- Phase 4: Responsive Manager controls and desktop/tablet/mobile RTL verification.
+- Phase 5: Style & Motion controls using existing design tokens and Motion, including reduced-motion behavior.
+- Phase 6: secure draft/published workflow, version history, import/export, and rollback only after verifying an authenticated backend contract.
+- Final QA: full unit/component/browser/accessibility/static-export validation and deployment smoke tests.
 
 ## 7. Known audit limitations
 
 This is a source-level audit of the repository's current `main` tree. It does not claim that tests or builds were executed in a local runtime, nor does it claim a deployed-site visual inspection. Runtime verification is required during implementation. The exact existing admin authorization policy and any unpublished backend header-configuration capability must be verified before remote publishing is implemented.
+
+
+## 8. Phase 1 implementation boundary
+
+The Phase 1 renderer is intentionally configuration-driven for the primary navigation and the currently used mega-menu content blocks. The existing NOVA brand, search, account, favorites, compare, cart, and admin controls remain owned by the established StoreHeader and existing providers; they are not duplicated by Header Studio. The public renderer reads the safe baseline configuration until a separately verified published-configuration adapter exists. Browser-local admin drafts never silently replace the public header. The Navigation Manager supports root and child links, stable IDs, ordering, enable/disable, subtree removal, and the existing tree-operation validation boundary. This phase does not claim that every future visual, responsive, product-card, or publishing control is implemented.
