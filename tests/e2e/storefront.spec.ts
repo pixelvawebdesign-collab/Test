@@ -453,9 +453,9 @@ test("cart clear action asks for confirmation before removing saved items", asyn
 test("Header Studio route presents the existing authentication gate", async ({ page }) => {
   await page.goto("./admin/header/");
   await expect(page.getByRole("heading", { name: "ورود مدیر الزامی است." })).toBeVisible();
-  await expect(page.getByRole("link", { name: /ورود به حساب/ })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "ورود به حساب ↗", exact: true })).toHaveAttribute(
     "href",
-    "/account/login?next=%2Fadmin%2Fheader",
+    "/Test/account/login/?next=%2Fadmin%2Fheader",
   );
 });
 
