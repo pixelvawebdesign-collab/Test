@@ -29,6 +29,7 @@ export function HeaderStudio() {
   const { user, accessToken, isReady } = useAuth();
   const [config, setConfig] = useState<HeaderConfiguration>(() => cloneConfig(NOVA_DEFAULT_HEADER_CONFIG));
   const [savedRevision, setSavedRevision] = useState(0);
+  const [hasChanges, setHasChanges] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState("");
@@ -46,7 +47,7 @@ export function HeaderStudio() {
     return () => { active = false; };
   }, []);
 
-  const dirty = status === "unsaved";
+  const dirty = hasChanges;
 
   async function saveDraft() {
     setSaving(true);
@@ -55,6 +56,7 @@ export function HeaderStudio() {
       const saved = await repository.saveDraft(config, savedRevision);
       setConfig(saved);
       setSavedRevision(saved.revision);
+      setHasChanges(false);
       setStatus("پیش‌نویس در حافظه محلی همین مرورگر ذخیره شد؛ هنوز منتشر نشده است.");
     } catch (error) {
       setStatus(error instanceof HeaderDraftConflictError
@@ -73,7 +75,8 @@ export function HeaderStudio() {
       ...current,
       general: { ...current.general, [key]: value },
     }));
-    setStatus("unsaved");
+    setHasChanges(true);
+    setStatus("");
   }
 
   if (!isReady || loading) {
@@ -125,7 +128,7 @@ export function HeaderStudio() {
           <div className={styles.fields}>
             <label className={styles.field}>
               <span>پریست چیدمان</span>
-              <select value={config.layout} onChange={(event) => { setConfig((current) => ({ ...current, layout: event.target.value as HeaderLayoutPreset })); setStatus("unsaved"); }}>
+              <select value={config.layout} onChange={(event) => { setConfig((current) => ({ ...current, layout: event.target.value as HeaderLayoutPreset })); setHasChanges(true); setStatus(""); }}>
                 {layouts.map((layout) => <option value={layout.value} key={layout.value}>{layout.label}</option>)}
               </select>
             </label>
@@ -148,7 +151,7 @@ export function HeaderStudio() {
             </label>
           </div>
           <div className={styles.toggles}>
-            <label><input type="checkbox" checked={config.enabled} onChange={(event) => { setConfig((current) => ({ ...current, enabled: event.target.checked })); setStatus("unsaved"); }} /><span>هدر فعال باشد</span></label>
+            <label><input type="checkbox" checked={config.enabled} onChange={(event) => { setConfig((current) => ({ ...current, enabled: event.target.checked })); setHasChanges(true); setStatus(""); }} /><span>هدر فعال باشد</span></label>
             <label><input type="checkbox" checked={config.general.sticky} onChange={(event) => updateGeneral("sticky", event.target.checked)} /><span>هدر چسبان</span></label>
             <label><input type="checkbox" checked={config.general.transparent} onChange={(event) => updateGeneral("transparent", event.target.checked)} /><span>پس‌زمینه شفاف</span></label>
             <label><input type="checkbox" checked={config.general.showOnScroll} onChange={(event) => updateGeneral("showOnScroll", event.target.checked)} /><span>رفتار وابسته به اسکرول</span></label>
