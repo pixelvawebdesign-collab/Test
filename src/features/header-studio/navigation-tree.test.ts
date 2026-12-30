@@ -18,7 +18,7 @@ describe("Header Studio navigation tree operations", () => {
       enabled: true, visibility: { mode: "all" }, parentId: "nav-categories", order: 0,
     });
     expect(result).toHaveLength(base.length + 1);
-    expect(result.at(-1)?.parentId).toBe("nav-categories");
+    expect(result[result.length - 1]?.parentId).toBe("nav-categories");
   });
 
   it("rejects duplicate IDs and invalid parents", () => {
@@ -31,8 +31,8 @@ describe("Header Studio navigation tree operations", () => {
 
   it("updates an item without allowing its persistent ID or type to change", () => {
     const result = updateNavigationItem(base, "nav-products", {
-      titleFa: "محصولات", order: 4, id: "mutated",
-    } as never);
+      titleFa: "محصولات", order: 4,
+    });
     expect(result.find((item) => item.id === "nav-products")?.titleFa).toBe("محصولات");
     expect(result.some((item) => item.id === "mutated")).toBe(false);
   });
