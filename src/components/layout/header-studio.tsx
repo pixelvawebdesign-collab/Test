@@ -10,6 +10,7 @@ import {
 import { NOVA_DEFAULT_HEADER_CONFIG } from "@/features/header-studio/default-config";
 import type { HeaderConfiguration, HeaderLayoutPreset } from "@/features/header-studio/types";
 import styles from "./header-studio.module.css";
+import { NavigationManager } from "./navigation-manager";
 
 const repository = createBrowserHeaderDraftRepository();
 const layouts: Array<{ value: HeaderLayoutPreset; label: string }> = [
@@ -165,10 +166,18 @@ export function HeaderStudio() {
             <div><span className={styles.eyebrow}>02 / WORKSPACE</span><h2>ماژول‌های Header Studio</h2></div>
             <span className={styles.version}>8 MODULES</span>
           </div>
+          <NavigationManager
+            items={config.navigation}
+            onChange={(navigation) => {
+              setConfig((current) => ({ ...current, navigation }));
+              setHasChanges(true);
+              setStatus("");
+            }}
+          />
           <div className={styles.moduleGrid}>
             {[
               ["01", "Header Configuration", "ساختار، ابعاد و ناحیه‌های هدر", "active"],
-              ["02", "Navigation Manager", "درخت لینک‌ها، ترتیب و روابط والد/فرزند", "next"],
+              ["02", "Navigation Manager", "درخت لینک‌ها، ترتیب و روابط والد/فرزند", "active"],
               ["03", "Mega Menu Builder", "ستون‌ها، بلوک‌ها و محصولات کاتالوگ", "next"],
               ["04", "Visual Editor", "انتخاب عناصر و پیش‌نمایش Renderer", "next"],
               ["05", "Responsive Manager", "تنظیمات نمایش دسکتاپ و موبایل", "next"],
@@ -178,7 +187,7 @@ export function HeaderStudio() {
             ].map(([number, title, description, state]) => (
               <article className={styles.module} key={number} data-state={state}>
                 <span>{number}</span><div><h3>{title}</h3><p>{description}</p></div>
-                <small>{state === "active" ? "زیرساخت اولیه آماده" : "در فاز پیاده‌سازی"}</small>
+                <small>{state === "active" ? "قابل استفاده در پیش‌نویس" : "در فاز پیاده‌سازی"}</small>
               </article>
             ))}
           </div>
