@@ -7,25 +7,10 @@ import { useStore } from "@/components/store/store-provider";
 import { useAuth } from "@/components/account/auth-provider";
 import { StoreIcon } from "./store-icon";
 import styles from "./store-header.module.css";
+import { NOVA_DEFAULT_HEADER_CONFIG } from "@/features/header-studio/default-config";
+import { NovaDynamicHeaderNavigation } from "./nova-dynamic-header-navigation";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
-const navigation = [
-  { href: "/products", label: "فروشگاه" },
-  { href: "/digital", label: "محصولات دیجیتال" },
-  { href: "/finder", label: "راهنمای سازگاری" },
-  { href: "/brands", label: "برندها" },
-  { href: "/account", label: "حساب کاربری" },
-];
-
-const categoryLinks = [
-  { href: "/categories/accessories", label: "لوازم جانبی موبایل", english: "MOBILE ACCESSORIES", icon: "shield" as const, detail: "شارژ، محافظت و ابزارهای روزمره" },
-  { href: "/categories/audio", label: "صوت و هدفون", english: "AUDIO & HEADPHONES", icon: "headphones" as const, detail: "تجهیزات شنیداری و لوازم صوتی" },
-];
-
-function isCurrentPath(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
-}
 
 export function StoreHeader() {
   const rawPathname = usePathname() ?? "/";
@@ -142,78 +127,18 @@ export function StoreHeader() {
         </div>
       </div>
 
-      <div className={styles.navigationRow}>
-        <div className={styles.inner}>
-          <nav className={styles.navigation} aria-label="ناوبری اصلی">
-            <button
-              ref={categoryTriggerRef}
-              className={styles.categoryTrigger}
-              type="button"
-              aria-expanded={menuOpen}
-              aria-controls="nova-global-menu"
-              onClick={(event) => {
-                lastMenuTriggerRef.current = event.currentTarget;
-                setOpenMenuPath((openPath) => openPath === pathname ? null : pathname);
-              }}
-            >
-              <StoreIcon name="grid" size={17} />
-              دسته‌بندی‌ها
-              <span className={styles.chevron} aria-hidden="true">⌄</span>
-            </button>
-            {navigation.map((item) => (
-              <Link
-                className={styles.navLink}
-                href={item.href}
-                key={item.href}
-                aria-current={isCurrentPath(pathname, item.href) ? "page" : undefined}
-                onClick={() => setOpenMenuPath(null)}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-          <p className={styles.navStatement}>TECHNOLOGY, CHOSEN WITH INTENTION.</p>
-        </div>
-      </div>
-
-      <div ref={menuPanelRef} id="nova-global-menu" className={styles.menuPanel} role="region" aria-label="منوی اصلی فروشگاه" hidden={!menuOpen}>
-        <div className={styles.menuInner}>
-          <div className={styles.menuHeading}>
-            <div>
-              <span className={styles.menuEyebrow}>EXPLORE NOVA / 01</span>
-              <h2>از نیازت شروع کن.</h2>
-              <p>دسته‌ها و مسیرهای کشف محصول را بررسی کن.</p>
-            </div>
-            <Link href="/products" className={styles.menuAll} onClick={() => setOpenMenuPath(null)}>
-              همه محصولات <StoreIcon name="arrow" size={16} />
-            </Link>
-          </div>
-          <div className={styles.menuGrid}>
-            {categoryLinks.map((item, index) => (
-              <Link className={styles.categoryCard} href={item.href} key={item.href} onClick={() => setOpenMenuPath(null)}>
-                <span className={styles.categoryNumber}>0{index + 1}</span>
-                <span className={styles.categoryIcon}><StoreIcon name={item.icon} size={23} /></span>
-                <span className={styles.categoryEnglish}>{item.english}</span>
-                <strong>{item.label}</strong>
-                <span className={styles.categoryDetail}>{item.detail}</span>
-                <StoreIcon name="arrow" size={17} className={styles.categoryArrow} />
-              </Link>
-            ))}
-            <Link className={styles.finderCard} href="/finder" onClick={() => setOpenMenuPath(null)}>
-              <span className={styles.finderEyebrow}>NOVA INTELLIGENCE</span>
-              <span className={styles.finderIcon}><StoreIcon name="compass" size={25} /></span>
-              <strong>لوازم سازگار با دستگاهت را پیدا کن.</strong>
-              <span>راهنمای سازگاری دستگاه</span>
-              <StoreIcon name="arrow" size={17} />
-            </Link>
-          </div>
-          <div className={styles.menuFooter}>
-            <Link href="/brands" onClick={() => setOpenMenuPath(null)}>برندهای کاتالوگ</Link>
-            <Link href="/search" onClick={() => setOpenMenuPath(null)}>جست‌وجوی محصولات</Link>
-            <Link href="/compare" onClick={() => setOpenMenuPath(null)}>مقایسه محصولات</Link>
-          </div>
-        </div>
-      </div>
+      <NovaDynamicHeaderNavigation
+        config={NOVA_DEFAULT_HEADER_CONFIG}
+        pathname={pathname}
+        menuOpen={menuOpen}
+        onToggle={(trigger) => {
+          lastMenuTriggerRef.current = trigger;
+          setOpenMenuPath((openPath) => openPath === pathname ? null : pathname);
+        }}
+        onNavigate={() => setOpenMenuPath(null)}
+        panelRef={menuPanelRef}
+        triggerRef={categoryTriggerRef}
+      />
     </header>
   );
 }
