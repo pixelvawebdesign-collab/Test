@@ -129,6 +129,17 @@ export function NovaDynamicHeaderNavigation({
               </section>
             ))}
           </div>
+          {menuTrigger ? config.navigation.filter((item) => item.enabled && item.parentId === menuTrigger.id).length > 0 ? (
+            <div className={styles.dynamicMenuLinks} aria-label="زیرشاخه‌های ناوبری">
+              {config.navigation.filter((item) => item.enabled && item.parentId === menuTrigger.id).sort((a, b) => a.order - b.order).map((item) => (
+                item.type === "external-link"
+                  ? <a key={item.id} className={styles.dynamicMenuLink} href={item.href} target={item.openInNewTab ? "_blank" : undefined} rel={item.openInNewTab ? "noopener noreferrer" : undefined} onClick={onNavigate}>{item.titleFa}</a>
+                  : item.type === "link"
+                    ? <Link key={item.id} className={styles.dynamicMenuLink} href={item.href} onClick={onNavigate}>{item.titleFa}</Link>
+                    : null
+              ))}
+            </div>
+          ) : null : null}
           <div className={styles.menuFooter}>
             <Link href="/brands" onClick={onNavigate}>برندهای کاتالوگ</Link>
             <Link href="/search" onClick={onNavigate}>جست‌وجوی محصولات</Link>
