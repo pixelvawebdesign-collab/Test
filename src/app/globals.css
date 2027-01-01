@@ -12,6 +12,8 @@
   color-scheme: dark;
   --layout-width: 1280px;
   --layout-gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --nova-grid-columns: 12;
+  --nova-grid-gap: clamp(16px, 1.75vw, 28px);
   --font-body: var(--typography-family-base);
   --font-display: var(--typography-family-display);
   --surface-canvas: var(--color-bg-canvas);
