@@ -3,6 +3,7 @@ import { brotliCompressSync, constants as zlibConstants } from "node:zlib";
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+import { fileURLToPath } from "node:url";
 
 const root = path.resolve(process.argv[2] ?? "out");
 const jsonOutput = process.argv.includes("--json");
@@ -120,7 +121,7 @@ async function main() {
   }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
   main().catch((error) => {
     console.error(`Static performance audit failed: ${error.message}`);
     process.exitCode = 1;
